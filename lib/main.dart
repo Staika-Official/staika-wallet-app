@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:firebase_core/firebase_core.dart';
 import 'package:get/get.dart';
+import 'package:staika_app/core/firebase/core.dart';
 
-import 'package:staika_app/core/firebase/firebase_options.dart';
-import 'package:staika_app/core/route_names.dart';
+import 'package:staika_app/core/constants/route_names.dart';
+import 'package:staika_app/core/firebase/dynamic_link.dart';
 import 'package:staika_app/navigator_example.dart';
 import 'package:staika_app/presentation/pages/coin/coin_list.dart';
 import 'package:staika_app/presentation/pages/coin/detail.dart';
@@ -20,22 +20,19 @@ import 'package:staika_app/presentation/pages/event/index.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized(); // async로 할 때 반드시 호출
-  await initApp();
-  runApp(const MyApp());
-}
+  await initFirebase();
+  await getDynamicLink();
 
-Future<void> initApp() async {
-  Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
   const MyApp({Key? key}) : super(key: key);
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
+    listenToDynamicLink();
+
     return GetMaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(
