@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:staika_app/core/firebase/core.dart';
 
 import 'package:staika_app/core/constants/route_names.dart';
+import 'package:staika_app/core/firebase/core.dart';
+import 'package:staika_app/core/firebase/crashlytics.dart';
 import 'package:staika_app/core/firebase/dynamic_link.dart';
 import 'package:staika_app/navigator_example.dart';
 import 'package:staika_app/presentation/pages/coin/coin_list.dart';
@@ -19,11 +22,15 @@ import 'package:staika_app/presentation/pages/user/verification.dart';
 import 'package:staika_app/presentation/pages/event/index.dart';
 
 void main() async {
-  WidgetsFlutterBinding.ensureInitialized(); // async로 할 때 반드시 호출
-  await initFirebase();
-  await getDynamicLink();
-
-  runApp(const MyApp());
+  await runZonedGuarded(() async {
+    WidgetsFlutterBinding.ensureInitialized(); // async로 할 때 반드시 호출
+    await initFirebase();
+    await getDynamicLink();
+    await initCrashlytics();
+    runApp(const MyApp());
+  }, (error, stack) {
+    recordCrashlyticsError(error, stack);
+  });
 }
 
 class MyApp extends StatelessWidget {

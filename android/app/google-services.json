@@ -29,6 +29,13 @@
             {
               "client_id": "1099421308628-84c120vh1pg03ojjn8l1kdooqg9b2n2t.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "1099421308628-a9vl7orlchprpkgbhr5g7sr67m82q4ea.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "kr.co.eztechfin.staikaApp"
+              }
             }
           ]
         }
@@ -58,6 +65,13 @@
             {
               "client_id": "1099421308628-84c120vh1pg03ojjn8l1kdooqg9b2n2t.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "1099421308628-a9vl7orlchprpkgbhr5g7sr67m82q4ea.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "kr.co.eztechfin.staikaApp"
+              }
             }
           ]
         }
