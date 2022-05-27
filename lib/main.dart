@@ -8,6 +8,7 @@ import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/firebase/core.dart';
 import 'package:staika_app/core/firebase/crashlytics.dart';
 import 'package:staika_app/core/firebase/dynamic_link.dart';
+import 'package:staika_app/core/firebase/remote_config.dart';
 import 'package:staika_app/navigator_example.dart';
 import 'package:staika_app/presentation/pages/coin/coin_list.dart';
 import 'package:staika_app/presentation/pages/coin/detail.dart';
@@ -28,6 +29,7 @@ void main() async {
     await initFirebase();
     await getDynamicLink();
     await initCrashlytics();
+    await initRemoteConfig();
     runApp(const MyApp());
   }, (error, stack) {
     recordCrashlyticsError(error, stack);
