@@ -7,8 +7,6 @@ import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/firebase/core.dart';
 import 'package:staika_app/core/firebase/crashlytics.dart';
-import 'package:staika_app/core/firebase/dynamic_link.dart';
-import 'package:staika_app/core/firebase/remote_config.dart';
 import 'package:staika_app/navigator_example.dart';
 import 'package:staika_app/presentation/pages/coin/coin_list.dart';
 import 'package:staika_app/presentation/pages/coin/detail.dart';
@@ -27,9 +25,7 @@ void main() async {
   await runZonedGuarded(() async {
     WidgetsFlutterBinding.ensureInitialized(); // async로 할 때 반드시 호출
     await initFirebase();
-    await getDynamicLink();
-    await initCrashlytics();
-    await initRemoteConfig();
+    await initFirebasePackages();
     runApp(const MyApp());
   }, (error, stack) {
     recordCrashlyticsError(error, stack);
@@ -44,8 +40,6 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    listenToDynamicLink();
-
     return GetMaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(
