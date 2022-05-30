@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
@@ -21,11 +22,18 @@ import 'package:staika_app/presentation/pages/user/login.dart';
 import 'package:staika_app/presentation/pages/user/verification.dart';
 import 'package:staika_app/presentation/pages/event/index.dart';
 
+Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  await initFirebase();
+
+  //TODO. message 처리 필요
+}
+
 void main() async {
   await runZonedGuarded(() async {
     WidgetsFlutterBinding.ensureInitialized(); // async로 할 때 반드시 호출
     await initFirebase();
     await initFirebasePackages();
+    FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
     runApp(const MyApp());
   }, (error, stack) {
     recordCrashlyticsError(error, stack);
