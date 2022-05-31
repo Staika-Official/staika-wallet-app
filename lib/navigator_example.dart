@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
+import 'package:staika_app/core/helpers.dart';
 
 // TODO 단순 라우팅 예시 파일. 실제 개발 진행시 삭제 필요
 class NavigatorExample extends StatelessWidget {
@@ -8,6 +9,8 @@ class NavigatorExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    showForceUpdateDialog(context);
+
     return SafeArea(
       child: Scaffold(
         body: Center(
@@ -72,6 +75,10 @@ class NavigatorExample extends StatelessWidget {
                   Get.toNamed(Routes.terms, arguments: {'termName': '이용약관'})
                 },
                 child: Text('약관'),
+              ),
+              ElevatedButton(
+                onPressed: () => {Get.back()},
+                child: Text('POP'),
               ),
             ],
           ),

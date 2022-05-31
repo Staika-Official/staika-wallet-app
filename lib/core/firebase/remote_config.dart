@@ -16,21 +16,24 @@ Future<void> _setDefaultConfigs(Map<String, dynamic> defaultConfigs) async {
   await FirebaseRemoteConfig.instance.setDefaults(defaultConfigs);
 }
 
-void getConfig({required ConfigType dataType, required String configKey}) async {
+dynamic getConfig({required ConfigType dataType, required String configKey}) {
+  dynamic remoteData;
   switch (dataType) {
     case ConfigType.bool:
-      FirebaseRemoteConfig.instance.getBool(configKey);
+      remoteData = FirebaseRemoteConfig.instance.getBool(configKey);
       break;
     case ConfigType.double:
-      FirebaseRemoteConfig.instance.getDouble(configKey);
+      remoteData = FirebaseRemoteConfig.instance.getDouble(configKey);
       break;
     case ConfigType.int:
-      FirebaseRemoteConfig.instance.getInt(configKey);
+      remoteData = FirebaseRemoteConfig.instance.getInt(configKey);
       break;
     case ConfigType.string:
-      FirebaseRemoteConfig.instance.getString(configKey);
+      remoteData = FirebaseRemoteConfig.instance.getString(configKey);
       break;
   }
+
+  return remoteData;
 }
 
 void remoteConfigHealthCheck({String? configKey}) {
