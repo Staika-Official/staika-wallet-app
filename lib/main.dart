@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
@@ -21,6 +22,8 @@ import 'package:staika_app/presentation/pages/terms/index.dart';
 import 'package:staika_app/presentation/pages/user/login.dart';
 import 'package:staika_app/presentation/pages/user/verification.dart';
 import 'package:staika_app/presentation/pages/event/index.dart';
+
+import 'flavors.dart';
 
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await initFirebase();
@@ -49,26 +52,44 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
-      title: 'Flutter Demo',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-      ),
-      navigatorObservers: <NavigatorObserver>[observer],
-      home: const NavigatorExample(),
-      getPages: [
-        GetPage(name: Routes.login, page: () => Login()),
-        GetPage(name: Routes.coinList, page: () => CoinList()),
-        GetPage(name: Routes.coinDetail, page: () => CoinDetail()),
-        GetPage(name: Routes.coinSend, page: () => CoinSend()),
-        GetPage(name: Routes.coinReceive, page: () => CoinReceive()),
-        GetPage(name: Routes.coinTransactions, page: () => CoinTransactions()),
-        GetPage(name: Routes.verification, page: () => Verification()),
-        GetPage(name: Routes.event, page: () => Event()),
-        GetPage(name: Routes.preferenceFavourite, page: () => Favourite()),
-        GetPage(name: Routes.preferenceNotice, page: () => Notices()),
-        GetPage(name: Routes.preferenceFaq, page: () => Faq()),
-        GetPage(name: Routes.terms, page: () => Terms()),
-      ],
+        title: 'Flutter Demo',
+        theme: ThemeData(
+          primarySwatch: Colors.blue,
+        ),
+        navigatorObservers: <NavigatorObserver>[observer],
+        // home: const NavigatorExample(),
+        home: _flavorBanner(child: const NavigatorExample(), show: F.isDev),
+        getPages: [
+          GetPage(name: Routes.login, page: () => Login()),
+          GetPage(name: Routes.coinList, page: () => CoinList()),
+          GetPage(name: Routes.coinDetail, page: () => CoinDetail()),
+          GetPage(name: Routes.coinSend, page: () => CoinSend()),
+          GetPage(name: Routes.coinReceive, page: () => CoinReceive()),
+          GetPage(name: Routes.coinTransactions, page: () => CoinTransactions()),
+          GetPage(name: Routes.verification, page: () => Verification()),
+          GetPage(name: Routes.event, page: () => Event()),
+          GetPage(name: Routes.preferenceFavourite, page: () => Favourite()),
+          GetPage(name: Routes.preferenceNotice, page: () => Notices()),
+          GetPage(name: Routes.preferenceFaq, page: () => Faq()),
+          GetPage(name: Routes.terms, page: () => Terms()),
+        ],
     );
   }
+
+  Widget _flavorBanner({
+    required Widget child,
+    bool show = true,
+  }) => show ? Banner(
+        location: BannerLocation.topStart,
+        message: F.name,
+        color: Colors.green.withOpacity(0.6),
+        textStyle: const TextStyle(
+            fontWeight: FontWeight.w700,
+            fontSize: 12.0,
+            letterSpacing: 1.0
+        ),
+        child: child,
+      ) : Container(
+        child: child,
+      );
 }
