@@ -61,7 +61,7 @@ class Lang {
     // skipped metadata for the 'intro.welcome' key,
     // skipped metadata for the 'page.home.counter' key,
     // skipped metadata for the 'page.home.title' key,
-    'testString': []
+    'testString': ['testVar']
   };
 
   // skipped getter for the 'intro.new-key' key
@@ -76,13 +76,13 @@ class Lang {
 
   // skipped getter for the 'page.home.title' key
 
-  /// `테스트 문자열`
-  String get testString {
+  /// `테스트 문자 {testVar}`
+  String testString(Object testVar) {
     return Intl.message(
-      '테스트 문자열',
+      '테스트 문자 $testVar',
       name: 'testString',
       desc: '',
-      args: [],
+      args: [testVar],
     );
   }
 }

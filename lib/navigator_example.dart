@@ -29,7 +29,7 @@ class _NavigatorExampleState extends State<NavigatorExample> {
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text(Lang.of(context).testString),
+              Text(Lang.of(context).testString("안녕하세요")),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 crossAxisAlignment: CrossAxisAlignment.center,

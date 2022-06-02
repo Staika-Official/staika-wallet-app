@@ -14,6 +14,6 @@
   "@page.home.counter": {},
   "page.home.title": "Sample project Home Page",
   "@page.home.title": {},
-  "testString": "test string",
+  "testString": "{testVar} test strin",
   "@testString": {}
 }
