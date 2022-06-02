@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter/foundation.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
@@ -9,7 +9,9 @@ import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/firebase/core.dart';
 import 'package:staika_app/core/firebase/crashlytics.dart';
+import 'package:staika_app/core/localizely.dart';
 import 'package:staika_app/navigator_example.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/pages/coin/coin_list.dart';
 import 'package:staika_app/presentation/pages/coin/detail.dart';
 import 'package:staika_app/presentation/pages/coin/receive.dart';
@@ -34,6 +36,7 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 void main() async {
   await runZonedGuarded(() async {
     WidgetsFlutterBinding.ensureInitialized(); // async로 할 때 반드시 호출
+    initLocalizely();
     await initFirebase();
     await initFirebasePackages();
     FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
@@ -47,49 +50,58 @@ class MyApp extends StatelessWidget {
   const MyApp({Key? key}) : super(key: key);
 
   static FirebaseAnalytics analytics = FirebaseAnalytics.instance;
-  static FirebaseAnalyticsObserver observer = FirebaseAnalyticsObserver(analytics: analytics);
+  static FirebaseAnalyticsObserver observer =
+      FirebaseAnalyticsObserver(analytics: analytics);
 
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
-        title: 'Flutter Demo',
-        theme: ThemeData(
-          primarySwatch: Colors.blue,
-        ),
-        navigatorObservers: <NavigatorObserver>[observer],
-        // home: const NavigatorExample(),
-        home: _flavorBanner(child: const NavigatorExample(), show: F.isDev),
-        getPages: [
-          GetPage(name: Routes.login, page: () => Login()),
-          GetPage(name: Routes.coinList, page: () => CoinList()),
-          GetPage(name: Routes.coinDetail, page: () => CoinDetail()),
-          GetPage(name: Routes.coinSend, page: () => CoinSend()),
-          GetPage(name: Routes.coinReceive, page: () => CoinReceive()),
-          GetPage(name: Routes.coinTransactions, page: () => CoinTransactions()),
-          GetPage(name: Routes.verification, page: () => Verification()),
-          GetPage(name: Routes.event, page: () => Event()),
-          GetPage(name: Routes.preferenceFavourite, page: () => Favourite()),
-          GetPage(name: Routes.preferenceNotice, page: () => Notices()),
-          GetPage(name: Routes.preferenceFaq, page: () => Faq()),
-          GetPage(name: Routes.terms, page: () => Terms()),
-        ],
+      title: 'Flutter Demo',
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+      ),
+      localizationsDelegates: const [
+        Lang.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: Lang.delegate.supportedLocales,
+      navigatorObservers: <NavigatorObserver>[observer],
+      home: _flavorBanner(child: const NavigatorExample(), show: F.isDev),
+      getPages: [
+        GetPage(name: Routes.login, page: () => Login()),
+        GetPage(name: Routes.coinList, page: () => CoinList()),
+        GetPage(name: Routes.coinDetail, page: () => CoinDetail()),
+        GetPage(name: Routes.coinSend, page: () => CoinSend()),
+        GetPage(name: Routes.coinReceive, page: () => CoinReceive()),
+        GetPage(name: Routes.coinTransactions, page: () => CoinTransactions()),
+        GetPage(name: Routes.verification, page: () => Verification()),
+        GetPage(name: Routes.event, page: () => Event()),
+        GetPage(name: Routes.preferenceFavourite, page: () => Favourite()),
+        GetPage(name: Routes.preferenceNotice, page: () => Notices()),
+        GetPage(name: Routes.preferenceFaq, page: () => Faq()),
+        GetPage(name: Routes.terms, page: () => Terms()),
+      ],
     );
   }
 
   Widget _flavorBanner({
     required Widget child,
     bool show = true,
-  }) => show ? Banner(
-        location: BannerLocation.topStart,
-        message: F.name,
-        color: Colors.green.withOpacity(0.6),
-        textStyle: const TextStyle(
-            fontWeight: FontWeight.w700,
-            fontSize: 12.0,
-            letterSpacing: 1.0
-        ),
-        child: child,
-      ) : Container(
-        child: child,
-      );
+  }) =>
+      show
+          ? Banner(
+              location: BannerLocation.topStart,
+              message: F.name,
+              color: Colors.green.withOpacity(0.6),
+              textStyle: const TextStyle(
+                  fontWeight: FontWeight.w700,
+                  fontSize: 12.0,
+                  letterSpacing: 1.0),
+              child: child,
+            )
+          : Container(
+              child: child,
+            );
 }

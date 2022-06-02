@@ -1,0 +1,19 @@
+{
+  "@@locale": "ko-KR",
+  "intro.new-key": "테스트3",
+  "@intro.new-key": {},
+  "intro.not-reviewed-text": "테스트5",
+  "@intro.not-reviewed-text": {},
+  "intro.too-long-text": "테스트4",
+  "@intro.too-long-text": {},
+  "intro.welcome": "테스트2",
+  "@intro.welcome": {
+    "description": "This is a description of a key so that the translator better understands the context"
+  },
+  "page.home.counter": "테스트1",
+  "@page.home.counter": {},
+  "page.home.title": "타이틀",
+  "@page.home.title": {},
+  "testString": "테스트 문자 {testVar}",
+  "@testString": {}
+}
