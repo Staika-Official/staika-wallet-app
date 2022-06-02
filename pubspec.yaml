@@ -29,23 +29,27 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
-  cupertino_icons: ^1.0.2
-  firebase_core: ^1.17.0
+  cupertino_icons: ^1.0.4
+  firebase_core: ^1.17.1
   get: ^4.6.5
   url_launcher: ^6.1.2
-  firebase_dynamic_links: ^4.2.4
-  googleapis: ^8.1.0
-  firebase_remote_config: ^2.0.7
-  firebase_messaging: ^11.4.0
-  firebase_analytics: ^9.1.8
-  firebase_crashlytics: ^2.8.0
-  firebase_performance: ^0.8.0+12
+  firebase_dynamic_links: ^4.2.5
+  firebase_remote_config: ^2.0.8
+  firebase_messaging: ^11.4.1
+  firebase_analytics: ^9.1.9
+  firebase_crashlytics: ^2.8.1
+  firebase_performance: ^0.8.0+13
   logger: ^1.1.0
   flutter_local_notifications: ^9.5.3+1
   package_info_plus: ^1.4.2
+  localizely_sdk: ^2.4.0
+  intl_utils: ^2.6.1
 #network
   retrofit: ^3.0.1+1
 
@@ -58,7 +62,8 @@ dev_dependencies:
   # activated in the `analysis_options.yaml` file located at the root of your
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
-  flutter_lints: ^2.0.0
+  flutter_lints: ^2.0.1
+
   test: ^1.17.12
   json_serializable: ^6.2.0
   build_runner: ^2.1.11
@@ -106,3 +111,13 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/custom-fonts/#from-packages
+
+flutter_intl:
+  enabled: true
+  class_name: Lang
+  main_locale: ko_KR
+  arb_dir: assets/l10n
+  output_dir: lib/presentation/l10n
+  localizely:
+    project_id: 8140be92-9330-4c5c-abce-968b07e68d46
+    ota_enabled: true

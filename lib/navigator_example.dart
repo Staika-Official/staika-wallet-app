@@ -1,15 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:localizely_sdk/localizely_sdk.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/helpers.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 
 // TODO 단순 라우팅 예시 파일. 실제 개발 진행시 삭제 필요
-class NavigatorExample extends StatelessWidget {
+class NavigatorExample extends StatefulWidget {
   const NavigatorExample({Key? key}) : super(key: key);
 
   @override
+  State<NavigatorExample> createState() => _NavigatorExampleState();
+}
+
+class _NavigatorExampleState extends State<NavigatorExample> {
+  @override
   Widget build(BuildContext context) {
     showForceUpdateDialog(context);
+
+    Localizely.updateTranslations().then((res) {
+      print(res);
+    });
 
     return SafeArea(
       child: Scaffold(
@@ -18,6 +29,25 @@ class NavigatorExample extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
+              Text(Lang.of(context).testString("안녕하세요")),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  ElevatedButton(
+                    onPressed: () => setState(() {
+                      Lang.load(Locale('ko', 'KR'));
+                    }),
+                    child: Text("한국어"),
+                  ),
+                  ElevatedButton(
+                    onPressed: () => setState(() {
+                      Lang.load(Locale('en', 'US'));
+                    }),
+                    child: Text("English"),
+                  )
+                ],
+              ),
               ElevatedButton(
                 onPressed: () => {Get.toNamed(Routes.login)},
                 child: Text('로그인'),
@@ -75,10 +105,6 @@ class NavigatorExample extends StatelessWidget {
                   Get.toNamed(Routes.terms, arguments: {'termName': '이용약관'})
                 },
                 child: Text('약관'),
-              ),
-              ElevatedButton(
-                onPressed: () => {Get.back()},
-                child: Text('POP'),
               ),
             ],
           ),
