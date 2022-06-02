@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:staika_app/presentation/pages/coin/wallet/detail/wallet_detail_view.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo 
@@ -67,7 +68,7 @@ class CoinComponent extends StatelessWidget {
                     ),
                   ),
                   onTap: () => {
-                    // Get.to(() => const WalletDetailView())
+                    Get.to(() => const WalletDetailView())
                   },
                 ),
                 ListTile(

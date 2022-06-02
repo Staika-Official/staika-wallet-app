@@ -12,11 +12,11 @@ class CoinMainController extends GetxController implements DrawerInterface {
 
   @override
   void closeDrawer() {
-    scaffoldKey.currentState?.openDrawer();
+    scaffoldKey.currentState?.openEndDrawer();
   }
 
   @override
   void openDrawer() {
-    scaffoldKey.currentState?.openEndDrawer();
+    scaffoldKey.currentState?.openDrawer();
   }
 }
