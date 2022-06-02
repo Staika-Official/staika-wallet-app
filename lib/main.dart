@@ -14,6 +14,7 @@ import 'package:staika_app/navigator_example.dart';
 import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/pages/coin/coin_list.dart';
 import 'package:staika_app/presentation/pages/coin/detail.dart';
+import 'package:staika_app/presentation/pages/coin/main/coin_main_view.dart';
 import 'package:staika_app/presentation/pages/coin/receive.dart';
 import 'package:staika_app/presentation/pages/coin/send.dart';
 import 'package:staika_app/presentation/pages/coin/transactions.dart';
@@ -71,7 +72,7 @@ class MyApp extends StatelessWidget {
       home: _flavorBanner(child: const NavigatorExample(), show: F.isDev),
       getPages: [
         GetPage(name: Routes.login, page: () => Login()),
-        GetPage(name: Routes.coinList, page: () => CoinList()),
+        GetPage(name: Routes.coinList, page: () => CoinMainView()),
         GetPage(name: Routes.coinDetail, page: () => CoinDetail()),
         GetPage(name: Routes.coinSend, page: () => CoinSend()),
         GetPage(name: Routes.coinReceive, page: () => CoinReceive()),
