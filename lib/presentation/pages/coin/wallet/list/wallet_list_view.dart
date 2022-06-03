@@ -5,7 +5,7 @@ import 'package:staika_app/presentation/pages/coin/wallet/list/detail/wallet_his
 /// app-flutter
 /// Created by Lim JaeHyo
 /// Date: 2022/06/02
-///Time: 6:44 오후
+/// Time: 6:44 오후
 class WalletHistoryList extends StatelessWidget {
   const WalletHistoryList({Key? key}) : super(key: key);
 

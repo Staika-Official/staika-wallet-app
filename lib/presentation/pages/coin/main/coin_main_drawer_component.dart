@@ -4,7 +4,7 @@ import 'package:staika_app/presentation/pages/coin/main/drawerInterface.dart';
 /// app-flutter
 /// Created by Lim JaeHyo 
 /// Date: 2022/06/02
-///Time: 6:26 오후
+/// Time: 6:26 오후
 class CoinMainDrawerComponent<T extends DrawerInterface> extends StatelessWidget {
   final T drawer;
   const CoinMainDrawerComponent({Key? key , required this.drawer}) : super(key: key);

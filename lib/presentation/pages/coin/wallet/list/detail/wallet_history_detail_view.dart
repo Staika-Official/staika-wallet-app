@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 /// app-flutter
 /// Created by Lim JaeHyo 
 /// Date: 2022/06/02
-///Time: 6:48 오후
+/// Time: 6:48 오후
  class WalletHistoryDetailView extends StatelessWidget {
    const WalletHistoryDetailView({Key? key}) : super(key: key);
 
