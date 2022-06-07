@@ -22,24 +22,32 @@ flutter pub run intl_utils:generate
 
 만약에 로컬에서 .arb파일을 수정했다면 아래와 같은 명령어로 localizely 계정에 파일을 업로드 할 수 있다.
 
-```bash
-/**** 명령어와 옵션 ****/
 
-flutter pub run intl_utils:localizely_upload_main [--project-id <PROJECT_ID> --api-token <API_TOKEN> --arb-dir <ARB_DIR> --main-locale <MAIN_LOCALE> --branch <BRANCH> --[no-]upload-overwrite --[no-]upload-as-reviewed] --upload-tag-added <UPLOAD_TAG_ADDED> --upload-tag-updated <UPLOAD_TAG_UPDATED> --upload-tag-removed <UPLOAD_TAG_REMOVED>
-
-/**** pubspec.yaml과 .localizely/credentials.yaml파일에 프로젝트 id와 api token값이 정의 되어 있으므로 아래 명령어만 실행해도 업로드 된다. ****/
-
-flutter pub run intl_utils:localizely_upload_main
-```
+- 명령어와 옵션
+    ```bash
+    flutter pub run intl_utils:localizely_upload_main [--project-id <PROJECT_ID> --api-token <API_TOKEN> --arb-dir <ARB_DIR> --main-locale <MAIN_LOCALE> --branch <BRANCH> --[no-]upload-overwrite --[no-]upload-as-reviewed] --upload-tag-added <UPLOAD_TAG_ADDED> --upload-tag-updated <UPLOAD_TAG_UPDATED> --upload-tag-removed <UPLOAD_TAG_REMOVED>
+    ```
+- pubspec.yaml과 .localizely/credentials.yaml파일에 프로젝트 id와 api token값이 정의 되어 있으므로 아래 명령어만 실행해도 업로드 된다. 
+    ```bash
+    flutter pub run intl_utils:localizely_upload_main
+    ```
 
 Localizely 어드민에서 언어파일을 업데이트 했다면 아래 명령어로 .arb파일을 받아올 수 있다.
 
-```bash
-/**** 명령어와 옵션 ****/
 
-flutter pub run intl_utils:localizely_download [--project-id <PROJECT_ID> --api-token <API_TOKEN> --arb-dir <ARB_DIR> --download-empty-as <DOWNLOAD_EMPTY_AS> --download-include-tags <DOWNLOAD_INCLUDE_TAGS> --download-exclude-tags <DOWNLOAD_EXCLUDE_TAGS> --branch <BRANCH>]
+- 명령어와 옵션
+    ```bash
+    flutter pub run intl_utils:localizely_download [--project-id <PROJECT_ID> --api-token <API_TOKEN> --arb-dir <ARB_DIR> --download-empty-as <DOWNLOAD_EMPTY_AS> --download-include-tags <DOWNLOAD_INCLUDE_TAGS> --download-exclude-tags <DOWNLOAD_EXCLUDE_TAGS> --branch <BRANCH>]
+    ```
+-  업로드 할 때와 마찬가지로 사전에 정의되었기 때문에 아래 명령어로만 실행해도 다운로드가 된다.
+    ```bash
+    flutter pub run intl_utils:localizely_download
+    ```
 
-/**** 위와 마찬가지로 사전에 정의되었기 때문에 아래 명령어로만 실행해도 다운로드가 된다. ****/
+### flutter_flavorizr
 
-flutter pub run intl_utils:localizely_download
-```
+#### 안드로이드 스튜디오 기준 설정법
+1. Run/Debug Configuration 설정창을 켠다.
+2. 새로운 Flutter 설정 추가 버튼을 클릭한 후 flavor에 맞는 이름을 기입한다. (Dev / Prod)
+3. Dart entrypoint를 새로 추가한 설정에 맞는 파일로 설정한다. e.g. `/lib/main_dev.dart`
+4. Additional run args에 flavor 옵션을 주고 flavor의 이름을 기입힌다. e.g. `--flavor dev / --flavor prod`
