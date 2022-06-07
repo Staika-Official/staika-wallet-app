@@ -1,14 +1,25 @@
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
+import 'package:staika_app/data/models/coin_main_profile_model.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
+import 'package:staika_app/data/repositories/get_profile_repo_impl.dart';
+import 'package:staika_app/data/repositories/get_wallets_repo_impl.dart';
 
 /// app-flutter
-/// Created by Lim JaeHyo 
+/// Created by Lim JaeHyo
 /// Date: 2022/06/03
 /// Time: 11:22 오전
 class CoinComponentController extends GetxController {
-  List<WalletModel> walletItems = [WalletModel(name: 'Staika',price: 100,unit: 'STIK'),WalletModel(name: 'Solana',unit: 'SOL',price: 100)];
+  final GetWalletsRepositoryImpl _walletsRepositoryImpl = GetWalletsRepositoryImpl();
+  final GetProfileRepositoryImpl _profileRepositoryImpl = GetProfileRepositoryImpl();
 
+  List<WalletModel> getWallets() {
+    return _walletsRepositoryImpl.getWallets();
+  }
+
+  CoinMainProfileModel getProfile() {
+    return _profileRepositoryImpl.getProfile();
+  }
 
 
 }

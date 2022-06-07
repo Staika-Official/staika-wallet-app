@@ -10,34 +10,67 @@ import 'package:staika_app/presentation/pages/coin/main/coin_main_drawer_compone
 /// Time: 6:17 오후
 
 class CoinMainView extends StatelessWidget {
-   CoinMainView({Key? key}) : super(key: key);
+  CoinMainView({Key? key}) : super(key: key);
   final logic = Get.put(CoinMainController());
+
   @override
   Widget build(BuildContext context) {
     final ButtonStyle style =
-    TextButton.styleFrom(primary: Theme.of(context).colorScheme.onPrimary);
+        TextButton.styleFrom(primary: Theme.of(context).colorScheme.onPrimary);
     return DefaultTabController(
       length: 2,
       child: Scaffold(
         key: logic.scaffoldKey,
         appBar: AppBar(
-          leading: TextButton(
-            onPressed: () => {logic.openDrawer()},
-            style: style,
-            child: Text(key: Key('<-'),'<-'),
-          ),
-          title: const TabBar(
-            tabs: [
-              Tab(text: '코인'),
-              Tab(text: '이벤트'),
-            ],
+          iconTheme: const IconThemeData(color: Colors.black),
+          backgroundColor: const Color.fromARGB(1, 240, 240, 240),
+          shadowColor: Colors.transparent,
+          leadingWidth: 100,
+          leading: Container(
+            margin: const EdgeInsets.only(left: 20),
+            alignment: Alignment.centerLeft,
+            child: const Image(
+              image: AssetImage('assets/images/coin_main_top_title.png'),
+              fit: BoxFit.fill,
+            ),
           ),
         ),
-        drawer: CoinMainDrawerComponent<CoinMainController>(drawer: logic),
-        body:  TabBarView(
+        endDrawer: CoinMainDrawerComponent<CoinMainController>(drawer: logic),
+        body: Column(
           children: [
-            CoinComponent(),
-            const Center(child: Text('2')),
+            Container(
+              height: 47,
+              margin: const EdgeInsets.only(left: 20,right: 20),
+              decoration: BoxDecoration(
+                color: Colors.grey[200],
+                borderRadius: BorderRadius.circular(25.0),
+              ),
+              child: TabBar(
+                indicatorColor: Colors.transparent,
+                padding: const EdgeInsets.all(4),
+                indicator: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(25.0),
+                ),
+                labelColor: Colors.black,
+                unselectedLabelColor: Colors.grey,
+                labelStyle: const TextStyle(fontSize: 18),
+                tabs: const [
+                  Tab(
+                    text: '코인',
+                  ),
+                  Tab(text: '이벤트'),
+                ],
+              ),
+            ),
+            Expanded(
+              child: TabBarView(
+                children: [
+                  CoinComponent(),
+                  const Center(child: Text('2')),
+                ],
+              ),
+            ),
           ],
         ),
       ),
