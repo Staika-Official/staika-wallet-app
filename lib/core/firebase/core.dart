@@ -7,8 +7,11 @@ import 'package:staika_app/core/firebase/remote_config.dart';
 import 'package:staika_app/flavors.dart';
 
 Future<void> initFirebase() async {
+  DevFirebaseOptions devOptions = DevFirebaseOptions();
+  ProdFirebaseOptions prodOptions = ProdFirebaseOptions();
+
   await Firebase.initializeApp(
-    options: F.isDev ? DevFirebaseOptions.currentPlatform : ProdFirebaseOptions.currentPlatform,
+    options: F.isDev ? devOptions.currentPlatform : prodOptions.currentPlatform,
   );
 }
 
