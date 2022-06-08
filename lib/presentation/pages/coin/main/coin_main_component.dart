@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:staika_app/data/models/test_model.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
+import 'package:staika_app/domain/entities/wallet_entity.dart';
 import 'package:staika_app/presentation/pages/coin/main/coin_main_componet_controller.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/detail/wallet_detail_view.dart';
 
@@ -42,10 +44,9 @@ class CoinComponent extends StatelessWidget {
                   height: 60,
                   width: 60,
                   alignment: Alignment.topCenter,
-                  decoration:  BoxDecoration(
+                  decoration: BoxDecoration(
                       image: DecorationImage(
-                          image: AssetImage(
-                              logic.getProfile().profileImage),
+                          image: AssetImage(logic.getProfile().profileImage),
                           fit: BoxFit.fill),
                       shape: BoxShape.circle),
                 ),
@@ -54,8 +55,8 @@ class CoinComponent extends StatelessWidget {
             const SizedBox(
               height: 8,
             ),
-             Text(
-          logic.getProfile().profileName,
+            Text(
+              logic.getProfile().profileName,
               style: const TextStyle(fontSize: 14, color: Colors.grey),
             ),
             const SizedBox(
@@ -64,7 +65,7 @@ class CoinComponent extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                 Text(
+                Text(
                   logic.getProfile().currentPrice,
                   style: const TextStyle(fontSize: 26),
                 ),
@@ -106,41 +107,76 @@ class CoinComponent extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Row(
-                  children: [
-                    Container(
-                      margin: const EdgeInsets.only(right: 11),
-                      width: 36,
-                      decoration: BoxDecoration(
-                          image: DecorationImage(
-                              image: AssetImage(item.nameIcon))),
-                    ),
-                    Text(
-                      item.name,
-                      style: const TextStyle(fontSize: 16),
-                    ),
-                  ],
-                ),
+              Row(
+                children: [
+                  Stack(
+                    children: [
+                      Container(
+                        margin: const EdgeInsets.only(right: 11),
+                        width: 36,
+                        decoration: BoxDecoration(
+                            image: DecorationImage(
+                                image: AssetImage(item.nameIcon))),
+                      ),
+                       SizedBox(
+                          width: 36,
+                          child: Container(
+                            margin: const EdgeInsets.only(left: 20,top: 25),
+                            width: 10,
+                            height: 10,
+                            decoration:  BoxDecoration(
+                                color: item.isNew? Colors.red :Colors.transparent, shape: BoxShape.circle,)
+                          ),
+                        ),
+                    ],
+                  ),
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        item.name,
+                        style: const TextStyle(fontSize: 16),
+                      ),
+                      Row(
+                        children: [
+                          Text(
+                            '≈ ₩${item.currentExchange}',
+                            style: const TextStyle(
+                                fontSize: 12, color: Colors.grey),
+                          ),
+                          Text(
+                            ' ${item.isUp ? '+' : '-'}${item.stateRate}%${item.isUp ? '▲' : '▼'}',
+                            style: TextStyle(
+                                fontSize: 12,
+                                color: item.isUp ? Colors.red : Colors.blue),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ],
               ),
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        Text(item.price,style: const TextStyle(fontSize: 20),),
-                        const SizedBox(width: 2,),
-                        Text(item.unit ,style: const TextStyle(fontSize: 14)),
-                      ],
-                    ),
-                    Text('₩ ${item.exchange}' ,style: const TextStyle(fontSize: 10,color: Colors.grey)),
-                  ],
-                ),
+              Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Text(
+                        item.price,
+                        style: const TextStyle(fontSize: 20),
+                      ),
+                      const SizedBox(
+                        width: 2,
+                      ),
+                      Text(item.unit, style: const TextStyle(fontSize: 14)),
+                    ],
+                  ),
+                  Text('₩ ${item.exchange}',
+                      style: const TextStyle(fontSize: 10, color: Colors.grey)),
+                ],
               ),
             ],
           ),
@@ -153,4 +189,5 @@ class CoinComponent extends StatelessWidget {
       ),
     );
   }
+
 }

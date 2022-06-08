@@ -54,6 +54,8 @@ dependencies:
   retrofit: ^3.0.1+1
   freezed_annotation: ^2.0.3
   json_annotation: ^4.4.0
+  qr_flutter: ^4.0.0
+  share_plus: ^4.0.7
 
 dev_dependencies:
   flutter_test:

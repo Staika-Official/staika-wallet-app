@@ -23,7 +23,7 @@ class CoinMainView extends StatelessWidget {
         key: logic.scaffoldKey,
         appBar: AppBar(
           iconTheme: const IconThemeData(color: Colors.black),
-          backgroundColor: const Color.fromARGB(1, 240, 240, 240),
+          backgroundColor: const Color.fromARGB(255, 240, 240, 240),
           shadowColor: Colors.transparent,
           leadingWidth: 100,
           leading: Container(
