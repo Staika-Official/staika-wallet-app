@@ -120,21 +120,29 @@ flavorizr:
   flavors:
     dev:
       app:
-        name: "dev"
+        name: "Staika-dev"
 
       android:
         applicationId: "kr.co.eztechfin.staika_app.dev"
+        firebase:
+          config: ".firebase/dev/google-services.json"
       ios:
-        bundleId: "kr.co.eztechfin.staika_app.dev"
+        bundleId: "kr.co.eztechfin.staika-app.dev"
+        firebase:
+          config: ".firebase/dev/GoogleService-Info.plist"
 
     prod:
       app:
-        name: "prod"
+        name: "Staika"
 
       android:
         applicationId: "kr.co.eztechfin.staika_app"
+        firebase:
+          config: ".firebase/prod/google-services.json"
       ios:
-        bundleId: "kr.co.eztechfin.staika_app"
+        bundleId: "kr.co.eztechfin.staika-app"
+        firebase:
+          config: ".firebase/prod/GoogleService-Info.plist"
 
 flutter_intl:
   enabled: true
