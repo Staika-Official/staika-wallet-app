@@ -7,8 +7,8 @@ upload:
       locale_code: ko-KR
     - file: assets/l10n/intl_en_US.arb
       locale_code: en-US
-    params:
-      overwrite: true
+  params:
+    overwrite: true
 download:
   files: # List of files for download from Localizely.
     - file: assets/l10n/intl_ko_KR.arb
