@@ -1,0 +1,17 @@
+config_version: 1.0 # Only 1.0 available
+project_id: 8140be92-9330-4c5c-abce-968b07e68d46 # Your project ID from: https://app.localizely.com/projects
+file_type: flutter_arb
+upload:
+  files: # List of files for upload to Localizely. Usually it is just one file used for the main locale
+    - file: assets/l10n/intl_ko_KR.arb
+      locale_code: ko-KR
+    - file: assets/l10n/intl_en_US.arb
+      locale_code: en-US
+    params:
+      overwrite: true
+download:
+  files: # List of files for download from Localizely.
+    - file: assets/l10n/intl_ko_KR.arb
+      locale_code: ko-KR
+    - file: assets/l10n/intl_en_US.arb
+      locale_code: en-US
