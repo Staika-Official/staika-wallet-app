@@ -15,6 +15,7 @@ class APIClient {
     if (isLogin) {
       return client;
     }
+
     dio.interceptors.clear();
     dio.interceptors.add(InterceptorsWrapper(
       onRequest: (options, handler) => requestInterceptor(options, handler),

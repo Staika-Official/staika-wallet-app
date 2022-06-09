@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:staika_app/presentation/pages/coin/main/coin_main_component.dart';
 import 'package:staika_app/presentation/pages/coin/main/coin_main_controller.dart';
 import 'package:staika_app/presentation/pages/coin/main/coin_main_drawer_component.dart';
+import 'package:staika_app/presentation/pages/event/event_main_view.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
@@ -67,7 +68,7 @@ class CoinMainView extends StatelessWidget {
               child: TabBarView(
                 children: [
                   CoinComponent(),
-                  const Center(child: Text('2')),
+                  EventMainView(),
                 ],
               ),
             ),

@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
+import 'package:staika_app/presentation/pages/coin/certificate/certificate_view.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/list/wallet_list_view.dart';
-import 'package:staika_app/presentation/pages/coin/wallet/wallet_receive_view.dart';
+import 'package:staika_app/presentation/pages/coin/wallet/recive/wallet_receive_view.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
@@ -71,7 +72,7 @@ class WalletDetailView extends StatelessWidget {
                                 fontSize: 14,
                                 color: walletModel.isUp
                                     ? const Color.fromARGB(255, 232, 0, 0)
-                                    : const Color.fromARGB(255, 96, 208, 1)),
+                                    : Colors.blueAccent),
                           )
                         ],
                       ),
@@ -125,7 +126,9 @@ class WalletDetailView extends StatelessWidget {
                                   minimumSize: const Size(133, 55),
                                   primary: Colors.black,
                                 ),
-                                onPressed: () {},
+                                onPressed: () {
+                                  Get.to(() => const CertificateView());
+                                },
                                 child: const Text(
                                   '보내기',
                                   style: TextStyle(color: Colors.white),
@@ -203,10 +206,10 @@ class HeaderDelegate extends SliverPersistentHeaderDelegate {
   @override
   Widget build(
       BuildContext context, double shrinkOffset, bool overlapsContent) {
-    return Center(
-      child: Text(
+    return const Center(
+      child:  Text(
         'headerTitle',
-        style: const TextStyle(
+        style:  TextStyle(
           color: Colors.black,
           fontSize: 20,
         ),
