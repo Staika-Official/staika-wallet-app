@@ -61,7 +61,8 @@ class Lang {
     // skipped metadata for the 'intro.welcome' key,
     // skipped metadata for the 'page.home.counter' key,
     // skipped metadata for the 'page.home.title' key,
-    'testString': ['testVar']
+    'testString': ['testVar'],
+    'verification_terms_title': []
   };
 
   // skipped getter for the 'intro.new-key' key
@@ -83,6 +84,16 @@ class Lang {
       name: 'testString',
       desc: '',
       args: [testVar],
+    );
+  }
+
+  /// `본인인증에 필요합니다.`
+  String get verification_terms_title {
+    return Intl.message(
+      '본인인증에 필요합니다.',
+      name: 'verification_terms_title',
+      desc: '본인인증 약관창 제목',
+      args: [],
     );
   }
 }

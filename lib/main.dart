@@ -57,6 +57,7 @@ class MyApp extends StatelessWidget {
     return GetMaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(
+        fontFamily: 'Pretendard',
         primarySwatch: Colors.blue,
       ),
       localizationsDelegates: const [
