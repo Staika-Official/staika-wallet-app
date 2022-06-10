@@ -14,6 +14,7 @@ import 'package:staika_app/navigator_example.dart';
 import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/pages/coin/coin_list.dart';
 import 'package:staika_app/presentation/pages/coin/detail.dart';
+import 'package:staika_app/presentation/pages/coin/main/coin_main_view.dart';
 import 'package:staika_app/presentation/pages/coin/receive.dart';
 import 'package:staika_app/presentation/pages/coin/send.dart';
 import 'package:staika_app/presentation/pages/coin/transactions.dart';
@@ -50,7 +51,8 @@ class MyApp extends StatelessWidget {
   const MyApp({Key? key}) : super(key: key);
 
   static FirebaseAnalytics analytics = FirebaseAnalytics.instance;
-  static FirebaseAnalyticsObserver observer = FirebaseAnalyticsObserver(analytics: analytics);
+  static FirebaseAnalyticsObserver observer =
+      FirebaseAnalyticsObserver(analytics: analytics);
 
   @override
   Widget build(BuildContext context) {
@@ -58,7 +60,8 @@ class MyApp extends StatelessWidget {
       title: 'Flutter Demo',
       theme: ThemeData(
         fontFamily: 'Pretendard',
-        primarySwatch: Colors.blue,
+      ).copyWith(
+        primaryColor: Color(0xffe5e5e5),
       ),
       localizationsDelegates: const [
         Lang.delegate,
@@ -71,7 +74,7 @@ class MyApp extends StatelessWidget {
       home: _flavorBanner(child: const NavigatorExample(), show: F.isDev),
       getPages: [
         GetPage(name: Routes.login, page: () => Login()),
-        GetPage(name: Routes.coinList, page: () => CoinList()),
+        GetPage(name: Routes.coinList, page: () => CoinMainView()),
         GetPage(name: Routes.coinDetail, page: () => CoinDetail()),
         GetPage(name: Routes.coinSend, page: () => CoinSend()),
         GetPage(name: Routes.coinReceive, page: () => CoinReceive()),
@@ -95,7 +98,10 @@ class MyApp extends StatelessWidget {
               location: BannerLocation.topStart,
               message: F.name,
               color: Colors.green.withOpacity(0.6),
-              textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 12.0, letterSpacing: 1.0),
+              textStyle: const TextStyle(
+                  fontWeight: FontWeight.w700,
+                  fontSize: 12.0,
+                  letterSpacing: 1.0),
               child: child,
             )
           : Container(

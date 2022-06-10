@@ -1,12 +1,16 @@
 import 'package:retrofit/retrofit.dart';
 import 'package:dio/dio.dart';
+import 'package:staika_app/data/models/event_list_model.dart';
 
 part 'rest_client.g.dart';
 
-@RestApi(baseUrl: "https://5d42a6e2bc64f90014a56ca0.mockapi.io/api/v1/")
+@RestApi(baseUrl: "https://picsum.photos/")
 abstract class RestClient {
   factory RestClient(Dio dio, {String baseUrl}) = _RestClient;
 
   @GET("/tasks")
   Future<String> getTasks();
+
+  @GET("/v2/list")
+  Future<List<EventListModel>> getEventList();
 }
