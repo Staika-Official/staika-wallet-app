@@ -15,5 +15,9 @@
   "page.home.title": "타이틀",
   "@page.home.title": {},
   "testString": "테스트 문자 {testVar}",
-  "@testString": {}
+  "@testString": {},
+  "verification_terms_title": "본인인증에 필요합니다.",
+  "@verification_terms_title": {
+    "description": "본인인증 약관창 제목"
+  }
 }

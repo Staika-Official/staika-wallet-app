@@ -23,6 +23,9 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m0(testVar) => "테스트 문자 ${testVar}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
-  static Map<String, Function> _notInlinedMessages(_) =>
-      <String, Function>{"testString": m0};
+  static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+        "testString": m0,
+        "verification_terms_title":
+            MessageLookupByLibrary.simpleMessage("본인인증에 필요합니다.")
+      };
 }

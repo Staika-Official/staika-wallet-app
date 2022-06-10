@@ -15,5 +15,9 @@
   "page.home.title": "Sample project Home Page",
   "@page.home.title": {},
   "testString": "{testVar} test strin",
-  "@testString": {}
+  "@testString": {},
+  "verification_terms_title": "Need For Verification",
+  "@verification_terms_title": {
+    "description": "본인인증 약관창 제목"
+  }
 }

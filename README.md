@@ -27,9 +27,9 @@ flutter pub run intl_utils:generate
     ```bash
     flutter pub run intl_utils:localizely_upload_main [--project-id <PROJECT_ID> --api-token <API_TOKEN> --arb-dir <ARB_DIR> --main-locale <MAIN_LOCALE> --branch <BRANCH> --[no-]upload-overwrite --[no-]upload-as-reviewed] --upload-tag-added <UPLOAD_TAG_ADDED> --upload-tag-updated <UPLOAD_TAG_UPDATED> --upload-tag-removed <UPLOAD_TAG_REMOVED>
     ```
-- pubspec.yaml과 .localizely/credentials.yaml파일에 프로젝트 id와 api token값이 정의 되어 있으므로 아래 명령어만 실행해도 업로드 된다. 
+- pubspec.yaml과 .localizely/credentials.yaml 파일에 프로젝트 id와 api token값이 정의 되어 있다. credential.yaml 파일에 있는 api token 값을 복사해서 아래 명령어를 실행하면 업로드 된다. 
     ```bash
-    flutter pub run intl_utils:localizely_upload_main
+    flutter pub run intl_utils:localizely_upload_main --api-token [api-key]
     ```
 
 Localizely 어드민에서 언어파일을 업데이트 했다면 아래 명령어로 .arb파일을 받아올 수 있다.
@@ -41,7 +41,7 @@ Localizely 어드민에서 언어파일을 업데이트 했다면 아래 명령�
     ```
 -  업로드 할 때와 마찬가지로 사전에 정의되었기 때문에 아래 명령어로만 실행해도 다운로드가 된다.
     ```bash
-    flutter pub run intl_utils:localizely_download
+    flutter pub run intl_utils:localizely_download --api-token [api-key]
     ```
 
 ### flutter_flavorizr
