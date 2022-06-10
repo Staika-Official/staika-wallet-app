@@ -1,7 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'event_list_model.freezed.dart';
-
 part 'event_list_model.g.dart';
 
 /// app-flutter

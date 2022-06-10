@@ -3,6 +3,8 @@ import 'package:staika_app/domain/entities/wallet_entity.dart';
 part 'test_model.freezed.dart';
 part 'test_model.g.dart';
 
+
+
 /// app-flutter
 /// Created by Lim JaeHyo 
 /// Date: 2022/06/07

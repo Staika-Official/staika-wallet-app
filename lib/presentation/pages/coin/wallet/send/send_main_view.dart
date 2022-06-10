@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/send/send_friend_component.dart';
+import 'package:staika_app/presentation/pages/coin/wallet/send/send_recent_component.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo 
@@ -49,11 +50,11 @@ class SendMainView extends StatelessWidget {
                 ],
               ),
             ),
-             const Expanded(
+              Expanded(
               child: TabBarView(
                 children: [
                   SendFriendComponent(),
-                  Text('2'),
+                  SendRecentComponent(),
                   Text('3'),
                   Text('4'),
                 ],
