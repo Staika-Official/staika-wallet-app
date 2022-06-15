@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:staika_app/data/models/test_model.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
-import 'package:staika_app/domain/entities/wallet_entity.dart';
 import 'package:staika_app/presentation/pages/coin/main/coin_main_componet_controller.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/detail/wallet_detail_view.dart';
 
@@ -17,6 +15,7 @@ class CoinComponent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
     return Scaffold(
       body: SingleChildScrollView(
         child: Column(
@@ -181,10 +180,11 @@ class CoinComponent extends StatelessWidget {
             ],
           ),
         ),
-        onTap: () => {
-          Get.to(() => WalletDetailView(
-                walletModel: item,
-              ))
+        onTap: ()  {
+          CoinComponentController controller = Get.find<CoinComponentController>();
+          controller.selectModelItem(item);
+          // Get.toNamed(Ra);
+          Get.to(() => const WalletDetailView());
         },
       ),
     );

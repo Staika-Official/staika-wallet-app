@@ -14,7 +14,7 @@ import 'package:staika_app/presentation/pages/event/event_main_controller.dart';
    
    @override
    Widget build(BuildContext context) {
-     logic.getImages();
+     // logic.getImages();
      return Padding(
        padding: const EdgeInsets.only(top: 16,bottom: 16),
        child: Obx(() =>

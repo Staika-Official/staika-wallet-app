@@ -1,15 +1,18 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:staika_app/domain/entities/coin_main_profile_entity.dart';
+
 part 'coin_main_profile_model.g.dart';
+part 'coin_main_profile_model.freezed.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo 
 /// Date: 2022/06/07
 /// Time: 4:00 오후
 ///
-@JsonSerializable()
-class CoinMainProfileModel extends CoinMainProfileEntity {
+///
+@freezed
+class CoinMainProfileModel with _$CoinMainProfileModel {
 
-  CoinMainProfileModel({required super.profileName, required super.profileImage, required super.currentPrice});
+  const factory CoinMainProfileModel({required String profileName, required String profileImage, required String currentPrice}) = _CoinMainProfileModel;
   factory CoinMainProfileModel.fromJson(Map<String, Object?> json) => _$CoinMainProfileModelFromJson(json);
+
 }
