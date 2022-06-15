@@ -83,7 +83,10 @@ class VerificationTerms extends StatelessWidget {
               ]),
             ),
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 15,
+                vertical: 15,
+              ),
               width: double.infinity,
               child: MaterialButton(
                 height: 60,

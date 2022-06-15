@@ -13,33 +13,24 @@ class VerificationTermsController extends GetxController {
   }
 
   void checkTerm(TermListItem term) {
-    List<TermListItem> list = terms.map((TermListItem term) => term).toList();
+    //TODO. use case 로 뺄것
+    terms.value = terms.map((termItem) {
+      if (termItem == term) {
+        termItem = term.copyWith(isChecked: !term.isChecked);
+      }
+      return termItem;
+    }).toList();
 
-    int index = terms.indexOf(term);
-    list[index] = term.copyWith(isChecked: !term.isChecked);
-
-    if (list.every((term) => term.isChecked)) {
+    //TODO. 아래는 따로 별개의 메소드로 뺄것
+    if (terms.every((term) => term.isChecked)) {
       allAgreed.value = true;
     } else {
       allAgreed.value = false;
     }
-
-    terms.value = list;
   }
 
   void checkAll() {
-    List<TermListItem> list = terms.map((TermListItem term) => term).toList();
-
-    if (allAgreed.value) {
-      terms.asMap().forEach((index, term) {
-        list[index] = term.copyWith(isChecked: false);
-      });
-    } else {
-      terms.asMap().forEach((index, term) {
-        list[index] = term.copyWith(isChecked: true);
-      });
-    }
-    terms.value = list;
+    terms.value = terms.map((termItem) => termItem.copyWith(isChecked: !allAgreed.value)).toList();
     allAgreed.value = !allAgreed.value;
   }
 }

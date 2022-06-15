@@ -58,34 +58,30 @@ class _NavigatorExampleState extends State<NavigatorExample> {
               ),
               ElevatedButton(
                 onPressed: () => {
-                  Get.toNamed(Routes.coinDetail,
-                      arguments: {'coinName': 'Staika'})
+                  Get.toNamed(Routes.coinDetail, arguments: {'coinName': 'Staika'})
                 },
                 child: Text('코인상세'),
               ),
               ElevatedButton(
                 onPressed: () => {
-                  Get.toNamed(Routes.coinSend,
-                      arguments: {'coinName': 'Staika'})
+                  Get.toNamed(Routes.coinSend, arguments: {'coinName': 'Staika'})
                 },
                 child: Text('코인 보내기'),
               ),
               ElevatedButton(
                 onPressed: () => {
-                  Get.toNamed(Routes.coinReceive,
-                      arguments: {'coinName': 'Staika'})
+                  Get.toNamed(Routes.coinReceive, arguments: {'coinName': 'Staika'})
                 },
                 child: Text('코인 받기'),
               ),
               ElevatedButton(
                 onPressed: () => {
-                  Get.toNamed(Routes.coinTransactions,
-                      arguments: {'coinName': 'Staika'})
+                  Get.toNamed(Routes.coinTransactions, arguments: {'coinName': 'Staika'})
                 },
                 child: Text('코인 내역'),
               ),
               ElevatedButton(
-                onPressed: () => {Get.toNamed(Routes.verification)},
+                onPressed: () => {Get.toNamed(Routes.verificationTerm)},
                 child: Text('본인인증'),
               ),
               ElevatedButton(

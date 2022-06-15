@@ -4,7 +4,8 @@ class Routes {
   static const String coinSend = '/coin/:coinName/send';
   static const String coinReceive = '/coin/:coinName/receive';
   static const String coinTransactions = '/coin/:coinName/transactions';
-  static const String verification = '/verification';
+  static const String verificationTerm = '/verification/term';
+  static const String verificationName = '/verification/name';
   static const String event = '/event';
   static const String preferenceFavourite = '/preference/favourite';
   static const String preferenceNotice = '/preference/notice';

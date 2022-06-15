@@ -16,6 +16,10 @@
   "@page.home.title": {},
   "testString": "{testVar} test strin",
   "@testString": {},
+  "verification_name_title": "Please Enter Required\nInfomation For Verification",
+  "@verification_name_title": {
+    "description": "본인인증 이름 입력 페이지 제목"
+  },
   "verification_terms_title": "Need For Verification",
   "@verification_terms_title": {
     "description": "본인인증 약관창 제목"

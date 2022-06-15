@@ -46,14 +46,14 @@ class VerificationName extends StatelessWidget {
                     decoration: InputDecoration(
                       focusedBorder: OutlineInputBorder(
                         borderSide: const BorderSide(
-                          color: const Color(0xffE7E7E7),
+                          color: Color(0xffE7E7E7),
                           width: 2,
                         ),
                         borderRadius: BorderRadius.circular(10),
                       ),
                       enabledBorder: OutlineInputBorder(
                         borderSide: const BorderSide(
-                          color: const Color(0xffE7E7E7),
+                          color: Color(0xffE7E7E7),
                           width: 2,
                         ),
                         borderRadius: BorderRadius.circular(10),
