@@ -11,6 +11,6 @@ class Routes {
   static const String preferenceFaq = '/preference/faq';
   static const String terms = '/terms/:termName';
   static const String login = '/login';
-
+  static const String joinOnboard = '/join/onboard';
 }
 
