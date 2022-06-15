@@ -22,6 +22,14 @@
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
     <meta-data android:name="flutterEmbedding" android:value="2"/>
     <meta-data android:name="com.google.firebase.messaging.default_notification_channel_id" android:value="high_importance_channel"/>
+    <activity android:name="com.kakao.sdk.flutter.AuthCodeCustomTabsActivity">
+      <intent-filter android:label="flutter_web_auth">
+        <action android:name="android.intent.action.VIEW" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="android.intent.category.BROWSABLE" />
+        <data android:scheme="kakaofa0fa3062cb5ef31a36c16fe46f0b80c" android:host="oauth"/>
+      </intent-filter>
+    </activity>
   </application>
   <uses-permission android:name="android.permission.INTERNET"/>
 </manifest>

@@ -1,24 +1,85 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:staika_app/core/constants/social_type.dart';
+import 'package:staika_app/presentation/manager/user/login_controller.dart';
 
-class Login extends StatefulWidget {
+
+class Login extends StatelessWidget {
   const Login({Key? key}) : super(key: key);
 
   @override
-  State<Login> createState() => _LoginState();
+  Widget build(BuildContext context) {
+    final LoginController _loginController = Get.put(LoginController());
+    return Scaffold(
+      body: SafeArea(
+        child: Stack(
+          children: <Widget>[
+            Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: const <Widget>[
+                  CircleAvatar(
+                    minRadius: 55.0,
+                    child: Text('STIK'),
+                  ),
+                  SizedBox(
+                    height: 10.0,
+                  ),
+                  Text(
+                    'STAIKA',
+                    textScaleFactor: 1.5,
+                  ),
+                ],
+              ),
+            ),
+            Center(
+              child: Container(
+                margin: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 40.0),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    LoginButton(filename: 'social_login_kakao', onTap: (){
+                      _loginController.login(SocialType.KAKAO);
+                    }),
+                    const SizedBox(height: 8),
+                    LoginButton(filename: 'social_login_apple', onTap: (){
+                      _loginController.login(SocialType.APPLE);
+                    }),
+                    const SizedBox(height: 8),
+                    LoginButton(filename: 'social_login_google', onTap: (){
+                      _loginController.login(SocialType.GOOGLE);
+                    }),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
-class _LoginState extends State<Login> {
+class LoginButton extends StatelessWidget {
+  const LoginButton({Key? key, required this.filename, required this.onTap}) : super(key: key);
+  final String filename;
+  final GestureTapCallback onTap;
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Container(
-        child: Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [Text('로그인'), ElevatedButton(onPressed: () => Get.back(), child: Text("뒤로가기"))],
-          ),
+    return Ink(
+      width: double.infinity,
+      height: 60,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(5),
+        image: DecorationImage(
+          image: AssetImage('assets/images/$filename.png'),
+          fit: BoxFit.fitWidth,
         ),
+      ),
+      child: InkWell(
+        onTap: onTap,
       ),
     );
   }
