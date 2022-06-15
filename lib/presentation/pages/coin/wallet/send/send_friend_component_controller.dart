@@ -14,4 +14,5 @@ class SendFriendComponentController extends GetxController{
   searchFriends(){
     friends.value = _impl.getFriendSearchData();
   }
+
 }

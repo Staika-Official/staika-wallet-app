@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:staika_app/presentation/pages/coin/wallet/send/send_address_view.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/send/send_friend_component.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/send/send_recent_component.dart';
 
@@ -56,7 +57,7 @@ class SendMainView extends StatelessWidget {
                   SendFriendComponent(),
                   SendRecentComponent(),
                   Text('3'),
-                  Text('4'),
+                  SendAddressView(),
                 ],
               ),
             ),

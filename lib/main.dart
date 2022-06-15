@@ -26,7 +26,7 @@ import 'package:staika_app/presentation/pages/preference/notices.dart';
 import 'package:staika_app/presentation/pages/terms/index.dart';
 import 'package:staika_app/presentation/pages/user/login.dart';
 import 'package:staika_app/presentation/pages/user/onboarding.dart';
-import 'package:staika_app/presentation/pages/user/verification.dart';
+import 'package:staika_app/presentation/pages/user/verification/verification_terms.dart';
 import 'package:staika_app/presentation/pages/event/index.dart';
 
 import 'flavors.dart';
@@ -55,8 +55,7 @@ class MyApp extends StatelessWidget {
   const MyApp({Key? key}) : super(key: key);
 
   static FirebaseAnalytics analytics = FirebaseAnalytics.instance;
-  static FirebaseAnalyticsObserver observer =
-      FirebaseAnalyticsObserver(analytics: analytics);
+  static FirebaseAnalyticsObserver observer = FirebaseAnalyticsObserver(analytics: analytics);
 
   @override
   Widget build(BuildContext context) {
@@ -84,7 +83,7 @@ class MyApp extends StatelessWidget {
         GetPage(name: Routes.coinSend, page: () => CoinSend()),
         GetPage(name: Routes.coinReceive, page: () => CoinReceive()),
         GetPage(name: Routes.coinTransactions, page: () => CoinTransactions()),
-        GetPage(name: Routes.verification, page: () => Verification()),
+        GetPage(name: Routes.verification, page: () => VerificationTerms()),
         GetPage(name: Routes.event, page: () => Event()),
         GetPage(name: Routes.preferenceFavourite, page: () => Favourite()),
         GetPage(name: Routes.preferenceNotice, page: () => Notices()),
@@ -103,10 +102,7 @@ class MyApp extends StatelessWidget {
               location: BannerLocation.topStart,
               message: F.name,
               color: Colors.green.withOpacity(0.6),
-              textStyle: const TextStyle(
-                  fontWeight: FontWeight.w700,
-                  fontSize: 12.0,
-                  letterSpacing: 1.0),
+              textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 12.0, letterSpacing: 1.0),
               child: child,
             )
           : Container(

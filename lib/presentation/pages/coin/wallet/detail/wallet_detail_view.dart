@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
 import 'package:staika_app/presentation/pages/coin/certificate/certificate_view.dart';
+import 'package:staika_app/presentation/pages/coin/main/coin_main_componet_controller.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/list/wallet_list_view.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/recive/wallet_receive_view.dart';
 
@@ -10,13 +11,15 @@ import 'package:staika_app/presentation/pages/coin/wallet/recive/wallet_receive_
 /// Date: 2022/06/02
 /// Time: 6:41 오후
 class WalletDetailView extends StatelessWidget {
-  final WalletModel walletModel;
 
-  const WalletDetailView({Key? key, required this.walletModel})
+
+  const WalletDetailView({Key? key})
       : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    CoinComponentController controller = Get.find<CoinComponentController>();
+    final WalletModel walletModel = controller.getSelectModel();
     return Scaffold(
       body: CustomScrollView(
         slivers: [
