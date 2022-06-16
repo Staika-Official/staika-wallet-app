@@ -25,7 +25,7 @@ class MessageLookup extends MessageLookupByLibrary {
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "testString": m0,
-        "verification_name_title": MessageLookupByLibrary.simpleMessage(
+        "verification_detail_title": MessageLookupByLibrary.simpleMessage(
             "Please Enter Required\nInfomation For Verification"),
         "verification_terms_title":
             MessageLookupByLibrary.simpleMessage("Need For Verification")

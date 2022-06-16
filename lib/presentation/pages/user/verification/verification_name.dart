@@ -17,7 +17,7 @@ class VerificationName extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          VerificationHeaderTitle(Lang.of(context).verification_name_title),
+          VerificationHeaderTitle(Lang.of(context).verification_detail_title),
           Expanded(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
@@ -41,8 +41,8 @@ class VerificationName extends StatelessWidget {
                       fontWeight: FontWeight.w500,
                       height: 1,
                     ),
-                    controller: controller.nameController.value,
-                    // onChanged: controller.updateName,
+                    controller: controller.nameController,
+                    onChanged: (text) => controller.updateDetailString(text, UserInfoType.name),
                     decoration: InputDecoration(
                       focusedBorder: OutlineInputBorder(
                         borderSide: const BorderSide(
@@ -64,35 +64,38 @@ class VerificationName extends StatelessWidget {
                       ),
                     ),
                     cursorColor: Colors.black,
+                    keyboardType: TextInputType.name,
                   ),
                 ],
               ),
             ),
           ),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
-            width: double.infinity,
-            child: MaterialButton(
-              height: 60,
-              elevation: 0,
-              color: Colors.black,
-              disabledColor: const Color(0xffe8e8e8),
-              shape: const RoundedRectangleBorder(
-                borderRadius: BorderRadius.all(
-                  Radius.circular(13),
+          Obx(() {
+            return Container(
+              padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+              width: double.infinity,
+              child: MaterialButton(
+                height: 60,
+                elevation: 0,
+                color: Colors.black,
+                disabledColor: const Color(0xffe8e8e8),
+                shape: const RoundedRectangleBorder(
+                  borderRadius: BorderRadius.all(
+                    Radius.circular(13),
+                  ),
+                ),
+                onPressed: controller.userName.value.isNotEmpty ? () => {Get.toNamed(Routes.verificationDetail)} : null,
+                child: Text(
+                  '다음',
+                  style: TextStyle(
+                    color: controller.userName.value.isNotEmpty ? Colors.white : const Color(0xff737373),
+                    fontWeight: FontWeight.w500,
+                    fontSize: 16,
+                  ),
                 ),
               ),
-              onPressed: controller.nameController.value.text.isNotEmpty ? () => {Get.toNamed(Routes.verificationName)} : null,
-              child: Text(
-                '다음',
-                style: TextStyle(
-                  color: controller.nameController.value.text.isNotEmpty ? Colors.white : const Color(0xff737373),
-                  fontWeight: FontWeight.w500,
-                  fontSize: 16,
-                ),
-              ),
-            ),
-          )
+            );
+          }),
         ],
       ),
     );
