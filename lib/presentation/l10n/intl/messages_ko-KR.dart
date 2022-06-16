@@ -25,6 +25,8 @@ class MessageLookup extends MessageLookupByLibrary {
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "testString": m0,
+        "verification_cert_code_title":
+            MessageLookupByLibrary.simpleMessage("문자로 전달된 \n인증번호 6자리를 입력해주세요."),
         "verification_detail_title":
             MessageLookupByLibrary.simpleMessage("본인인증에 필요한\n정보를 입력해주세요."),
         "verification_terms_title":

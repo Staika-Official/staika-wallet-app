@@ -16,6 +16,10 @@
   "@page.home.title": {},
   "testString": "{testVar} test strin",
   "@testString": {},
+  "verification_cert_code_title": "",
+  "@verification_cert_code_title": {
+    "description": "인증번호 입력 화면"
+  },
   "verification_detail_title": "Please Enter Required\nInfomation For Verification",
   "@verification_detail_title": {
     "description": "본인인증 이름 입력 페이지 제목"

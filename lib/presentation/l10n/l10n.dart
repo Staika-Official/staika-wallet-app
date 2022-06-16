@@ -62,6 +62,7 @@ class Lang {
     // skipped metadata for the 'page.home.counter' key,
     // skipped metadata for the 'page.home.title' key,
     'testString': ['testVar'],
+    'verification_cert_code_title': [],
     'verification_detail_title': [],
     'verification_terms_title': []
   };
@@ -85,6 +86,16 @@ class Lang {
       name: 'testString',
       desc: '',
       args: [testVar],
+    );
+  }
+
+  /// `문자로 전달된 \n인증번호 6자리를 입력해주세요.`
+  String get verification_cert_code_title {
+    return Intl.message(
+      '문자로 전달된 \n인증번호 6자리를 입력해주세요.',
+      name: 'verification_cert_code_title',
+      desc: '인증번호 입력 화면',
+      args: [],
     );
   }
 

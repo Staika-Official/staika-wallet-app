@@ -10,6 +10,10 @@ class VerificationController extends GetxController {
   final RxString userName = ''.obs;
   final RxString userBirthday = ''.obs;
   final RxString userMobileNumber = ''.obs;
+  final RxString telecom = ''.obs;
+  final RxString userGender = ''.obs;
+
+  final List<String> telecomList = ['SKT', 'KT', 'LGU'];
 
   @override
   void onInit() {
@@ -36,5 +40,14 @@ class VerificationController extends GetxController {
         userMobileNumber.value = text;
         break;
     }
+  }
+
+  void updateGender(String gender) {
+    userGender.value = gender;
+  }
+
+  void updateTelecom(String telecom) {
+    this.telecom.value = telecom;
+    Get.back();
   }
 }
