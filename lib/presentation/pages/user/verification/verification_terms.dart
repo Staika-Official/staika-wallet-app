@@ -15,14 +15,11 @@ class VerificationTerms extends StatelessWidget {
   List<Widget> renderTermsList() {
     return controller.terms
         .map(
-          (term) => ListTile(
-            contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 0),
-            leading: InkWell(
-              borderRadius: const BorderRadius.all(
-                Radius.circular(26),
-              ),
-              onTap: () => controller.checkTerm(term),
-              child: Container(
+          (term) => InkWell(
+            onTap: () => controller.checkTerm(term),
+            child: ListTile(
+              contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 0),
+              leading: Container(
                 width: 26,
                 height: 26,
                 padding: const EdgeInsets.all(6),
@@ -32,13 +29,14 @@ class VerificationTerms extends StatelessWidget {
                   ),
                 ),
               ),
-            ),
-            title: Text('[${term.isRequired ? '필수' : '선택'}] ${term.title}'),
-            trailing: GestureDetector(
-              onTap: () => {
-                Get.toNamed(Routes.terms, arguments: {'termName': term.termCode})
-              },
-              child: SvgPicture.asset('assets/images/icons/icon_chevron_right_grey.svg'),
+              title: Text('[${term.isRequired ? '필수' : '선택'}] ${term.title}'),
+              trailing: InkWell(
+                borderRadius: BorderRadius.circular(25),
+                onTap: () => {
+                  Get.toNamed(Routes.terms, arguments: {'termName': term.termCode})
+                },
+                child: SvgPicture.asset('assets/images/icons/icon_chevron_right_grey.svg'),
+              ),
             ),
           ),
         )
@@ -57,30 +55,32 @@ class VerificationTerms extends StatelessWidget {
           children: [
             VerificationHeaderTitle(Lang.of(context).verification_terms_title),
             Expanded(
-              child: ListView(shrinkWrap: true, children: [
-                ListTile(
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 0),
-                  leading: GestureDetector(
-                    onTap: controller.checkAll,
-                    child: Container(
-                      width: 26,
-                      height: 26,
-                      padding: const EdgeInsets.all(6),
-                      decoration: BoxDecoration(
-                        color: controller.allAgreed.value ? const Color(0xff7a7df5) : const Color(0xffE8E8EA),
-                        borderRadius: BorderRadius.circular(100),
-                      ),
-                      child: Center(
-                        child: SvgPicture.asset(
-                          'assets/images/icons/icon_check_white.svg',
+              child: Column(
+                children: [
+                  ListTile(
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 0),
+                    leading: GestureDetector(
+                      onTap: controller.checkAll,
+                      child: Container(
+                        width: 26,
+                        height: 26,
+                        padding: const EdgeInsets.all(6),
+                        decoration: BoxDecoration(
+                          color: controller.allAgreed.value ? const Color(0xff7a7df5) : const Color(0xffE8E8EA),
+                          borderRadius: BorderRadius.circular(100),
+                        ),
+                        child: Center(
+                          child: SvgPicture.asset(
+                            'assets/images/icons/icon_check_white.svg',
+                          ),
                         ),
                       ),
                     ),
+                    title: const Text('필수항목 모두 동의하기'),
                   ),
-                  title: const Text('필수항목 모두 동의하기'),
-                ),
-                ...renderTermsList()
-              ]),
+                  ...renderTermsList()
+                ],
+              ),
             ),
             Container(
               padding: const EdgeInsets.symmetric(
