@@ -8,6 +8,7 @@ class Routes {
   static const String verificationName = '/verification/name';
   static const String verificationDetail = '/verification/detail';
   static const String verificationMobile = '/verification/mobile';
+  static const String verificationCertCode = '/verification/cert-code';
   static const String event = '/event';
   static const String preferenceFavourite = '/preference/favourite';
   static const String preferenceNotice = '/preference/notice';

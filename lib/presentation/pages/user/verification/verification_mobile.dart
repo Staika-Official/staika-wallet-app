@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
+import 'package:staika_app/core/constants/user_info_type.dart';
 import 'package:staika_app/presentation/components/DefaultContainer.dart';
 import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/pages/user/verification/verification_controller.dart';
@@ -18,9 +19,17 @@ class VerificationMobile extends StatelessWidget {
           (telecom) => SizedBox(
             width: double.infinity,
             child: MaterialButton(
-              textColor: Colors.black,
+              padding: EdgeInsets.all(20),
+              textColor: Color(0xff7b7b7b),
               onPressed: () => controller.updateTelecom(telecom),
-              child: Text(telecom),
+              child: Text(
+                telecom,
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w500,
+                  height: 1,
+                ),
+              ),
             ),
           ),
         )
@@ -35,11 +44,22 @@ class VerificationMobile extends StatelessWidget {
         ),
         child: Column(
           children: [
+            Padding(
+              padding: EdgeInsets.only(top: 12, bottom: 32),
+              child: Container(
+                width: 40,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: Color(0xffd9d9d9),
+                  borderRadius: BorderRadius.circular(50),
+                ),
+              ),
+            ),
             const Padding(
-              padding: EdgeInsets.all(15.0),
-              child: const Text(
+              padding: EdgeInsets.only(bottom: 20),
+              child: Text(
                 '통신사 선택',
-                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
               ),
             ),
             ...renderTelecomList(),
@@ -86,16 +106,39 @@ class VerificationMobile extends StatelessWidget {
                     child: Row(
                       mainAxisSize: MainAxisSize.max,
                       children: [
-                        Padding(
+                        Container(
+                          width: 120,
                           padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 16),
                           child: GestureDetector(
                             onTap: showTelecomList,
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              mainAxisSize: MainAxisSize.max,
                               children: [
-                                Obx(() {
-                                  return controller.telecom.value.isNotEmpty ? Text(controller.telecom.value) : const Text('통신사');
-                                }),
+                                Expanded(
+                                  child: Obx(() {
+                                    return controller.telecom.value.isNotEmpty
+                                        ? Text(
+                                            controller.telecom.value,
+                                            style: const TextStyle(
+                                              color: Colors.black,
+                                              fontSize: 20,
+                                              fontWeight: FontWeight.w500,
+                                              height: 1,
+                                            ),
+                                            overflow: TextOverflow.ellipsis,
+                                          )
+                                        : const Text(
+                                            '통신사',
+                                            style: TextStyle(
+                                              color: Colors.black,
+                                              fontSize: 20,
+                                              fontWeight: FontWeight.w500,
+                                              height: 1,
+                                            ),
+                                          );
+                                  }),
+                                ),
                                 SvgPicture.asset('assets/images/icons/icon_chevron_down_grey.svg'),
                               ],
                             ),
@@ -106,10 +149,19 @@ class VerificationMobile extends StatelessWidget {
                             decoration: const InputDecoration(
                               border: InputBorder.none,
                               hintText: '-없이 입력',
+                              hintStyle: TextStyle(
+                                color: Color(0xffcfcfcf),
+                              ),
                               contentPadding: EdgeInsets.symmetric(
                                 horizontal: 15,
                                 vertical: 18,
                               ),
+                            ),
+                            style: const TextStyle(
+                              color: Colors.black,
+                              fontSize: 20,
+                              fontWeight: FontWeight.w500,
+                              height: 1,
                             ),
                             cursorColor: Colors.black,
                             controller: controller.mobileNumberController,
@@ -138,7 +190,12 @@ class VerificationMobile extends StatelessWidget {
                     Radius.circular(13),
                   ),
                 ),
-                onPressed: controller.userMobileNumber.value.isNotEmpty && controller.telecom.value.isNotEmpty ? () => {Get.toNamed(Routes.verificationDetail)} : null,
+                onPressed: controller.userMobileNumber.value.isNotEmpty && controller.telecom.value.isNotEmpty
+                    ? () {
+                        Get.toNamed(Routes.verificationCertCode);
+                        controller.startTimer();
+                      }
+                    : null,
                 child: Text(
                   '다음',
                   style: TextStyle(
