@@ -37,86 +37,104 @@ class VerificationCertCode extends StatelessWidget {
                       ),
                     ),
                   ),
-                  Container(
-                    decoration: BoxDecoration(
-                      border: Border.all(
-                        color: const Color(0xffe7e7e7),
-                        style: BorderStyle.solid,
-                        width: 2,
-                      ),
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.max,
-                      children: [
-                        Expanded(
-                          child: TextField(
-                            decoration: const InputDecoration(
-                              border: InputBorder.none,
-                              hintText: '인증 코드 입력',
-                              hintStyle: TextStyle(
-                                color: Color(0xffcfcfcf),
-                              ),
-                              contentPadding: EdgeInsets.symmetric(
-                                horizontal: 15,
-                                vertical: 0,
-                              ),
-                              counterText: "",
-                            ),
-                            style: const TextStyle(
-                              color: Colors.black,
-                              fontSize: 20,
-                              fontWeight: FontWeight.w500,
-                              height: 1,
-                            ),
-                            maxLength: 6,
-                            cursorColor: Colors.black,
-                            controller: controller.certCodeController,
-                            onChanged: (text) => controller.updateDetailString(text, UserInfoType.certCode),
-                            keyboardType: TextInputType.number,
-                          ),
+                  Obx(() {
+                    return Container(
+                      decoration: BoxDecoration(
+                        border: Border.all(
+                          color: controller.countdownTime.value.inSeconds == 0 ? const Color(0xffEF0000) : const Color(0xffe7e7e7),
+                          style: BorderStyle.solid,
+                          width: 2,
                         ),
-                        Container(
-                          width: 40,
-                          child: Obx(() {
-                            return Text(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.max,
+                        children: [
+                          Expanded(
+                            child: TextField(
+                              decoration: const InputDecoration(
+                                border: InputBorder.none,
+                                hintText: '인증 코드 입력',
+                                hintStyle: TextStyle(
+                                  color: Color(0xffcfcfcf),
+                                ),
+                                contentPadding: EdgeInsets.symmetric(
+                                  horizontal: 15,
+                                  vertical: 0,
+                                ),
+                                counterText: "",
+                              ),
+                              style: const TextStyle(
+                                color: Colors.black,
+                                fontSize: 20,
+                                fontWeight: FontWeight.w500,
+                                height: 1,
+                              ),
+                              maxLength: 6,
+                              cursorColor: Colors.black,
+                              controller: controller.certCodeController,
+                              onChanged: (text) => controller.updateDetailString(text, UserInfoType.certCode),
+                              keyboardType: TextInputType.number,
+                            ),
+                          ),
+                          Container(
+                            width: 40,
+                            child: Text(
                               controller.countdownString.value,
                               style: const TextStyle(
                                 color: Color(0xffde0000),
                                 fontWeight: FontWeight.w500,
                                 fontSize: 14,
                               ),
-                            );
-                          }),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.all(10),
-                          child: SizedBox(
-                            height: 35,
-                            width: 74,
-                            child: MaterialButton(
-                              color: const Color(0xff7b7b7b),
-                              elevation: 0,
-                              highlightElevation: 0,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(6),
-                              ),
-                              onPressed: () => {controller.startTimer()},
-                              child: const Text(
-                                '재전송',
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w500,
-                                  height: 1,
+                            ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.all(10),
+                            child: SizedBox(
+                              height: 35,
+                              width: 74,
+                              child: MaterialButton(
+                                color: const Color(0xff7b7b7b),
+                                elevation: 0,
+                                highlightElevation: 0,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(6),
+                                ),
+                                onPressed: () => {controller.startTimer()},
+                                child: const Text(
+                                  '재전송',
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w500,
+                                    height: 1,
+                                  ),
                                 ),
                               ),
                             ),
                           ),
+                        ],
+                      ),
+                    );
+                  }),
+                  Obx(() {
+                    if (controller.countdownTime.value.inSeconds == 0) {
+                      return const Padding(
+                        padding: EdgeInsets.only(top: 10),
+                        child: Text(
+                          '인증번호가 유효하지 않습니다.\n다시 시도해 주세요.',
+                          style: TextStyle(
+                            color: Color(0xffEB0000),
+                            fontSize: 14,
+                            fontWeight: FontWeight.w500,
+                            height: 20 / 14,
+                          ),
                         ),
-                      ],
-                    ),
-                  ),
+                      );
+                    } else {
+                      return Container();
+                    }
+                  }),
                 ],
               ),
             ),
@@ -135,9 +153,9 @@ class VerificationCertCode extends StatelessWidget {
                     Radius.circular(13),
                   ),
                 ),
-                onPressed: controller.certCode.value.isNotEmpty && controller.certCode.value.length == 6 ? () => {Get.toNamed(Routes.verificationDetail)} : null,
+                onPressed: controller.certCode.value.isNotEmpty && controller.certCode.value.length == 6 ? () => {Get.toNamed(Routes.verificationComplete)} : null,
                 child: Text(
-                  '다음',
+                  '확인',
                   style: TextStyle(
                     color: controller.certCode.value.isNotEmpty && controller.certCode.value.length == 6 ? Colors.white : const Color(0xff737373),
                     fontWeight: FontWeight.w500,

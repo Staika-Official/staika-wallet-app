@@ -16,11 +16,11 @@ class VerificationController extends GetxController {
   final RxString userGender = ''.obs;
   final RxString certCode = ''.obs;
   Timer _timer = Timer.periodic(const Duration(seconds: 1), (timer) {});
-  final Rx<Duration> _countdownTime = const Duration().obs;
+  final Rx<Duration> countdownTime = const Duration().obs;
   RxString get countdownString {
     String formatCounter(counterString) => counterString.toString().padLeft(2, '0');
-    String minutes = formatCounter(_countdownTime.value.inMinutes);
-    String seconds = formatCounter(_countdownTime.value.inSeconds.remainder(60));
+    String minutes = formatCounter(countdownTime.value.inMinutes);
+    String seconds = formatCounter(countdownTime.value.inSeconds.remainder(60));
     return '$minutes:$seconds'.obs;
   }
 
@@ -70,11 +70,11 @@ class VerificationController extends GetxController {
 
   void startTimer() {
     _timer.cancel();
-    _countdownTime.value = const Duration(minutes: 3);
+    countdownTime.value = const Duration(minutes: 3);
     _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
-      _countdownTime.value = _countdownTime.value - const Duration(seconds: 1);
+      countdownTime.value = countdownTime.value - const Duration(seconds: 1);
 
-      if (_countdownTime.value.inSeconds == 0) {
+      if (countdownTime.value.inSeconds == 0) {
         timer.cancel();
       }
     });

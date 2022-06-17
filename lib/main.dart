@@ -27,6 +27,7 @@ import 'package:staika_app/presentation/pages/terms/index.dart';
 import 'package:staika_app/presentation/pages/user/login.dart';
 import 'package:staika_app/presentation/pages/user/onboarding.dart';
 import 'package:staika_app/presentation/pages/user/verification/verification_cert_code.dart';
+import 'package:staika_app/presentation/pages/user/verification/verification_complete.dart';
 import 'package:staika_app/presentation/pages/user/verification/verification_detail.dart';
 import 'package:staika_app/presentation/pages/user/verification/verification_mobile.dart';
 import 'package:staika_app/presentation/pages/user/verification/verification_name.dart';
@@ -92,6 +93,7 @@ class MyApp extends StatelessWidget {
         GetPage(name: Routes.verificationDetail, page: () => VerificationDetail()),
         GetPage(name: Routes.verificationMobile, page: () => VerificationMobile()),
         GetPage(name: Routes.verificationCertCode, page: () => VerificationCertCode()),
+        GetPage(name: Routes.verificationComplete, page: () => VerificationComplete()),
         GetPage(name: Routes.event, page: () => Event()),
         GetPage(name: Routes.preferenceFavourite, page: () => Favourite()),
         GetPage(name: Routes.preferenceNotice, page: () => Notices()),
