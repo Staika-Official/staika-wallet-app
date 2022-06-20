@@ -17,4 +17,5 @@ class Routes {
   static const String terms = '/terms/:termName';
   static const String login = '/login';
   static const String joinOnboard = '/join/onboard';
+  static const String walletPassword = '/password';
 }

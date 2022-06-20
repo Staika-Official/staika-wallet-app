@@ -34,6 +34,7 @@ import 'package:staika_app/presentation/pages/user/verification/verification_nam
 import 'package:staika_app/presentation/pages/user/verification/verification_terms.dart';
 import 'package:staika_app/presentation/pages/event/index.dart';
 
+import 'package:staika_app/presentation/pages/user/wallet_password.dart';
 import 'flavors.dart';
 
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
@@ -99,6 +100,7 @@ class MyApp extends StatelessWidget {
         GetPage(name: Routes.preferenceNotice, page: () => Notices()),
         GetPage(name: Routes.preferenceFaq, page: () => Faq()),
         GetPage(name: Routes.terms, page: () => Terms()),
+        GetPage(name: Routes.walletPassword, page: () => WalletPassword()),
       ],
     );
   }
