@@ -18,9 +18,10 @@ class _NavigatorExampleState extends State<NavigatorExample> {
   Widget build(BuildContext context) {
     showForceUpdateDialog(context);
 
-    Localizely.updateTranslations().then((res) {
-      print(res);
-    });
+    // Localizely 무료계정 전환으로 인해 아래 메소드 일시적으로 주석처리
+    // Localizely.updateTranslations().then((res) {
+    //   print(res);
+    // });
 
     return SafeArea(
       child: Scaffold(
