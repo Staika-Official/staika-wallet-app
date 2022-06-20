@@ -1,7 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:localizely_sdk/localizely_sdk.dart';
 import 'intl/messages_all.dart';
 
 // **************************************************************************
@@ -31,9 +30,6 @@ class Lang {
         ? locale.languageCode
         : locale.toString();
     final localeName = Intl.canonicalizedLocale(name);
-    if (!Localizely.hasMetadata()) {
-      Localizely.setMetadata(_metadata);
-    }
     return initializeMessages(localeName).then((_) {
       Intl.defaultLocale = localeName;
       final instance = Lang();
@@ -53,19 +49,6 @@ class Lang {
   static Lang? maybeOf(BuildContext context) {
     return Localizations.of<Lang>(context, Lang);
   }
-
-  static final Map<String, List<String>> _metadata = {
-    // skipped metadata for the 'intro.new-key' key,
-    // skipped metadata for the 'intro.not-reviewed-text' key,
-    // skipped metadata for the 'intro.too-long-text' key,
-    // skipped metadata for the 'intro.welcome' key,
-    // skipped metadata for the 'page.home.counter' key,
-    // skipped metadata for the 'page.home.title' key,
-    'testString': ['testVar'],
-    'verification_cert_code_title': [],
-    'verification_detail_title': [],
-    'verification_terms_title': []
-  };
 
   // skipped getter for the 'intro.new-key' key
 

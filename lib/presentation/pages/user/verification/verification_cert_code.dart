@@ -13,6 +13,31 @@ class VerificationCertCode extends StatelessWidget {
 
   VerificationCertCode({Key? key}) : super(key: key);
 
+  void showConfirmationSnackbar() {
+    Get.showSnackbar(
+      const GetSnackBar(
+        borderRadius: 50,
+        backgroundColor: Color.fromRGBO(0, 0, 0, 0.6),
+        maxWidth: 230,
+        margin: EdgeInsets.only(
+          bottom: 100,
+        ),
+        animationDuration: Duration(milliseconds: 200),
+        duration: Duration(seconds: 3),
+        messageText: Text(
+          '인증코드가 재전송 되었습니다.',
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            color: Colors.white,
+            fontWeight: FontWeight.w500,
+            fontSize: 16,
+            height: 1,
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return DefaultContainer(
@@ -100,7 +125,10 @@ class VerificationCertCode extends StatelessWidget {
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(6),
                                 ),
-                                onPressed: () => {controller.startTimer()},
+                                onPressed: () {
+                                  showConfirmationSnackbar();
+                                  controller.startTimer();
+                                },
                                 child: const Text(
                                   '재전송',
                                   style: TextStyle(
