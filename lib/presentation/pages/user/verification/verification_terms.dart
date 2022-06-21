@@ -98,7 +98,7 @@ class VerificationTerms extends StatelessWidget {
                     Radius.circular(13),
                   ),
                 ),
-                onPressed: null,
+                onPressed: controller.allAgreed.value ? () => {Get.toNamed(Routes.verificationName)} : null,
                 child: Text(
                   '다음',
                   style: TextStyle(
