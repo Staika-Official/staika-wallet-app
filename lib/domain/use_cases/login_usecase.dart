@@ -5,12 +5,76 @@ import 'package:staika_app/core/constants/social_type.dart';
 import 'package:staika_app/data/repositories/login_repo_impl.dart';
 import 'package:staika_app/domain/repositories/login_repo.dart';
 
-abstract class LoginUseCase{
-  Future<bool> login(SocialType socialType);
+abstract class SocialLogin {
+  Future<String> getToken();
 }
 
-class LoginUseCaseImpl extends LoginUseCase{
+class GoogleLogin implements SocialLogin{
+  final GoogleSignIn _googleSignIn = GoogleSignIn(
+    scopes: <String>[
+      'email',
+      'https://www.googleapis.com/auth/contacts.readonly',
+    ],
+  );
+  GoogleSignInAccount? _currentUser;
+  @override
+  Future<String> getToken() async{
+    _currentUser ??= await _googleSignIn.signIn();
+    GoogleSignInAuthentication? authentication = await _currentUser?.authentication;
+    String? idToken = authentication?.idToken;
+    return idToken ??= '';
+  }
+}
+
+class KakaoLogin implements SocialLogin {
+  @override
+  Future<String> getToken() async{
+    OAuthToken? token;
+    try {
+      token = await UserApi.instance.loginWithKakaoTalk();
+    }catch(e){
+      try {
+        token = await UserApi.instance.loginWithKakaoAccount();
+      } catch(e){
+        print('Kakao Login Failed');
+      }
+    }
+
+    if(token != null){
+      return token.accessToken;
+    }
+    return '';
+  }
+}
+
+class LoginUseCase{
   final LoginRepository repository = LoginRepositoryImpl();
+
+  Future<bool> login(SocialType type) async{
+    SocialLogin? socialLogin;
+    switch (type) {
+      case SocialType.KAKAO:
+        socialLogin = KakaoLogin();
+        break;
+      case SocialType.GOOGLE:
+        socialLogin = GoogleLogin();
+        break;
+      case SocialType.APPLE:
+        return true; // tempdodo
+        break;
+      default:
+    }
+
+    String? token = await socialLogin?.getToken();
+    print('token : $token');
+    if(token != null && token != '') {
+      await repository.sendToken(token, 'GOOGLE');
+    }else{
+      return false;
+    }
+    return true;
+  }
+
 
   final GoogleSignIn _googleSignIn = GoogleSignIn(
     scopes: <String>[
@@ -20,7 +84,7 @@ class LoginUseCaseImpl extends LoginUseCase{
   );
   GoogleSignInAccount? _currentUser;
 
-  @override
+  /*@override
   Future<bool> login(SocialType socialType) async {
     switch(socialType){
       case SocialType.KAKAO:
@@ -37,7 +101,7 @@ class LoginUseCaseImpl extends LoginUseCase{
         _currentUser = null;
         return true;
     }
-  }
+  }*/
   Future<OAuthToken?> _loginWithKakao() async {
     OAuthToken? token;
     try {

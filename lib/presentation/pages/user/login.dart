@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/constants/social_type.dart';
 import 'package:staika_app/presentation/manager/user/login_controller.dart';
 
@@ -34,21 +35,20 @@ class Login extends StatelessWidget {
             ),
             Center(
               child: Container(
-                margin: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 40.0),
+                margin: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 5.0),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.end,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    LoginButton(filename: 'social_login_kakao', onTap: (){
-                      _loginController.login(SocialType.KAKAO);
+                    LoginButton(filename: 'social_login_kakao', onTap: () {
+                      _loginController.login(SocialType.KAKAO).then((value) => value ? Get.toNamed(Routes.joinOnboard) : '');
                     }),
                     const SizedBox(height: 8),
-                    LoginButton(filename: 'social_login_apple', onTap: (){
-                      _loginController.login(SocialType.APPLE);
+                    LoginButton(filename: 'social_login_apple', onTap: () {
+                      _loginController.login(SocialType.APPLE).then((value) => value ? Get.toNamed(Routes.joinOnboard) : '');
                     }),
                     const SizedBox(height: 8),
-                    LoginButton(filename: 'social_login_google', onTap: (){
-                      _loginController.login(SocialType.GOOGLE);
+                    LoginButton(filename: 'social_login_google', onTap: () {
+                      _loginController.login(SocialType.GOOGLE).then((value) => value ? Get.toNamed(Routes.joinOnboard) : '');
                     }),
                   ],
                 ),
@@ -79,6 +79,7 @@ class LoginButton extends StatelessWidget {
         ),
       ),
       child: InkWell(
+        borderRadius: BorderRadius.circular(10),
         onTap: onTap,
       ),
     );
