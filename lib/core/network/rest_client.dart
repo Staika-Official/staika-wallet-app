@@ -6,6 +6,7 @@ import 'package:staika_app/domain/entity/Favorites_entity.dart';
 import 'package:staika_app/domain/entity/account_info_entity.dart';
 import 'package:staika_app/domain/entity/price_Info_entity.dart';
 import 'package:staika_app/domain/entity/transaction_entity.dart';
+import 'package:staika_app/data/models/term_list_item_model.dart';
 
 part 'rest_client.g.dart';
 
@@ -13,10 +14,8 @@ part 'rest_client.g.dart';
 abstract class RestClient {
   factory RestClient(Dio dio, {String baseUrl}) = _RestClient;
 
-
   @GET("/v2/list")
   Future<List<EventListModel>> getEventList();
-
 
   ///회원의 Sol 와 SPL-Token 목록 조회
   @GET("/wallet/account")
@@ -31,14 +30,17 @@ abstract class RestClient {
   Future<List<PriceInfoEntity>> getPriceInfo(@Path() String symbol);
 
   @GET("/wallet/account/{publicKey}/transaction")
-  Future<TransactionEntity> getTransaction(@Path()String publicKey);
+  Future<TransactionEntity> getTransaction(@Path() String publicKey);
 
   @POST("/favorites")
-  Future<void> postFavorites(@Body()SendFavoriteModel favorite);
+  Future<void> postFavorites(@Body() SendFavoriteModel favorite);
 
   @DELETE("/favorites/{address}")
-  Future<void> deleteFavorites(@Path()String address);
+  Future<void> deleteFavorites(@Path() String address);
 
   @GET("/favorites")
   Future<FavoritesEntity> getFavoritesEntity();
+
+  @GET("/v2/list")
+  Future<List<TermListItem>> getTermsList();
 }

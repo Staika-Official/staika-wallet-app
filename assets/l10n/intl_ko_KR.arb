@@ -16,8 +16,12 @@
   "@page.home.title": {},
   "testString": "테스트 문자 {testVar}",
   "@testString": {},
-  "verification_name_title": "본인인증에 필요한\n정보를 입력해주세요.",
-  "@verification_name_title": {
+  "verification_cert_code_title": "문자로 전달된 \n인증번호 6자리를 입력해주세요.",
+  "@verification_cert_code_title": {
+    "description": "인증번호 입력 화면"
+  },
+  "verification_detail_title": "본인인증에 필요한\n정보를 입력해주세요.",
+  "@verification_detail_title": {
     "description": "본인인증 이름 입력 페이지 제목"
   },
   "verification_terms_title": "본인인증에 필요합니다.",

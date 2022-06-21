@@ -1,13 +1,13 @@
-import 'package:staika_app/core/network/verification_apis.dart';
+import 'package:staika_app/core/network/rest_client.dart';
 import 'package:staika_app/data/models/term_list_item_model.dart';
-import 'package:staika_app/domain/repositories/terms_list_repo.dart';
+import 'package:staika_app/domain/repositories/verification_terms_list_repo.dart';
 import 'package:dio/dio.dart';
 
 class VerificationTermsListImpl implements TermsListRepository {
   @override
   Future<List<TermListItem>> getTermsList() async {
     final Dio dio = Dio();
-    final VerificationApis client = VerificationApis(dio);
+    final RestClient client = RestClient(dio);
     // return client.getTermsList();
     return [
       const TermListItem(title: "개인정보 이용동의", termCode: "01", isRequired: true),

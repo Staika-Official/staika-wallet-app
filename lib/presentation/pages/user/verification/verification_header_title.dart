@@ -18,7 +18,7 @@ class VerificationHeaderTitle extends StatelessWidget {
         title,
         style: const TextStyle(
           fontSize: 22,
-          fontWeight: FontWeight.w500,
+          fontWeight: FontWeight.w600,
           height: 30 / 22,
         ),
       ),

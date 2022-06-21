@@ -1,7 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:localizely_sdk/localizely_sdk.dart';
 import 'intl/messages_all.dart';
 
 // **************************************************************************
@@ -31,9 +30,6 @@ class Lang {
         ? locale.languageCode
         : locale.toString();
     final localeName = Intl.canonicalizedLocale(name);
-    if (!Localizely.hasMetadata()) {
-      Localizely.setMetadata(_metadata);
-    }
     return initializeMessages(localeName).then((_) {
       Intl.defaultLocale = localeName;
       final instance = Lang();
@@ -53,18 +49,6 @@ class Lang {
   static Lang? maybeOf(BuildContext context) {
     return Localizations.of<Lang>(context, Lang);
   }
-
-  static final Map<String, List<String>> _metadata = {
-    // skipped metadata for the 'intro.new-key' key,
-    // skipped metadata for the 'intro.not-reviewed-text' key,
-    // skipped metadata for the 'intro.too-long-text' key,
-    // skipped metadata for the 'intro.welcome' key,
-    // skipped metadata for the 'page.home.counter' key,
-    // skipped metadata for the 'page.home.title' key,
-    'testString': ['testVar'],
-    'verification_name_title': [],
-    'verification_terms_title': []
-  };
 
   // skipped getter for the 'intro.new-key' key
 
@@ -88,11 +72,21 @@ class Lang {
     );
   }
 
+  /// `문자로 전달된 \n인증번호 6자리를 입력해주세요.`
+  String get verification_cert_code_title {
+    return Intl.message(
+      '문자로 전달된 \n인증번호 6자리를 입력해주세요.',
+      name: 'verification_cert_code_title',
+      desc: '인증번호 입력 화면',
+      args: [],
+    );
+  }
+
   /// `본인인증에 필요한\n정보를 입력해주세요.`
-  String get verification_name_title {
+  String get verification_detail_title {
     return Intl.message(
       '본인인증에 필요한\n정보를 입력해주세요.',
-      name: 'verification_name_title',
+      name: 'verification_detail_title',
       desc: '본인인증 이름 입력 페이지 제목',
       args: [],
     );
