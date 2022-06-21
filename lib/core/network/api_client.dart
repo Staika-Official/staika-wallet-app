@@ -6,17 +6,17 @@ import 'package:staika_app/core/network/rest_client.dart';
 RestClient 객체 생성 클래스
 * */
 class APIClient {
-  final bool isLogin;
+  final bool needToken;
   final String? baseUrl;
    RestClient? restClient;
   final Dio _dio = Dio();
 
-  APIClient({this.isLogin = false, this.baseUrl, this.restClient}) {
+  APIClient({this.needToken = false, this.baseUrl, this.restClient}) {
     restClient ??= baseUrl == null ? RestClient(_dio) : RestClient(_dio, baseUrl: baseUrl!);
   }
 
   RestClient getApiClient() {
-    if (isLogin) {
+    if (needToken) {
       return restClient!;
     }
     _dio.interceptors.clear();

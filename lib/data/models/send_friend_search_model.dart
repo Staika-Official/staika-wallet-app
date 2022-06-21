@@ -1,7 +1,8 @@
-import 'package:freezed_annotation/freezed_annotation.dart';
+
+import 'package:json_annotation/json_annotation.dart';
+import 'package:staika_app/data/models/send_base_model.dart';
 
 part 'send_friend_search_model.g.dart';
-part 'send_friend_search_model.freezed.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
@@ -9,15 +10,19 @@ part 'send_friend_search_model.freezed.dart';
 /// Time: 11:10 오전
 ///
 
-@freezed
-class SendFriendSearchModel with _$SendFriendSearchModel {
-  const factory SendFriendSearchModel({
-    required String profileImage,
-    required String name,
-    required String email,
-  }) = _SendFriendSearchModel;
+@JsonSerializable()
+class SendFriendSearchModel  extends SendBaseModel{
 
-  factory SendFriendSearchModel.fromJson(Map<String, Object?> json) =>
+  SendFriendSearchModel({
+    required super.idx,
+    super.profileImage = '',
+    required super.memberName,
+    required super.address,
+    required super.memberEmail,
+    super.isFavorite = false,
+  });
+
+  factory SendFriendSearchModel.fromJson(Map<String, dynamic> json) =>
       _$SendFriendSearchModelFromJson(json);
-}
 
+}

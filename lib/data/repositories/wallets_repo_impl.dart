@@ -1,55 +1,214 @@
+import 'package:staika_app/data/models/send_favorite_model.dart';
+import 'package:staika_app/data/models/send_friend_search_model.dart';
+import 'package:staika_app/data/models/send_recent_model.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
+import 'package:staika_app/data/repositories/base_repository_jmpl.dart';
+import 'package:staika_app/domain/entity/Favorites_entity.dart';
+import 'package:staika_app/domain/entity/account_entity.dart';
+import 'package:staika_app/domain/entity/account_info_entity.dart';
+import 'package:staika_app/domain/entity/amount_entity.dart';
+import 'package:staika_app/domain/entity/feeInfo_entity.dart';
+import 'package:staika_app/domain/entity/price_Info_entity.dart';
+import 'package:staika_app/domain/entity/token_info_entity.dart';
+import 'package:staika_app/domain/entity/transaction_entity.dart';
+import 'package:staika_app/domain/entity/wallet_info_entity.dart';
 import 'package:staika_app/domain/repositories/wallets_repo.dart';
+
 
 /// app-flutter
 /// Created by Lim JaeHyo
 /// Date: 2022/06/07
 /// Time: 3:54 오후
-class WalletsRepositoryImpl implements GetWalletsRepository {
+class WalletsRepositoryImpl extends BaseRepositoryImpl implements GetWalletsRepository {
+  @override
+  BaseUrl baseUrl = BaseUrl.wallet;
+
   @override
   List<WalletModel> getWallets() {
+    return List<WalletModel>.empty();
+  }
+}
+
+class WalletAccountInfoRepositoryImpl extends BaseRepositoryImpl implements GetAccountInfoRepository {
+  @override
+  BaseUrl baseUrl = BaseUrl.wallet;
+
+  @override
+  List<AccountInfoEntity> getAccountInfo() {
     return [
-      const WalletModel(
-          name: '비트코인',
-          nameIcon: 'assets/images/bit_img.png',
-          price: '854.386',
-          exchange: '287,999,000',
-          unit: 'BTC',
-          isNew: true,
-          currentExchange: '37,930,000',
-          stateRate: '2.38',
-          isUp: true),
-      const WalletModel(
-          name: '이더리움',
-          nameIcon: 'assets/images/ether.png',
-          unit: 'ETH',
-          exchange: '28,888',
-          price: '42.8886',
-          isNew: false,
-          currentExchange: '60,000',
-          stateRate: '2.39',
-          isUp: true),
-      const WalletModel(
-          name: '솔라나',
-          nameIcon: 'assets/images/sola.png',
-          unit: 'SOL',
-          exchange: '128,888',
-          price: '42.886',
-          isNew: false,
-          currentExchange: '62,700',
-          stateRate: '1.79',
-          isUp: false),
-      const WalletModel(
-          name: '리플',
-          nameIcon: 'assets/images/ripal.png',
-          unit: 'XRP',
-          exchange: '12,888',
-          price: '4,080',
-          isNew: false,
-          currentExchange: '519.2',
-          stateRate: '10.3',
-          isUp: true)
+      const AccountInfoEntity(
+          publicKey: 'CNTiAjxAuQbXzGw6EieEwaxo9ubEENRgrpVMyVkbfPJZ',
+          owner: WalletInfoEntity(
+              publicKey: '63Dj3oMqkAxUTTQrJBobpKmA1TXYa9U4emVpzeyENRn2',
+              secretKey:
+              '4fKKZAUA7F7ydW9qEWyTTGGecurNmj7UHRpwBpcxx5ZnXCJ39jJWBtZ1yBw5E17dbJ51pV1aQxda7CxCLQLSWfyk',
+              address: 'string',
+              memberIcon: 'string',
+              memberEmail: 'string',
+              favoritesName: 'favoritesName'),
+          balance: AmountEntity(
+              tokenInfo: TokenInfoEntity(
+                  name: 'Solana',
+                  decimals: 9,
+                  logoURI:
+                  'https://raw.githubusercontent.com/solana-labs/token-list/main/assets/mainnet/gr6V8YHjagNd4DvTBMrHY14GTu4b9CdFegQ7oCkvVNM/logo.png',
+                  symbol: 'SOL'),
+              amount: 7000000,
+              uiAmountString: '0.07'),
+          tokenInfo: TokenInfoEntity(
+              name: 'Solana',
+              logoURI:
+              'https://raw.githubusercontent.com/solana-labs/token-list/main/assets/mainnet/gr6V8YHjagNd4DvTBMrHY14GTu4b9CdFegQ7oCkvVNM/logo.png',
+              symbol: 'SOL',
+              decimals: 9))
+    ];
+  }
+}
+
+class WalletPriceRepositoryImpl extends BaseRepositoryImpl implements GetPriceInfoRepository {
+  @override
+  BaseUrl baseUrl = BaseUrl.wallet;
+
+  @override
+  List<PriceInfoEntity> getPriceInfo() {
+    return [
+      const PriceInfoEntity(
+          tokenInfo: TokenInfoEntity(
+            symbol: 'SOL',
+            name: 'Solana',
+            logoURI:
+            'https://raw.githubusercontent.com/solana-labs/token-list/main/assets/mainnet/gr6V8YHjagNd4DvTBMrHY14GTu4b9CdFegQ7oCkvVNM/logo.png',
+            decimals: 9,
+          ),
+          priceInfo: PriceInfo())
+    ];
+  }
+}
+
+
+class WalletTransactionRepositoryImpl extends BaseRepositoryImpl implements GetTransactionRepository {
+  @override
+  BaseUrl baseUrl = BaseUrl.wallet;
+
+  @override
+  List<TransactionEntity> getTransactions() {
+    return [
+     const  TransactionEntity(
+          signature: 'string',
+          timestamp: '2022-05-25T08:31:44+09:00',
+          type: 'IN',
+          source: AccountEntity(
+            publicKey: 'CNTiAjxAuQbXzGw6EieEwaxo9ubEENRgrpVMyVkbfPJZ',
+            owner: WalletInfoEntity(
+                address: 'string',
+                memberIcon: 'string',
+                memberName: 'string',
+                memberEmail: 'string',
+                favoritesName: 'string'
+            ), tokenInfo: TokenInfoEntity(
+            name: 'Solana',
+            decimals: 9,
+            logoURI: 'https://raw.githubusercontent.com/solana-labs/token-list/main/assets/mainnet/gr6V8YHjagNd4DvTBMrHY14GTu4b9CdFegQ7oCkvVNM/logo.png',
+            symbol: 'SOL',
+          ),
+          ),
+          destination: AccountEntity(
+            publicKey: 'CNTiAjxAuQbXzGw6EieEwaxo9ubEENRgrpVMyVkbfPJZ',
+            owner: WalletInfoEntity(
+                address: 'string',
+                memberIcon: 'string',
+                memberName: 'string',
+                memberEmail: 'string',
+                favoritesName: 'string'
+            ), tokenInfo: TokenInfoEntity(
+            name: 'Solana',
+            decimals: 9,
+            logoURI: 'https://raw.githubusercontent.com/solana-labs/token-list/main/assets/mainnet/gr6V8YHjagNd4DvTBMrHY14GTu4b9CdFegQ7oCkvVNM/logo.png',
+            symbol: 'SOL',
+          ),
+          ),
+          amount: AmountEntity(tokenInfo: TokenInfoEntity(
+            name: 'Solana',
+            decimals: 9,
+            logoURI: 'https://raw.githubusercontent.com/solana-labs/token-list/main/assets/mainnet/gr6V8YHjagNd4DvTBMrHY14GTu4b9CdFegQ7oCkvVNM/logo.png',
+            symbol: 'SOL',
+          ),amount: 7000000,uiAmountString: '0.007'),
+          postBalance: AmountEntity(tokenInfo: TokenInfoEntity(
+            name: 'Solana',
+            decimals: 9,
+            logoURI: 'https://raw.githubusercontent.com/solana-labs/token-list/main/assets/mainnet/gr6V8YHjagNd4DvTBMrHY14GTu4b9CdFegQ7oCkvVNM/logo.png',
+            symbol: 'SOL',
+          ),amount: 7000000,uiAmountString: '0.007'),
+          fee: FeeInfoEntity(transferFee: AmountEntity(
+              tokenInfo: TokenInfoEntity(
+                name: 'Solana',
+                decimals: 9,
+                logoURI: 'https://raw.githubusercontent.com/solana-labs/token-list/main/assets/mainnet/gr6V8YHjagNd4DvTBMrHY14GTu4b9CdFegQ7oCkvVNM/logo.png',
+                symbol: 'SOL',
+              ),amount: 5000,uiAmountString: '0.0000005'
+          ),createAccountFee: AmountEntity(
+              tokenInfo: TokenInfoEntity(
+                name: 'Solana',
+                decimals: 9,
+                logoURI: 'https://raw.githubusercontent.com/solana-labs/token-list/main/assets/mainnet/gr6V8YHjagNd4DvTBMrHY14GTu4b9CdFegQ7oCkvVNM/logo.png',
+                symbol: 'SOL',
+              ),amount: 2039280,uiAmountString: '0.00203928'
+          ))
+      )
     ];
   }
 
+}
+class SendRepositoryImpl  extends BaseRepositoryImpl implements SendRepository{
+  @override
+  BaseUrl baseUrl = BaseUrl.wallet;
+
+  @override
+  List<SendFriendSearchModel> getFriendSearchData() {
+
+    return [SendFriendSearchModel(idx: 0,profileImage: 'assets/images/ether.png', memberName: '당근이 아빠님', memberEmail: 'acda@aslfkjsdf.com', address: ''),
+      SendFriendSearchModel(idx: 1,profileImage: 'assets/images/sola.png', memberName: '강민주1님', memberEmail: 'acda@aslfkjsdf.com', address: ''),
+      SendFriendSearchModel(idx: 2,profileImage: 'assets/images/bit_img.png', memberName: '강민주2님', memberEmail: 'acda@aslfkjsdf.com', address: ''),
+      SendFriendSearchModel(idx: 3,profileImage: 'assets/images/ripal.png', memberName: '강민주3님', memberEmail: 'acda@aslfkjsdf.com', address: ''),
+    ];
+  }
+
+  @override
+  Future<void> postFavorites(SendFavoriteModel favorite) async {
+    ///ex
+    // getAPIClient(needToken: true).postFavorites(favorite);
+
+  }
+
+
+  @override
+  Future<void> deleteFavorites(String address) async{
+    // getAPIClient(needToken: true).deleteFavorites(address);
+
+  }
+
+  ///최근 조회 UI에 사용될 모델
+  @override
+  List<SendRecentModel> getRecentList() {
+    return [SendRecentModel(idx: 1,viewType: 1,address: 'asdqlksxv0192839r502028382901...',profileImage: 'assets/images/bit_img.png'),
+      SendRecentModel(idx: 2,viewType: 2,address: 'sdkjasjkfjskjalaQSXSFJAsjk1234sDEFSA...',profileImage: 'assets/images/bit_img.png'),
+      SendRecentModel(idx: 3,viewType: 3,memberName: '강민주2님',memberEmail: 'acda@aslfkjsdf.com',profileImage: 'assets/images/ether.png'),];
+  }
+
+
+  ///실제 즐겨찾기 및 최근조회 API Data
+  @override
+  Future<FavoritesEntity> getFavoritesEntity() {
+    return Future.value(const FavoritesEntity(favorites: [const FavoriteEntity()],recentEntries: [RecentEntity()]));
+
+  }
+
+
+  ///즐겨찾기 UI에 사용될 모델
+  @override
+  List<SendRecentModel> getFavoriteList() {
+    return [SendRecentModel(idx: 1,viewType: 1,address: 'asdqlksxv0192839r502028382901...',profileImage: 'assets/images/bit_img.png'),
+      SendRecentModel(idx: 2,viewType: 3,memberName:'당근이 아빠님',memberEmail: 'acda@aslfkjsdf.com',profileImage: 'assets/images/bit_img.png'),
+      SendRecentModel(idx: 3,viewType: 3,memberName: '강민주2님',memberEmail: 'acda@aslfkjsdf.com',profileImage: 'assets/images/ether.png'),];
+  }
 }

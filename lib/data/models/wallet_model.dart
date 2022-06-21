@@ -1,6 +1,10 @@
-import 'package:freezed_annotation/freezed_annotation.dart';
 
-part 'wallet_model.freezed.dart';
+import 'package:json_annotation/json_annotation.dart';
+import 'package:staika_app/domain/entity/amount_entity.dart';
+import 'package:staika_app/domain/entity/price_Info_entity.dart';
+import 'package:staika_app/domain/entity/token_info_entity.dart';
+import 'package:staika_app/domain/entity/wallet_info_entity.dart';
+
 part 'wallet_model.g.dart';
 
 /// app-flutter
@@ -8,19 +12,27 @@ part 'wallet_model.g.dart';
 /// Date: 2022/06/03
 /// Time: 11:23 오전
 ///
-@freezed
-class WalletModel with _$WalletModel {
-  const factory WalletModel(
-      {@Default('') String name,
-      @Default('') String nameIcon,
-      @Default('') String price,
-      @Default('') String exchange,
-      @Default('') String unit,
-      @Default(false) bool isNew,
-      @Default('') String currentExchange,
-      @Default('') String stateRate,
-      @Default(false) bool isUp}) = _WalletModel;
+@JsonSerializable()
+class WalletModel {
+   String publicKey;
+   WalletInfoEntity owner;
+   TokenInfoEntity tokenInfo;
+   AmountEntity balance;
+   PriceInfo priceInfo;
+   bool isUp ;
+   bool isNew;
 
-  factory WalletModel.fromJson(Map<String, Object?> json) =>
+  WalletModel({
+    this.publicKey = '',
+    this.isUp = false,
+    this.isNew = false,
+    required this.owner,
+    required this.tokenInfo,
+    required this.balance,
+    required this.priceInfo,
+  });
+
+  factory WalletModel.fromJson(Map<String, dynamic> json) =>
       _$WalletModelFromJson(json);
+  Map<String, dynamic> toJson() => _$WalletModelToJson(this);
 }
