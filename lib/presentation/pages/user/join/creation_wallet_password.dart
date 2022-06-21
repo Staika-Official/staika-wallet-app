@@ -2,85 +2,85 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
-import 'package:staika_app/presentation/components/DefaultContainer.dart';
+import 'package:staika_app/presentation/components/default_container.dart';
 import 'package:staika_app/presentation/manager/user/join/creation_wallet_password_controller.dart';
 import 'package:staika_app/presentation/pages/user/verification/verification_header_title.dart';
 
 class CreationWalletPassword extends StatelessWidget {
   CreationWalletPassword({Key? key}) : super(key: key);
 
-  final CreationWalletPasswordController _controller = Get.put(
-      CreationWalletPasswordController(() {
-        Get.bottomSheet(
-          Container(
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(50),
-            ),
-            child: Column(
-              children: <Widget>[
-                Expanded(
-                  child: Column(
-                    children: <Widget>[
-                      Container(
-                        margin: const EdgeInsets.only(top: 60, bottom: 25),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        width: 80,
-                        height: 80,
-                        clipBehavior: Clip.antiAlias,
-                        child: Image.network(
-                          "https://picsum.photos/80/80",
-                          fit: BoxFit.cover,
-                        ),
+  final CreationWalletPasswordController _controller = Get.put(CreationWalletPasswordController(
+    () {
+      Get.bottomSheet(
+        Container(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(50),
+          ),
+          child: Column(
+            children: <Widget>[
+              Expanded(
+                child: Column(
+                  children: <Widget>[
+                    Container(
+                      margin: const EdgeInsets.only(top: 60, bottom: 25),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(20),
                       ),
-                      const Text(
-                        '확인해주세요',
+                      width: 80,
+                      height: 80,
+                      clipBehavior: Clip.antiAlias,
+                      child: Image.network(
+                        "https://picsum.photos/80/80",
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                    const Text(
+                      '확인해주세요',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontWeight: FontWeight.w500,
+                        fontSize: 22,
+                        height: 30 / 22,
+                      ),
+                    ),
+                    const Padding(
+                      padding: EdgeInsets.only(top: 14),
+                      child: Text(
+                        '스타이카 월렛은 회원님의 비밀번호를\n저장하지 않기 때문에 비밀번호 찾기 또한\n불가능 합니다. 설정하신 비밀번호는\n반드시 안전하게 보관해 주시길 바랍니다.',
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontWeight: FontWeight.w500,
-                          fontSize: 22,
-                          height: 30 / 22,
+                          fontSize: 16,
+                          height: 24 / 16,
                         ),
-                      ),
-                      const Padding(
-                        padding: EdgeInsets.only(top: 14),
-                        child: Text(
-                          '스타이카 월렛은 회원님의 비밀번호를\n저장하지 않기 때문에 비밀번호 찾기 또한\n불가능 합니다. 설정하신 비밀번호는\n반드시 안전하게 보관해 주시길 바랍니다.',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontWeight: FontWeight.w500,
-                            fontSize: 16,
-                            height: 24 / 16,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Container(
-                  height: 60,
-                  width: double.infinity,
-                  margin: const EdgeInsets.only(
-                      left: 20.0, right: 20.0, bottom: 35.0),
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      onPrimary: Colors.white,
-                      primary: Colors.black,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
                       ),
                     ),
-                    onPressed: () => Get.back(),
-                    child: const Text('확인했습니다'),
-                  ),
+                  ],
                 ),
-              ],
-            ),
+              ),
+              Container(
+                height: 60,
+                width: double.infinity,
+                margin: const EdgeInsets.only(left: 20.0, right: 20.0, bottom: 35.0),
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    onPrimary: Colors.white,
+                    primary: Colors.black,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                  onPressed: () => Get.back(),
+                  child: const Text('확인했습니다'),
+                ),
+              ),
+            ],
           ),
-        );
-      },));
+        ),
+      );
+    },
+  ));
 
   @override
   Widget build(BuildContext context) {
@@ -111,12 +111,10 @@ class CreationWalletPassword extends StatelessWidget {
                             child: TextField(
                               decoration: const InputDecoration(
                                 border: InputBorder.none,
-                                contentPadding: EdgeInsets.symmetric(
-                                    horizontal: 15),
+                                contentPadding: EdgeInsets.symmetric(horizontal: 15),
                                 hintText: '비밀번호',
                               ),
-                              onChanged: (password) =>
-                                  _controller.updatePassword(password, "PW"),
+                              onChanged: (password) => _controller.updatePassword(password, "PW"),
                             ),
                           ),
                           validatePassword(_controller.password.value),
@@ -141,13 +139,10 @@ class CreationWalletPassword extends StatelessWidget {
                             child: TextField(
                               decoration: const InputDecoration(
                                 border: InputBorder.none,
-                                contentPadding: EdgeInsets.symmetric(
-                                    horizontal: 15),
+                                contentPadding: EdgeInsets.symmetric(horizontal: 15),
                                 hintText: '비밀번호 확인',
                               ),
-                              onChanged: (password) =>
-                                  _controller.updatePassword(
-                                      password, "PW_CONFIRM"),
+                              onChanged: (password) => _controller.updatePassword(password, "PW_CONFIRM"),
                             ),
                           ),
                           validatePassword(_controller.confirmPassword.value),
@@ -189,10 +184,7 @@ class CreationWalletPassword extends StatelessWidget {
                     Radius.circular(13),
                   ),
                 ),
-                onPressed: _controller.confirmPassword.isNotEmpty ? () =>
-                {
-                  Get.toNamed(Routes.joinFinish)
-                } : null,
+                onPressed: _controller.confirmPassword.isNotEmpty ? () => {Get.toNamed(Routes.joinFinish)} : null,
                 child: const Text(
                   '확인',
                   style: TextStyle(
@@ -213,14 +205,12 @@ class CreationWalletPassword extends StatelessWidget {
     if (text.length > 5) {
       return Padding(
         padding: const EdgeInsets.only(right: 15),
-        child: SvgPicture.asset(
-            'assets/images/icons/icon_password_text_confirmed.svg'),
+        child: SvgPicture.asset('assets/images/icons/icon_password_text_confirmed.svg'),
       );
     } else if (text.length <= 5 && text.length > 0) {
       return Padding(
         padding: const EdgeInsets.only(right: 15),
-        child: SvgPicture.asset(
-            'assets/images/icons/icon_password_text_failed.svg'),
+        child: SvgPicture.asset('assets/images/icons/icon_password_text_failed.svg'),
       );
     } else {
       return Container();
@@ -228,13 +218,9 @@ class CreationWalletPassword extends StatelessWidget {
   }
 
   Widget validateBoth() {
-    if (_controller.password.value.length > 5 ||
-        _controller.confirmPassword.value.length > 5) {
+    if (_controller.password.value.length > 5 || _controller.confirmPassword.value.length > 5) {
       return SvgPicture.asset('assets/images/icons/icon_password_valid.svg');
-    } else if (_controller.password.value.length <= 5 &&
-        _controller.password.value.isNotEmpty ||
-        _controller.confirmPassword.value.length <= 5 &&
-            _controller.confirmPassword.value.isNotEmpty) {
+    } else if (_controller.password.value.length <= 5 && _controller.password.value.isNotEmpty || _controller.confirmPassword.value.length <= 5 && _controller.confirmPassword.value.isNotEmpty) {
       return SvgPicture.asset('assets/images/icons/icon_password_invalid.svg');
     } else {
       return SizedBox(

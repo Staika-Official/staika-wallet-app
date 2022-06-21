@@ -14,8 +14,7 @@ class SendPriceView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final CoinComponentController controller =
-        Get.find<CoinComponentController>();
+    final CoinComponentController controller = Get.find<CoinComponentController>();
     final WalletModel walletModel = controller.getSelectModel();
     var logic = Get.put(SendPriceController());
     return DefaultContainer(
@@ -27,26 +26,19 @@ class SendPriceView extends StatelessWidget {
               children: [
                 Text(
                   '1 ${walletModel.tokenInfo.symbol}',
-                  style: const TextStyle(
-                      fontSize: 14, color: Color.fromARGB(255, 142, 142, 142)),
+                  style: const TextStyle(fontSize: 14, color: Color.fromARGB(255, 142, 142, 142)),
                 ),
                 Text(
                   ' ≈ ₩ ${walletModel.priceInfo.price}',
-                  style: const TextStyle(
-                      fontSize: 14, color: Color.fromARGB(255, 142, 142, 142)),
+                  style: const TextStyle(fontSize: 14, color: Color.fromARGB(255, 142, 142, 142)),
                 ),
                 Text(
                   ' ${walletModel.isUp ? '+' : '-'}${walletModel.priceInfo.percentChange1h}%${walletModel.isUp ? '▲' : '▼'}',
-                  style: TextStyle(
-                      fontSize: 14,
-                      color: walletModel.isUp
-                          ? const Color.fromARGB(255, 232, 0, 0)
-                          : Colors.blueAccent),
+                  style: TextStyle(fontSize: 14, color: walletModel.isUp ? const Color.fromARGB(255, 232, 0, 0) : Colors.blueAccent),
                 )
               ],
             ),
-            const Text('5/20 15:40(CoinMarketCap)',
-                style: TextStyle(fontSize: 10, color: Colors.grey)),
+            const Text('5/20 15:40(CoinMarketCap)', style: TextStyle(fontSize: 10, color: Colors.grey)),
           ],
         ),
       ),
@@ -59,22 +51,17 @@ class SendPriceView extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  const Text('0',
-                      style: TextStyle(fontSize: 30, color: Colors.black)),
+                  const Text('0', style: TextStyle(fontSize: 30, color: Colors.black)),
                   Text(
                     '≈ ₩ ${walletModel.priceInfo.price}',
-                    style: const TextStyle(
-                        fontSize: 16,
-                        color: Color.fromARGB(255, 142, 142, 142)),
+                    style: const TextStyle(fontSize: 16, color: Color.fromARGB(255, 142, 142, 142)),
                   ),
                   const SizedBox(
                     height: 15,
                   ),
                   Container(
                     padding: const EdgeInsets.all(15),
-                    decoration: BoxDecoration(
-                        color: const Color.fromARGB(255, 239, 239, 239),
-                        borderRadius: BorderRadius.circular(15.0)),
+                    decoration: BoxDecoration(color: const Color.fromARGB(255, 239, 239, 239), borderRadius: BorderRadius.circular(15.0)),
                     child: const Text('전송 가능 수량 : 320.124'),
                   ),
                   const SizedBox(
@@ -82,10 +69,7 @@ class SendPriceView extends StatelessWidget {
                   ),
                   Container(
                     height: 50,
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(15.0),
-                        border: Border.all(
-                            color: const Color.fromARGB(255, 225, 230, 235))),
+                    decoration: BoxDecoration(borderRadius: BorderRadius.circular(15.0), border: Border.all(color: const Color.fromARGB(255, 225, 230, 235))),
                     child: Row(
                       children: [
                         Container(
@@ -242,27 +226,23 @@ class SendPriceView extends StatelessWidget {
                               Get.bottomSheet(
                                 Container(
                                   height: context.size!.height * 0.75,
-                                  decoration: const BoxDecoration(
-                                    borderRadius: BorderRadius.only(
-                                      topLeft: Radius.circular(10),
-                                      topRight: Radius.circular(10)
-                                    ),
-                                    color: Colors.white
-                                  ),
-                                  child: Column(children: <Widget>[
-                                    Text('코인을 송금하시겠습니까?',style: TextStyle(fontSize: 16,color: Color.fromARGB(255, 123, 123, 123)),),
-                                    Container(
-                                      margin: const EdgeInsets.only(left: 12),
-                                      width: 36,
-                                      height: 36,
-                                      child: Image.network(walletModel.tokenInfo.logoURI),
-                                    ),
+                                  decoration: const BoxDecoration(borderRadius: BorderRadius.only(topLeft: Radius.circular(10), topRight: Radius.circular(10)), color: Colors.white),
+                                  child: Column(
+                                    children: <Widget>[
+                                      Text(
+                                        '코인을 송금하시겠습니까?',
+                                        style: TextStyle(fontSize: 16, color: Color.fromARGB(255, 123, 123, 123)),
+                                      ),
+                                      Container(
+                                        margin: const EdgeInsets.only(left: 12),
+                                        width: 36,
+                                        height: 36,
+                                        child: Image.network(walletModel.tokenInfo.logoURI),
+                                      ),
                                     ],
                                   ),
-
                                 ),
                                 isScrollControlled: true,
-                                
                               );
                             },
                             child: const Text(
@@ -288,9 +268,7 @@ class NumberButton extends StatelessWidget {
   final String numberText;
   final GestureTapCallback onClick;
 
-  const NumberButton(
-      {Key? key, required this.numberText, required this.onClick})
-      : super(key: key);
+  const NumberButton({Key? key, required this.numberText, required this.onClick}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -319,9 +297,7 @@ class PercentButton extends StatelessWidget {
   final String percentText;
   final GestureTapCallback onClick;
 
-  const PercentButton(
-      {Key? key, required this.percentText, required this.onClick})
-      : super(key: key);
+  const PercentButton({Key? key, required this.percentText, required this.onClick}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -330,13 +306,8 @@ class PercentButton extends StatelessWidget {
       child: Ink(
         width: 80,
         height: 35,
-        decoration: BoxDecoration(
-            color: const Color.fromARGB(255, 239, 239, 239),
-            borderRadius: BorderRadius.circular(10.0)),
-        child: InkWell(
-            borderRadius: BorderRadius.circular(10),
-            onTap: onClick,
-            child: Center(child: Text(percentText))),
+        decoration: BoxDecoration(color: const Color.fromARGB(255, 239, 239, 239), borderRadius: BorderRadius.circular(10.0)),
+        child: InkWell(borderRadius: BorderRadius.circular(10), onTap: onClick, child: Center(child: Text(percentText))),
       ),
     );
   }

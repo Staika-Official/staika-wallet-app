@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
-import 'package:staika_app/presentation/components/DefaultContainer.dart';
+import 'package:staika_app/presentation/components/default_container.dart';
 import 'package:staika_app/presentation/pages/user/password_controller.dart';
 import 'package:staika_app/presentation/pages/user/verification/verification_header_title.dart';
 

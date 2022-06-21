@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
-import 'package:staika_app/presentation/components/DefaultContainer.dart';
+import 'package:staika_app/presentation/components/default_container.dart';
 import 'package:staika_app/presentation/manager/user/join/verification_email_confirm_controller.dart';
 import 'package:staika_app/presentation/pages/user/verification/verification_header_title.dart';
 
@@ -9,8 +9,6 @@ class VerificationEmailConfirm extends StatelessWidget {
   VerificationEmailConfirm({Key? key}) : super(key: key);
 
   final VerificationEmailConfirmController _controller = Get.put(VerificationEmailConfirmController());
-
-
 
   @override
   Widget build(BuildContext context) {
@@ -27,9 +25,9 @@ class VerificationEmailConfirm extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
                   const Padding(
-                    padding: EdgeInsets.only(
-                        left: 32.0, right: 16.0, top: 16.0),
-                    child: Text('인증코드',
+                    padding: EdgeInsets.only(left: 32.0, right: 16.0, top: 16.0),
+                    child: Text(
+                      '인증코드',
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w400,
@@ -77,23 +75,19 @@ class VerificationEmailConfirm extends StatelessWidget {
                           Padding(
                             padding: const EdgeInsets.only(right: 8.0),
                             child: Obx(() {
-                              return Text(_controller.time.value,
-                                style: const TextStyle(
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w500,
-                                    color: Color.fromARGB(255, 222, 0, 0)
-                                ),
+                              return Text(
+                                _controller.time.value,
+                                style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: Color.fromARGB(255, 222, 0, 0)),
                               );
                             }),
                           ),
                         ],
-                      )
-                  ),
+                      )),
                   Padding(
-                    padding: const EdgeInsets.only(
-                        left: 16.0, right: 16.0, top: 16.0),
+                    padding: const EdgeInsets.only(left: 16.0, right: 16.0, top: 16.0),
                     child: Obx(() {
-                      return Text(_controller.errorMsg.value,
+                      return Text(
+                        _controller.errorMsg.value,
                         style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w400,
@@ -110,13 +104,10 @@ class VerificationEmailConfirm extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               InkWell(
-                child: const Text('이메일 다시 입력하기',
+                child: const Text(
+                  '이메일 다시 입력하기',
                   textAlign: TextAlign.center,
-                  style: TextStyle(
-                      fontSize: 16,
-                      decoration: TextDecoration.underline,
-                      color: Color.fromARGB(255, 165, 165, 165)
-                  ),
+                  style: TextStyle(fontSize: 16, decoration: TextDecoration.underline, color: Color.fromARGB(255, 165, 165, 165)),
                 ),
                 onTap: () {
                   Get.back();
@@ -140,12 +131,13 @@ class VerificationEmailConfirm extends StatelessWidget {
                       borderRadius: BorderRadius.circular(10),
                     ),
                   ),
-                  onPressed: _controller.validConfirm.value ? () {
-                    _controller.confirmCode();
-                    Get.toNamed(Routes.joinCreationWalletPassword);
-                  } : null,
-                  child: const Text('확인')
-              );
+                  onPressed: _controller.validConfirm.value
+                      ? () {
+                          _controller.confirmCode();
+                          Get.toNamed(Routes.joinCreationWalletPassword);
+                        }
+                      : null,
+                  child: const Text('확인'));
             }),
           ),
         ],

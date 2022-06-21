@@ -3,7 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/constants/user_info_type.dart';
-import 'package:staika_app/presentation/components/DefaultContainer.dart';
+import 'package:staika_app/presentation/components/default_container.dart';
 import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/pages/user/verification/verification_controller.dart';
 import 'package:staika_app/presentation/pages/user/verification/verification_header_title.dart';

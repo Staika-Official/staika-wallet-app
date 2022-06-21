@@ -5,7 +5,7 @@ import 'package:get/get.dart';
 class DefaultContainer extends StatelessWidget {
   final Widget child;
   final Widget titleChild;
-  const DefaultContainer({Key? key, required this.child , this.titleChild = const SizedBox()}) : super(key: key);
+  const DefaultContainer({Key? key, required this.child, this.titleChild = const SizedBox()}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
