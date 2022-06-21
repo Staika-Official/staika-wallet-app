@@ -5,7 +5,7 @@ import 'package:qr_flutter/qr_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:flutter/services.dart';
 import 'package:staika_app/presentation/common/staika_app_bar.dart';
-import 'package:staika_app/presentation/pages/coin/wallet/recive/coin_receive_controller.dart';
+import 'package:staika_app/presentation/manager/coin/wallet/recive/coin_receive_controller.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo

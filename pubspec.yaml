@@ -61,6 +61,8 @@ dependencies:
   firebase_auth: ^3.3.19
   google_sign_in: ^5.3.3
   dots_indicator: ^2.1.0
+  rxdart: ^0.27.4
+
 
 dev_dependencies:
   flutter_test:
