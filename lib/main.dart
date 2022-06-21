@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:device_preview/device_preview.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter/material.dart';
@@ -14,6 +15,7 @@ import 'package:staika_app/core/firebase/crashlytics.dart';
 import 'package:staika_app/core/localizely.dart';
 import 'package:staika_app/navigator_example.dart';
 import 'package:staika_app/presentation/l10n/l10n.dart';
+import 'package:staika_app/presentation/pages/user/join/creation_wallet_password.dart';
 import 'package:staika_app/presentation/pages/coin/coin_list.dart';
 import 'package:staika_app/presentation/pages/coin/detail.dart';
 import 'package:staika_app/presentation/pages/coin/main/coin_main_view.dart';
@@ -24,8 +26,12 @@ import 'package:staika_app/presentation/pages/preference/faq.dart';
 import 'package:staika_app/presentation/pages/preference/favourite.dart';
 import 'package:staika_app/presentation/pages/preference/notices.dart';
 import 'package:staika_app/presentation/pages/terms/index.dart';
+import 'package:staika_app/presentation/pages/user/join/finish_join.dart';
+import 'package:staika_app/presentation/pages/user/join/term.dart';
+import 'package:staika_app/presentation/pages/user/join/verification_email.dart';
+import 'package:staika_app/presentation/pages/user/join/verification_email_confirm.dart';
 import 'package:staika_app/presentation/pages/user/login.dart';
-import 'package:staika_app/presentation/pages/user/onboarding.dart';
+import 'package:staika_app/presentation/pages/user/join/onboarding.dart';
 import 'package:staika_app/presentation/pages/user/verification/verification_name.dart';
 import 'package:staika_app/presentation/pages/user/verification/verification_terms.dart';
 import 'package:staika_app/presentation/pages/event/index.dart';
@@ -47,6 +53,9 @@ void main() async {
     await initFirebasePackages();
     FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
     runApp(const MyApp());
+    // runApp(
+    //   DevicePreview(builder: (context) => const MyApp())
+    // );
   }, (error, stack) {
     recordCrashlyticsError(error, stack);
   });
@@ -79,6 +88,11 @@ class MyApp extends StatelessWidget {
       getPages: [
         GetPage(name: Routes.login, page: () => Login()),
         GetPage(name: Routes.joinOnboard, page: () => OnBoarding()),
+        GetPage(name: Routes.joinTerms, page: () => JoinTerm()),
+        GetPage(name: Routes.joinVerificationEmail, page: () => VerificationEmail()),
+        GetPage(name: Routes.joinVerificationEmailConfirm, page: () => VerificationEmailConfirm()),
+        GetPage(name: Routes.joinCreationWalletPassword, page: () => CreationWalletPassword()),
+        GetPage(name: Routes.joinFinish, page: () => FinishJoin()),
         GetPage(name: Routes.coinList, page: () => CoinMainView()),
         GetPage(name: Routes.coinDetail, page: () => CoinDetail()),
         GetPage(name: Routes.coinSend, page: () => CoinSend()),

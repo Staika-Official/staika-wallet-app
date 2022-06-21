@@ -60,7 +60,9 @@ dependencies:
   kakao_flutter_sdk: ^1.1.1
   firebase_auth: ^3.3.19
   google_sign_in: ^5.3.3
-  dots_indicator: ^2.1.0
+  carousel_slider: ^4.1.1
+  device_preview: ^1.1.0
+  email_validator: '^2.0.1'
 
 dev_dependencies:
   flutter_test:

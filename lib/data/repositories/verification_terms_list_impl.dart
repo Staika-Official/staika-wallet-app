@@ -3,7 +3,7 @@ import 'package:staika_app/data/models/term_list_item_model.dart';
 import 'package:staika_app/domain/repositories/terms_list_repo.dart';
 import 'package:dio/dio.dart';
 
-class VerificationTermsListImpl implements VerificationTermsListRepository {
+class VerificationTermsListImpl implements TermsListRepository {
   @override
   Future<List<TermListItem>> getTermsList() async {
     final Dio dio = Dio();

@@ -439,6 +439,7 @@
 				DEVELOPMENT_TEAM = "";
 				DISPLAY_NAME = "Staika Profile";
 				ENABLE_BITCODE = NO;
+				GOOGLE_LOGIN = "";
 				INFOPLIST_FILE = Runner/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -648,6 +649,7 @@
 				DEVELOPMENT_TEAM = "";
 				DISPLAY_NAME = "Staika Debug";
 				ENABLE_BITCODE = NO;
+				GOOGLE_LOGIN = "";
 				INFOPLIST_FILE = Runner/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -675,6 +677,7 @@
 				DEVELOPMENT_TEAM = "";
 				DISPLAY_NAME = "Staika Release";
 				ENABLE_BITCODE = NO;
+				GOOGLE_LOGIN = "";
 				INFOPLIST_FILE = Runner/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -765,6 +768,7 @@
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				DEVELOPMENT_TEAM = T726HG3M98;
 				DISPLAY_NAME = "Staika Dev-Debug";
+				GOOGLE_LOGIN = "com.googleusercontent.apps.725823838069-tdns3uvqnpk3m9tgsv2mgkinv2n5kslk";
 				PRODUCT_BUNDLE_IDENTIFIER = "kr.co.eztechfin.staika-app.dev";
 				PRODUCT_NAME = Runner;
 			};
@@ -777,6 +781,8 @@
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				DEVELOPMENT_TEAM = T726HG3M98;
 				DISPLAY_NAME = "Staika Dev-Profile";
+				"DISPLAY_NAME[arch=*]" = "Staika Dev-Profile";
+				GOOGLE_LOGIN = "com.googleusercontent.apps.725823838069-tdns3uvqnpk3m9tgsv2mgkinv2n5kslk";
 				PRODUCT_BUNDLE_IDENTIFIER = "kr.co.eztechfin.staika-app.dev";
 				PRODUCT_NAME = Runner;
 			};
@@ -789,6 +795,7 @@
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				DEVELOPMENT_TEAM = T726HG3M98;
 				DISPLAY_NAME = "Staika Dev-Release";
+				GOOGLE_LOGIN = "com.googleusercontent.apps.725823838069-tdns3uvqnpk3m9tgsv2mgkinv2n5kslk";
 				PRODUCT_BUNDLE_IDENTIFIER = "kr.co.eztechfin.staika-app.dev";
 				PRODUCT_NAME = Runner;
 			};
@@ -801,6 +808,7 @@
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				DEVELOPMENT_TEAM = T726HG3M98;
 				DISPLAY_NAME = "Staika Prod-Debug";
+				GOOGLE_LOGIN = "com.googleusercontent.apps.994640461768-vt8fg23fgv71r5j2jcufc1250nk9dvln";
 				PRODUCT_BUNDLE_IDENTIFIER = "kr.co.eztechfin.staika-app";
 				PRODUCT_NAME = Runner;
 			};
@@ -813,6 +821,7 @@
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				DEVELOPMENT_TEAM = T726HG3M98;
 				DISPLAY_NAME = "Staika Prod-Profile";
+				GOOGLE_LOGIN = "com.googleusercontent.apps.994640461768-vt8fg23fgv71r5j2jcufc1250nk9dvln";
 				PRODUCT_BUNDLE_IDENTIFIER = "kr.co.eztechfin.staika-app";
 				PRODUCT_NAME = Runner;
 			};
@@ -825,6 +834,7 @@
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				DEVELOPMENT_TEAM = T726HG3M98;
 				DISPLAY_NAME = "Staika Prod-Release";
+				GOOGLE_LOGIN = "com.googleusercontent.apps.994640461768-vt8fg23fgv71r5j2jcufc1250nk9dvln";
 				PRODUCT_BUNDLE_IDENTIFIER = "kr.co.eztechfin.staika-app";
 				PRODUCT_NAME = Runner;
 			};

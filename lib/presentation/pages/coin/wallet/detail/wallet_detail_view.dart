@@ -40,7 +40,9 @@ class WalletDetailView extends StatelessWidget {
                   height: 20,
                   decoration: BoxDecoration(
                       image: DecorationImage(
-                          image: AssetImage(walletModel.nameIcon))),
+                        image: AssetImage(walletModel.nameIcon)
+                    )
+                  ),
                 ),
                 Text(
                   walletModel.name,
