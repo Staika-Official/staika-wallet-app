@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -19,8 +21,8 @@ class VerificationMobile extends StatelessWidget {
           (telecom) => SizedBox(
             width: double.infinity,
             child: MaterialButton(
-              padding: EdgeInsets.all(20),
-              textColor: Color(0xff7b7b7b),
+              padding: const EdgeInsets.all(20),
+              textColor: const Color(0xff7b7b7b),
               onPressed: () => controller.updateTelecom(telecom),
               child: Text(
                 telecom,
@@ -45,12 +47,12 @@ class VerificationMobile extends StatelessWidget {
         child: Column(
           children: [
             Padding(
-              padding: EdgeInsets.only(top: 12, bottom: 32),
+              padding: const EdgeInsets.only(top: 12, bottom: 32),
               child: Container(
                 width: 40,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: Color(0xffd9d9d9),
+                  color: const Color(0xffd9d9d9),
                   borderRadius: BorderRadius.circular(50),
                 ),
               ),
@@ -67,6 +69,67 @@ class VerificationMobile extends StatelessWidget {
         ),
       ),
       isDismissible: false,
+    );
+  }
+
+  void showError() {
+    Get.bottomSheet(
+      Container(
+        height: 280,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: SafeArea(
+          child: Column(
+            children: [
+              Expanded(
+                child: Column(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(
+                        top: 32,
+                        bottom: 28,
+                      ),
+                      child: SvgPicture.asset('assets/images/icons/icon_warning.svg'),
+                    ),
+                    const Text(
+                      '잘못된 개인정보 입니다.\n입력하신 정보가 맞는지 확인해주세요.',
+                      textAlign: TextAlign.center,
+                    )
+                  ],
+                ),
+              ),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 15,
+                ),
+                child: MaterialButton(
+                  height: 60,
+                  onPressed: () => Get.back(),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                    side: const BorderSide(
+                      color: Color(0xffe7e7e7),
+                      width: 1,
+                    ),
+                  ),
+                  textColor: const Color(0xffE80000),
+                  child: const Text(
+                    '확인',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w500,
+                      height: 1,
+                    ),
+                  ),
+                ),
+              )
+            ],
+          ),
+        ),
+      ),
     );
   }
 
@@ -192,8 +255,11 @@ class VerificationMobile extends StatelessWidget {
                 ),
                 onPressed: controller.userMobileNumber.value.isNotEmpty && controller.telecom.value.isNotEmpty
                     ? () {
-                        Get.toNamed(Routes.verificationCertCode);
-                        controller.startTimer();
+                        showError();
+                        Timer(Duration(seconds: 3), () {
+                          Get.toNamed(Routes.verificationCertCode);
+                          controller.startTimer();
+                        });
                       }
                     : null,
                 child: Text(
