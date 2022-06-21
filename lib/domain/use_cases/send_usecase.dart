@@ -2,7 +2,8 @@ import 'package:staika_app/data/models/send_base_model.dart';
 import 'package:staika_app/data/models/send_favorite_model.dart';
 import 'package:staika_app/data/models/send_friend_search_model.dart';
 import 'package:staika_app/data/models/send_recent_model.dart';
-import 'package:staika_app/data/repositories/send_repo_impl.dart';
+import 'package:staika_app/data/repositories/wallets_repo_impl.dart';
+
 
 /// app-flutter
 /// Created by Lim JaeHyo

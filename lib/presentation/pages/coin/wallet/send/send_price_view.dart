@@ -247,10 +247,22 @@ class SendPriceView extends StatelessWidget {
                                       topLeft: Radius.circular(10),
                                       topRight: Radius.circular(10)
                                     ),
-                                    color: Colors.grey
+                                    color: Colors.white
                                   ),
+                                  child: Column(children: <Widget>[
+                                    Text('코인을 송금하시겠습니까?',style: TextStyle(fontSize: 16,color: Color.fromARGB(255, 123, 123, 123)),),
+                                    Container(
+                                      margin: const EdgeInsets.only(left: 12),
+                                      width: 36,
+                                      height: 36,
+                                      child: Image.network(walletModel.tokenInfo.logoURI),
+                                    ),
+                                    ],
+                                  ),
+
                                 ),
                                 isScrollControlled: true,
+                                
                               );
                             },
                             child: const Text(
