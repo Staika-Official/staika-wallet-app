@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
-import 'package:staika_app/presentation/pages/coin/main/coin_main_componet_controller.dart';
+import 'package:staika_app/presentation/manager/coin/main/coin_main_componet_controller.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/detail/wallet_detail_view.dart';
 
 /// app-flutter
@@ -15,7 +15,6 @@ class CoinComponent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
       body: SingleChildScrollView(
         child: Column(
@@ -113,18 +112,16 @@ class CoinComponent extends StatelessWidget {
                       Container(
                         margin: const EdgeInsets.only(right: 11),
                         width: 36,
-                        decoration: BoxDecoration(
-                            image: DecorationImage(
-                                image: AssetImage(item.nameIcon))),
+                        child: Image.network(item.tokenInfo.logoURI),
                       ),
                        SizedBox(
                           width: 36,
                           child: Container(
-                            margin: const EdgeInsets.only(left: 20,top: 25),
+                            margin: const EdgeInsets.only(left: 20),
                             width: 10,
                             height: 10,
                             decoration:  BoxDecoration(
-                                color: item.isNew? Colors.red :Colors.transparent, shape: BoxShape.circle,)
+                                color: item.isUp? Colors.red :Colors.transparent, shape: BoxShape.circle,)
                           ),
                         ),
                     ],
@@ -134,23 +131,26 @@ class CoinComponent extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        item.name,
+                        item.tokenInfo.name,
                         style: const TextStyle(fontSize: 16),
                       ),
-                      Row(
-                        children: [
-                          Text(
-                            '≈ ₩${item.currentExchange}',
-                            style: const TextStyle(
-                                fontSize: 12, color: Colors.grey),
-                          ),
-                          Text(
-                            ' ${item.isUp ? '+' : '-'}${item.stateRate}%${item.isUp ? '▲' : '▼'}',
-                            style: TextStyle(
-                                fontSize: 12,
-                                color: item.isUp ? Colors.red : Colors.blue),
-                          ),
-                        ],
+                      Visibility(
+                        visible: item.priceInfo.price !=0,
+                        child: Row(
+                          children: [
+                            Text(
+                              '≈ ₩${item.priceInfo.price}',
+                              style: const TextStyle(
+                                  fontSize: 12, color: Colors.grey),
+                            ),
+                            Text(
+                              ' ${item.isUp ? '+' : '-'}${item.priceInfo.percentChange1h}%${item.isUp ? '▲' : '▼'}',
+                              style: TextStyle(
+                                  fontSize: 12,
+                                  color: item.isUp ? Colors.red : Colors.blue),
+                            ),
+                          ],
+                        ),
                       ),
                     ],
                   ),
@@ -164,16 +164,16 @@ class CoinComponent extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
                       Text(
-                        item.price,
+                        item.balance.uiAmountString,
                         style: const TextStyle(fontSize: 20),
                       ),
                       const SizedBox(
                         width: 2,
                       ),
-                      Text(item.unit, style: const TextStyle(fontSize: 14)),
+                      Text(item.balance.tokenInfo.symbol, style: const TextStyle(fontSize: 14)),
                     ],
                   ),
-                  Text('₩ ${item.exchange}',
+                  Text('₩ ${item.priceInfo.price}',
                       style: const TextStyle(fontSize: 10, color: Colors.grey)),
                 ],
               ),
@@ -183,7 +183,6 @@ class CoinComponent extends StatelessWidget {
         onTap: ()  {
           CoinComponentController controller = Get.find<CoinComponentController>();
           controller.selectModelItem(item);
-          // Get.toNamed(Ra);
           Get.to(() => const WalletDetailView());
         },
       ),

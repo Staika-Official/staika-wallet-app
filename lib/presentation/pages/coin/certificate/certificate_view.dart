@@ -1,6 +1,7 @@
 // ignore_for_file: avoid_unnecessary_containers
 
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/presentation/common/staika_app_bar.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/send/send_main_view.dart';
@@ -21,12 +22,17 @@ class CertificateView extends StatelessWidget {
         shadowColor: Colors.transparent,
         leading: const SizedBox(),
         actions: [
-          IconButton(
-            icon: const Icon(Icons.add),
-            color: Colors.black,
-            onPressed: () {
-              Get.back();
-            },
+          Container(
+            width: 24,
+            height: 24,
+            margin: const EdgeInsets.only(right: 15),
+            child: InkWell(
+              onTap: () => Get.back(),
+              child: SvgPicture.asset(
+                fit: BoxFit.fitWidth,
+                'assets/images/icons/icon_close.svg',
+              ),
+            ),
           )
         ],
       ),
@@ -48,15 +54,24 @@ class CertificateView extends StatelessWidget {
                         height: 149,
                         margin: const EdgeInsets.all(2),
                         decoration: BoxDecoration(
-                          border: Border.all(color: Colors.black, width: 1),
+                          borderRadius: BorderRadius.circular(20),
+                          border:
+                              Border.all(color: const Color.fromARGB(255, 225, 225, 225), width: 1),
                         ),
                       ),
-                      const SizedBox(height: 33,),
-                      const Text('본인인증이 필요합니다',style: TextStyle(color: Colors.black,fontSize: 26),),
-                      const SizedBox(height: 16,),
-                      const Text('코인을 보내기 위해서는\n 본인인증이 필요하여\n 인증페이지로 이동합니다.',style: TextStyle(color: Colors.grey,fontSize: 16),textAlign: TextAlign.center),
-
-
+                      const SizedBox(
+                        height: 33,
+                      ),
+                      const Text(
+                        '본인인증이 필요합니다',
+                        style: TextStyle(color: Colors.black, fontSize: 26),
+                      ),
+                      const SizedBox(
+                        height: 16,
+                      ),
+                      const Text('코인을 보내기 위해서는\n 본인인증이 필요하여\n 인증페이지로 이동합니다.',
+                          style: TextStyle(color: Colors.grey, fontSize: 16),
+                          textAlign: TextAlign.center),
                     ],
                   )
                 ],
@@ -78,7 +93,7 @@ class CertificateView extends StatelessWidget {
                         minimumSize: const Size(0, 55),
                         primary: Colors.black,
                       ),
-                      onPressed: ()  {
+                      onPressed: () {
                         Get.to(() => const SendMainView());
                       },
                       child: const Text(

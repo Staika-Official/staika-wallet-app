@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:staika_app/presentation/common/staika_app_bar.dart';
 import 'package:staika_app/presentation/pages/event/event_main_controller.dart';
 
 

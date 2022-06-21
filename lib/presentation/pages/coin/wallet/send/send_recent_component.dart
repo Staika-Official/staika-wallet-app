@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/data/models/send_recent_model.dart';
-import 'package:staika_app/presentation/pages/coin/wallet/send/send_recent_component_controller.dart';
+import 'package:staika_app/presentation/manager/coin/wallet/send/send_recent_component_controller.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
@@ -14,7 +14,6 @@ class SendRecentComponent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    logic.getRecentList();
     return Container(
       margin: const EdgeInsets.all(24),
       child: Obx(() => ListView.builder(
@@ -49,7 +48,7 @@ class SendRecentComponent extends StatelessWidget {
             height: 36,
             decoration: BoxDecoration(
               image: DecorationImage(
-                image: AssetImage(item.profile),
+                image: AssetImage(item.profileImage),
               ),
             ),
           ),
@@ -58,15 +57,29 @@ class SendRecentComponent extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(item.name),
-                Text(item.email),
+                Text(item.memberName),
+                Text(item.memberEmail),
               ],
             ),
           ),
           const SizedBox(
             width: 20,
           ),
-          const Icon(Icons.add_business_sharp),
+          Container(
+            width: 20,
+            height: 20,
+            margin: const EdgeInsets.only(left: 20),
+            alignment: Alignment.centerRight,
+            decoration: BoxDecoration(
+                image: DecorationImage(
+                    image: AssetImage(item.isFavorite
+                        ? 'assets/images/ic_bookmark_on.png'
+                        : 'assets/images/ic_bookmark_off.png'))),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(24),
+              onTap: () => logic.selectFavorite(item),
+            ),
+          ),
         ],
       ),
     );
@@ -85,7 +98,7 @@ class SendRecentComponent extends StatelessWidget {
               width: 36,
               height: 36,
               decoration: BoxDecoration(
-                  image: DecorationImage(image: AssetImage(item.profile))),
+                  image: DecorationImage(image: AssetImage(item.profileImage))),
             ),
           ),
           Expanded(
@@ -97,7 +110,21 @@ class SendRecentComponent extends StatelessWidget {
           const SizedBox(
             width: 20,
           ),
-          const Icon(Icons.add_business_sharp),
+          Container(
+            width: 20,
+            height: 20,
+            margin: const EdgeInsets.only(left: 20),
+            alignment: Alignment.centerRight,
+            decoration: BoxDecoration(
+                image: DecorationImage(
+                    image: AssetImage(item.isFavorite
+                        ? 'assets/images/ic_bookmark_on.png'
+                        : 'assets/images/ic_bookmark_off.png'))),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(24),
+              onTap: () => logic.selectFavorite(item),
+            ),
+          ),
         ],
       ),
     );

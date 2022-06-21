@@ -10,6 +10,7 @@ class NetworkDataHelper {
   State _networkState = State.Idle;
   Logger logger = Logger();
 
+
   setState(State state) {
     _networkState = state;
   }

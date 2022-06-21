@@ -1,6 +1,11 @@
 import 'package:retrofit/retrofit.dart';
 import 'package:dio/dio.dart';
 import 'package:staika_app/data/models/event_list_model.dart';
+import 'package:staika_app/data/models/send_favorite_model.dart';
+import 'package:staika_app/domain/entity/Favorites_entity.dart';
+import 'package:staika_app/domain/entity/account_info_entity.dart';
+import 'package:staika_app/domain/entity/price_Info_entity.dart';
+import 'package:staika_app/domain/entity/transaction_entity.dart';
 
 part 'rest_client.g.dart';
 
@@ -8,9 +13,32 @@ part 'rest_client.g.dart';
 abstract class RestClient {
   factory RestClient(Dio dio, {String baseUrl}) = _RestClient;
 
-  @GET("/tasks")
-  Future<String> getTasks();
 
   @GET("/v2/list")
   Future<List<EventListModel>> getEventList();
+
+
+  ///회원의 Sol 와 SPL-Token 목록 조회
+  @GET("/wallet/account")
+  Future<List<AccountInfoEntity>> getWalletAccount();
+
+  ///회원 Solana Wallet 생성
+  @POST("/wallet")
+  Future<void> postWallet();
+
+  ///코인(토큰) 시세 조회
+  @GET("/coin/{symbol}/quotes")
+  Future<List<PriceInfoEntity>> getPriceInfo(@Path() String symbol);
+
+  @GET("/wallet/account/{publicKey}/transaction")
+  Future<TransactionEntity> getTransaction(@Path()String publicKey);
+
+  @POST("/favorites")
+  Future<void> postFavorites(@Body()SendFavoriteModel favorite);
+
+  @DELETE("/favorites/{address}")
+  Future<void> deleteFavorites(@Path()String address);
+
+  @GET("/favorites")
+  Future<FavoritesEntity> getFavoritesEntity();
 }

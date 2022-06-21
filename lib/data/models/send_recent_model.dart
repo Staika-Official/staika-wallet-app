@@ -1,7 +1,8 @@
-import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:json_annotation/json_annotation.dart';
+import 'package:staika_app/data/models/send_base_model.dart';
 
 part 'send_recent_model.g.dart';
-part 'send_recent_model.freezed.dart';
+
 
 /// app-flutter
 /// Created by Lim JaeHyo
@@ -10,15 +11,19 @@ part 'send_recent_model.freezed.dart';
 ///
 ///
 
-@freezed
-class SendRecentModel with _$SendRecentModel {
-  const factory SendRecentModel({
-    required int viewType,
-    @Default('') String address ,
-    @Default('') String profile ,
-    @Default('') String name ,
-    @Default('') String email ,
-  }) = _SendRecentModel;
+@JsonSerializable()
+class SendRecentModel extends SendBaseModel{
+  int viewType;
+
+  SendRecentModel({
+    required super.idx,
+    required this.viewType,
+    super.address = '',
+    super.profileImage = '',
+    super.memberName = '',
+    super.memberEmail = '',
+    super.isFavorite = false,
+  });
 
   factory SendRecentModel.fromJson(Map<String, Object?> json) =>
       _$SendRecentModelFromJson(json);

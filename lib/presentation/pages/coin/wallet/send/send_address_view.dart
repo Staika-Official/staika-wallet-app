@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:staika_app/presentation/pages/coin/wallet/send/send_address_component_controller.dart';
+import 'package:staika_app/presentation/manager/coin/wallet/send/send_address_component_controller.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/send/send_price_view.dart';
 
 /// app-flutter
@@ -32,8 +32,15 @@ class SendAddressView extends StatelessWidget {
               ),
               Container(
                 height: 45,
+                width: 45,
                 alignment: Alignment.centerRight,
-                child: const Icon(Icons.add_business_sharp),
+                decoration: const BoxDecoration(
+                    image: DecorationImage(
+                        image: AssetImage('assets/images/ic_qrcode.png'))),
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(24),
+                  onTap: () {},
+                ),
               ),
             ],
           ),
