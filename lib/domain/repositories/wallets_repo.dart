@@ -1,0 +1,34 @@
+
+import 'package:staika_app/data/models/send_favorite_model.dart';
+import 'package:staika_app/data/models/send_friend_search_model.dart';
+import 'package:staika_app/data/models/send_recent_model.dart';
+import 'package:staika_app/data/models/wallet_model.dart';
+import 'package:staika_app/domain/entity/Favorites_entity.dart';
+import 'package:staika_app/domain/entity/account_info_entity.dart';
+import 'package:staika_app/domain/entity/price_Info_entity.dart';
+import 'package:staika_app/domain/entity/transaction_entity.dart';
+
+/// app-flutter
+/// Created by Lim JaeHyo 
+/// Date: 2022/06/07
+/// Time: 3:53 오후
+abstract class GetWalletsRepository{
+  List<WalletModel> getWallets();
+}
+abstract class GetAccountInfoRepository{
+  List<AccountInfoEntity> getAccountInfo();
+}
+abstract class GetPriceInfoRepository{
+  List<PriceInfoEntity> getPriceInfo();
+}
+abstract class GetTransactionRepository{
+  List<TransactionEntity> getTransactions();
+}
+abstract class SendRepository{
+  List<SendFriendSearchModel> getFriendSearchData();
+  Future<void> postFavorites(SendFavoriteModel favorite);
+  Future<void> deleteFavorites(String address);
+  Future<FavoritesEntity> getFavoritesEntity();
+  List<SendRecentModel> getRecentList();
+  List<SendRecentModel> getFavoriteList();
+}

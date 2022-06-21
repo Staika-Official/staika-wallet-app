@@ -2,8 +2,9 @@
 // ignore_for_file: lines_longer_than_80_chars, avoid_classes_with_only_static_members
 import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
 import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb, TargetPlatform;
+import 'package:staika_app/flavors.dart';
 
-class DefaultFirebaseOptions {
+class BaseFirebaseOptions {
   static FirebaseOptions get currentPlatform {
     if (kIsWeb) {
       return web;
@@ -32,41 +33,79 @@ class DefaultFirebaseOptions {
     }
   }
 
-  static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyARnnS9YR0dh1LORCQnPD551nJ0NsNM4dA',
-    appId: '1:1099421308628:web:6fccc1699e6e41a01d4d41',
-    messagingSenderId: '1099421308628',
-    projectId: 'staika-d5820',
-    authDomain: 'staika-d5820.firebaseapp.com',
-    storageBucket: 'staika-d5820.appspot.com',
-    measurementId: 'G-HDSK7D5HKB',
-  );
+  static FirebaseOptions get web => F.isDev
+      ? const FirebaseOptions(
+          apiKey: 'AIzaSyCCm7yS_ICwf3rZt24sXugJRfunnm9hca0',
+          appId: '1:725823838069:web:876f7b7c8fb714dafb653c',
+          messagingSenderId: '725823838069',
+          projectId: 'staika-dev',
+          authDomain: 'staika-dev.firebaseapp.com',
+          storageBucket: 'staika-dev.appspot.com',
+          measurementId: 'G-4QPF589ECX',
+        )
+      : const FirebaseOptions(
+          apiKey: 'AIzaSyAgAmdiHpsm5PFkkNYdMZUAiY6_vDw5pyk',
+          appId: '1:994640461768:web:6475c48f350a0e1e89cafd',
+          messagingSenderId: '994640461768',
+          projectId: 'staika-prod',
+          authDomain: 'staika-prod.firebaseapp.com',
+          storageBucket: 'staika-prod.appspot.com',
+          measurementId: 'G-43D3TCSPCV',
+        );
 
-  static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyBpf_Yzu8IEjBmB4XJbxZHyOUlQMIXrHK0',
-    appId: '1:1099421308628:android:ae152c132f21a3841d4d41',
-    messagingSenderId: '1099421308628',
-    projectId: 'staika-d5820',
-    storageBucket: 'staika-d5820.appspot.com',
-  );
+  static FirebaseOptions get android => F.isDev
+      ? const FirebaseOptions(
+          apiKey: 'AIzaSyC65XVCE6AsnlzoKxbJqCvcfPEswREyL6c',
+          appId: '1:725823838069:android:bb5bbeccd73c9036fb653c',
+          messagingSenderId: '725823838069',
+          projectId: 'staika-dev',
+          storageBucket: 'staika-dev.appspot.com',
+        )
+      : const FirebaseOptions(
+          apiKey: 'AIzaSyCj8eh4Y3U7c6aU_LsulS6rfUTtb9MZ_VY',
+          appId: '1:994640461768:android:7094ed959ec6e96289cafd',
+          messagingSenderId: '994640461768',
+          projectId: 'staika-prod',
+          storageBucket: 'staika-prod.appspot.com',
+        );
 
-  static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyCbVdD2sL25oV08Oxkl3u9_AYT7s3UgVDs',
-    appId: '1:1099421308628:ios:aa81f2e4212cc4821d4d41',
-    messagingSenderId: '1099421308628',
-    projectId: 'staika-d5820',
-    storageBucket: 'staika-d5820.appspot.com',
-    iosClientId: '1099421308628-a9vl7orlchprpkgbhr5g7sr67m82q4ea.apps.googleusercontent.com',
-    iosBundleId: 'kr.co.eztechfin.staikaApp',
-  );
+  static FirebaseOptions get ios => F.isDev
+      ? const FirebaseOptions(
+          apiKey: 'AIzaSyBPjZ5sZGGVNbSCgGn1xN6q74GAvb7MiKE',
+          appId: '1:725823838069:ios:ac390cb6719bda85fb653c',
+          messagingSenderId: '725823838069',
+          projectId: 'staika-dev',
+          storageBucket: 'staika-dev.appspot.com',
+          iosClientId: '725823838069-tdns3uvqnpk3m9tgsv2mgkinv2n5kslk.apps.googleusercontent.com',
+          iosBundleId: 'kr.co.eztechfin.staika-app.dev',
+        )
+      : const FirebaseOptions(
+          apiKey: 'AIzaSyAJBUIZ7ynml4E6DqTTjg_saqo_rHrMFSQ',
+          appId: '1:994640461768:ios:04c3404244e0976089cafd',
+          messagingSenderId: '994640461768',
+          projectId: 'staika-prod',
+          storageBucket: 'staika-prod.appspot.com',
+          iosClientId: '994640461768-vt8fg23fgv71r5j2jcufc1250nk9dvln.apps.googleusercontent.com',
+          iosBundleId: 'kr.co.eztechfin.staika-app',
+        );
 
-  static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyCbVdD2sL25oV08Oxkl3u9_AYT7s3UgVDs',
-    appId: '1:1099421308628:ios:aa81f2e4212cc4821d4d41',
-    messagingSenderId: '1099421308628',
-    projectId: 'staika-d5820',
-    storageBucket: 'staika-d5820.appspot.com',
-    iosClientId: '1099421308628-a9vl7orlchprpkgbhr5g7sr67m82q4ea.apps.googleusercontent.com',
-    iosBundleId: 'kr.co.eztechfin.staikaApp',
-  );
+  static FirebaseOptions get macos => F.isDev
+      ? const FirebaseOptions(
+          apiKey: 'AIzaSyBPjZ5sZGGVNbSCgGn1xN6q74GAvb7MiKE',
+          appId: '1:725823838069:ios:ac390cb6719bda85fb653c',
+          messagingSenderId: '725823838069',
+          projectId: 'staika-dev',
+          storageBucket: 'staika-dev.appspot.com',
+          iosClientId: '725823838069-tdns3uvqnpk3m9tgsv2mgkinv2n5kslk.apps.googleusercontent.com',
+          iosBundleId: 'kr.co.eztechfin.staika-app.dev',
+        )
+      : const FirebaseOptions(
+          apiKey: 'AIzaSyAJBUIZ7ynml4E6DqTTjg_saqo_rHrMFSQ',
+          appId: '1:994640461768:ios:04c3404244e0976089cafd',
+          messagingSenderId: '994640461768',
+          projectId: 'staika-prod',
+          storageBucket: 'staika-prod.appspot.com',
+          iosClientId: '994640461768-vt8fg23fgv71r5j2jcufc1250nk9dvln.apps.googleusercontent.com',
+          iosBundleId: 'kr.co.eztechfin.staika-app',
+        );
 }

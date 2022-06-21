@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "994640461768",
+    "project_id": "staika-prod",
+    "storage_bucket": "staika-prod.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:994640461768:android:7094ed959ec6e96289cafd",
+        "android_client_info": {
+          "package_name": "kr.co.eztechfin.staika_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "994640461768-cu9bvu61nc9urck4v1fk12i3991ueq79.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCj8eh4Y3U7c6aU_LsulS6rfUTtb9MZ_VY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "994640461768-cu9bvu61nc9urck4v1fk12i3991ueq79.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "994640461768-koi7h2c55a7oikohtou67h15itfhlohp.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "kr.co.eztechfin.staikaApp"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

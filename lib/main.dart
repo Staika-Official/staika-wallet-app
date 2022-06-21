@@ -1,16 +1,24 @@
 import 'dart:async';
 
+import 'package:device_preview/device_preview.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:kakao_flutter_sdk/kakao_flutter_sdk.dart';
+import 'package:kakao_flutter_sdk_user/kakao_flutter_sdk_user.dart';
 
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/firebase/core.dart';
 import 'package:staika_app/core/firebase/crashlytics.dart';
+import 'package:staika_app/core/localizely.dart';
 import 'package:staika_app/navigator_example.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
+import 'package:staika_app/presentation/pages/user/join/creation_wallet_password.dart';
 import 'package:staika_app/presentation/pages/coin/coin_list.dart';
 import 'package:staika_app/presentation/pages/coin/detail.dart';
+import 'package:staika_app/presentation/pages/coin/main/coin_main_view.dart';
 import 'package:staika_app/presentation/pages/coin/receive.dart';
 import 'package:staika_app/presentation/pages/coin/send.dart';
 import 'package:staika_app/presentation/pages/coin/transactions.dart';
@@ -18,9 +26,22 @@ import 'package:staika_app/presentation/pages/preference/faq.dart';
 import 'package:staika_app/presentation/pages/preference/favourite.dart';
 import 'package:staika_app/presentation/pages/preference/notices.dart';
 import 'package:staika_app/presentation/pages/terms/index.dart';
+import 'package:staika_app/presentation/pages/user/join/finish_join.dart';
+import 'package:staika_app/presentation/pages/user/join/term.dart';
+import 'package:staika_app/presentation/pages/user/join/verification_email.dart';
+import 'package:staika_app/presentation/pages/user/join/verification_email_confirm.dart';
 import 'package:staika_app/presentation/pages/user/login.dart';
-import 'package:staika_app/presentation/pages/user/verification.dart';
+import 'package:staika_app/presentation/pages/user/join/onboarding.dart';
+import 'package:staika_app/presentation/pages/user/verification/verification_cert_code.dart';
+import 'package:staika_app/presentation/pages/user/verification/verification_complete.dart';
+import 'package:staika_app/presentation/pages/user/verification/verification_detail.dart';
+import 'package:staika_app/presentation/pages/user/verification/verification_mobile.dart';
+import 'package:staika_app/presentation/pages/user/verification/verification_name.dart';
+import 'package:staika_app/presentation/pages/user/verification/verification_terms.dart';
 import 'package:staika_app/presentation/pages/event/index.dart';
+
+import 'package:staika_app/presentation/pages/user/wallet_password.dart';
+import 'flavors.dart';
 
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await initFirebase();
@@ -31,10 +52,15 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 void main() async {
   await runZonedGuarded(() async {
     WidgetsFlutterBinding.ensureInitialized(); // async로 할 때 반드시 호출
+    KakaoSdk.init(nativeAppKey: 'fa0fa3062cb5ef31a36c16fe46f0b80c');
+    initLocalizely();
     await initFirebase();
     await initFirebasePackages();
     FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
     runApp(const MyApp());
+    // runApp(
+    //   DevicePreview(builder: (context) => const MyApp())
+    // );
   }, (error, stack) {
     recordCrashlyticsError(error, stack);
   });
@@ -44,31 +70,85 @@ class MyApp extends StatelessWidget {
   const MyApp({Key? key}) : super(key: key);
 
   static FirebaseAnalytics analytics = FirebaseAnalytics.instance;
-  static FirebaseAnalyticsObserver observer = FirebaseAnalyticsObserver(analytics: analytics);
+  static FirebaseAnalyticsObserver observer =
+      FirebaseAnalyticsObserver(analytics: analytics);
 
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(
-        primarySwatch: Colors.blue,
+        fontFamily: 'Pretendard',
+      ).copyWith(
+        primaryColor: Color(0xffe5e5e5),
       ),
+      localizationsDelegates: const [
+        Lang.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: Lang.delegate.supportedLocales,
       navigatorObservers: <NavigatorObserver>[observer],
-      home: const NavigatorExample(),
+      home: _flavorBanner(child: const NavigatorExample(), show: F.isDev),
       getPages: [
         GetPage(name: Routes.login, page: () => Login()),
-        GetPage(name: Routes.coinList, page: () => CoinList()),
+        GetPage(name: Routes.joinOnboard, page: () => OnBoarding()),
+        GetPage(name: Routes.joinTerms, page: () => JoinTerm()),
+        GetPage(
+            name: Routes.joinVerificationEmail,
+            page: () => VerificationEmail()),
+        GetPage(
+            name: Routes.joinVerificationEmailConfirm,
+            page: () => VerificationEmailConfirm()),
+        GetPage(
+            name: Routes.joinCreationWalletPassword,
+            page: () => CreationWalletPassword()),
+        GetPage(name: Routes.joinFinish, page: () => FinishJoin()),
+        GetPage(name: Routes.coinList, page: () => CoinMainView()),
         GetPage(name: Routes.coinDetail, page: () => CoinDetail()),
         GetPage(name: Routes.coinSend, page: () => CoinSend()),
         GetPage(name: Routes.coinReceive, page: () => CoinReceive()),
         GetPage(name: Routes.coinTransactions, page: () => CoinTransactions()),
-        GetPage(name: Routes.verification, page: () => Verification()),
+        GetPage(name: Routes.verificationTerm, page: () => VerificationTerms()),
+        GetPage(name: Routes.verificationName, page: () => VerificationName()),
+        GetPage(
+            name: Routes.verificationDetail, page: () => VerificationDetail()),
+        GetPage(
+            name: Routes.verificationMobile, page: () => VerificationMobile()),
+        GetPage(
+            name: Routes.verificationCertCode,
+            page: () => VerificationCertCode()),
+        GetPage(
+            name: Routes.verificationComplete,
+            page: () => VerificationComplete()),
         GetPage(name: Routes.event, page: () => Event()),
         GetPage(name: Routes.preferenceFavourite, page: () => Favourite()),
         GetPage(name: Routes.preferenceNotice, page: () => Notices()),
         GetPage(name: Routes.preferenceFaq, page: () => Faq()),
         GetPage(name: Routes.terms, page: () => Terms()),
+        GetPage(name: Routes.walletPassword, page: () => WalletPassword()),
       ],
     );
   }
+
+  Widget _flavorBanner({
+    required Widget child,
+    bool show = true,
+  }) =>
+      show
+          ? Banner(
+              location: BannerLocation.topStart,
+              message: F.name,
+              color: Colors.green.withOpacity(0.6),
+              textStyle: const TextStyle(
+                fontWeight: FontWeight.w700,
+                fontSize: 12.0,
+                letterSpacing: 1.0,
+              ),
+              child: child,
+            )
+          : Container(
+              child: child,
+            );
 }

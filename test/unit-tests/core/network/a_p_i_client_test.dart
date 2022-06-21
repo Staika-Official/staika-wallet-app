@@ -1,0 +1,37 @@
+import 'dart:convert';
+
+import 'package:staika_app/core/network/api_client.dart';
+import 'package:staika_app/core/network/rest_client.dart';
+import 'package:staika_app/data/models/event_list_model.dart';
+import 'package:test/test.dart';
+import 'package:mockito/annotations.dart';
+import 'package:mockito/mockito.dart';
+import 'package:dio/dio.dart';
+import 'a_p_i_client_test.mocks.dart';
+
+@GenerateMocks([RestClient])
+void main() {
+  test('토큰 테스트', () async {
+    var mockRestClient = MockRestClient();
+
+    APIClient apiClient = APIClient(restClient: mockRestClient);
+    // apiClient.setInterceptors(o);
+    when(mockRestClient.getEventList()).thenThrow(DioError(
+      response: Response(
+        statusCode: 401,
+        statusMessage: 'AccessToken 만료',
+        requestOptions: RequestOptions(path: ''),
+      ),
+      requestOptions: RequestOptions(path: ''),
+    ));
+
+    try {
+      await apiClient.getApiClient().getEventList();
+    } catch (e) {
+      DioError a = e as DioError;
+      expect(a.response?.statusCode, 401);
+      expect('ok', await apiClient.onErrorInterceptor(a, ErrorInterceptorHandler(), Dio()));
+
+    }
+  });
+}

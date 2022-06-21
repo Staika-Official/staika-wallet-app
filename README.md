@@ -1,5 +1,53 @@
-# Staika App
-*.g.dart 생성 -> flutter pub run build_runner build 실행
-
-Call Flow 그림은 다음과 같다.
+#  Staika
 ![clean arch](https://github.com/MahmoudElbokl/flutter_clean_arch_sample_demo/raw/master/flutter_clean_arch.png " Call Flow")
+
+## 프로젝트 실행 전 세팅
+
+### Retrofit
+retrofit의 클래스를 자동생성 하려면 아래의 명령어를 터미널에서 실행한다.
+```bash
+flutter pub run build_runner build
+```
+
+### Localizely
+필요 시 [Localizely 문서](https://localizely.com/what-is-localizely/)를 참고
+
+안드로이드 스튜디오 / 인텔리J, vscode는 Flutter Intl (개발자: Localizely)이라는 플러그인을 설치하면 새로운 .arb파일이 업데이트되면 새로 l10n폴더를 생성해준다.
+
+위 플러그인을 사용하지 않는 경우 intl_utils패키지가 설치되어 있다면 아래 명령어로 코드를 생성할 수 있다.
+
+```bash
+flutter pub run intl_utils:generate
+```
+
+만약에 로컬에서 .arb파일을 수정했다면 아래와 같은 명령어로 localizely 계정에 파일을 업로드 할 수 있다.
+
+
+- 명령어와 옵션
+    ```bash
+    flutter pub run intl_utils:localizely_upload_main [--project-id <PROJECT_ID> --api-token <API_TOKEN> --arb-dir <ARB_DIR> --main-locale <MAIN_LOCALE> --branch <BRANCH> --[no-]upload-overwrite --[no-]upload-as-reviewed] --upload-tag-added <UPLOAD_TAG_ADDED> --upload-tag-updated <UPLOAD_TAG_UPDATED> --upload-tag-removed <UPLOAD_TAG_REMOVED>
+    ```
+- pubspec.yaml과 .localizely/credentials.yaml 파일에 프로젝트 id와 api token값이 정의 되어 있다. credential.yaml 파일에 있는 api token 값을 복사해서 아래 명령어를 실행하면 업로드 된다. 
+    ```bash
+    flutter pub run intl_utils:localizely_upload_main --api-token [api-key]
+    ```
+
+Localizely 어드민에서 언어파일을 업데이트 했다면 아래 명령어로 .arb파일을 받아올 수 있다.
+
+
+- 명령어와 옵션
+    ```bash
+    flutter pub run intl_utils:localizely_download [--project-id <PROJECT_ID> --api-token <API_TOKEN> --arb-dir <ARB_DIR> --download-empty-as <DOWNLOAD_EMPTY_AS> --download-include-tags <DOWNLOAD_INCLUDE_TAGS> --download-exclude-tags <DOWNLOAD_EXCLUDE_TAGS> --branch <BRANCH>]
+    ```
+-  업로드 할 때와 마찬가지로 사전에 정의되었기 때문에 아래 명령어로만 실행해도 다운로드가 된다.
+    ```bash
+    flutter pub run intl_utils:localizely_download --api-token [api-key]
+    ```
+
+### flutter_flavorizr
+
+#### 안드로이드 스튜디오 기준 설정법
+1. Run/Debug Configuration 설정창을 켠다.
+2. 새로운 Flutter 설정 추가 버튼을 클릭한 후 flavor에 맞는 이름을 기입한다. (Dev / Prod)
+3. Dart entrypoint를 새로 추가한 설정에 맞는 파일로 설정한다. e.g. `/lib/main_dev.dart`
+4. Additional run args에 flavor 옵션을 주고 flavor의 이름을 기입힌다. e.g. `--flavor dev / --flavor prod`

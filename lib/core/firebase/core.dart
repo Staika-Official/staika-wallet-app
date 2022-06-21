@@ -7,7 +7,7 @@ import 'package:staika_app/core/firebase/remote_config.dart';
 
 Future<void> initFirebase() async {
   await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
+    options: BaseFirebaseOptions.currentPlatform,
   );
 }
 
