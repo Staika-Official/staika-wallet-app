@@ -17,6 +17,7 @@ import 'package:staika_app/navigator_example.dart';
 import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/pages/event/event_detail.dart';
 import 'package:staika_app/presentation/pages/event/event_invitation.dart';
+import 'package:staika_app/presentation/pages/preference/index.dart';
 import 'package:staika_app/presentation/pages/user/join/creation_wallet_password.dart';
 import 'package:staika_app/presentation/pages/coin/detail.dart';
 import 'package:staika_app/presentation/pages/coin/main/coin_main_view.dart';
@@ -113,6 +114,7 @@ class MyApp extends StatelessWidget {
         GetPage(name: Routes.event, page: () => Event()),
         GetPage(name: Routes.eventDetail, page: () => EventDetail()),
         GetPage(name: Routes.eventInvitation, page: () => EventInvitation()),
+        GetPage(name: Routes.preferences, page: () => Preferences()),
         GetPage(name: Routes.preferenceFavourite, page: () => Favourite()),
         GetPage(name: Routes.preferenceNotice, page: () => Notices()),
         GetPage(name: Routes.preferenceFaq, page: () => Faq()),

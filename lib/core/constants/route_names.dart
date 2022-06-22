@@ -13,9 +13,10 @@ class Routes {
   static const String event = '/event';
   static const String eventDetail = '/event-detail';
   static const String eventInvitation = '/event-invitation';
-  static const String preferenceFavourite = '/preference/favourite';
-  static const String preferenceNotice = '/preference/notice';
-  static const String preferenceFaq = '/preference/faq';
+  static const String preferences = '/preferences';
+  static const String preferenceFavourite = '/preferences/favourite';
+  static const String preferenceNotice = '/preferences/notice';
+  static const String preferenceFaq = '/preferences/faq';
   static const String terms = '/terms/:termName';
   static const String login = '/login';
   static const String joinOnboard = '/join/onboard';

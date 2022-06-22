@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/presentation/pages/coin/main/coin_main_component.dart';
 import 'package:staika_app/presentation/pages/coin/main/coin_main_controller.dart';
 import 'package:staika_app/presentation/manager/coin/main/coin_main_drawer_component.dart';
@@ -16,8 +18,7 @@ class CoinMainView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ButtonStyle style =
-        TextButton.styleFrom(primary: Theme.of(context).colorScheme.onPrimary);
+    final ButtonStyle style = TextButton.styleFrom(primary: Theme.of(context).colorScheme.onPrimary);
     return DefaultTabController(
       length: 2,
       child: Scaffold(
@@ -35,13 +36,30 @@ class CoinMainView extends StatelessWidget {
               fit: BoxFit.fill,
             ),
           ),
+          actions: [
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Padding(
+                padding: const EdgeInsets.only(right: 20),
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(24),
+                  child: SvgPicture.asset(
+                    'assets/images/icons/icon_menu.svg',
+                    width: 24,
+                    height: 24,
+                  ),
+                  onTap: () => Get.toNamed(Routes.preferences),
+                ),
+              ),
+            )
+          ],
         ),
-        endDrawer: CoinMainDrawerComponent<CoinMainController>(drawer: logic),
+        // endDrawer: CoinMainDrawerComponent<CoinMainController>(drawer: logic),
         body: Column(
           children: [
             Container(
               height: 47,
-              margin: const EdgeInsets.only(left: 20,right: 20),
+              margin: const EdgeInsets.only(left: 20, right: 20),
               decoration: BoxDecoration(
                 color: Colors.grey[200],
                 borderRadius: BorderRadius.circular(25.0),

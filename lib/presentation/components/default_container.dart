@@ -6,15 +6,16 @@ class DefaultContainer extends StatelessWidget {
   final Widget child;
   final Widget titleChild;
   final Widget? trailingChild;
-  const DefaultContainer({Key? key, required this.child, this.titleChild = const SizedBox(), this.trailingChild}) : super(key: key);
+  final Color? backgroundColor;
+  const DefaultContainer({Key? key, required this.child, this.titleChild = const SizedBox(), this.trailingChild, this.backgroundColor = Colors.white}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: backgroundColor,
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        backgroundColor: Colors.white,
+        backgroundColor: backgroundColor,
         elevation: 0,
         titleSpacing: 0,
         title: Padding(
