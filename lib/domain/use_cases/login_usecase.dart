@@ -1,6 +1,9 @@
+import 'dart:developer';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:kakao_flutter_sdk/kakao_flutter_sdk.dart';
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import 'package:staika_app/core/constants/social_type.dart';
 import 'package:staika_app/data/repositories/login_repo_impl.dart';
 import 'package:staika_app/domain/repositories/login_repo.dart';
@@ -47,6 +50,30 @@ class KakaoLogin implements SocialLogin {
   }
 }
 
+class AppleLogin implements SocialLogin {
+  @override
+  Future<String> getToken() async{
+    UserCredential userCredential = await _signInWithApple();
+
+    return userCredential.toString();
+  }
+  Future<UserCredential> _signInWithApple() async {
+    final appleCredential = await SignInWithApple.getAppleIDCredential(
+      scopes: [
+        AppleIDAuthorizationScopes.email,
+        AppleIDAuthorizationScopes.fullName,
+      ],
+    );
+
+    final oauthCredential = OAuthProvider("apple.com").credential(
+      idToken: appleCredential.identityToken,
+      accessToken: appleCredential.authorizationCode,
+    );
+
+    return await FirebaseAuth.instance.signInWithCredential(oauthCredential);
+  }
+}
+
 class LoginUseCase{
   final LoginRepository repository = LoginRepositoryImpl();
 
@@ -60,13 +87,13 @@ class LoginUseCase{
         socialLogin = GoogleLogin();
         break;
       case SocialType.APPLE:
-        return true; // tempdodo
+        socialLogin = AppleLogin();
         break;
       default:
     }
 
     String? token = await socialLogin?.getToken();
-    print('token : $token');
+    log('token : $token');
     if(token != null && token != '') {
       await repository.sendToken(token, 'GOOGLE');
     }else{
