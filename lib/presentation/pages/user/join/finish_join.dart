@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:staika_app/core/constants/route_names.dart';
 
 class FinishJoin extends StatelessWidget {
   const FinishJoin({Key? key}) : super(key: key);
@@ -71,8 +73,8 @@ class FinishJoin extends StatelessWidget {
                   ),
                 ),
                 onPressed: (){
-
-                } ,
+                  Get.offAllNamed(Routes.coinList);
+                },
                 child: const Text('확인',
                   style: TextStyle(
                     color: Colors.white,
@@ -83,7 +85,7 @@ class FinishJoin extends StatelessWidget {
               ),
             ),
           ],
-        )
+        ),
       ),
     );
   }
