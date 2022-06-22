@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/presentation/components/default_container.dart';
 import 'package:staika_app/presentation/pages/user/password_controller.dart';
-import 'package:staika_app/presentation/pages/user/verification/verification_header_title.dart';
+import 'package:staika_app/presentation/components/page_header_title.dart';
 
 class WalletPassword extends StatelessWidget {
   final PasswordController controller = Get.put(PasswordController());
@@ -44,7 +44,7 @@ class WalletPassword extends StatelessWidget {
             height: 4,
             decoration: BoxDecoration(
               color: const Color(0xffd9d9d9),
-              borderRadius: BorderRadius.circular(4),
+              shape: BoxShape.circle,
             ),
           ),
         ),
@@ -66,7 +66,7 @@ class WalletPassword extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const VerificationHeaderTitle('안전한 지갑 사용을 위해\n비밀번호를 등록해주세요.'),
+            const PageHeaderTitle('안전한 지갑 사용을 위해\n비밀번호를 등록해주세요.'),
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),

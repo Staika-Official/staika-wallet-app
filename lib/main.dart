@@ -15,8 +15,9 @@ import 'package:staika_app/core/firebase/crashlytics.dart';
 import 'package:staika_app/core/localizely.dart';
 import 'package:staika_app/navigator_example.dart';
 import 'package:staika_app/presentation/l10n/l10n.dart';
+import 'package:staika_app/presentation/pages/event/event_detail.dart';
+import 'package:staika_app/presentation/pages/event/event_invitation.dart';
 import 'package:staika_app/presentation/pages/user/join/creation_wallet_password.dart';
-import 'package:staika_app/presentation/pages/coin/coin_list.dart';
 import 'package:staika_app/presentation/pages/coin/detail.dart';
 import 'package:staika_app/presentation/pages/coin/main/coin_main_view.dart';
 import 'package:staika_app/presentation/pages/coin/receive.dart';
@@ -70,8 +71,7 @@ class MyApp extends StatelessWidget {
   const MyApp({Key? key}) : super(key: key);
 
   static FirebaseAnalytics analytics = FirebaseAnalytics.instance;
-  static FirebaseAnalyticsObserver observer =
-      FirebaseAnalyticsObserver(analytics: analytics);
+  static FirebaseAnalyticsObserver observer = FirebaseAnalyticsObserver(analytics: analytics);
 
   @override
   Widget build(BuildContext context) {
@@ -95,15 +95,9 @@ class MyApp extends StatelessWidget {
         GetPage(name: Routes.login, page: () => Login()),
         GetPage(name: Routes.joinOnboard, page: () => OnBoarding()),
         GetPage(name: Routes.joinTerms, page: () => JoinTerm()),
-        GetPage(
-            name: Routes.joinVerificationEmail,
-            page: () => VerificationEmail()),
-        GetPage(
-            name: Routes.joinVerificationEmailConfirm,
-            page: () => VerificationEmailConfirm()),
-        GetPage(
-            name: Routes.joinCreationWalletPassword,
-            page: () => CreationWalletPassword()),
+        GetPage(name: Routes.joinVerificationEmail, page: () => VerificationEmail()),
+        GetPage(name: Routes.joinVerificationEmailConfirm, page: () => VerificationEmailConfirm()),
+        GetPage(name: Routes.joinCreationWalletPassword, page: () => CreationWalletPassword()),
         GetPage(name: Routes.joinFinish, page: () => FinishJoin()),
         GetPage(name: Routes.coinList, page: () => CoinMainView()),
         GetPage(name: Routes.coinDetail, page: () => CoinDetail()),
@@ -112,17 +106,13 @@ class MyApp extends StatelessWidget {
         GetPage(name: Routes.coinTransactions, page: () => CoinTransactions()),
         GetPage(name: Routes.verificationTerm, page: () => VerificationTerms()),
         GetPage(name: Routes.verificationName, page: () => VerificationName()),
-        GetPage(
-            name: Routes.verificationDetail, page: () => VerificationDetail()),
-        GetPage(
-            name: Routes.verificationMobile, page: () => VerificationMobile()),
-        GetPage(
-            name: Routes.verificationCertCode,
-            page: () => VerificationCertCode()),
-        GetPage(
-            name: Routes.verificationComplete,
-            page: () => VerificationComplete()),
+        GetPage(name: Routes.verificationDetail, page: () => VerificationDetail()),
+        GetPage(name: Routes.verificationMobile, page: () => VerificationMobile()),
+        GetPage(name: Routes.verificationCertCode, page: () => VerificationCertCode()),
+        GetPage(name: Routes.verificationComplete, page: () => VerificationComplete()),
         GetPage(name: Routes.event, page: () => Event()),
+        GetPage(name: Routes.eventDetail, page: () => EventDetail()),
+        GetPage(name: Routes.eventInvitation, page: () => EventInvitation()),
         GetPage(name: Routes.preferenceFavourite, page: () => Favourite()),
         GetPage(name: Routes.preferenceNotice, page: () => Notices()),
         GetPage(name: Routes.preferenceFaq, page: () => Faq()),

@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/presentation/components/default_container.dart';
 import 'package:staika_app/presentation/manager/user/join/verification_email_confirm_controller.dart';
-import 'package:staika_app/presentation/pages/user/verification/verification_header_title.dart';
+import 'package:staika_app/presentation/components/page_header_title.dart';
 
 class VerificationEmailConfirm extends StatelessWidget {
   VerificationEmailConfirm({Key? key}) : super(key: key);
@@ -16,7 +16,7 @@ class VerificationEmailConfirm extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          const VerificationHeaderTitle('abc@abc.com\n입력하신 메일 주소로\n인증코드가 발송 되었습니다.'),
+          const PageHeaderTitle('abc@abc.com\n입력하신 메일 주소로\n인증코드가 발송 되었습니다.'),
           Expanded(
             child: SizedBox(
               width: double.infinity,

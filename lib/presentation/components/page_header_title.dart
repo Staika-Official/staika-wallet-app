@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-class VerificationHeaderTitle extends StatelessWidget {
+class PageHeaderTitle extends StatelessWidget {
   final String title;
-  const VerificationHeaderTitle(
+  const PageHeaderTitle(
     this.title, {
     Key? key,
   }) : super(key: key);
