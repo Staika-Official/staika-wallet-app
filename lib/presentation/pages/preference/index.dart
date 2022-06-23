@@ -7,6 +7,93 @@ import 'package:staika_app/presentation/components/default_container.dart';
 class Preferences extends StatelessWidget {
   const Preferences({Key? key}) : super(key: key);
 
+  void showLogoutConfirmation() {
+    Get.bottomSheet(
+      isDismissible: false,
+      Container(
+        width: double.infinity,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Padding(
+                padding: EdgeInsets.all(36.0),
+                child: Text(
+                  '로그아웃 하시겠습니까?',
+                  style: TextStyle(
+                    color: Colors.black,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
+                    height: 1,
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 15),
+                child: Row(
+                  mainAxisSize: MainAxisSize.max,
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: MaterialButton(
+                        height: 60,
+                        elevation: 0,
+                        color: const Color(0xffe8e8e8),
+                        shape: const RoundedRectangleBorder(
+                          borderRadius: BorderRadius.all(
+                            Radius.circular(13),
+                          ),
+                        ),
+                        onPressed: () => {Get.toNamed(Routes.login)},
+                        child: const Text(
+                          '네',
+                          style: TextStyle(
+                            color: Color(0xff737373),
+                            fontWeight: FontWeight.w500,
+                            fontSize: 16,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const Divider(
+                      indent: 10,
+                    ),
+                    Expanded(
+                      flex: 3,
+                      child: MaterialButton(
+                        height: 60,
+                        elevation: 0,
+                        color: Colors.black,
+                        shape: const RoundedRectangleBorder(
+                          borderRadius: BorderRadius.all(
+                            Radius.circular(13),
+                          ),
+                        ),
+                        onPressed: () => Get.back(),
+                        child: const Text(
+                          '아니오',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w500,
+                            fontSize: 16,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              )
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return DefaultContainer(
@@ -135,7 +222,7 @@ class Preferences extends StatelessWidget {
                 children: [
                   PreferenceItem(
                     title: '로그아웃',
-                    onTap: () => Get.toNamed(Routes.login),
+                    onTap: () => showLogoutConfirmation(),
                   ),
                   const PreferenceItem(
                     title: '버전정보',
