@@ -22,7 +22,6 @@ class VerificationTerms extends StatelessWidget {
               leading: Container(
                 width: 26,
                 height: 26,
-                padding: const EdgeInsets.all(6),
                 child: Center(
                   child: SvgPicture.asset(
                     term.isChecked ? 'assets/images/icons/icon_check_theme.svg' : 'assets/images/icons/icon_check_grey.svg',
@@ -66,7 +65,7 @@ class VerificationTerms extends StatelessWidget {
                         height: 26,
                         padding: const EdgeInsets.all(6),
                         decoration: BoxDecoration(
-                          color: controller.allAgreed.value ? const Color(0xff7a7df5) : const Color(0xffE8E8EA),
+                          color: controller.allAgreed.value ? const Color(0xfff97330) : const Color(0xffdadde4),
                           borderRadius: BorderRadius.circular(100),
                         ),
                         child: Center(

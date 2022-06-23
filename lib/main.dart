@@ -47,6 +47,7 @@ import 'package:staika_app/presentation/pages/event/index.dart';
 
 import 'package:staika_app/presentation/pages/user/wallet_password.dart';
 import 'package:staika_app/presentation/pages/user/withdraw_account.dart';
+import 'package:staika_app/presentation/pages/user/withdraw_complete.dart';
 import 'flavors.dart';
 
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
@@ -95,7 +96,7 @@ class MyApp extends StatelessWidget {
       ],
       supportedLocales: Lang.delegate.supportedLocales,
       navigatorObservers: <NavigatorObserver>[observer],
-      home: _flavorBanner(child: const NavigatorExample(), show: F.isDev),
+      home: _flavorBanner(child: WithdrawAccount(), show: F.isDev),
       getPages: [
         GetPage(name: Routes.login, page: () => Login()),
         GetPage(name: Routes.joinOnboard, page: () => OnBoarding()),
@@ -126,6 +127,7 @@ class MyApp extends StatelessWidget {
         GetPage(name: Routes.myPage, page: () => MyPage()),
         GetPage(name: Routes.editProfile, page: () => EditProfile()),
         GetPage(name: Routes.withdrawAccount, page: () => WithdrawAccount()),
+        GetPage(name: Routes.withdrawComplete, page: () => WithdrawComplete()),
         GetPage(name: Routes.terms, page: () => Terms()),
         GetPage(name: Routes.walletPassword, page: () => WalletPassword()),
       ],
