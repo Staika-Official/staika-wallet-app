@@ -20,6 +20,7 @@ class Preferences extends StatelessWidget {
         ),
       ),
       child: SingleChildScrollView(
+        physics: const ScrollPhysics(parent: ClampingScrollPhysics()),
         child: Column(
           children: [
             InkWell(
@@ -76,9 +77,10 @@ class Preferences extends StatelessWidget {
             ),
             SectionBox(
               child: Column(
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
                     child: GestureDetector(
                       onTap: () => Get.toNamed(Routes.eventDetail),
                       child: Image.asset(
@@ -97,7 +99,7 @@ class Preferences extends StatelessWidget {
                   ),
                   PreferenceItem(
                     title: '알림',
-                    onTap: () => Get.toNamed(Routes.preferenceFavourite),
+                    onTap: () => Get.toNamed(Routes.preferenceNotificationAlert),
                   ),
                 ],
               ),
@@ -107,23 +109,23 @@ class Preferences extends StatelessWidget {
                 children: [
                   PreferenceItem(
                     title: '공지사항',
-                    onTap: () => Get.toNamed(Routes.preferenceFavourite),
+                    onTap: () => Get.toNamed(Routes.preferenceNotice),
                   ),
                   PreferenceItem(
                     title: 'FAQ',
-                    onTap: () => Get.toNamed(Routes.preferenceFavourite),
+                    onTap: () => Get.toNamed(Routes.preferenceFaq),
                   ),
                   PreferenceItem(
                     title: '이용약관',
-                    onTap: () => Get.toNamed(Routes.preferenceFavourite),
+                    onTap: () => Get.toNamed(Routes.terms, arguments: {'termName': '이용약관'}),
                   ),
                   PreferenceItem(
                     title: '개인정보 처리방침',
-                    onTap: () => Get.toNamed(Routes.preferenceFavourite),
+                    onTap: () => Get.toNamed(Routes.terms, arguments: {'termName': '개인정보 처리방침'}),
                   ),
                   PreferenceItem(
                     title: '마케팅 동의',
-                    onTap: () => Get.toNamed(Routes.preferenceFavourite),
+                    onTap: () => Get.toNamed(Routes.terms, arguments: {'termName': '마케팅 동의'}),
                   ),
                 ],
               ),
@@ -135,7 +137,7 @@ class Preferences extends StatelessWidget {
                     title: '로그아웃',
                     onTap: () => Get.toNamed(Routes.login),
                   ),
-                  PreferenceItem(
+                  const PreferenceItem(
                     title: '버전정보',
                     type: ItemType.descriptive,
                     description: 'v1.0.0',
@@ -157,8 +159,8 @@ class SectionBox extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: Color(0xfff6f7f7),
-      padding: EdgeInsets.only(top: 12),
+      color: const Color(0xfff6f7f7),
+      padding: const EdgeInsets.only(top: 12),
       child: ColoredBox(
         color: Colors.white,
         child: child,
@@ -174,46 +176,42 @@ class PreferenceItem extends StatelessWidget {
   final ItemType type;
   final VoidCallback? onTap;
   final String? description;
-  PreferenceItem({Key? key, required this.title, this.type = ItemType.functional, this.onTap, this.description})
-      : //assert((type == ItemType.functional && onTap == null), 'must provide onTap Property'),
-        //assert((type == ItemType.descriptive && description == null), 'must provide description Property'),
-        super(key: key);
+  const PreferenceItem({Key? key, required this.title, this.type = ItemType.functional, this.onTap, this.description}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    print(type == ItemType.functional);
-    print(type == ItemType.descriptive);
-    print(onTap);
-    print(description);
-    return InkWell(
-      onTap: onTap,
-      child: Container(
-        height: 55,
-        padding: const EdgeInsets.only(left: 20, right: 15),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              title,
-              style: TextStyle(
-                color: Color(0xff3a3a3a),
-                fontSize: 16,
-                fontWeight: FontWeight.w500,
-                height: 14 / 16,
+    return Material(
+      color: Colors.white,
+      child: InkWell(
+        onTap: onTap,
+        child: Container(
+          height: 55,
+          padding: const EdgeInsets.only(left: 20, right: 15),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                title,
+                style: const TextStyle(
+                  color: Color(0xff3a3a3a),
+                  fontSize: 16,
+                  fontWeight: FontWeight.w500,
+                  height: 14 / 16,
+                ),
               ),
-            ),
-            description == null
-                ? SvgPicture.asset('assets/images/icons/icon_chevron_right_grey.svg')
-                : Text(
-                    description!,
-                    style: TextStyle(
-                      color: Color(0xff878787),
-                      fontSize: 12,
-                      fontWeight: FontWeight.w500,
-                      height: 10 / 12,
+              description == null
+                  ? SvgPicture.asset('assets/images/icons/icon_chevron_right_grey.svg')
+                  : Text(
+                      description!,
+                      style: const TextStyle(
+                        color: Color(0xff878787),
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500,
+                        height: 10 / 12,
+                      ),
                     ),
-                  ),
-          ],
+            ],
+          ),
         ),
       ),
     );

@@ -18,6 +18,7 @@ import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/pages/event/event_detail.dart';
 import 'package:staika_app/presentation/pages/event/event_invitation.dart';
 import 'package:staika_app/presentation/pages/preference/index.dart';
+import 'package:staika_app/presentation/pages/preference/notification_alert.dart';
 import 'package:staika_app/presentation/pages/user/join/creation_wallet_password.dart';
 import 'package:staika_app/presentation/pages/coin/detail.dart';
 import 'package:staika_app/presentation/pages/coin/main/coin_main_view.dart';
@@ -34,6 +35,7 @@ import 'package:staika_app/presentation/pages/user/join/verification_email.dart'
 import 'package:staika_app/presentation/pages/user/join/verification_email_confirm.dart';
 import 'package:staika_app/presentation/pages/user/login.dart';
 import 'package:staika_app/presentation/pages/user/join/onboarding.dart';
+import 'package:staika_app/presentation/pages/user/my_page.dart';
 import 'package:staika_app/presentation/pages/user/verification/verification_cert_code.dart';
 import 'package:staika_app/presentation/pages/user/verification/verification_complete.dart';
 import 'package:staika_app/presentation/pages/user/verification/verification_detail.dart';
@@ -118,6 +120,8 @@ class MyApp extends StatelessWidget {
         GetPage(name: Routes.preferenceFavourite, page: () => Favourite()),
         GetPage(name: Routes.preferenceNotice, page: () => Notices()),
         GetPage(name: Routes.preferenceFaq, page: () => Faq()),
+        GetPage(name: Routes.preferenceNotificationAlert, page: () => NotificationAlert()),
+        GetPage(name: Routes.myPage, page: () => MyPage()),
         GetPage(name: Routes.terms, page: () => Terms()),
         GetPage(name: Routes.walletPassword, page: () => WalletPassword()),
       ],
