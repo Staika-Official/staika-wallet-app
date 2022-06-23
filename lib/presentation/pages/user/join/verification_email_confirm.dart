@@ -38,7 +38,7 @@ class VerificationEmailConfirm extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(
-                    height: 16.0,
+                    height: 8.0,
                   ),
                   Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16.0),
@@ -135,8 +135,9 @@ class VerificationEmailConfirm extends StatelessWidget {
                   ),
                   onPressed: _controller.validConfirm.value
                       ? () {
-                          _controller.confirmCode();
-                          Get.toNamed(Routes.joinCreationWalletPassword);
+                          if(_controller.confirmCode()) {
+                            Get.offAndToNamed(Routes.joinCreationWalletPassword);
+                          }
                         }
                       : null,
                   child: const Text('확인'));
