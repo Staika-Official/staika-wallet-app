@@ -23,27 +23,23 @@ class SendAddressView extends StatelessWidget {
             '지갑 주소',
             style: TextStyle(fontSize: 12, color: Colors.grey),
           ),
-          Stack(
-            children: [
-              const TextField(
-                decoration: InputDecoration(
-                  hintText: '받은 주소를 입력해주세요',
+           TextField(
+            decoration: InputDecoration(
+              hintText: '받은 주소를 입력해주세요',
+
+                suffixIcon: Container(
+                  width: 24,
+                  height: 24,
+                  padding: const EdgeInsets.only(left: 20),
+                  child: InkWell(
+                    onTap: () {},
+                    child: Image.asset('assets/images/ic_qrcode.png')
+                  ),
                 ),
-              ),
-              Container(
-                height: 45,
-                width: 45,
-                alignment: Alignment.centerRight,
-                decoration: const BoxDecoration(
-                    image: DecorationImage(
-                        image: AssetImage('assets/images/ic_qrcode.png'))),
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(24),
-                  onTap: () {},
-                ),
-              ),
-            ],
+            ),
+
           ),
+
           const SizedBox(height: 24),
           Align(
             alignment: Alignment.center,

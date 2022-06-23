@@ -94,7 +94,7 @@ class CertificateView extends StatelessWidget {
                         primary: Colors.black,
                       ),
                       onPressed: () {
-                        Get.to(() => const SendMainView());
+                        Get.to(() =>  SendMainView());
                       },
                       child: const Text(
                         '확인',

@@ -2,6 +2,7 @@ import 'package:retrofit/retrofit.dart';
 import 'package:dio/dio.dart';
 import 'package:staika_app/data/models/event_list_model.dart';
 import 'package:staika_app/data/models/send_favorite_model.dart';
+import 'package:staika_app/data/models/send_transfer_model.dart';
 import 'package:staika_app/domain/entity/Favorites_entity.dart';
 import 'package:staika_app/domain/entity/account_info_entity.dart';
 import 'package:staika_app/domain/entity/price_Info_entity.dart';
@@ -29,8 +30,12 @@ abstract class RestClient {
   @GET("/coin/{symbol}/quotes")
   Future<List<PriceInfoEntity>> getPriceInfo(@Path() String symbol);
 
+  ///SPL-Token account 의 거래내역 조회
   @GET("/wallet/account/{publicKey}/transaction")
   Future<TransactionEntity> getTransaction(@Path() String publicKey);
+
+  @POST("/wallet/account/{publicKey}/transfer")
+  Future<void> postTransfer(@Path() String publicKey, @Body() SendTransferModel transferModel);
 
   @POST("/favorites")
   Future<void> postFavorites(@Body() SendFavoriteModel favorite);

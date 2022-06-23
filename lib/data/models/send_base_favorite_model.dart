@@ -3,7 +3,7 @@
 /// Date: 2022/06/20
 /// Time: 6:44 오후
 /// 즐겨찾기를 위한 베이스 모델
-abstract class SendBaseModel {
+abstract class SendBaseFavoriteModel {
   int idx;
   bool isFavorite;
   String address;
@@ -11,7 +11,7 @@ abstract class SendBaseModel {
   String profileImage;
   String memberName;
 
-  SendBaseModel(
+  SendBaseFavoriteModel(
       {required this.idx,
       required this.memberName,
       required this.isFavorite,
