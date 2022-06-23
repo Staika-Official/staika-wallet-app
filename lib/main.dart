@@ -19,6 +19,7 @@ import 'package:staika_app/presentation/pages/event/event_detail.dart';
 import 'package:staika_app/presentation/pages/event/event_invitation.dart';
 import 'package:staika_app/presentation/pages/preference/index.dart';
 import 'package:staika_app/presentation/pages/preference/notification_alert.dart';
+import 'package:staika_app/presentation/pages/user/edit_profile.dart';
 import 'package:staika_app/presentation/pages/user/join/creation_wallet_password.dart';
 import 'package:staika_app/presentation/pages/coin/detail.dart';
 import 'package:staika_app/presentation/pages/coin/main/coin_main_view.dart';
@@ -45,6 +46,7 @@ import 'package:staika_app/presentation/pages/user/verification/verification_ter
 import 'package:staika_app/presentation/pages/event/index.dart';
 
 import 'package:staika_app/presentation/pages/user/wallet_password.dart';
+import 'package:staika_app/presentation/pages/user/withdraw_account.dart';
 import 'flavors.dart';
 
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
@@ -122,6 +124,8 @@ class MyApp extends StatelessWidget {
         GetPage(name: Routes.preferenceFaq, page: () => Faq()),
         GetPage(name: Routes.preferenceNotificationAlert, page: () => NotificationAlert()),
         GetPage(name: Routes.myPage, page: () => MyPage()),
+        GetPage(name: Routes.editProfile, page: () => EditProfile()),
+        GetPage(name: Routes.withdrawAccount, page: () => WithdrawAccount()),
         GetPage(name: Routes.terms, page: () => Terms()),
         GetPage(name: Routes.walletPassword, page: () => WalletPassword()),
       ],
