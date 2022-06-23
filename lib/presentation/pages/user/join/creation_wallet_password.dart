@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:kakao_flutter_sdk/kakao_flutter_sdk.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/presentation/components/default_container.dart';
 import 'package:staika_app/presentation/manager/user/join/creation_wallet_password_controller.dart';
@@ -12,71 +13,76 @@ class CreationWalletPassword extends StatelessWidget {
   final CreationWalletPasswordController _controller = Get.put(CreationWalletPasswordController(
     () {
       Get.bottomSheet(
-        Container(
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(50),
-          ),
-          child: Column(
-            children: <Widget>[
-              Expanded(
+        Builder(
+            builder: (context) {
+              return Container(
+                height : MediaQuery.of(context).size.height * 0.5,
+                decoration: const BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.only(topLeft: Radius.circular(50.0), topRight: Radius.circular(50.0)),
+                ),
                 child: Column(
                   children: <Widget>[
+                    Expanded(
+                      child: Column(
+                        children: <Widget>[
+                          Container(
+                            margin: const EdgeInsets.only(top: 60, bottom: 25),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            width: 80,
+                            height: 80,
+                            clipBehavior: Clip.antiAlias,
+                            child: Image.network(
+                              "https://picsum.photos/80/80",
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                          const Text(
+                            '확인해주세요',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontWeight: FontWeight.w500,
+                              fontSize: 22,
+                              height: 30 / 22,
+                            ),
+                          ),
+                          const Padding(
+                            padding: EdgeInsets.only(top: 14),
+                            child: Text(
+                              '스타이카 월렛은 회원님의 비밀번호를\n저장하지 않기 때문에 비밀번호 찾기 또한\n불가능 합니다. 설정하신 비밀번호는\n반드시 안전하게 보관해 주시길 바랍니다.',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontWeight: FontWeight.w500,
+                                fontSize: 16,
+                                height: 24 / 16,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                     Container(
-                      margin: const EdgeInsets.only(top: 60, bottom: 25),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      width: 80,
-                      height: 80,
-                      clipBehavior: Clip.antiAlias,
-                      child: Image.network(
-                        "https://picsum.photos/80/80",
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                    const Text(
-                      '확인해주세요',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontWeight: FontWeight.w500,
-                        fontSize: 22,
-                        height: 30 / 22,
-                      ),
-                    ),
-                    const Padding(
-                      padding: EdgeInsets.only(top: 14),
-                      child: Text(
-                        '스타이카 월렛은 회원님의 비밀번호를\n저장하지 않기 때문에 비밀번호 찾기 또한\n불가능 합니다. 설정하신 비밀번호는\n반드시 안전하게 보관해 주시길 바랍니다.',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontWeight: FontWeight.w500,
-                          fontSize: 16,
-                          height: 24 / 16,
+                      height: 60,
+                      width: double.infinity,
+                      margin: const EdgeInsets.only(left: 20.0, right: 20.0, bottom: 35.0),
+                      child: ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          onPrimary: Colors.white,
+                          primary: Colors.black,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
                         ),
+                        onPressed: () => Get.back(),
+                        child: const Text('확인했습니다'),
                       ),
                     ),
                   ],
                 ),
-              ),
-              Container(
-                height: 60,
-                width: double.infinity,
-                margin: const EdgeInsets.only(left: 20.0, right: 20.0, bottom: 35.0),
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    onPrimary: Colors.white,
-                    primary: Colors.black,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                  ),
-                  onPressed: () => Get.back(),
-                  child: const Text('확인했습니다'),
-                ),
-              ),
-            ],
-          ),
+              );
+            }
         ),
       );
     },

@@ -10,13 +10,15 @@ class VerificationEmailConfirm extends StatelessWidget {
 
   final VerificationEmailConfirmController _controller = Get.put(VerificationEmailConfirmController());
 
+  final String _email = Get.arguments['email'];
+
   @override
   Widget build(BuildContext context) {
     return DefaultContainer(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          const VerificationHeaderTitle('abc@abc.com\n입력하신 메일 주소로\n인증코드가 발송 되었습니다.'),
+          VerificationHeaderTitle('$_email\n입력하신 메일 주소로\n인증코드가 발송 되었습니다.'),
           Expanded(
             child: SizedBox(
               width: double.infinity,
@@ -25,7 +27,7 @@ class VerificationEmailConfirm extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
                   const Padding(
-                    padding: EdgeInsets.only(left: 32.0, right: 16.0, top: 16.0),
+                    padding: EdgeInsets.only(left: 32.0, right: 16.0, top: 24.0),
                     child: Text(
                       '인증코드',
                       style: TextStyle(
