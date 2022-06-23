@@ -22,7 +22,7 @@ class Routes {
   static const String editProfile = '/edit-profile';
   static const String withdrawAccount = '/withdraw';
   static const String withdrawComplete = '/withdraw-complete';
-  static const String terms = '/terms/:termName';
+  static const String terms = '/terms/:termCode';
   static const String login = '/login';
   static const String joinOnboard = '/join/onboard';
   static const String joinTerms = '/join/terms';

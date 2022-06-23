@@ -141,7 +141,7 @@ class JoinTerm extends StatelessWidget {
             title: Text('[${term.isRequired ? '필수' : '선택'}] ${term.title}'),
             trailing: GestureDetector(
               onTap: () => {
-                Get.toNamed(Routes.terms, arguments: {'termName': term.termCode})
+                Get.toNamed(Routes.terms, arguments: {'termCode': term.termCode})
               },
               child: SvgPicture.asset('assets/images/icons/icon_chevron_right_grey.svg'),
             ),

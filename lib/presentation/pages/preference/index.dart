@@ -48,7 +48,7 @@ class Preferences extends StatelessWidget {
                             Radius.circular(13),
                           ),
                         ),
-                        onPressed: () => {Get.toNamed(Routes.login)},
+                        onPressed: () => {Get.offAll(Routes.login)},
                         child: const Text(
                           '네',
                           style: TextStyle(
@@ -204,15 +204,15 @@ class Preferences extends StatelessWidget {
                   ),
                   PreferenceItem(
                     title: '이용약관',
-                    onTap: () => Get.toNamed(Routes.terms, arguments: {'termName': '이용약관'}),
+                    onTap: () => Get.toNamed(Routes.terms, arguments: {'termCode': '01'}),
                   ),
                   PreferenceItem(
                     title: '개인정보 처리방침',
-                    onTap: () => Get.toNamed(Routes.terms, arguments: {'termName': '개인정보 처리방침'}),
+                    onTap: () => Get.toNamed(Routes.terms, arguments: {'termCode': '02'}),
                   ),
                   PreferenceItem(
                     title: '마케팅 동의',
-                    onTap: () => Get.toNamed(Routes.terms, arguments: {'termName': '마케팅 동의'}),
+                    onTap: () => Get.toNamed(Routes.terms, arguments: {'termCode': '03'}),
                   ),
                 ],
               ),

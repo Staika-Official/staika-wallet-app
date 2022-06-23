@@ -103,7 +103,7 @@ class _NavigatorExampleState extends State<NavigatorExample> {
               ),
               ElevatedButton(
                 onPressed: () => {
-                  Get.toNamed(Routes.terms, arguments: {'termName': '이용약관'})
+                  Get.toNamed(Routes.terms, arguments: {'termCode': '01'})
                 },
                 child: Text('약관'),
               ),

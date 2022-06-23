@@ -32,7 +32,7 @@ class VerificationTerms extends StatelessWidget {
               trailing: InkWell(
                 borderRadius: BorderRadius.circular(25),
                 onTap: () => {
-                  Get.toNamed(Routes.terms, arguments: {'termName': term.termCode})
+                  Get.toNamed(Routes.terms, arguments: {'termCode': term.termCode})
                 },
                 child: SvgPicture.asset('assets/images/icons/icon_chevron_right_grey.svg'),
               ),
