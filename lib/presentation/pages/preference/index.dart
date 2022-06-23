@@ -107,11 +107,11 @@ class Preferences extends StatelessWidget {
         ),
       ),
       child: SingleChildScrollView(
-        physics: const ScrollPhysics(parent: ClampingScrollPhysics()),
+        physics: const ClampingScrollPhysics(),
         child: Column(
           children: [
             InkWell(
-              onTap: null,
+              onTap: () => Get.toNamed(Routes.myPage),
               child: Container(
                 height: 80,
                 padding: const EdgeInsets.symmetric(horizontal: 15),
@@ -196,11 +196,11 @@ class Preferences extends StatelessWidget {
                 children: [
                   PreferenceItem(
                     title: '공지사항',
-                    onTap: () => Get.toNamed(Routes.preferenceNotice),
+                    onTap: () => Get.toNamed(Routes.preferenceBoard, arguments: {'boardType': 'NOTICE'}),
                   ),
                   PreferenceItem(
                     title: 'FAQ',
-                    onTap: () => Get.toNamed(Routes.preferenceFaq),
+                    onTap: () => Get.toNamed(Routes.preferenceBoard, arguments: {'boardType': 'FAQ'}),
                   ),
                   PreferenceItem(
                     title: '이용약관',

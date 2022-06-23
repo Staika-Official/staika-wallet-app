@@ -17,6 +17,7 @@ import 'package:staika_app/navigator_example.dart';
 import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/pages/event/event_detail.dart';
 import 'package:staika_app/presentation/pages/event/event_invitation.dart';
+import 'package:staika_app/presentation/pages/preference/accordion_board.dart';
 import 'package:staika_app/presentation/pages/preference/index.dart';
 import 'package:staika_app/presentation/pages/preference/notification_alert.dart';
 import 'package:staika_app/presentation/pages/user/edit_profile.dart';
@@ -26,9 +27,7 @@ import 'package:staika_app/presentation/pages/coin/main/coin_main_view.dart';
 import 'package:staika_app/presentation/pages/coin/receive.dart';
 import 'package:staika_app/presentation/pages/coin/send.dart';
 import 'package:staika_app/presentation/pages/coin/transactions.dart';
-import 'package:staika_app/presentation/pages/preference/faq.dart';
 import 'package:staika_app/presentation/pages/preference/favourite.dart';
-import 'package:staika_app/presentation/pages/preference/notices.dart';
 import 'package:staika_app/presentation/pages/terms/index.dart';
 import 'package:staika_app/presentation/pages/user/join/finish_join.dart';
 import 'package:staika_app/presentation/pages/user/join/term.dart';
@@ -121,8 +120,7 @@ class MyApp extends StatelessWidget {
         GetPage(name: Routes.eventInvitation, page: () => EventInvitation()),
         GetPage(name: Routes.preferences, page: () => Preferences()),
         GetPage(name: Routes.preferenceFavourite, page: () => Favourite()),
-        GetPage(name: Routes.preferenceNotice, page: () => Notices()),
-        GetPage(name: Routes.preferenceFaq, page: () => Faq()),
+        GetPage(name: Routes.preferenceBoard, page: () => AccordionBoard()),
         GetPage(name: Routes.preferenceNotificationAlert, page: () => NotificationAlert()),
         GetPage(name: Routes.myPage, page: () => MyPage()),
         GetPage(name: Routes.editProfile, page: () => EditProfile()),
