@@ -20,24 +20,33 @@ class DefaultContainer extends StatelessWidget {
         titleSpacing: 0,
         title: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 15),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              SizedBox(
-                width: 24,
-                height: 24,
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(24),
-                  onTap: () => Get.back(),
-                  child: SvgPicture.asset(
-                    fit: BoxFit.fitWidth,
-                    'assets/images/icons/icon_chevron_left_black.svg',
+          child: SizedBox(
+            width: double.infinity,
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                Positioned(
+                  left: 0,
+                  child: SizedBox(
+                    width: 24,
+                    height: 24,
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(24),
+                      onTap: () => Get.back(),
+                      child: SvgPicture.asset(
+                        fit: BoxFit.fitWidth,
+                        'assets/images/icons/icon_chevron_left_black.svg',
+                      ),
+                    ),
                   ),
                 ),
-              ),
-              titleChild,
-              SizedBox(width: 24, height: 24, child: trailingChild ?? Container()),
-            ],
+                titleChild,
+                Positioned(
+                  right: 0,
+                  child: trailingChild ?? Container(),
+                )
+              ],
+            ),
           ),
         ),
       ),
