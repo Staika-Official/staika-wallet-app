@@ -9,14 +9,14 @@ class Favourite extends StatelessWidget {
 
   Favourite({Key? key}) : super(key: key);
 
-  bool isEmpty = true;
+  bool isEmpty = false;
 
   void showAddFavourite() {
     Get.bottomSheet(
       isDismissible: false,
       isScrollControlled: true,
       Container(
-        margin: EdgeInsets.only(top: 100),
+        margin: const EdgeInsets.only(top: 100),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(20),
@@ -29,9 +29,9 @@ class Favourite extends StatelessWidget {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Padding(
-                      padding: const EdgeInsets.all(30),
-                      child: Text(
+                    const Padding(
+                      padding: EdgeInsets.all(30),
+                      child: const Text(
                         '닉네임과 주소를 입력해 주세요',
                         style: TextStyle(
                           color: Colors.black,
@@ -61,18 +61,18 @@ class Favourite extends StatelessWidget {
                             borderRadius: BorderRadius.circular(10),
                           ),
                           hintText: "닉네임",
-                          hintStyle: TextStyle(
-                            color: Color(0xffcfcfcf),
+                          hintStyle: const TextStyle(
+                            color: const Color(0xffcfcfcf),
                             fontSize: 20,
                             fontWeight: FontWeight.w500,
                             height: 1,
                           ),
-                          contentPadding: EdgeInsets.symmetric(
+                          contentPadding: const EdgeInsets.symmetric(
                             horizontal: 15,
                             vertical: 18,
                           ),
                         ),
-                        style: TextStyle(
+                        style: const TextStyle(
                           color: Colors.black,
                           fontSize: 20,
                           fontWeight: FontWeight.w500,
@@ -101,18 +101,18 @@ class Favourite extends StatelessWidget {
                             borderRadius: BorderRadius.circular(10),
                           ),
                           hintText: "지갑주소",
-                          hintStyle: TextStyle(
-                            color: Color(0xffcfcfcf),
+                          hintStyle: const TextStyle(
+                            color: const Color(0xffcfcfcf),
                             fontSize: 20,
                             fontWeight: FontWeight.w500,
                             height: 1,
                           ),
-                          contentPadding: EdgeInsets.symmetric(
+                          contentPadding: const EdgeInsets.symmetric(
                             horizontal: 15,
                             vertical: 18,
                           ),
                         ),
-                        style: TextStyle(
+                        style: const TextStyle(
                           color: Colors.black,
                           fontSize: 20,
                           fontWeight: FontWeight.w500,
@@ -131,9 +131,9 @@ class Favourite extends StatelessWidget {
                   color: Colors.black,
                   disabledColor: const Color(0xffe8e8e8),
                   onPressed: () => {Get.back()},
-                  child: Text(
+                  child: const Text(
                     '확인',
-                    style: TextStyle(
+                    style: const TextStyle(
                       color: Colors.white,
                       fontWeight: FontWeight.w500,
                       fontSize: 16,
@@ -164,18 +164,18 @@ class Favourite extends StatelessWidget {
         onTap: () => showAddFavourite(),
         child: Row(
           children: [
-            SizedBox(
+            const SizedBox(
               height: 24,
               width: 24,
-              child: Icon(
+              child: const Icon(
                 Icons.add,
                 size: 12,
                 color: Color(0xff7b7b7b),
               ),
             ),
-            Text(
+            const Text(
               '추가',
-              style: TextStyle(
+              style: const TextStyle(
                 color: Color(0xff7b7b7b),
                 fontSize: 14,
                 fontWeight: FontWeight.w500,
@@ -192,16 +192,16 @@ class Favourite extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Padding(
-                    padding: EdgeInsets.only(
+                    padding: const EdgeInsets.only(
                       top: 95,
                       bottom: 10,
                     ),
                     child: SvgPicture.asset('assets/images/icons/icon_favourite_empty.svg'),
                   ),
-                  Text(
+                  const Text(
                     '자주쓰는 주소를 즐겨찾기에 등록해보세요',
-                    style: TextStyle(
-                      color: Color(0xffa5a5a5),
+                    style: const TextStyle(
+                      color: const Color(0xffa5a5a5),
                       fontSize: 18,
                       fontWeight: FontWeight.w500,
                       height: 1,
@@ -225,6 +225,31 @@ class FavouriteListItem extends StatelessWidget {
   }) : super(key: key);
 
   final FavouriteController controller;
+
+  void showSnackbar() {
+    Get.showSnackbar(
+      GetSnackBar(
+        borderRadius: 50,
+        backgroundColor: const Color.fromRGBO(0, 0, 0, 0.6),
+        maxWidth: 230,
+        margin: const EdgeInsets.only(
+          bottom: 100,
+        ),
+        animationDuration: const Duration(milliseconds: 200),
+        duration: const Duration(seconds: 1),
+        messageText: Text(
+          controller.favourite.value ? '즐겨찾기가 추가되었습니다.' : '즐겨찾기가 해제 되었습니다.',
+          textAlign: TextAlign.center,
+          style: const TextStyle(
+            color: Colors.white,
+            fontWeight: FontWeight.w500,
+            fontSize: 16,
+            height: 1,
+          ),
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -252,7 +277,7 @@ class FavouriteListItem extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
+                  const Text(
                     '당근이 아빠님1',
                     style: TextStyle(
                       color: Colors.black,
@@ -262,12 +287,12 @@ class FavouriteListItem extends StatelessWidget {
                       letterSpacing: -0.5,
                     ),
                   ),
-                  Padding(
-                    padding: const EdgeInsets.only(top: 6),
-                    child: Text(
+                  const Padding(
+                    padding: EdgeInsets.only(top: 6),
+                    child: const Text(
                       'abcd@abc.com',
                       style: TextStyle(
-                        color: Color(0xffa5a5a5),
+                        color: const Color(0xffa5a5a5),
                         fontSize: 14,
                         fontWeight: FontWeight.w500,
                         height: 1,
@@ -280,7 +305,10 @@ class FavouriteListItem extends StatelessWidget {
           ),
           InkWell(
             borderRadius: BorderRadius.circular(100),
-            onTap: () => controller.toggleFavourite(),
+            onTap: () {
+              controller.toggleFavourite();
+              showSnackbar();
+            },
             child: Obx(() {
               return SvgPicture.asset(controller.favourite.value ? 'assets/images/icons/icon_star_active.svg' : 'assets/images/icons/icon_star_inactive.svg');
             }),
