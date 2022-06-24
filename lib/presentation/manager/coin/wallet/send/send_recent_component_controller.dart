@@ -24,6 +24,5 @@ class SendRecentComponentController extends GetxController implements SelectFavo
   @override
   selectFavorite(SendRecentModel item) {
     recentList.value =_sendUseCase.selectFavorite(recentList, item);
-
   }
 }

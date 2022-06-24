@@ -1,5 +1,5 @@
 import 'package:json_annotation/json_annotation.dart';
-import 'package:staika_app/data/models/send_base_model.dart';
+import 'package:staika_app/data/models/send_base_favorite_model.dart';
 
 part 'send_recent_model.g.dart';
 
@@ -12,12 +12,12 @@ part 'send_recent_model.g.dart';
 ///
 
 @JsonSerializable()
-class SendRecentModel extends SendBaseModel{
-  int viewType;
+class SendRecentModel extends SendBaseFavoriteModel{
+
 
   SendRecentModel({
     required super.idx,
-    required this.viewType,
+    super.viewType = 3,
     super.address = '',
     super.profileImage = '',
     super.memberName = '',

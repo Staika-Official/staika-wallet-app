@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
+import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/detail/wallet_detail_list_controller.dart';
-import 'package:staika_app/presentation/pages/coin/certificate/certificate_view.dart';
+import 'package:staika_app/presentation/components/mixin/certificate_mixin.dart';
 import 'package:staika_app/presentation/manager/coin/main/coin_main_componet_controller.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/recive/wallet_receive_view.dart';
 
@@ -10,14 +12,14 @@ import 'package:staika_app/presentation/pages/coin/wallet/recive/wallet_receive_
 /// Created by Lim JaeHyo
 /// Date: 2022/06/02
 /// Time: 6:41 오후
-class WalletDetailView extends StatelessWidget {
-  const WalletDetailView({Key? key}) : super(key: key);
+class WalletDetailView extends BaseViewWidget<WalletDetailListController> with CertificateMixIn {
+  WalletDetailView({Key? key})
+      : super(key: key, controller: WalletDetailListController(), useDefaultContainer: false);
 
   @override
-  Widget build(BuildContext context) {
-    CoinComponentController controller = Get.find<CoinComponentController>();
-    final WalletModel walletModel = controller.getSelectModel();
-    var logic = Get.put(WalletDetailListController());
+  Widget buildChildWidget(WalletDetailListController? controller) {
+    CoinComponentController coinController = Get.find<CoinComponentController>();
+    final WalletModel walletModel = coinController.getSelectModel();
 
     return Scaffold(
       body: CustomScrollView(
@@ -27,24 +29,46 @@ class WalletDetailView extends StatelessWidget {
             toolbarHeight: 44,
             floating: false,
             pinned: true,
-            shadowColor: Colors.transparent,
-            iconTheme: const IconThemeData(color: Colors.black),
-            backgroundColor: const Color.fromARGB(1, 240, 240, 240),
-            titleSpacing: -30,
-            title: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Container(
-                  margin: const EdgeInsets.only(right: 5),
-                  width: 20,
-                  height: 20,
-                  child: Image.network(walletModel.tokenInfo.logoURI),
-                ),
-                Text(
-                  walletModel.tokenInfo.name,
-                  style: const TextStyle(fontSize: 18, color: Colors.black),
-                ),
-              ],
+            backgroundColor: Colors.white,
+            automaticallyImplyLeading: false,
+            elevation: 0,
+            titleSpacing: 0,
+            title: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 15),
+              child: Row(
+                children: [
+                  SizedBox(
+                    width: 24,
+                    height: 24,
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(24),
+                      onTap: () => Get.back(),
+                      child: SvgPicture.asset(
+                        fit: BoxFit.fitWidth,
+                        'assets/images/icons/icon_chevron_left_black.svg',
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Container(
+                          margin: const EdgeInsets.only(right: 5),
+                          width: 20,
+                          height: 20,
+                          child: Image.network(walletModel.tokenInfo.logoURI),
+                        ),
+                        Text(
+                          walletModel.tokenInfo.name,
+                          style: const TextStyle(fontSize: 18, color: Colors.black),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                ],
+              ),
             ),
             flexibleSpace: FlexibleSpaceBar(
               centerTitle: true,
@@ -57,14 +81,12 @@ class WalletDetailView extends StatelessWidget {
                       Text(
                         '1 ${walletModel.tokenInfo.symbol}',
                         style: const TextStyle(
-                            fontSize: 14,
-                            color: Color.fromARGB(255, 142, 142, 142)),
+                            fontSize: 14, color: Color.fromARGB(255, 142, 142, 142)),
                       ),
                       Text(
                         '≈ ₩${walletModel.priceInfo.price}',
                         style: const TextStyle(
-                            fontSize: 14,
-                            color: Color.fromARGB(255, 142, 142, 142)),
+                            fontSize: 14, color: Color.fromARGB(255, 142, 142, 142)),
                       ),
                       Text(
                         ' ${true ? '+' : '-'}${walletModel.priceInfo.percentChange1h}%${walletModel.isUp ? '▲' : '▼'}',
@@ -82,13 +104,10 @@ class WalletDetailView extends StatelessWidget {
                     height: 22,
                   ),
                   Text('${walletModel.priceInfo.price} ${walletModel.tokenInfo.symbol}',
-                      style:
-                          const TextStyle(fontSize: 30, color: Colors.black)),
+                      style: const TextStyle(fontSize: 30, color: Colors.black)),
                   Text(
                     '≈ ₩${walletModel.priceInfo.price}',
-                    style: const TextStyle(
-                        fontSize: 16,
-                        color: Color.fromARGB(255, 123, 123, 123)),
+                    style: const TextStyle(fontSize: 16, color: Color.fromARGB(255, 123, 123, 123)),
                   ),
                   const SizedBox(
                     height: 25,
@@ -125,7 +144,9 @@ class WalletDetailView extends StatelessWidget {
                               primary: Colors.black,
                             ),
                             onPressed: () {
-                              Get.to(() => const CertificateView());
+                              showBottom(
+                                  height: getContext().size!.height * 0.6,
+                                  contentsWidget: bottomWidget());
                             },
                             child: const Text(
                               '보내기',
@@ -157,7 +178,7 @@ class WalletDetailView extends StatelessWidget {
           Obx(() {
             return SliverFixedExtentList(
                 delegate: SliverChildBuilderDelegate(
-                  childCount: logic.list.length,
+                  childCount: controller!.list.length,
                   (context, index) => Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -170,7 +191,7 @@ class WalletDetailView extends StatelessWidget {
                             width: 20,
                           ),
                           Image.asset(
-                            logic.list[index].type == 'IN'
+                            controller.list[index].type == 'IN'
                                 ? 'assets/images/wallet_detail_list_send.png'
                                 : 'assets/images/wallet_detail_list_recive.png',
                             width: 18,
@@ -179,13 +200,13 @@ class WalletDetailView extends StatelessWidget {
                           const SizedBox(
                             width: 6,
                           ),
-                          Text(logic.list[index].type == 'IN' ? '보내기' : '받기'),
+                          Text(controller.list[index].type == 'IN' ? '보내기' : '받기'),
                           Expanded(
                             flex: 1,
                             child: Container(
                               margin: const EdgeInsets.only(right: 20),
                               child: Text(
-                                logic.list[index].amount.uiAmountString,
+                                controller.list[index].amount.uiAmountString,
                                 textAlign: TextAlign.end,
                               ),
                             ),
@@ -198,10 +219,9 @@ class WalletDetailView extends StatelessWidget {
                             width: 46,
                           ),
                           Text(
-                            logic.list[index].timestamp,
+                            controller.list[index].timestamp,
                             style: const TextStyle(
-                                color: Color.fromARGB(255, 165, 165, 165),
-                                fontSize: 12),
+                                color: Color.fromARGB(255, 165, 165, 165), fontSize: 12),
                           ),
                         ],
                       ),
@@ -214,10 +234,9 @@ class WalletDetailView extends StatelessWidget {
                             width: 46,
                           ),
                           Text(
-                            logic.list[index].source.owner.memberName,
+                            controller.list[index].source.owner.memberName,
                             style: const TextStyle(
-                                color: Color.fromARGB(255, 165, 165, 165),
-                                fontSize: 12),
+                                color: Color.fromARGB(255, 165, 165, 165), fontSize: 12),
                           ),
                           Container(
                             height: 4,
@@ -229,10 +248,9 @@ class WalletDetailView extends StatelessWidget {
                             ),
                           ),
                           Text(
-                            logic.list[index].source.owner.address,
+                            controller.list[index].source.owner.address,
                             style: const TextStyle(
-                                color: Color.fromARGB(255, 165, 165, 165),
-                                fontSize: 12),
+                                color: Color.fromARGB(255, 165, 165, 165), fontSize: 12),
                           ),
                         ],
                       ),
@@ -245,8 +263,7 @@ class WalletDetailView extends StatelessWidget {
                               flex: 1,
                               child: Text('자세히보기',
                                   style: TextStyle(
-                                      color: Color.fromARGB(255, 207, 207, 207),
-                                      fontSize: 12),
+                                      color: Color.fromARGB(255, 207, 207, 207), fontSize: 12),
                                   textAlign: TextAlign.end)),
                           SizedBox(
                             width: 20,
@@ -262,32 +279,5 @@ class WalletDetailView extends StatelessWidget {
         ],
       ),
     );
-  }
-}
-
-class HeaderDelegate extends SliverPersistentHeaderDelegate {
-  @override
-  Widget build(
-      BuildContext context, double shrinkOffset, bool overlapsContent) {
-    return const Center(
-      child: Text(
-        'headerTitle',
-        style: TextStyle(
-          color: Colors.black,
-          fontSize: 20,
-        ),
-      ),
-    );
-  }
-
-  @override
-  double get maxExtent => 48;
-
-  @override
-  double get minExtent => 48;
-
-  @override
-  bool shouldRebuild(covariant SliverPersistentHeaderDelegate oldDelegate) {
-    return false;
   }
 }

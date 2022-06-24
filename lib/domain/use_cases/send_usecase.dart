@@ -1,4 +1,4 @@
-import 'package:staika_app/data/models/send_base_model.dart';
+import 'package:staika_app/data/models/send_base_favorite_model.dart';
 import 'package:staika_app/data/models/send_favorite_model.dart';
 import 'package:staika_app/data/models/send_friend_search_model.dart';
 import 'package:staika_app/data/models/send_recent_model.dart';
@@ -24,7 +24,7 @@ class SendUseCase {
     return _impl.getFavoriteList();
   }
 
-  List<T> selectFavorite<T extends SendBaseModel>(List<T>lists, T item) {
+  List<T> selectFavorite<T extends SendBaseFavoriteModel>(List<T>lists, T item) {
     ///API 통신 데이터 전송
     item.isFavorite ? _removeFavorite(item.address) : _addFavorite(item.address, item.memberName);
     /// UI data 갱신

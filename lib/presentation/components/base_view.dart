@@ -1,0 +1,79 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:staika_app/presentation/components/default_container.dart';
+import 'package:staika_app/presentation/components/mixin/base_view_mixin.dart';
+import 'package:staika_app/presentation/components/mixin/network_data_helper.dart';
+
+/// app-flutter
+/// Created by Lim JaeHyo
+/// Date: 2022/06/22
+/// Time: 3:54 오후
+
+abstract class BaseViewWidget<T extends GetxController> extends StatelessWidget with BaseViewMixin {
+  final T? controller;
+  final bool useDefaultContainer;
+
+  BaseViewWidget({Key? key, this.controller, this.useDefaultContainer = true}) : super(key: key);
+
+  Widget buildChildWidget(T? controller);
+
+  //todo: titleChild 구현시 오버로딩 필요.
+  Widget buildAppbarTitleChild() {
+    return const SizedBox();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    _init(context);
+
+    if (useDefaultContainer) {
+      return DefaultContainer(
+          titleChild: setAppbarTitleChildWidget(controller), child: buildChildWidget(controller));
+    }
+    return buildChildWidget(controller);
+  }
+
+  @protected
+  _init(BuildContext context) {
+    setContext(context);
+    if (controller != null) {
+      Get.put(controller);
+
+      ///컨트롤러가 NetworkDataHelper 변환이 가능 하면 바인딩
+      if (controller is NetworkState) {
+        setNetworkDataHelper(controller as NetworkState);
+      }
+    }
+  }
+
+  @protected
+  Widget setAppbarTitleChildWidget(T? controller) {
+    return const SizedBox();
+  }
+
+
+}
+
+abstract class BaseTabViewWidget<T extends GetxController> extends BaseViewWidget<T> {
+  final int tabCount;
+
+  BaseTabViewWidget({Key? key, required this.tabCount, T? controller, useDefaultContainer = true})
+      : super(key: key, controller: controller, useDefaultContainer: useDefaultContainer);
+
+  @override
+  Widget build(BuildContext context) {
+    _init(context);
+
+    if (useDefaultContainer) {
+      return DefaultTabController(
+        length: tabCount,
+        child: DefaultContainer(
+            titleChild: setAppbarTitleChildWidget(controller), child: buildChildWidget(controller)),
+      );
+    }
+    return DefaultTabController(
+      length: tabCount,
+      child: buildChildWidget(controller),
+    );
+  }
+}

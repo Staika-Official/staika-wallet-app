@@ -166,10 +166,10 @@ class SendRepositoryImpl  extends BaseRepositoryImpl implements SendRepository{
   @override
   List<SendFriendSearchModel> getFriendSearchData() {
 
-    return [SendFriendSearchModel(idx: 0,profileImage: 'assets/images/ether.png', memberName: '당근이 아빠님', memberEmail: 'acda@aslfkjsdf.com', address: ''),
-      SendFriendSearchModel(idx: 1,profileImage: 'assets/images/sola.png', memberName: '강민주1님', memberEmail: 'acda@aslfkjsdf.com', address: ''),
-      SendFriendSearchModel(idx: 2,profileImage: 'assets/images/bit_img.png', memberName: '강민주2님', memberEmail: 'acda@aslfkjsdf.com', address: ''),
-      SendFriendSearchModel(idx: 3,profileImage: 'assets/images/ripal.png', memberName: '강민주3님', memberEmail: 'acda@aslfkjsdf.com', address: ''),
+    return [SendFriendSearchModel(idx: 0,profileImage: 'assets/images/coin_main_profile.png', memberName: '당근이 아빠님', memberEmail: 'acda@aslfkjsdf.com', address: ''),
+      SendFriendSearchModel(idx: 1,profileImage: 'assets/images/img_default_friends.png', memberName: '강민주1님', memberEmail: 'acda@aslfkjsdf.com', address: ''),
+      SendFriendSearchModel(idx: 2,profileImage: 'assets/images/coin_main_profile.png', memberName: '강민주2님', memberEmail: 'acda@aslfkjsdf.com', address: ''),
+      SendFriendSearchModel(idx: 3,profileImage: 'assets/images/img_default_friends.png', memberName: '강민주3님', memberEmail: 'acda@aslfkjsdf.com', address: ''),
     ];
   }
 
@@ -190,8 +190,8 @@ class SendRepositoryImpl  extends BaseRepositoryImpl implements SendRepository{
   ///최근 조회 UI에 사용될 모델
   @override
   List<SendRecentModel> getRecentList() {
-    return [SendRecentModel(idx: 1,viewType: 1,address: 'asdqlksxv0192839r502028382901...',profileImage: 'assets/images/bit_img.png'),
-      SendRecentModel(idx: 2,viewType: 2,address: 'sdkjasjkfjskjalaQSXSFJAsjk1234sDEFSA...',profileImage: 'assets/images/bit_img.png'),
+    return [SendRecentModel(idx: 1,viewType: 1,address: 'asdqlksxv0192839r502028382901...',profileImage: 'assets/images/coin_main_profile.png'),
+      SendRecentModel(idx: 2,viewType: 2,address: 'sdkjasjkfjskjalaQSXSFJAsjk1234sDEFSA...',profileImage: 'assets/images/img_default_friends.png'),
       SendRecentModel(idx: 3,viewType: 3,memberName: '강민주2님',memberEmail: 'acda@aslfkjsdf.com',profileImage: 'assets/images/ether.png'),];
   }
 
@@ -207,8 +207,8 @@ class SendRepositoryImpl  extends BaseRepositoryImpl implements SendRepository{
   ///즐겨찾기 UI에 사용될 모델
   @override
   List<SendRecentModel> getFavoriteList() {
-    return [SendRecentModel(idx: 1,viewType: 1,address: 'asdqlksxv0192839r502028382901...',profileImage: 'assets/images/bit_img.png'),
-      SendRecentModel(idx: 2,viewType: 3,memberName:'당근이 아빠님',memberEmail: 'acda@aslfkjsdf.com',profileImage: 'assets/images/bit_img.png'),
-      SendRecentModel(idx: 3,viewType: 3,memberName: '강민주2님',memberEmail: 'acda@aslfkjsdf.com',profileImage: 'assets/images/ether.png'),];
+    return [SendRecentModel(idx: 1,viewType: 1,address: 'asdqlksxv0192839r502028382901...',profileImage: 'assets/images/coin_main_profile.png'),
+      SendRecentModel(idx: 2,viewType: 3,memberName:'당근이 아빠님',memberEmail: 'acda@aslfkjsdf.com',profileImage: 'assets/images/img_default_friends.png'),
+      SendRecentModel(idx: 3,viewType: 3,memberName: '강민주2님',memberEmail: 'acda@aslfkjsdf.com',profileImage: 'assets/images/img_default_friends.png'),];
   }
 }

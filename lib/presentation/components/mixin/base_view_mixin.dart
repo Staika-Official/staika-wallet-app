@@ -1,0 +1,82 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:staika_app/presentation/components/mixin/network_data_helper.dart';
+
+/// app-flutter
+/// Created by Lim JaeHyo
+/// Date: 2022/06/23
+/// Time: 6:58 오후
+mixin BaseViewMixin {
+  final RxBool isProgress = RxBool(false);
+  final Rxn<BuildContext> _context = Rxn<BuildContext>();
+
+  setContext(BuildContext context) {
+    _context.value = context;
+
+    ///프로그래스바 설정
+    isProgress.listen((value) {
+      value ? _showProgressBarUI() : _dismissProgressBarUI();
+    });
+  }
+
+  ///network progress 바인딩 메소드
+  setNetworkDataHelper(NetworkState state) {
+    state.networkState.listen((state) {
+      switch (state) {
+        case NetWorkState.Idle:
+        case NetWorkState.Completion:
+        case NetWorkState.Error:
+          isProgress.value = false;
+          break;
+        case NetWorkState.Loading:
+          isProgress.value = false;
+          break;
+      }
+    });
+  }
+
+  BuildContext getContext() {
+    return _context.value!;
+  }
+
+  void showProgressBar() {
+    isProgress.value = true;
+  }
+
+  void dismissProgressBar() {
+    isProgress.value = false;
+  }
+
+  void _showProgressBarUI() {
+    Get.dialog(const Center(child: CircularProgressIndicator()),
+        useSafeArea: true, barrierDismissible: false);
+  }
+
+  void _dismissProgressBarUI() {
+    if (Get.isDialogOpen ?? false) {
+      Get.back();
+    }
+  }
+
+  void dismissBottom() {
+    if (Get.isBottomSheetOpen ?? false) {
+      Get.back();
+    }
+  }
+  void showBottom({double height = 80, required Widget contentsWidget}) {
+    Get.bottomSheet(
+      SafeArea(
+        child: Container(
+          height: height,
+          padding: const EdgeInsets.symmetric(vertical: 20),
+          decoration: const BoxDecoration(
+              borderRadius:
+              BorderRadius.only(topLeft: Radius.circular(20), topRight: Radius.circular(20)),
+              color: Colors.white),
+          child: contentsWidget,
+        ),
+      ),
+      isScrollControlled: true,
+    );
+  }
+}
