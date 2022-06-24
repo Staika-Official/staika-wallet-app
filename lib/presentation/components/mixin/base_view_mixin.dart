@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:staika_app/presentation/components/mixin/network_data_helper_mixin.dart';
+import 'package:staika_app/presentation/components/mixin/network_data_helper.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
@@ -20,8 +20,8 @@ mixin BaseViewMixin {
   }
 
   ///network progress 바인딩 메소드
-  setNetworkDataHelper(NetworkDataHelper helper) {
-    helper.networkState.listen((state) {
+  setNetworkDataHelper(NetworkState state) {
+    state.networkState.listen((state) {
       switch (state) {
         case NetWorkState.Idle:
         case NetWorkState.Completion:

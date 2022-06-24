@@ -7,9 +7,12 @@ import 'package:logger/logger.dart';
 /// Date: 2022/06/13
 /// Time: 11:25 오전
 /// https://mings.in/retrofit.dart/ 참고
-mixin NetworkDataHelper {
-  final Rx<NetWorkState> networkState = Rx(NetWorkState.Idle);
+class NetworkDataHelper {
+
   final Logger _logger = Logger();
+
+  final Rx<NetWorkState> networkState = NetWorkState.Idle.obs;
+
 
   _setState(NetWorkState state) {
     networkState.value = state;
@@ -43,6 +46,18 @@ mixin NetworkDataHelper {
     });
 
   }
+}
+mixin NetworkState {
+  final Rx<NetWorkState> networkState = Rx(NetWorkState.Idle);
+  final NetworkDataHelper helper = NetworkDataHelper();
+
+  Rx<NetWorkState> getNetWorkState(){
+    return helper.networkState;
+  }
+  NetworkDataHelper getNetworkDataHelper(){
+    return helper;
+  }
+
 }
 
 enum NetWorkState { Idle, Loading, Completion, Error }

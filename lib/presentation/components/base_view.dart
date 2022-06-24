@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/presentation/components/default_container.dart';
 import 'package:staika_app/presentation/components/mixin/base_view_mixin.dart';
-import 'package:staika_app/presentation/components/mixin/network_data_helper_mixin.dart';
+import 'package:staika_app/presentation/components/mixin/network_data_helper.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
@@ -40,8 +40,8 @@ abstract class BaseViewWidget<T extends GetxController> extends StatelessWidget 
       Get.put(controller);
 
       ///컨트롤러가 NetworkDataHelper 변환이 가능 하면 바인딩
-      if (controller is NetworkDataHelper) {
-        setNetworkDataHelper(controller as NetworkDataHelper);
+      if (controller is NetworkState) {
+        setNetworkDataHelper(controller as NetworkState);
       }
     }
   }
