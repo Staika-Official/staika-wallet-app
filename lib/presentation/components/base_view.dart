@@ -1,22 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/presentation/components/default_container.dart';
+import 'package:staika_app/presentation/components/mixin/base_view_mixin.dart';
+import 'package:staika_app/presentation/components/mixin/network_data_helper_mixin.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
 /// Date: 2022/06/22
 /// Time: 3:54 오후
 
-abstract class BaseViewWidget<T extends GetxController> extends StatelessWidget {
+abstract class BaseViewWidget<T extends GetxController> extends StatelessWidget with BaseViewMixin {
   final T? controller;
   final bool useDefaultContainer;
-  final RxBool _isProgress = RxBool(false);
-  final Rxn<BuildContext> _context = Rxn<BuildContext>();
 
-  BaseViewWidget({Key? key,  this.controller, this.useDefaultContainer = true})
-      : super(key: key);
+  BaseViewWidget({Key? key, this.controller, this.useDefaultContainer = true}) : super(key: key);
 
-  Widget buildChildWidget({T? controller});
+  Widget buildChildWidget(T? controller);
 
   //todo: titleChild 구현시 오버로딩 필요.
   Widget buildAppbarTitleChild() {
@@ -29,72 +28,36 @@ abstract class BaseViewWidget<T extends GetxController> extends StatelessWidget 
 
     if (useDefaultContainer) {
       return DefaultContainer(
-
-          titleChild: setAppbarTitleChildWidget(controller: controller), child: buildChildWidget(controller: controller));
+          titleChild: setAppbarTitleChildWidget(controller), child: buildChildWidget(controller));
     }
-    return buildChildWidget();
+    return buildChildWidget(controller);
   }
+
   @protected
-  _init(BuildContext context){
-    _context.value = context;
+  _init(BuildContext context) {
+    setContext(context);
+    if (controller != null) {
+      Get.put(controller);
 
-    Get.put(controller);
-
-    ///프로그래스바 설정
-    _isProgress.listen((value) {
-      value ? _showProgressBarUI() : _dismissProgressBarUI();
-    });
-
-  }
-
-  BuildContext getContext() {
-    return _context.value!;
-  }
-
-  void showProgressBar() {
-    _isProgress.value = true;
-  }
-
-  void dismissProgressBar() {
-    _isProgress.value = false;
-  }
-
-  void _showProgressBarUI() {
-    Get.dialog(const Center(child: CircularProgressIndicator()),
-        useSafeArea: true, barrierDismissible: false);
-    // Future.delayed(Duration(seconds: 1),(){
-    //   dismissProgressBar();
-    // });
-  }
-
-  void _dismissProgressBarUI() {
-    if (Get.isDialogOpen ?? false) {
-      Get.back();
+      ///컨트롤러가 NetworkDataHelper 변환이 가능 하면 바인딩
+      if (controller is NetworkDataHelper) {
+        setNetworkDataHelper(controller as NetworkDataHelper);
+      }
     }
   }
 
   @protected
-  Widget setAppbarTitleChildWidget({T? controller}) {
+  Widget setAppbarTitleChildWidget(T? controller) {
     return const SizedBox();
   }
 
-  void showBottom({double height = 80, required Widget contentsWidget}) {
-    Get.bottomSheet(
-      contentsWidget,
-      isScrollControlled: true,
-    );
-  }
 
-  void dismissBottom() {
-    if (Get.isBottomSheetOpen ?? false) {
-      Get.back();
-    }
-  }
 }
 
 abstract class BaseTabViewWidget<T extends GetxController> extends BaseViewWidget<T> {
   final int tabCount;
-  BaseTabViewWidget({Key? key, required this.tabCount , T? controller, useDefaultContainer = true})
+
+  BaseTabViewWidget({Key? key, required this.tabCount, T? controller, useDefaultContainer = true})
       : super(key: key, controller: controller, useDefaultContainer: useDefaultContainer);
 
   @override
@@ -105,14 +68,12 @@ abstract class BaseTabViewWidget<T extends GetxController> extends BaseViewWidge
       return DefaultTabController(
         length: tabCount,
         child: DefaultContainer(
-            titleChild: setAppbarTitleChildWidget(controller: controller), child: buildChildWidget(controller: controller)),
+            titleChild: setAppbarTitleChildWidget(controller), child: buildChildWidget(controller)),
       );
-
     }
     return DefaultTabController(
-        length: tabCount,
-      child: buildChildWidget(controller: controller),
+      length: tabCount,
+      child: buildChildWidget(controller),
     );
   }
-
 }

@@ -13,11 +13,11 @@ part 'send_recent_model.g.dart';
 
 @JsonSerializable()
 class SendRecentModel extends SendBaseFavoriteModel{
-  int viewType;
+
 
   SendRecentModel({
     required super.idx,
-    required this.viewType,
+    super.viewType = 3,
     super.address = '',
     super.profileImage = '',
     super.memberName = '',

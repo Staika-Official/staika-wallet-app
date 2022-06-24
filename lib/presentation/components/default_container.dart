@@ -20,17 +20,15 @@ class DefaultContainer extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 15),
           child: Row(
             children: [
-              Container(
-                child: SizedBox(
-                  width: 24,
-                  height: 24,
-                  child: InkWell(
-                    borderRadius: BorderRadius.circular(24),
-                    onTap: () => Get.back(),
-                    child: SvgPicture.asset(
-                      fit: BoxFit.fitWidth,
-                      'assets/images/icons/icon_chevron_left_black.svg',
-                    ),
+              SizedBox(
+                width: 24,
+                height: 24,
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(24),
+                  onTap: () => Get.back(),
+                  child: SvgPicture.asset(
+                    fit: BoxFit.fitWidth,
+                    'assets/images/icons/icon_chevron_left_black.svg',
                   ),
                 ),
               ),

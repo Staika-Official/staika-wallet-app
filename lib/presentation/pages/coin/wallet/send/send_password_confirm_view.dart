@@ -15,7 +15,7 @@ class SendPassWordConfirmView extends BaseViewWidget<SendPasswordConfirmControll
       : super(key: key, controller: SendPasswordConfirmController());
 
   @override
-  Widget buildChildWidget({SendPasswordConfirmController? controller}) {
+  Widget buildChildWidget(SendPasswordConfirmController? controller) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[

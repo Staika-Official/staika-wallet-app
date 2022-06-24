@@ -12,9 +12,9 @@ part 'send_friend_search_model.g.dart';
 
 @JsonSerializable()
 class SendFriendSearchModel  extends SendBaseFavoriteModel{
-
   SendFriendSearchModel({
     required super.idx,
+    super.viewType = 3,
     super.profileImage = '',
     required super.memberName,
     required super.address,
