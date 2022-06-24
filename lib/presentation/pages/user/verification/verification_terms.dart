@@ -4,7 +4,7 @@ import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/presentation/components/default_container.dart';
 import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:staika_app/presentation/pages/user/verification/verification_header_title.dart';
+import 'package:staika_app/presentation/components/page_header_title.dart';
 import 'package:staika_app/presentation/pages/user/verification/verification_terms_controller.dart';
 
 class VerificationTerms extends StatelessWidget {
@@ -22,7 +22,6 @@ class VerificationTerms extends StatelessWidget {
               leading: Container(
                 width: 26,
                 height: 26,
-                padding: const EdgeInsets.all(6),
                 child: Center(
                   child: SvgPicture.asset(
                     term.isChecked ? 'assets/images/icons/icon_check_theme.svg' : 'assets/images/icons/icon_check_grey.svg',
@@ -33,7 +32,7 @@ class VerificationTerms extends StatelessWidget {
               trailing: InkWell(
                 borderRadius: BorderRadius.circular(25),
                 onTap: () => {
-                  Get.toNamed(Routes.terms, arguments: {'termName': term.termCode})
+                  Get.toNamed(Routes.terms, arguments: {'termCode': term.termCode})
                 },
                 child: SvgPicture.asset('assets/images/icons/icon_chevron_right_grey.svg'),
               ),
@@ -53,7 +52,7 @@ class VerificationTerms extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            VerificationHeaderTitle(Lang.of(context).verification_terms_title),
+            PageHeaderTitle(Lang.of(context).verification_terms_title),
             Expanded(
               child: Column(
                 children: [
@@ -66,7 +65,7 @@ class VerificationTerms extends StatelessWidget {
                         height: 26,
                         padding: const EdgeInsets.all(6),
                         decoration: BoxDecoration(
-                          color: controller.allAgreed.value ? const Color(0xff7a7df5) : const Color(0xffE8E8EA),
+                          color: controller.allAgreed.value ? const Color(0xfff97330) : const Color(0xffdadde4),
                           borderRadius: BorderRadius.circular(100),
                         ),
                         child: Center(

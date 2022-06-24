@@ -5,7 +5,7 @@ import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/domain/use_cases/creation_wallet_password_usecase.dart';
 import 'package:staika_app/presentation/components/default_container.dart';
 import 'package:staika_app/presentation/manager/user/join/creation_wallet_password_controller.dart';
-import 'package:staika_app/presentation/pages/user/verification/verification_header_title.dart';
+import 'package:staika_app/presentation/components/page_header_title.dart';
 
 class CreationWalletPassword extends StatelessWidget {
   CreationWalletPassword({Key? key}) : super(key: key);
@@ -101,7 +101,7 @@ class CreationWalletPassword extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const VerificationHeaderTitle('안전한 지갑 사용을 위해\n비밀번호를 등록해주세요.'),
+          const PageHeaderTitle('안전한 지갑 사용을 위해\n비밀번호를 등록해주세요.'),
           Expanded(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),

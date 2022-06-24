@@ -15,16 +15,19 @@ import 'package:staika_app/core/firebase/crashlytics.dart';
 import 'package:staika_app/core/localizely.dart';
 import 'package:staika_app/navigator_example.dart';
 import 'package:staika_app/presentation/l10n/l10n.dart';
+import 'package:staika_app/presentation/pages/event/event_detail.dart';
+import 'package:staika_app/presentation/pages/event/event_invitation.dart';
+import 'package:staika_app/presentation/pages/preference/accordion_board.dart';
+import 'package:staika_app/presentation/pages/preference/index.dart';
+import 'package:staika_app/presentation/pages/preference/notification_alert.dart';
+import 'package:staika_app/presentation/pages/user/edit_profile.dart';
 import 'package:staika_app/presentation/pages/user/join/creation_wallet_password.dart';
-import 'package:staika_app/presentation/pages/coin/coin_list.dart';
 import 'package:staika_app/presentation/pages/coin/detail.dart';
 import 'package:staika_app/presentation/pages/coin/main/coin_main_view.dart';
 import 'package:staika_app/presentation/pages/coin/receive.dart';
 import 'package:staika_app/presentation/pages/coin/send.dart';
 import 'package:staika_app/presentation/pages/coin/transactions.dart';
-import 'package:staika_app/presentation/pages/preference/faq.dart';
 import 'package:staika_app/presentation/pages/preference/favourite.dart';
-import 'package:staika_app/presentation/pages/preference/notices.dart';
 import 'package:staika_app/presentation/pages/terms/index.dart';
 import 'package:staika_app/presentation/pages/user/join/finish_join.dart';
 import 'package:staika_app/presentation/pages/user/join/term.dart';
@@ -32,6 +35,7 @@ import 'package:staika_app/presentation/pages/user/join/verification_email.dart'
 import 'package:staika_app/presentation/pages/user/join/verification_email_confirm.dart';
 import 'package:staika_app/presentation/pages/user/login.dart';
 import 'package:staika_app/presentation/pages/user/join/onboarding.dart';
+import 'package:staika_app/presentation/pages/user/my_page.dart';
 import 'package:staika_app/presentation/pages/user/verification/verification_cert_code.dart';
 import 'package:staika_app/presentation/pages/user/verification/verification_complete.dart';
 import 'package:staika_app/presentation/pages/user/verification/verification_detail.dart';
@@ -41,6 +45,8 @@ import 'package:staika_app/presentation/pages/user/verification/verification_ter
 import 'package:staika_app/presentation/pages/event/index.dart';
 
 import 'package:staika_app/presentation/pages/user/wallet_password.dart';
+import 'package:staika_app/presentation/pages/user/withdraw_account.dart';
+import 'package:staika_app/presentation/pages/user/withdraw_complete.dart';
 import 'flavors.dart';
 
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
@@ -70,8 +76,7 @@ class MyApp extends StatelessWidget {
   const MyApp({Key? key}) : super(key: key);
 
   static FirebaseAnalytics analytics = FirebaseAnalytics.instance;
-  static FirebaseAnalyticsObserver observer =
-      FirebaseAnalyticsObserver(analytics: analytics);
+  static FirebaseAnalyticsObserver observer = FirebaseAnalyticsObserver(analytics: analytics);
 
   @override
   Widget build(BuildContext context) {
@@ -90,20 +95,14 @@ class MyApp extends StatelessWidget {
       ],
       supportedLocales: Lang.delegate.supportedLocales,
       navigatorObservers: <NavigatorObserver>[observer],
-      home: _flavorBanner(child: const NavigatorExample(), show: F.isDev),
+      home: _flavorBanner(child: NavigatorExample(), show: F.isDev),
       getPages: [
         GetPage(name: Routes.login, page: () => Login()),
         GetPage(name: Routes.joinOnboard, page: () => OnBoarding()),
         GetPage(name: Routes.joinTerms, page: () => JoinTerm()),
-        GetPage(
-            name: Routes.joinVerificationEmail,
-            page: () => VerificationEmail()),
-        GetPage(
-            name: Routes.joinVerificationEmailConfirm,
-            page: () => VerificationEmailConfirm()),
-        GetPage(
-            name: Routes.joinCreationWalletPassword,
-            page: () => CreationWalletPassword()),
+        GetPage(name: Routes.joinVerificationEmail, page: () => VerificationEmail()),
+        GetPage(name: Routes.joinVerificationEmailConfirm, page: () => VerificationEmailConfirm()),
+        GetPage(name: Routes.joinCreationWalletPassword, page: () => CreationWalletPassword()),
         GetPage(name: Routes.joinFinish, page: () => FinishJoin()),
         GetPage(name: Routes.coinList, page: () => CoinMainView()),
         GetPage(name: Routes.coinDetail, page: () => CoinDetail()),
@@ -112,20 +111,21 @@ class MyApp extends StatelessWidget {
         GetPage(name: Routes.coinTransactions, page: () => CoinTransactions()),
         GetPage(name: Routes.verificationTerm, page: () => VerificationTerms()),
         GetPage(name: Routes.verificationName, page: () => VerificationName()),
-        GetPage(
-            name: Routes.verificationDetail, page: () => VerificationDetail()),
-        GetPage(
-            name: Routes.verificationMobile, page: () => VerificationMobile()),
-        GetPage(
-            name: Routes.verificationCertCode,
-            page: () => VerificationCertCode()),
-        GetPage(
-            name: Routes.verificationComplete,
-            page: () => VerificationComplete()),
+        GetPage(name: Routes.verificationDetail, page: () => VerificationDetail()),
+        GetPage(name: Routes.verificationMobile, page: () => VerificationMobile()),
+        GetPage(name: Routes.verificationCertCode, page: () => VerificationCertCode()),
+        GetPage(name: Routes.verificationComplete, page: () => VerificationComplete()),
         GetPage(name: Routes.event, page: () => Event()),
+        GetPage(name: Routes.eventDetail, page: () => EventDetail()),
+        GetPage(name: Routes.eventInvitation, page: () => EventInvitation()),
+        GetPage(name: Routes.preferences, page: () => Preferences()),
         GetPage(name: Routes.preferenceFavourite, page: () => Favourite()),
-        GetPage(name: Routes.preferenceNotice, page: () => Notices()),
-        GetPage(name: Routes.preferenceFaq, page: () => Faq()),
+        GetPage(name: Routes.preferenceBoard, page: () => AccordionBoard()),
+        GetPage(name: Routes.preferenceNotificationAlert, page: () => NotificationAlert()),
+        GetPage(name: Routes.myPage, page: () => MyPage()),
+        GetPage(name: Routes.editProfile, page: () => EditProfile()),
+        GetPage(name: Routes.withdrawAccount, page: () => WithdrawAccount()),
+        GetPage(name: Routes.withdrawComplete, page: () => WithdrawComplete()),
         GetPage(name: Routes.terms, page: () => Terms()),
         GetPage(name: Routes.walletPassword, page: () => WalletPassword()),
       ],

@@ -5,35 +5,48 @@ import 'package:get/get.dart';
 class DefaultContainer extends StatelessWidget {
   final Widget child;
   final Widget titleChild;
-  const DefaultContainer({Key? key, required this.child, this.titleChild = const SizedBox()}) : super(key: key);
+  final Widget? trailingChild;
+  final Color? backgroundColor;
+  const DefaultContainer({Key? key, required this.child, this.titleChild = const SizedBox(), this.trailingChild, this.backgroundColor = Colors.white}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: backgroundColor,
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        backgroundColor: Colors.white,
+        backgroundColor: backgroundColor,
         elevation: 0,
         titleSpacing: 0,
         title: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 15),
-          child: Row(
-            children: [
-              SizedBox(
-                width: 24,
-                height: 24,
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(24),
-                  onTap: () => Get.back(),
-                  child: SvgPicture.asset(
-                    fit: BoxFit.fitWidth,
-                    'assets/images/icons/icon_chevron_left_black.svg',
+          child: SizedBox(
+            width: double.infinity,
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                Positioned(
+                  left: 0,
+                  child: SizedBox(
+                    width: 24,
+                    height: 24,
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(24),
+                      onTap: () => Get.back(),
+                      child: SvgPicture.asset(
+                        fit: BoxFit.fitWidth,
+                        'assets/images/icons/icon_chevron_left_black.svg',
+                      ),
+                    ),
                   ),
                 ),
-              ),
-              titleChild
-            ],
+                titleChild,
+                Positioned(
+                  right: 0,
+                  child: trailingChild ?? Container(),
+                )
+              ],
+            ),
           ),
         ),
       ),

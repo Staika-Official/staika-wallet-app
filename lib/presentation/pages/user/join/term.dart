@@ -6,7 +6,7 @@ import 'package:staika_app/core/constants/social_type.dart';
 import 'package:staika_app/presentation/components/default_container.dart';
 import 'package:staika_app/presentation/manager/user/join/term_controller.dart';
 import 'package:staika_app/presentation/manager/user/login_controller.dart';
-import 'package:staika_app/presentation/pages/user/verification/verification_header_title.dart';
+import 'package:staika_app/presentation/components/page_header_title.dart';
 
 class JoinTerm extends StatelessWidget {
   JoinTerm({Key? key}) : super(key: key);
@@ -19,7 +19,7 @@ class JoinTerm extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          const VerificationHeaderTitle('환영합니다!\n스타이카 입니다.'),
+          const PageHeaderTitle('환영합니다!\n스타이카 입니다.'),
           Expanded(
             child: SizedBox(
               width: double.infinity,
@@ -141,7 +141,7 @@ class JoinTerm extends StatelessWidget {
             title: Text('[${term.isRequired ? '필수' : '선택'}] ${term.title}'),
             trailing: GestureDetector(
               onTap: () => {
-                Get.toNamed(Routes.terms, arguments: {'termName': term.termCode})
+                Get.toNamed(Routes.terms, arguments: {'termCode': term.termCode})
               },
               child: SvgPicture.asset('assets/images/icons/icon_chevron_right_grey.svg'),
             ),

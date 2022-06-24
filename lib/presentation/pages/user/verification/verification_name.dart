@@ -6,7 +6,7 @@ import 'package:staika_app/presentation/components/default_container.dart';
 import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/pages/user/verification/verification_controller.dart';
 
-import 'package:staika_app/presentation/pages/user/verification/verification_header_title.dart';
+import 'package:staika_app/presentation/components/page_header_title.dart';
 
 class VerificationName extends StatelessWidget {
   final VerificationController controller = Get.put(VerificationController());
@@ -19,7 +19,7 @@ class VerificationName extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          VerificationHeaderTitle(Lang.of(context).verification_detail_title),
+          PageHeaderTitle(Lang.of(context).verification_detail_title),
           Expanded(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),

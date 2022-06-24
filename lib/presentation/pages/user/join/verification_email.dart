@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/presentation/components/default_container.dart';
 import 'package:staika_app/presentation/manager/user/join/verification_email_controller.dart';
-import 'package:staika_app/presentation/pages/user/verification/verification_header_title.dart';
+import 'package:staika_app/presentation/components/page_header_title.dart';
 
 class VerificationEmail extends StatelessWidget {
   VerificationEmail({Key? key}) : super(key: key);
@@ -17,7 +17,7 @@ class VerificationEmail extends StatelessWidget {
         child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        const VerificationHeaderTitle('앗! 소셜 로그인 이메일 공유를\n원치 않으셨군요.'),
+        const PageHeaderTitle('앗! 소셜 로그인 이메일 공유를\n원치 않으셨군요.'),
         Expanded(
           child: SizedBox(
             width: double.infinity,

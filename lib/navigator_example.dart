@@ -90,22 +90,8 @@ class _NavigatorExampleState extends State<NavigatorExample> {
                 child: Text('이벤트'),
               ),
               ElevatedButton(
-                onPressed: () => {Get.toNamed(Routes.preferenceFavourite)},
-                child: Text('즐겨찾기'),
-              ),
-              ElevatedButton(
-                onPressed: () => {Get.toNamed(Routes.preferenceNotice)},
-                child: Text('공지사항'),
-              ),
-              ElevatedButton(
-                onPressed: () => {Get.toNamed(Routes.preferenceFaq)},
-                child: Text('FAQ'),
-              ),
-              ElevatedButton(
-                onPressed: () => {
-                  Get.toNamed(Routes.terms, arguments: {'termName': '이용약관'})
-                },
-                child: Text('약관'),
+                onPressed: () => {Get.toNamed(Routes.preferenceNotificationAlert)},
+                child: Text('알림'),
               ),
             ],
           ),
