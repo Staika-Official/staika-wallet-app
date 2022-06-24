@@ -7,7 +7,7 @@ import 'package:staika_app/presentation/pages/coin/wallet/send/send_friend_compo
 import 'package:staika_app/presentation/pages/coin/wallet/send/send_recent_component.dart';
 
 /// app-flutter
-/// Created by Lim JaeHyo 
+/// Created by Lim JaeHyo
 /// Date: 2022/06/09
 /// Time: 6:40 오후
 class SendMainView extends BaseTabViewWidget {
@@ -61,7 +61,7 @@ class SendMainView extends BaseTabViewWidget {
   }
    @override
    Widget setAppbarTitleChildWidget(GetxController? controller) {
-     return  const Expanded(child: Text('보내기',style: TextStyle(color: Colors.black,fontSize: 16),textAlign: TextAlign.center,));
+     return const Expanded(child: Text('보내기',style: TextStyle(color: Colors.black,fontSize: 16),textAlign: TextAlign.center,));
    }
 
 }

@@ -167,9 +167,9 @@ class SendRepositoryImpl  extends BaseRepositoryImpl implements SendRepository{
   List<SendFriendSearchModel> getFriendSearchData() {
 
     return [SendFriendSearchModel(idx: 0,profileImage: 'assets/images/coin_main_profile.png', memberName: '당근이 아빠님', memberEmail: 'acda@aslfkjsdf.com', address: ''),
-      SendFriendSearchModel(idx: 1,profileImage: 'assets/images/img_default_friends.png', memberName: '강민주1님', memberEmail: 'acda@aslfkjsdf.com', address: ''),
-      SendFriendSearchModel(idx: 2,profileImage: 'assets/images/coin_main_profile.png', memberName: '강민주2님', memberEmail: 'acda@aslfkjsdf.com', address: ''),
-      SendFriendSearchModel(idx: 3,profileImage: 'assets/images/img_default_friends.png', memberName: '강민주3님', memberEmail: 'acda@aslfkjsdf.com', address: ''),
+      SendFriendSearchModel(idx: 1,profileImage: 'assets/images/img_default_friends.png', memberName: '강민주1님', memberEmail: 'bcda@slfkjsdf.com', address: ''),
+      SendFriendSearchModel(idx: 2,profileImage: 'assets/images/coin_main_profile.png', memberName: '강민주2님', memberEmail: 'vcda@aslfkjsdf.com', address: ''),
+      SendFriendSearchModel(idx: 3,profileImage: 'assets/images/img_default_friends.png', memberName: '강민주3님', memberEmail: 'dcda@aslfkjsdf.com', address: ''),
     ];
   }
 

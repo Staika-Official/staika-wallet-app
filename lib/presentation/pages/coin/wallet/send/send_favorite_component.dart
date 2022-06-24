@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/presentation/components/mixin/send_list_tile_mixin.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/send_favorite_componet_controller.dart';
+import 'package:staika_app/presentation/pages/coin/wallet/send/send_price_view.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
@@ -15,11 +16,16 @@ class SendFavoriteComponent extends StatelessWidget with SendListTileMixin {
     final logic = Get.put(SendFavoriteComponentController());
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 20),
-      child: Obx(() => ListView.builder(
-            scrollDirection: Axis.vertical,
-            itemCount: logic.favoriteList.length,
-            itemBuilder: (context, index) => getRecentWidget(logic.favoriteList[index], logic),
-          )),
+      child: Obx(
+        () => ListView.builder(
+          scrollDirection: Axis.vertical,
+          itemCount: logic.favoriteList.length,
+          itemBuilder: (context, index) => getRecentWidget(
+              item: logic.favoriteList[index],
+              imp: logic,
+              onClick: () => Get.to(() => SendPriceView())),
+        ),
+      ),
     );
   }
 }

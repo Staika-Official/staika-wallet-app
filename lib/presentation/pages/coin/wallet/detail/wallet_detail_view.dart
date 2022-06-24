@@ -260,7 +260,7 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                       Row(
                         children: const [
                           Expanded(
-                              flex: 1,
+
                               child: Text('자세히보기',
                                   style: TextStyle(
                                       color: Color.fromARGB(255, 207, 207, 207), fontSize: 12),

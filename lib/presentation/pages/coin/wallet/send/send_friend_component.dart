@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/components/mixin/send_list_tile_mixin.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/send_friend_component_controller.dart';
+import 'package:staika_app/presentation/pages/coin/wallet/send/send_price_view.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
@@ -59,7 +60,10 @@ class SendFriendComponent extends StatelessWidget with SendListTileMixin {
               child: ListView.builder(
                   scrollDirection: Axis.vertical,
                   itemCount: logic.friends.length,
-                  itemBuilder: (context, index) => getRecentWidget(logic.friends[index], logic)),
+                  itemBuilder: (context, index) => getRecentWidget(
+                      item: logic.friends[index],
+                      imp: logic,
+                      onClick: () => Get.to(() => SendPriceView()))),
             ),
           ),
         ),

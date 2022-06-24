@@ -4,7 +4,6 @@ import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/presentation/pages/coin/main/coin_main_component.dart';
 import 'package:staika_app/presentation/pages/coin/main/coin_main_controller.dart';
-import 'package:staika_app/presentation/manager/coin/main/coin_main_drawer_component.dart';
 import 'package:staika_app/presentation/pages/event/event_main_view.dart';
 
 /// app-flutter
@@ -18,14 +17,12 @@ class CoinMainView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ButtonStyle style = TextButton.styleFrom(primary: Theme.of(context).colorScheme.onPrimary);
     return DefaultTabController(
       length: 2,
       child: Scaffold(
-        key: logic.scaffoldKey,
         appBar: AppBar(
           iconTheme: const IconThemeData(color: Colors.black),
-          backgroundColor: const Color.fromARGB(255, 240, 240, 240),
+          backgroundColor:  Colors.white,
           shadowColor: Colors.transparent,
           leadingWidth: 100,
           leading: Container(

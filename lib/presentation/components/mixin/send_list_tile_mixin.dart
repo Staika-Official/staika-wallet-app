@@ -1,27 +1,30 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:staika_app/data/models/send_base_favorite_model.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/select_favorite_imp.dart';
 
 /// app-flutter
-/// Created by Lim JaeHyo 
+/// Created by Lim JaeHyo
 /// Date: 2022/06/23
 /// Time: 5:29 오후
-mixin SendListTileMixin{
-
-
-  Widget getRecentWidget(SendBaseFavoriteModel item, SelectFavoriteImp imp) {
+mixin SendListTileMixin {
+  Widget getRecentWidget(
+      {required SendBaseFavoriteModel item,
+      required SelectFavoriteImp imp,
+      GestureTapCallback? onClick}) {
     switch (item.viewType) {
       case 1:
       case 2:
-        return _addressWidget(item ,imp);
+        return _addressWidget(item, imp, onClick);
       case 3:
-        return _emailTypeWidget(item,imp);
+        return _emailTypeWidget(item, imp, onClick);
       default:
         return Container();
     }
   }
 
-  Widget _emailTypeWidget(SendBaseFavoriteModel item, SelectFavoriteImp imp) {
+  Widget _emailTypeWidget(
+      SendBaseFavoriteModel item, SelectFavoriteImp imp, GestureTapCallback? onClick) {
     return ListTile(
       leading: _getProfileImageAsset(item.profileImage),
       title: Container(
@@ -49,7 +52,8 @@ mixin SendListTileMixin{
           onTap: () => imp.selectFavorite(item),
         ),
       ),
-      onTap: () => imp.selectFavorite(item),
+
+    onTap: onClick,
     );
   }
 
@@ -66,7 +70,8 @@ mixin SendListTileMixin{
     );
   }
 
-  Widget _addressWidget(SendBaseFavoriteModel item, SelectFavoriteImp imp) {
+  Widget _addressWidget(
+      SendBaseFavoriteModel item, SelectFavoriteImp imp, GestureTapCallback? onClick) {
     return ListTile(
       leading: _getProfileImageAsset(item.profileImage),
       title: Text(
@@ -88,7 +93,8 @@ mixin SendListTileMixin{
           onTap: () => imp.selectFavorite(item),
         ),
       ),
-      onTap: () => imp.selectFavorite(item),
+
+      onTap: onClick,
     );
   }
 }
