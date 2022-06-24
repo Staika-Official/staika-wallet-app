@@ -5,7 +5,10 @@ class VerificationEmailController extends GetxController {
   final VerificationEmailUseCase useCase = VerificationEmailUseCase();
   final Rx<bool> isValidEmail = false.obs;
 
+  late String email;
+
   setEmail(String email){
+    this.email = email;
     isValidEmail.value = useCase.verification(email);
   }
 }

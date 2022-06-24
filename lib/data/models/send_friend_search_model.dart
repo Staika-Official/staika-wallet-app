@@ -1,6 +1,6 @@
 
 import 'package:json_annotation/json_annotation.dart';
-import 'package:staika_app/data/models/send_base_model.dart';
+import 'package:staika_app/data/models/send_base_favorite_model.dart';
 
 part 'send_friend_search_model.g.dart';
 
@@ -11,10 +11,10 @@ part 'send_friend_search_model.g.dart';
 ///
 
 @JsonSerializable()
-class SendFriendSearchModel  extends SendBaseModel{
-
+class SendFriendSearchModel  extends SendBaseFavoriteModel{
   SendFriendSearchModel({
     required super.idx,
+    super.viewType = 3,
     super.profileImage = '',
     required super.memberName,
     required super.address,

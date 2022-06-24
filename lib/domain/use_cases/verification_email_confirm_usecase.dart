@@ -4,7 +4,6 @@ typedef TimerCallback = void Function(String time, bool isValid);
 
 class VerificationEmailConfirmUseCase{
   late int _min, _sec;
-  late Timer _timer;
 
   late TimerCallback _callback;
 
@@ -18,7 +17,7 @@ class VerificationEmailConfirmUseCase{
     _min = 0;
     _sec = 10;
 
-    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+    Timer.periodic(const Duration(seconds: 1), (timer) {
       if(_sec == 0){
         if(_min == 0){
           timer.cancel();

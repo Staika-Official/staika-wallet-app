@@ -26,7 +26,7 @@ class VerificationEmail extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
                 const Padding(
-                  padding: EdgeInsets.only(left: 16.0, right: 16.0, top: 48.0),
+                  padding: EdgeInsets.only(left: 16.0, right: 16.0, top: 24.0),
                   child: Text(
                     '그렇다면 저희가 연락 가능한\n이메일 주소를 입력해주세요.',
                     style: TextStyle(
@@ -90,7 +90,7 @@ class VerificationEmail extends StatelessWidget {
                 ),
                 onPressed: _controller.isValidEmail.value
                     ? () {
-                        Get.toNamed(Routes.joinVerificationEmailConfirm);
+                        Get.toNamed(Routes.joinVerificationEmailConfirm, arguments: {'email' : _controller.email});
                       }
                     : null,
                 child: const Text('인증 코드 발송'));

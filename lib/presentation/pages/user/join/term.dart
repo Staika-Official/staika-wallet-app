@@ -28,7 +28,7 @@ class JoinTerm extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
                   const Padding(
-                    padding: EdgeInsets.only(left: 16.0, right: 16.0, top: 48.0),
+                    padding: EdgeInsets.only(left: 16.0, right: 16.0, top: 24.0),
                     child: Text(
                       '서비스 이용을 위해\n필수 약관에 동의해주세요.',
                       style: TextStyle(
@@ -39,14 +39,14 @@ class JoinTerm extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(
-                    height: 16.0,
+                    height: 8.0,
                   ),
                   const Divider(
                     thickness: 0.7,
                     color: Color.fromARGB(255, 218, 221, 228),
                   ),
                   const SizedBox(
-                    height: 16.0,
+                    height: 8.0,
                   ),
                   Expanded(
                     child: Obx(() {
