@@ -21,7 +21,8 @@ mixin BaseViewMixin {
 
   ///network progress 바인딩 메소드
   setNetworkDataHelper(NetworkState state) {
-    state.networkState.listen((state) {
+    state.getNetWorkState().listen((state) {
+
       switch (state) {
         case NetWorkState.Idle:
         case NetWorkState.Completion:
@@ -29,7 +30,7 @@ mixin BaseViewMixin {
           isProgress.value = false;
           break;
         case NetWorkState.Loading:
-          isProgress.value = false;
+          isProgress.value = true;
           break;
       }
     });

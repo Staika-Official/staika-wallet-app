@@ -7,15 +7,15 @@ import 'package:staika_app/presentation/components/mixin/network_data_helper.dar
 /// Created by Lim JaeHyo
 /// Date: 2022/06/09
 /// Time: 10:45 오전
-class EventMainController extends GetxController with NetworkDataHelper{
+class EventMainController extends GetxController with NetworkState {
   final EventListRepositoryImpl _im = EventListRepositoryImpl();
   final RxList<EventListModel> rxItems = List<EventListModel>.empty().obs;
 
   @override
   void onReady() {
-
-    execute<List<EventListModel>>(
-        _im.getEventList(), (items) => rxItems.value = items, error: (error) => print(error));
+    getNetworkDataHelper().execute<List<EventListModel>>(
+        _im.getEventList(), (items) => rxItems.value = items,
+        error: (error) => print(error));
     // getImages();
   }
 
@@ -25,7 +25,7 @@ class EventMainController extends GetxController with NetworkDataHelper{
   }
 
 // getImages() async {
-  //   final List<EventListModel> items = await _im.getEventList();
-  //   rxItems.value = items;
-  // }
+//   final List<EventListModel> items = await _im.getEventList();
+//   rxItems.value = items;
+// }
 }

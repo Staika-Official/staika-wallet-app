@@ -8,27 +8,21 @@ import 'package:logger/logger.dart';
 /// Time: 11:25 오전
 /// https://mings.in/retrofit.dart/ 참고
 class NetworkDataHelper {
-
   final Logger _logger = Logger();
-
   final Rx<NetWorkState> networkState = NetWorkState.Idle.obs;
-
 
   _setState(NetWorkState state) {
     networkState.value = state;
   }
 
-  execute<T>(Future<T> item, Function(T) data,
-      {Function(String)? error}) {
+  execute<T>(Future<T> item, Function(T) data, {Function(String)? error})  {
     _setState(NetWorkState.Idle);
     _setState(NetWorkState.Loading);
 
-    _logger.d('State.Loading');
     item.then((value) {
       _logger.d(value);
       data(value);
       _setState(NetWorkState.Completion);
-
     }).catchError((Object obj) {
       _setState(NetWorkState.Error);
 
@@ -44,20 +38,19 @@ class NetworkDataHelper {
           break;
       }
     });
-
   }
 }
+
 mixin NetworkState {
-  final Rx<NetWorkState> networkState = Rx(NetWorkState.Idle);
   final NetworkDataHelper helper = NetworkDataHelper();
 
-  Rx<NetWorkState> getNetWorkState(){
+  Rx<NetWorkState> getNetWorkState() {
     return helper.networkState;
   }
-  NetworkDataHelper getNetworkDataHelper(){
+
+  NetworkDataHelper getNetworkDataHelper() {
     return helper;
   }
-
 }
 
 enum NetWorkState { Idle, Loading, Completion, Error }
