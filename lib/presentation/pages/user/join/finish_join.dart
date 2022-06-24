@@ -73,7 +73,7 @@ class FinishJoin extends StatelessWidget {
                   ),
                 ),
                 onPressed: (){
-                  Get.offAllNamed(Routes.coinList);
+                  Get.offAndToNamed(Routes.coinList);
                 },
                 child: const Text('확인',
                   style: TextStyle(

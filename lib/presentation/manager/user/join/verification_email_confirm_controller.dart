@@ -32,10 +32,18 @@ class VerificationEmailConfirmController extends GetxController {
 
   _validValue(){
     _validConfirm.value = _validTime && _validCode;
+
+    if(!_validTime) {
+      _errorMsg.value = '인증번호가 만료 되었습니다. 다시 시도해 주세요.';
+    }
   }
 
-  confirmCode(){
-    // 인증만료...?
-    // 인증코드불일치
+  bool confirmCode(){
+    // tempdodo
+    if(_code != 'eztechfin'){
+      _errorMsg.value = '인증번호가 유효하지 않습니다. 다시 시도해 주세요.';
+    }
+    return (_code == 'eztechfin');
+    // tododo 인증처리
   }
 }
