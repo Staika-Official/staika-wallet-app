@@ -1,25 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
+import 'package:staika_app/presentation/components/page_header_title.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/send_password_confirm_controller.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/send/send_coin_completion_view.dart';
-import 'package:staika_app/presentation/pages/user/verification/verification_header_title.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
 /// Date: 2022/06/21
 /// Time: 5:52 오후
 class SendPassWordConfirmView extends BaseViewWidget<SendPasswordConfirmController> {
-
-  SendPassWordConfirmView({Key? key})
-      : super(key: key, controller: SendPasswordConfirmController());
+  SendPassWordConfirmView({Key? key}) : super(key: key, controller: SendPasswordConfirmController());
 
   @override
   Widget buildChildWidget(SendPasswordConfirmController? controller) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        const VerificationHeaderTitle('안전한 지갑 사용을 위해\n비밀번호를 한번 확인합니다.'),
+        const PageHeaderTitle('안전한 지갑 사용을 위해\n비밀번호를 한번 확인합니다.'),
         Expanded(
           child: SizedBox(
             width: double.infinity,
@@ -56,8 +54,7 @@ class SendPassWordConfirmView extends BaseViewWidget<SendPasswordConfirmControll
                   borderRadius: BorderRadius.circular(10),
                 ),
               ),
-              onPressed:
-                  controller!.password.isEmpty ? null : () => Get.to(() => SendCoinCompletionView()),
+              onPressed: controller!.password.isEmpty ? null : () => Get.to(() => SendCoinCompletionView()),
               child: const Text('확인'),
             );
           }),

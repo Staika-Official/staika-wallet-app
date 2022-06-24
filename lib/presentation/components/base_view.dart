@@ -22,13 +22,16 @@ abstract class BaseViewWidget<T extends GetxController> extends StatelessWidget 
     return const SizedBox();
   }
 
+  Widget buildAppbarTrailingChild() {
+    return const SizedBox();
+  }
+
   @override
   Widget build(BuildContext context) {
     _init(context);
 
     if (useDefaultContainer) {
-      return DefaultContainer(
-          titleChild: setAppbarTitleChildWidget(controller), child: buildChildWidget(controller));
+      return DefaultContainer(titleChild: setAppbarTitleChildWidget(controller), trailingChild: setAppbarTrailingChildWidget(controller), child: buildChildWidget(controller));
     }
     return buildChildWidget(controller);
   }
@@ -51,14 +54,16 @@ abstract class BaseViewWidget<T extends GetxController> extends StatelessWidget 
     return const SizedBox();
   }
 
-
+  @protected
+  Widget setAppbarTrailingChildWidget(T? controller) {
+    return const SizedBox();
+  }
 }
 
 abstract class BaseTabViewWidget<T extends GetxController> extends BaseViewWidget<T> {
   final int tabCount;
 
-  BaseTabViewWidget({Key? key, required this.tabCount, T? controller, useDefaultContainer = true})
-      : super(key: key, controller: controller, useDefaultContainer: useDefaultContainer);
+  BaseTabViewWidget({Key? key, required this.tabCount, T? controller, useDefaultContainer = true}) : super(key: key, controller: controller, useDefaultContainer: useDefaultContainer);
 
   @override
   Widget build(BuildContext context) {
@@ -67,8 +72,7 @@ abstract class BaseTabViewWidget<T extends GetxController> extends BaseViewWidge
     if (useDefaultContainer) {
       return DefaultTabController(
         length: tabCount,
-        child: DefaultContainer(
-            titleChild: setAppbarTitleChildWidget(controller), child: buildChildWidget(controller)),
+        child: DefaultContainer(titleChild: setAppbarTitleChildWidget(controller), child: buildChildWidget(controller)),
       );
     }
     return DefaultTabController(

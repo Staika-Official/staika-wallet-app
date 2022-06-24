@@ -48,8 +48,7 @@ mixin BaseViewMixin {
   }
 
   void _showProgressBarUI() {
-    Get.dialog(const Center(child: CircularProgressIndicator()),
-        useSafeArea: true, barrierDismissible: false);
+    Get.dialog(const Center(child: CircularProgressIndicator()), useSafeArea: true, barrierDismissible: false);
   }
 
   void _dismissProgressBarUI() {
@@ -63,20 +62,18 @@ mixin BaseViewMixin {
       Get.back();
     }
   }
-  void showBottom({double height = 80, required Widget contentsWidget}) {
+
+  void showBottom({double height = 80, required Widget contentsWidget, bool scrollControlled = true, bool dismissible = false}) {
     Get.bottomSheet(
-      SafeArea(
-        child: Container(
+        Container(
           height: height,
           padding: const EdgeInsets.symmetric(vertical: 20),
-          decoration: const BoxDecoration(
-              borderRadius:
-              BorderRadius.only(topLeft: Radius.circular(20), topRight: Radius.circular(20)),
-              color: Colors.white),
-          child: contentsWidget,
+          decoration: const BoxDecoration(borderRadius: BorderRadius.only(topLeft: Radius.circular(20), topRight: Radius.circular(20)), color: Colors.white),
+          child: SafeArea(
+            child: contentsWidget,
+          ),
         ),
-      ),
-      isScrollControlled: true,
-    );
+        isScrollControlled: scrollControlled,
+        isDismissible: dismissible);
   }
 }

@@ -104,6 +104,7 @@ class JoinTerm extends StatelessWidget {
                             case SocialType.KAKAO:
                             case SocialType.GOOGLE:
                               // 지갑생성 비밀번호 UI
+                              Get.toNamed(Routes.joinVerificationEmail);
                               break;
                             case SocialType.APPLE:
                               Get.toNamed(Routes.joinVerificationEmail);

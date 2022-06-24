@@ -48,7 +48,7 @@ class Preferences extends StatelessWidget {
                             Radius.circular(13),
                           ),
                         ),
-                        onPressed: () => {Get.offAll(Routes.login)},
+                        onPressed: () => {Get.offAllNamed(Routes.login)},
                         child: const Text(
                           '네',
                           style: TextStyle(

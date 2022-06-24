@@ -18,7 +18,7 @@ class VerificationEmailConfirm extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          const PageHeaderTitle('$_email\n입력하신 메일 주소로\n인증코드가 발송 되었습니다.'),
+          PageHeaderTitle('$_email\n입력하신 메일 주소로\n인증코드가 발송 되었습니다.'),
           Expanded(
             child: SizedBox(
               width: double.infinity,
@@ -135,7 +135,7 @@ class VerificationEmailConfirm extends StatelessWidget {
                   ),
                   onPressed: _controller.validConfirm.value
                       ? () {
-                          if(_controller.confirmCode()) {
+                          if (_controller.confirmCode()) {
                             Get.offAndToNamed(Routes.joinCreationWalletPassword);
                           }
                         }
