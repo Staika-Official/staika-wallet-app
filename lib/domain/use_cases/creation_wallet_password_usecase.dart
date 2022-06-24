@@ -25,6 +25,7 @@ extension ErrorStatusExtension on ErrorStatus {
   }
 
   String get toAsset{
+    // tododo
     switch(this){
       case ErrorStatus.basic:
         return 'assets/images/icons/icon_password_default.svg';
@@ -39,6 +40,7 @@ extension ErrorStatusExtension on ErrorStatus {
 }
 
 class CreationWalletPasswordUseCase{
+  final RegExp regExp = RegExp(r'^(?=.*[A-Za-z])(?=.*\d)(?=.*[$@$!%*#?&])[A-Za-z\d$@$!%*#?&]{8,16}$');
   final RxString _password = ''.obs;
   final RxString _confirmPassword = ''.obs;
   final Rx<FormStatus> _passwordFormStatus = Rx(FormStatus.empty);
@@ -94,7 +96,7 @@ class CreationWalletPasswordUseCase{
     if (password.isEmpty) {
       return FormStatus.empty;
     }
-    if(password.length < 8) {
+    if(!regExp.hasMatch(password)){
       return FormStatus.insufficient;
     }
     return FormStatus.sufficient;
