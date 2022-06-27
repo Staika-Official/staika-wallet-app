@@ -1,6 +1,8 @@
 
 import 'package:get/get.dart';
 import 'package:rxdart/rxdart.dart';
+import 'package:staika_app/core/event/event_bus.dart';
+import 'package:staika_app/core/event/evnet_model.dart';
 import 'package:staika_app/data/models/coin_main_profile_model.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
 import 'package:staika_app/data/repositories/profile_repo_impl.dart';
@@ -16,7 +18,12 @@ class CoinComponentController extends GetxController {
 
   final BehaviorSubject<WalletModel> _selectSubject = BehaviorSubject<WalletModel>();
   final WalletsUseCase _walletsUseCase = WalletsUseCase();
+  final T a = T();
 
+  @override
+  void onInit() {
+    // RxEventBus.getInstance().oneEventRegisterListener(a);
+  }
 
   List<WalletModel> getWallets() {
     return _walletsUseCase.getWalletModels();
@@ -27,10 +34,37 @@ class CoinComponentController extends GetxController {
   }
 
   WalletModel getSelectModel() {
-    return _selectSubject.value;
+
+    return _walletsUseCase.getWalletModels().first;
   }
 
   void selectModelItem(WalletModel item) {
-    _selectSubject.add(item);
+  a.eventPost(item);
+    // _selectSubject.add(item);
   }
 }
+
+class T implements OnEventListener<A> {
+
+  @override
+  void onEvent(A e) {
+    print(e.model.toJson());
+  }
+
+  void eventPost(WalletModel model) async{
+    final A f = A();
+    f..model= model..key = T;
+
+    RxEventBus.getInstance().postOneEvent(f);
+  }
+
+  T() {
+    RxEventBus.getInstance().oneEventRegisterListener(this);
+  }
+
+  @override
+  Type get key => T;
+
+
+}
+

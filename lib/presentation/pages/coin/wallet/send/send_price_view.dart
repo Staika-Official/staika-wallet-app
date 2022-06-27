@@ -19,32 +19,267 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
     final CoinComponentController controller = Get.find<CoinComponentController>();
     final WalletModel walletModel = controller.getSelectModel();
 
-    return Expanded(
+    return Column(
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              '1 ${walletModel.tokenInfo.symbol}',
+              style: const TextStyle(fontSize: 14, color: Color.fromARGB(255, 142, 142, 142)),
+            ),
+            Text(
+              ' ≈ ₩ ${walletModel.priceInfo.price}',
+              style: const TextStyle(fontSize: 14, color: Color.fromARGB(255, 142, 142, 142)),
+            ),
+            Text(
+              ' ${walletModel.isUp ? '+' : '-'}${walletModel.priceInfo.percentChange1h}%${walletModel.isUp ? '▲' : '▼'}',
+              style: TextStyle(
+                  fontSize: 14,
+                  color:
+                      walletModel.isUp ? const Color.fromARGB(255, 232, 0, 0) : Colors.blueAccent),
+            )
+          ],
+        ),
+        const Text('5/20 15:40(CoinMarketCap)', style: TextStyle(fontSize: 10, color: Colors.grey)),
+      ],
+    );
+  }
+
+  @override
+  Widget buildChildWidget(SendPriceController? controller) {
+    final CoinComponentController controller = Get.find<CoinComponentController>();
+    final WalletModel walletModel = controller.getSelectModel();
+    return Padding(
+      padding: const EdgeInsets.only(left: 20, right: 20),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                '1 ${walletModel.tokenInfo.symbol}',
-                style: const TextStyle(fontSize: 14, color: Color.fromARGB(255, 142, 142, 142)),
-              ),
-              Text(
-                ' ≈ ₩ ${walletModel.priceInfo.price}',
-                style: const TextStyle(fontSize: 14, color: Color.fromARGB(255, 142, 142, 142)),
-              ),
-              Text(
-                ' ${walletModel.isUp ? '+' : '-'}${walletModel.priceInfo.percentChange1h}%${walletModel.isUp ? '▲' : '▼'}',
-                style: TextStyle(
-                    fontSize: 14,
-                    color: walletModel.isUp
-                        ? const Color.fromARGB(255, 232, 0, 0)
-                        : Colors.blueAccent),
-              )
-            ],
+          Expanded(
+            flex: 2,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Text('0', style: TextStyle(fontSize: 30, color: Colors.black)),
+                Text(
+                  '≈ ₩ ${walletModel.priceInfo.price}',
+                  style: const TextStyle(fontSize: 16, color: Color.fromARGB(255, 142, 142, 142)),
+                ),
+                const SizedBox(
+                  height: 15,
+                ),
+                Container(
+                  padding: const EdgeInsets.all(15),
+                  decoration: BoxDecoration(
+                      color: const Color.fromARGB(255, 251, 238, 218),
+                      borderRadius: BorderRadius.circular(15.0)),
+                  child: const Text('전송 가능 수량 : 320.124'),
+                ),
+              ],
+            ),
           ),
-          const Text('5/20 15:40(CoinMarketCap)',
-              style: TextStyle(fontSize: 10, color: Colors.grey)),
+          Container(
+            height: 65,
+            decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(15.0),
+                border: Border.all(color: const Color.fromARGB(255, 225, 230, 235))),
+            child: Row(
+              children: [
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    Container(
+                      margin: const EdgeInsets.only(left: 12),
+                      width: 30,
+                      height: 30,
+                      child: Image.network(walletModel.tokenInfo.logoURI),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(left: 10),
+                      child: Text(walletModel.tokenInfo.symbol,
+                          style: const TextStyle(
+                            color: Color.fromARGB(255, 142, 142, 142),
+                          )),
+                    ),
+                  ],
+                ),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.only(right: 12),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        const Text(
+                          '잔액',
+                          style: TextStyle(
+                            color: Color.fromARGB(255, 142, 142, 142),
+                          ),
+                        ),
+                        Text('${walletModel.priceInfo.price}'),
+                        Text('수수료 | 1.0000${walletModel.tokenInfo.symbol}',
+                            style: const TextStyle(
+                              color: Color.fromARGB(255, 142, 142, 142),
+                            )),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Expanded(
+            flex: 3,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Container(
+                  margin: const EdgeInsets.only(top: 15),
+                  width: double.infinity,
+                  height: 40,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    children: [
+                      PercentButton(
+                        percentText: '25%',
+                        onClick: () {},
+                      ),
+                      PercentButton(
+                        percentText: '50%',
+                        onClick: () {},
+                      ),
+                      PercentButton(
+                        percentText: '75%',
+                        onClick: () {},
+                      ),
+                      PercentButton(
+                        percentText: '100%',
+                        onClick: () {},
+                      ),
+                    ],
+                  ),
+                ),
+                Expanded(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Row(
+                        children: [
+                          NumberButton(
+                            numberText: '1',
+                            onClick: () {},
+                          ),
+                          NumberButton(
+                            numberText: '2',
+                            onClick: () {},
+                          ),
+                          NumberButton(
+                            numberText: '3',
+                            onClick: () {},
+                          ),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          NumberButton(
+                            numberText: '4',
+                            onClick: () {},
+                          ),
+                          NumberButton(
+                            numberText: '5',
+                            onClick: () {},
+                          ),
+                          NumberButton(
+                            numberText: '6',
+                            onClick: () {},
+                          ),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          NumberButton(
+                            numberText: '7',
+                            onClick: () {},
+                          ),
+                          NumberButton(
+                            numberText: '8',
+                            onClick: () {},
+                          ),
+                          NumberButton(
+                            numberText: '9',
+                            onClick: () {},
+                          ),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          NumberButton(
+                            numberText: '.',
+                            onClick: () {},
+                          ),
+                          NumberButton(
+                            numberText: '0',
+                            onClick: () {},
+                          ),
+                          NumberButton(
+                            numberText: '<-',
+                            onClick: () {},
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Container(
+            height: 55,
+            margin: const EdgeInsets.only(left: 15, right: 15),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Expanded(
+                  flex: 3,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      minimumSize: const Size(133, 45),
+                      primary: const Color.fromARGB(255, 240, 240, 240),
+                    ),
+                    onPressed: () {},
+                    child: const Text(
+                      '초기화',
+                      style: TextStyle(color: Colors.black),
+                    ),
+                  ),
+                ),
+                const SizedBox(
+                  width: 10,
+                ),
+                Expanded(
+                  flex: 4,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      minimumSize: const Size(133, 45),
+                      primary: Colors.black,
+                    ),
+                    onPressed: () {
+                      var height = getContext().size!.height * 0.6;
+                      showBottom(
+                          height: height,
+                          contentsWidget:
+                              _bottomSheetWidget(height: height, walletModel: walletModel));
+                    },
+                    child: const Text(
+                      '보내기',
+                      style: TextStyle(color: Colors.white),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
         ],
       ),
     );
@@ -69,7 +304,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: <Widget>[
                     Container(
-                      margin: const EdgeInsets.only(left: 12,right: 6),
+                      margin: const EdgeInsets.only(left: 12, right: 6),
                       width: 36,
                       height: 36,
                       child: Image.network(walletModel.tokenInfo.logoURI),
@@ -92,7 +327,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                   ),
                 ),
                 Container(
-                  margin: const EdgeInsets.only(left: 20, right: 20,top: 20),
+                  margin: const EdgeInsets.only(left: 20, right: 20, top: 20),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: <Widget>[
@@ -109,7 +344,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                   ),
                 ),
                 Container(
-                  margin: const EdgeInsets.only(left: 20,right: 20,top: 20),
+                  margin: const EdgeInsets.only(left: 20, right: 20, top: 20),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: <Widget>[
@@ -125,11 +360,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                     ],
                   ),
                 ),
-
-                Container(
-                  margin: const EdgeInsets.symmetric(vertical: 20),
-                    child: const Divider()),
-
+                Container(margin: const EdgeInsets.symmetric(vertical: 20), child: const Divider()),
                 Container(
                   margin: const EdgeInsets.only(left: 20, right: 20),
                   child: Row(
@@ -149,7 +380,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                   ),
                 ),
                 Container(
-                  margin: const EdgeInsets.only(left: 20, right: 20,top: 10),
+                  margin: const EdgeInsets.only(left: 20, right: 20, top: 10),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: <Widget>[
@@ -176,9 +407,8 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
           height: 70,
           child: Column(
             children: [
-
               Container(
-                margin: const EdgeInsets.only(left: 15, right: 15,top:20),
+                margin: const EdgeInsets.only(left: 15, right: 15, top: 20),
                 child: Row(
                   children: [
                     Expanded(
@@ -223,222 +453,6 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
       ],
     );
   }
-
-  @override
-  Widget buildChildWidget(SendPriceController? controller) {
-    final CoinComponentController controller = Get.find<CoinComponentController>();
-    final WalletModel walletModel = controller.getSelectModel();
-    return Padding(
-      padding: const EdgeInsets.only(left: 20, right: 20),
-      child: Column(
-        children: [
-          Expanded(
-            flex: 2,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                const Text('0', style: TextStyle(fontSize: 30, color: Colors.black)),
-                Text(
-                  '≈ ₩ ${walletModel.priceInfo.price}',
-                  style: const TextStyle(fontSize: 16, color: Color.fromARGB(255, 142, 142, 142)),
-                ),
-                const SizedBox(
-                  height: 15,
-                ),
-                Container(
-                  padding: const EdgeInsets.all(15),
-                  decoration: BoxDecoration(
-                      color: const Color.fromARGB(255, 239, 239, 239),
-                      borderRadius: BorderRadius.circular(15.0)),
-                  child: const Text('전송 가능 수량 : 320.124'),
-                ),
-                const SizedBox(
-                  height: 25,
-                ),
-                Container(
-                  height: 50,
-                  decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(15.0),
-                      border: Border.all(color: const Color.fromARGB(255, 225, 230, 235))),
-                  child: Row(
-                    children: [
-                      Container(
-                        margin: const EdgeInsets.only(left: 12),
-                        width: 36,
-                        height: 36,
-                        child: Image.network(walletModel.tokenInfo.logoURI),
-                      ),
-                      Expanded(
-                        flex: 1,
-                        child: Padding(
-                          padding: const EdgeInsets.only(right: 12),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.end,
-                            children: [
-                              const Text('잔액'),
-                              Text('${walletModel.priceInfo.price}'),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Expanded(
-            flex: 3,
-            child: Column(
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    PercentButton(
-                      percentText: '25%',
-                      onClick: () {
-                        showProgressBar();
-                      },
-                    ),
-                    PercentButton(
-                      percentText: '50%',
-                      onClick: () {
-                        dismissProgressBar();
-                      },
-                    ),
-                    PercentButton(
-                      percentText: '75%',
-                      onClick: () {},
-                    ),
-                    PercentButton(
-                      percentText: '100%',
-                      onClick: () {},
-                    ),
-                  ],
-                ),
-                const SizedBox(
-                  height: 15,
-                ),
-                Row(
-                  children: [
-                    NumberButton(
-                      numberText: '1',
-                      onClick: () {},
-                    ),
-                    NumberButton(
-                      numberText: '2',
-                      onClick: () {},
-                    ),
-                    NumberButton(
-                      numberText: '3',
-                      onClick: () {},
-                    ),
-                  ],
-                ),
-                Row(
-                  children: [
-                    NumberButton(
-                      numberText: '4',
-                      onClick: () {},
-                    ),
-                    NumberButton(
-                      numberText: '5',
-                      onClick: () {},
-                    ),
-                    NumberButton(
-                      numberText: '6',
-                      onClick: () {},
-                    ),
-                  ],
-                ),
-                Row(
-                  children: [
-                    NumberButton(
-                      numberText: '7',
-                      onClick: () {},
-                    ),
-                    NumberButton(
-                      numberText: '8',
-                      onClick: () {},
-                    ),
-                    NumberButton(
-                      numberText: '9',
-                      onClick: () {},
-                    ),
-                  ],
-                ),
-                Row(
-                  children: [
-                    NumberButton(
-                      numberText: '.',
-                      onClick: () {},
-                    ),
-                    NumberButton(
-                      numberText: '0',
-                      onClick: () {},
-                    ),
-                    NumberButton(
-                      numberText: '<-',
-                      onClick: () {},
-                    ),
-                  ],
-                ),
-                const SizedBox(
-                  height: 7,
-                ),
-                Container(
-                  margin: const EdgeInsets.only(left: 15, right: 15),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Expanded(
-                        flex: 3,
-                        child: ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            minimumSize: const Size(133, 45),
-                            primary: const Color.fromARGB(255, 240, 240, 240),
-                          ),
-                          onPressed: () {},
-                          child: const Text(
-                            '초기화',
-                            style: TextStyle(color: Colors.black),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(
-                        width: 10,
-                      ),
-                      Expanded(
-                        flex: 4,
-                        child: ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            minimumSize: const Size(133, 45),
-                            primary: Colors.black,
-                          ),
-                          onPressed: () {
-                            var height = getContext().size!.height * 0.75;
-                            showBottom(
-                                height: height,
-                                contentsWidget:
-                                    _bottomSheetWidget(height: height, walletModel: walletModel));
-                          },
-                          child: const Text(
-                            '보내기',
-                            style: TextStyle(color: Colors.white),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          )
-        ],
-      ),
-    );
-  }
 }
 
 class NumberButton extends StatelessWidget {
@@ -454,7 +468,7 @@ class NumberButton extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.only(right: 5, bottom: 7),
         child: Ink(
-          height: 50,
+          height: 62,
           child: InkWell(
             borderRadius: BorderRadius.circular(6),
             onTap: onClick,

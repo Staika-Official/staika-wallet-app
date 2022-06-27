@@ -3,7 +3,6 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/presentation/pages/coin/main/coin_main_component.dart';
-import 'package:staika_app/presentation/pages/coin/main/coin_main_controller.dart';
 import 'package:staika_app/presentation/pages/event/event_main_view.dart';
 
 /// app-flutter
@@ -12,8 +11,7 @@ import 'package:staika_app/presentation/pages/event/event_main_view.dart';
 /// Time: 6:17 오후
 
 class CoinMainView extends StatelessWidget {
-  CoinMainView({Key? key}) : super(key: key);
-  final logic = Get.put(CoinMainController());
+  const CoinMainView({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

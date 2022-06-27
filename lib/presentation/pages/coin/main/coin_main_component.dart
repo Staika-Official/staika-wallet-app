@@ -183,7 +183,7 @@ class CoinComponent extends StatelessWidget {
         onTap: ()  {
           CoinComponentController controller = Get.find<CoinComponentController>();
           controller.selectModelItem(item);
-          Get.to(() =>  WalletDetailView());
+          // Get.to(() =>  WalletDetailView());
         },
       ),
     );

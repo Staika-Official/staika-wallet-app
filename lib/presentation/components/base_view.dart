@@ -30,13 +30,13 @@ abstract class BaseViewWidget<T extends GetxController> extends StatelessWidget 
   Widget build(BuildContext context) {
     _init(context);
 
-    if (useDefaultContainer) {
+    if (useDefaultContainer) {print('sdf');
       return DefaultContainer(titleChild: setAppbarTitleChildWidget(controller), trailingChild: setAppbarTrailingChildWidget(controller), child: buildChildWidget(controller));
     }
     return buildChildWidget(controller);
   }
 
-  @protected
+
   _init(BuildContext context) {
     setContext(context);
     if (controller != null) {
@@ -49,10 +49,13 @@ abstract class BaseViewWidget<T extends GetxController> extends StatelessWidget 
     }
   }
 
+
+
   @protected
   Widget setAppbarTitleChildWidget(T? controller) {
     return const SizedBox();
   }
+
 
   @protected
   Widget setAppbarTrailingChildWidget(T? controller) {
