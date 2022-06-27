@@ -19,8 +19,6 @@ void main() {
       event.eventPost();
       event.eventPost();
       event.eventPost();
-
-
     });
   });
 
@@ -29,16 +27,17 @@ void main() {
 class T implements OnEventListener<WalletModelEvent> {
 
   WalletsUseCase  useCase = WalletsUseCase();
-
+late WalletModelEvent event;
   @override
   void onEvent(WalletModelEvent e) {
     print(e.model.toJson());
+    event = e;
   }
   
   void eventPost() async{
     final WalletModelEvent f = WalletModelEvent();
     f.model = useCase.getWalletModels().first;
-    f.key = T;
+    // f.key = T;
     RxEventBus.getInstance().postOneEvent(f);
 
   }
@@ -47,23 +46,24 @@ class T implements OnEventListener<WalletModelEvent> {
     RxEventBus.getInstance().oneEventRegisterListener(this);
   }
 
-  @override
-  Type get key => T;
+
+
 
 }
 class B implements OnEventListener<WalletModelEvent> {
-
+  late WalletModelEvent event;
   WalletsUseCase  useCase = WalletsUseCase();
 
   @override
   void onEvent(WalletModelEvent e) {
     print(e.model.toJson());
+    event = e;
   }
 
   void eventPost() async{
     final WalletModelEvent f = WalletModelEvent();
     f.model = useCase.getWalletModels().first;
-    f.key = B;
+    // f.key = B;
     RxEventBus.getInstance().postEvent(f);
 
   }
@@ -72,8 +72,8 @@ class B implements OnEventListener<WalletModelEvent> {
     RxEventBus.getInstance().registerListener(this);
   }
 
-  @override
-  Type get key => B;
+
+
 
 }
 

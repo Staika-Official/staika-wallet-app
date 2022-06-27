@@ -23,13 +23,15 @@ class SelectWalletModelEvent implements OnEventListener<WalletModelEvent> {
 
   void eventPost(WalletModel model) async {
     final WalletModelEvent f = WalletModelEvent();
-    f
-      ..model = model
-      ..key = SelectWalletModelEvent;
+    f.model = model;
+      // ..key = WalletModelEvent;
 
     RxEventBus.getInstance().postOneEvent(f);
   }
 
   @override
-  Type get key => SelectWalletModelEvent;
+  // TODO: implement item
+  WalletModelEvent get item => event;
+
+
 }

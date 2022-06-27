@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:collection';
+import 'package:email_validator/email_validator.dart';
 import 'package:rxdart/rxdart.dart';
 
 /// app-flutter
@@ -18,27 +19,26 @@ class RxEventBus {
     return _instance ??= RxEventBus._();
   }
 
-  void registerListener<E extends BaseEvents>(OnEventListener<E> listener) {
+  void registerListener<E>(OnEventListener<E> listener) {
     StreamSubscription listen =
-        mPublishSubject.where((event) => event.key == listener.key).listen((event) {
+        mPublishSubject.whereType<E>().listen((event) {
       listener.onEvent(event);
     });
-    _map[listener.key.toString()] = listen;
+    _map[listener.runtimeType.toString()] = listen;
   }
 
-  void oneEventRegisterListener<E extends BaseEvents>(OnEventListener<E> listener) {
-    if (_map.containsKey(listener.key.toString())) {
-      _map[listener.key.toString()]?.cancel();
-      _map.remove(listener.key.toString());
+  void oneEventRegisterListener<E>(OnEventListener<E> listener) {
+    if (_map.containsKey(listener.runtimeType.toString())) {
+      _map[listener.runtimeType.toString()]?.cancel();
+      _map.remove(listener.runtimeType.toString());
     }
 
     StreamSubscription listen =
-        mBehaviorSubject.where((event) => event.key == listener.key).listen((event) {
-      listener.onEvent(event);
-      _unregisterListener(listener.key);
-    });
-
-    _map[listener.key.toString()] = listen;
+        mBehaviorSubject.whereType<E>().listen((event) {
+          listener.onEvent(event);
+          _unregisterListener(listener.runtimeType);
+        });
+    _map[listener.runtimeType.toString()] = listen;
   }
 
   void _unregisterListener(Type key) {
@@ -48,24 +48,18 @@ class RxEventBus {
     }
   }
 
-  void postEvent(BaseEvents event) {
-    mPublishSubject.add(event);
+  void postEvent(dynamic event) {
+    mPublishSubject.sink.add(event);
   }
 
-  void postOneEvent(BaseEvents event) {
-    mBehaviorSubject.add(event);
+  void postOneEvent(dynamic event) {
+    mBehaviorSubject.sink.add(event);
   }
 }
 
-abstract class OnEventListener<E extends BaseEvents> {
-  final Type key;
-  OnEventListener(this.key);
+abstract class OnEventListener<E> {
   void onEvent(E e);
 
 }
 
-abstract class BaseEvents {
-  late Type key;
 
-
-}
