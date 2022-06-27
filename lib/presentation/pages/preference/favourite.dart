@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
-import 'package:staika_app/presentation/components/default_container.dart';
-import 'package:staika_app/presentation/pages/preference/favourite_controller.dart';
+import 'package:staika_app/presentation/manager/preference/favourite_controller.dart';
 
 class Favourite extends BaseViewWidget<FavouriteController> {
   Favourite({Key? key}) : super(key: key, controller: FavouriteController());
@@ -134,42 +133,8 @@ class Favourite extends BaseViewWidget<FavouriteController> {
           ),
         ],
       ),
-      scrollControlled: true,
+      isScrollControlled: true,
     );
-  }
-
-  @override
-  Widget buildChildWidget(FavouriteController? controller) {
-    // TODO: implement buildChildWidget
-    return isEmpty
-        ? SizedBox(
-            width: double.infinity,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.only(
-                    top: 95,
-                    bottom: 10,
-                  ),
-                  child: SvgPicture.asset('assets/images/icons/icon_favourite_empty.svg'),
-                ),
-                const Text(
-                  '자주쓰는 주소를 즐겨찾기에 등록해보세요',
-                  style: const TextStyle(
-                    color: const Color(0xffa5a5a5),
-                    fontSize: 18,
-                    fontWeight: FontWeight.w500,
-                    height: 1,
-                    letterSpacing: -0.5,
-                  ),
-                )
-              ],
-            ),
-          )
-        : Column(
-            children: [FavouriteListItem(controller: controller!)],
-          );
   }
 
   @override
@@ -212,6 +177,40 @@ class Favourite extends BaseViewWidget<FavouriteController> {
         ],
       ),
     );
+  }
+
+  @override
+  Widget buildChildWidget(FavouriteController? controller) {
+    // TODO: implement buildChildWidget
+    return isEmpty
+        ? SizedBox(
+            width: double.infinity,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(
+                    top: 95,
+                    bottom: 10,
+                  ),
+                  child: SvgPicture.asset('assets/images/icons/icon_favourite_empty.svg'),
+                ),
+                const Text(
+                  '자주쓰는 주소를 즐겨찾기에 등록해보세요',
+                  style: const TextStyle(
+                    color: const Color(0xffa5a5a5),
+                    fontSize: 18,
+                    fontWeight: FontWeight.w500,
+                    height: 1,
+                    letterSpacing: -0.5,
+                  ),
+                )
+              ],
+            ),
+          )
+        : Column(
+            children: [FavouriteListItem(controller: controller!)],
+          );
   }
 }
 

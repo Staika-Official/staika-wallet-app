@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/presentation/components/default_container.dart';
 import 'package:staika_app/presentation/components/page_header_title.dart';
-import 'package:staika_app/presentation/pages/user/withdraw_account_controller.dart';
+import 'package:staika_app/presentation/manager/user/withdraw_account_controller.dart';
 
 class WithdrawAccount extends StatelessWidget {
   WithdrawAccountController controller = Get.put(WithdrawAccountController());
