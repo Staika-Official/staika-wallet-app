@@ -1,5 +1,5 @@
 import 'package:staika_app/core/event/event_bus.dart';
-import 'package:staika_app/core/event/evnet_model.dart';
+import 'package:staika_app/core/event/event_model.dart';
 
 import 'package:staika_app/domain/use_cases/wallets_usecase.dart';
 import 'package:test/test.dart';
@@ -26,17 +26,17 @@ void main() {
 
 }
 
-class T implements OnEventListener<A> {
+class T implements OnEventListener<WalletModelEvent> {
 
   WalletsUseCase  useCase = WalletsUseCase();
 
   @override
-  void onEvent(A e) {
+  void onEvent(WalletModelEvent e) {
     print(e.model.toJson());
   }
   
   void eventPost() async{
-    final A f = A();
+    final WalletModelEvent f = WalletModelEvent();
     f.model = useCase.getWalletModels().first;
     f.key = T;
     RxEventBus.getInstance().postOneEvent(f);
@@ -51,17 +51,17 @@ class T implements OnEventListener<A> {
   Type get key => T;
 
 }
-class B implements OnEventListener<A> {
+class B implements OnEventListener<WalletModelEvent> {
 
   WalletsUseCase  useCase = WalletsUseCase();
 
   @override
-  void onEvent(A e) {
+  void onEvent(WalletModelEvent e) {
     print(e.model.toJson());
   }
 
   void eventPost() async{
-    final A f = A();
+    final WalletModelEvent f = WalletModelEvent();
     f.model = useCase.getWalletModels().first;
     f.key = B;
     RxEventBus.getInstance().postEvent(f);

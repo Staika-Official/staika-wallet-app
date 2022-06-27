@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
+import 'package:staika_app/presentation/manager/common/get_service.dart';
 import 'package:staika_app/presentation/pages/coin/main/coin_main_component.dart';
 import 'package:staika_app/presentation/pages/event/event_main_view.dart';
 
@@ -15,6 +16,7 @@ class CoinMainView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Get.put(EventService());
     return DefaultTabController(
       length: 2,
       child: Scaffold(

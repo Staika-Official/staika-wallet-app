@@ -6,6 +6,7 @@ import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/manager/coin/main/coin_main_componet_controller.dart';
+import 'package:staika_app/presentation/manager/common/get_service.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/detail/wallet_detail_view.dart';
 
 /// app-flutter
@@ -67,8 +68,8 @@ class SendCoinCompletionView extends BaseViewWidget {
 
   @override
   Widget buildChildWidget(GetxController? controller) {
-    final CoinComponentController controller = Get.find<CoinComponentController>();
-    final WalletModel walletModel = controller.getSelectModel();
+    EventService coinController = Get.find<EventService>();
+    final WalletModel walletModel = coinController.eventModel.event.model;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

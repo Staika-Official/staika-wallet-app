@@ -3,9 +3,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
-import 'package:staika_app/presentation/manager/coin/wallet/detail/wallet_detail_list_controller.dart';
 import 'package:staika_app/presentation/components/mixin/certificate_mixin.dart';
-import 'package:staika_app/presentation/manager/coin/main/coin_main_componet_controller.dart';
+import 'package:staika_app/presentation/manager/coin/wallet/detail/wallet_detail_list_controller.dart';
+import 'package:staika_app/presentation/manager/common/get_service.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/recive/wallet_receive_view.dart';
 
 /// app-flutter
@@ -18,8 +18,8 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
 
   @override
   Widget buildChildWidget(WalletDetailListController? controller) {
-    CoinComponentController coinController = Get.find<CoinComponentController>();
-    final WalletModel walletModel = coinController.getSelectModel();
+    EventService coinController = Get.find<EventService>();
+    final WalletModel walletModel = coinController.eventModel.event.model;
 
     return Scaffold(
       body: CustomScrollView(
@@ -145,7 +145,7 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                             ),
                             onPressed: () {
                               showBottom(
-                                  height: getContext().size!.height * 0.6,
+                                  height: getContext().size!.height * 0.5,
                                   contentsWidget: bottomWidget());
                             },
                             child: const Text(

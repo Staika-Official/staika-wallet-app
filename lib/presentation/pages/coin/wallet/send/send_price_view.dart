@@ -5,6 +5,7 @@ import 'package:staika_app/presentation/components/base_view.dart';
 
 import 'package:staika_app/presentation/manager/coin/main/coin_main_componet_controller.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/send_price_controller.dart';
+import 'package:staika_app/presentation/manager/common/get_service.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/send/send_password_confirm_view.dart';
 
 /// app-flutter
@@ -16,8 +17,8 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
 
   @override
   Widget setAppbarTitleChildWidget(SendPriceController? controller) {
-    final CoinComponentController controller = Get.find<CoinComponentController>();
-    final WalletModel walletModel = controller.getSelectModel();
+    EventService coinController = Get.find<EventService>();
+    final WalletModel walletModel = coinController.eventModel.event.model;
 
     return Column(
       children: [
@@ -48,8 +49,8 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
 
   @override
   Widget buildChildWidget(SendPriceController? controller) {
-    final CoinComponentController controller = Get.find<CoinComponentController>();
-    final WalletModel walletModel = controller.getSelectModel();
+    EventService coinController = Get.find<EventService>();
+    final WalletModel walletModel = coinController.eventModel.event.model;
     return Padding(
       padding: const EdgeInsets.only(left: 20, right: 20),
       child: Column(
