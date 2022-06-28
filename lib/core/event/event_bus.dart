@@ -20,8 +20,7 @@ class RxEventBus {
   }
 
   void registerListener<E>(OnEventListener<E> listener) {
-    StreamSubscription listen =
-        mPublishSubject.whereType<E>().listen((event) {
+    StreamSubscription listen = mPublishSubject.whereType<E>().listen((event) {
       listener.onEvent(event);
     });
     _map[listener.runtimeType.toString()] = listen;
@@ -33,11 +32,10 @@ class RxEventBus {
       _map.remove(listener.runtimeType.toString());
     }
 
-    StreamSubscription listen =
-        mBehaviorSubject.whereType<E>().listen((event) {
-          listener.onEvent(event);
-          _unregisterListener(listener.runtimeType);
-        });
+    StreamSubscription listen = mBehaviorSubject.whereType<E>().listen((event) {
+      listener.onEvent(event);
+      _unregisterListener(listener.runtimeType);
+    });
     _map[listener.runtimeType.toString()] = listen;
   }
 
@@ -48,18 +46,21 @@ class RxEventBus {
     }
   }
 
-  void postEvent(dynamic event) {
+  void postEvent(dynamic event, {Function(void)? callback}) {
     mPublishSubject.sink.add(event);
+    if (callback != null) {
+      callback;
+    }
   }
 
-  void postOneEvent(dynamic event) {
+  void postOneEvent(dynamic event, {Function(void)? callback}) {
     mBehaviorSubject.sink.add(event);
+    if (callback != null) {
+      callback;
+    }
   }
 }
 
 abstract class OnEventListener<E> {
   void onEvent(E e);
-
 }
-
-

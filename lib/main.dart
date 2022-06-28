@@ -14,6 +14,7 @@ import 'package:staika_app/core/firebase/core.dart';
 import 'package:staika_app/core/firebase/crashlytics.dart';
 import 'package:staika_app/core/localizely.dart';
 import 'package:staika_app/presentation/l10n/l10n.dart';
+import 'package:staika_app/presentation/manager/common/get_service.dart';
 import 'package:staika_app/presentation/pages/event/event_detail.dart';
 import 'package:staika_app/presentation/pages/event/event_invitation.dart';
 import 'package:staika_app/presentation/pages/preference/accordion_board.dart';
@@ -57,6 +58,7 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 void main() async {
   await runZonedGuarded(() async {
     WidgetsFlutterBinding.ensureInitialized(); // async로 할 때 반드시 호출
+    Get.put(EventService());
     KakaoSdk.init(nativeAppKey: 'fa0fa3062cb5ef31a36c16fe46f0b80c');
     initLocalizely();
     await initFirebase();

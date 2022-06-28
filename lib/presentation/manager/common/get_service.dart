@@ -8,7 +8,6 @@ import 'package:staika_app/core/event/on_event/select_wallet_model_impl.dart';
 /// Time: 5:50 오후
 class EventService extends GetxService {
   final SelectWalletModelEvent eventModel = SelectWalletModelEvent();
-
 }
 
 
