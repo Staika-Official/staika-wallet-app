@@ -3,6 +3,18 @@
 
 ## 프로젝트 실행 전 세팅
 
+### Splash
+Splash 추가
+
+root 디렉토리의 flutter_native_splash.yaml 파일을 기반으로 빌드한다.
+```bash
+flutter pub run flutter_native_splash:create
+```
+Splash 삭제
+```bash
+flutter pub run flutter_native_splash:remove
+```
+
 ### Retrofit
 retrofit의 클래스를 자동생성 하려면 아래의 명령어를 터미널에서 실행한다.
 ```bash
