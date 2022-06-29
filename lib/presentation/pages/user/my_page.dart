@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/presentation/components/default_container.dart';
 import 'package:flutter_svg_provider/flutter_svg_provider.dart' as SvgProvider;
 
@@ -37,13 +38,11 @@ class MyPage extends StatelessWidget {
                         children: const <Widget>[
                           CircleAvatar(
                             maxRadius: 35.0,
-                            foregroundImage:
-                                NetworkImage('https://picsum.photos/80/80'),
+                            foregroundImage: NetworkImage('https://picsum.photos/80/80'),
                           ),
                           CircleAvatar(
                             maxRadius: 10.0,
-                            foregroundImage: SvgProvider.Svg(
-                                'assets/images/icons/icon_camera.svg'),
+                            foregroundImage: SvgProvider.Svg('assets/images/icons/icon_camera.svg'),
                           ),
                         ],
                       ),
@@ -56,8 +55,7 @@ class MyPage extends StatelessWidget {
                       children: <Widget>[
                         const Text(
                           '나는야 박춘복',
-                          style: TextStyle(
-                              fontSize: 16, fontWeight: FontWeight.w500),
+                          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
                         ),
                         SvgPicture.asset('assets/images/icons/icon_edit.svg')
                       ],
@@ -67,8 +65,7 @@ class MyPage extends StatelessWidget {
               ),
               ListTile(
                 title: Padding(
-                  padding:
-                      const EdgeInsets.only(left: 8.0, right: 8.0, bottom: 8.0),
+                  padding: const EdgeInsets.only(left: 8.0, right: 8.0, bottom: 8.0),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: <Widget>[
@@ -77,21 +74,14 @@ class MyPage extends StatelessWidget {
                         children: [
                           const Text(
                             '지갑주소',
-                            style: TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w500,
-                                color: Color.fromARGB(255, 58, 58, 58)),
+                            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: Color.fromARGB(255, 58, 58, 58)),
                           ),
                           TextButton.icon(
                             onPressed: () {},
-                            icon: SvgPicture.asset(
-                                'assets/images/icons/icon_copy.svg'),
+                            icon: SvgPicture.asset('assets/images/icons/icon_copy.svg'),
                             label: const Text(
                               '주소복사',
-                              style: TextStyle(
-                                  fontSize: 14,
-                                  color: Color.fromARGB(255, 168, 168, 168),
-                                  fontWeight: FontWeight.w500),
+                              style: TextStyle(fontSize: 14, color: Color.fromARGB(255, 168, 168, 168), fontWeight: FontWeight.w500),
                             ),
                           ),
                         ],
@@ -100,10 +90,7 @@ class MyPage extends StatelessWidget {
                         'SKQJSJFJSKALJVJAJDKGJAJDGKSGJDJ',
                         overflow: TextOverflow.ellipsis,
                         textAlign: TextAlign.end,
-                        style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w500,
-                            color: Color.fromARGB(255, 168, 168, 168)),
+                        style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: Color.fromARGB(255, 168, 168, 168)),
                       ),
                     ],
                   ),
@@ -123,10 +110,7 @@ class MyPage extends StatelessWidget {
                     children: <Widget>[
                       const Text(
                         'SNS로그인',
-                        style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w500,
-                            color: Color.fromARGB(255, 58, 58, 58)),
+                        style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: Color.fromARGB(255, 58, 58, 58)),
                       ),
                       Expanded(
                         child: Row(
@@ -134,20 +118,14 @@ class MyPage extends StatelessWidget {
                           children: const <Widget>[
                             Text(
                               '카카오',
-                              style: TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w500,
-                                  color: Color.fromARGB(255, 168, 168, 168)),
+                              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: Color.fromARGB(255, 168, 168, 168)),
                             ),
                             SizedBox(
                               width: 8.0,
                             ),
                             Text(
                               'GOOGLE',
-                              style: TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w500,
-                                  color: Color.fromARGB(255, 168, 168, 168)),
+                              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: Color.fromARGB(255, 168, 168, 168)),
                             ),
                           ],
                         ),
@@ -170,17 +148,11 @@ class MyPage extends StatelessWidget {
                     children: const <Widget>[
                       Text(
                         '이메일 주소',
-                        style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w500,
-                            color: Color.fromARGB(255, 58, 58, 58)),
+                        style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: Color.fromARGB(255, 58, 58, 58)),
                       ),
                       Text(
                         'dodocap@eztechfin.co.kr',
-                        style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w500,
-                            color: Color.fromARGB(255, 168, 168, 168)),
+                        style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: Color.fromARGB(255, 168, 168, 168)),
                       ),
                     ],
                   ),
@@ -197,15 +169,13 @@ class MyPage extends StatelessWidget {
                   padding: EdgeInsets.all(8.0),
                   child: Text(
                     '탈퇴하기',
-                    style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w500,
-                        color: Color.fromARGB(255, 58, 58, 58)),
+                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: Color.fromARGB(255, 58, 58, 58)),
                   ),
                 ),
-                trailing: SvgPicture.asset(
-                    'assets/images/icons/icon_chevron_right_grey.svg'),
-                onTap: () {},
+                trailing: SvgPicture.asset('assets/images/icons/icon_chevron_right_grey.svg'),
+                onTap: () {
+                  Get.toNamed(Routes.withdrawAccount);
+                },
               )
             ],
           ),

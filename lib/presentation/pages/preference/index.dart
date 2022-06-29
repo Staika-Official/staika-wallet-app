@@ -3,14 +3,15 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/presentation/components/default_container.dart';
+import 'package:staika_app/presentation/components/mixin/base_view_mixin.dart';
 
-class Preferences extends StatelessWidget {
-  const Preferences({Key? key}) : super(key: key);
+class Preferences extends StatelessWidget with BaseViewMixin {
+  Preferences({Key? key}) : super(key: key);
 
   void showLogoutConfirmation() {
-    Get.bottomSheet(
-      isDismissible: false,
-      Container(
+    showBottom(
+      height: null,
+      contentsWidget: Container(
         width: double.infinity,
         decoration: BoxDecoration(
           color: Colors.white,

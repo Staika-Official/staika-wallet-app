@@ -2,31 +2,29 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
-import 'package:staika_app/presentation/components/default_container.dart';
+import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/components/page_header_title.dart';
-import 'package:staika_app/presentation/pages/user/withdraw_account_controller.dart';
+import 'package:staika_app/presentation/manager/user/withdraw_account_controller.dart';
 
-class WithdrawAccount extends StatelessWidget {
-  WithdrawAccountController controller = Get.put(WithdrawAccountController());
-
-  WithdrawAccount({Key? key}) : super(key: key);
-
-  static const bool _isWithdrawable = true;
+class WithdrawAccount extends BaseViewWidget<WithdrawAccountController> {
+  WithdrawAccount({Key? key}) : super(key: key, controller: WithdrawAccountController());
 
   @override
-  Widget build(BuildContext context) {
-    return DefaultContainer(
-      titleChild: const Text(
-        '회원 탈퇴 신청',
-        style: TextStyle(
-          color: Colors.black,
-          fontSize: 16,
-          fontWeight: FontWeight.w500,
-          height: 18 / 16,
-        ),
+  Widget setAppBarTitleChildWidget(WithdrawAccountController? controller) {
+    return const Text(
+      '회원 탈퇴 신청',
+      style: TextStyle(
+        color: Colors.black,
+        fontSize: 16,
+        fontWeight: FontWeight.w500,
+        height: 18 / 16,
       ),
-      child: _isWithdrawable ? WithdrawConfirm() : const WithdrawInfo(),
     );
+  }
+
+  @override
+  Widget buildChildWidget(WithdrawAccountController? controller) {
+    return controller!.isWithdrawable.value ? WithdrawConfirm() : const WithdrawInfo();
   }
 }
 

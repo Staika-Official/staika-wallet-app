@@ -63,7 +63,7 @@ mixin BaseViewMixin {
     }
   }
 
-  void showBottom({double height = 80, required Widget contentsWidget, bool isScrollControlled = true, bool isDismissible = false}) {
+  void showBottom({double? height, required Widget contentsWidget, bool isScrollControlled = true, bool isDismissible = false}) {
     Get.bottomSheet(
         Container(
           height: height,
@@ -88,7 +88,7 @@ mixin BaseViewMixin {
       GetSnackBar(
         borderRadius: 50,
         backgroundColor: Color.fromRGBO(0, 0, 0, 0.6),
-        maxWidth: 230,
+        maxWidth: 300,
         margin: EdgeInsets.only(
           bottom: 100,
         ),

@@ -1,15 +1,23 @@
 import 'package:get/get.dart';
 import 'package:staika_app/data/models/term_list_item_model.dart';
 import 'package:staika_app/data/repositories/verification_terms_list_impl.dart';
+import 'package:staika_app/presentation/components/mixin/network_data_helper.dart';
 
-class VerificationTermsController extends GetxController {
+class VerificationTermsController extends GetxController with NetworkState {
   final VerificationTermsListImpl _im = VerificationTermsListImpl();
   final RxBool allAgreed = false.obs;
   final RxList<TermListItem> terms = List<TermListItem>.empty().obs;
 
+  @override
+  void onReady() {
+    getTermsList();
+    super.onReady();
+  }
+
   void getTermsList() async {
-    final List<TermListItem> items = await _im.getTermsList();
-    terms.value = items;
+    getNetworkDataHelper().execute<List<TermListItem>>(_im.getTermsList(), (termsList) {
+      terms.value = termsList;
+    });
   }
 
   void checkTerm(TermListItem term) {
