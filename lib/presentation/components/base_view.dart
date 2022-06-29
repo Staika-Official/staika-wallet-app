@@ -50,8 +50,8 @@ abstract class BaseViewWidget<T extends GetxController> extends StatelessWidget 
       if (controller is NetworkState) {
         setNetworkDataHelper(controller as NetworkState);
       }
-      if(controller is NetworkGetXController){
-        ControllerService.to.controllerStack[Get.currentRoute] = controller as NetworkGetXController;
+      if(controller is BaseGetXController){
+        ControllerService.to.addController(Get.currentRoute, controller as BaseGetXController);
       }
     }
   }

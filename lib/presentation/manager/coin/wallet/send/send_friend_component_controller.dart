@@ -9,7 +9,7 @@ import 'package:staika_app/presentation/manager/common/base_get_controller.dart'
 /// Date: 2022/06/10
 /// Time: 11:16 오전
 ///
-class SendFriendComponentController extends NetworkGetXController
+class SendFriendComponentController extends BaseGetXController
     implements SelectFavoriteImp<SendFriendSearchModel> {
   final RxList<SendFriendSearchModel> friends = List<SendFriendSearchModel>.empty().obs;
   final RxString searchKeyword = RxString('');

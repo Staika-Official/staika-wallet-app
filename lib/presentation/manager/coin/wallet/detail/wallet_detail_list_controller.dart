@@ -8,7 +8,7 @@ import 'package:staika_app/domain/use_cases/wallets_usecase.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
 
-class WalletDetailListController extends NetworkGetXController {
+class WalletDetailListController extends BaseGetXController {
   final WalletsUseCase _walletsUseCase = WalletsUseCase();
    final RxList<TransactionEntity> list = RxList<TransactionEntity>();
 
