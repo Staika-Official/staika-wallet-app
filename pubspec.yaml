@@ -89,6 +89,7 @@ dev_dependencies:
   integration_test:
     sdk: flutter
   freezed: ^2.0.3+1
+  flutter_native_splash: ^2.1.6
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
 
