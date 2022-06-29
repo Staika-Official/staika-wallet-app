@@ -22,7 +22,6 @@ mixin BaseViewMixin {
   ///network progress 바인딩 메소드
   setNetworkDataHelper(NetworkState state) {
     state.getNetWorkState().listen((state) {
-
       switch (state) {
         case NetWorkState.Idle:
         case NetWorkState.Completion:
@@ -64,17 +63,39 @@ mixin BaseViewMixin {
     }
   }
 
-  void showBottom({double height = 80, required Widget contentsWidget, bool scrollControlled = true, bool dismissible = false}) {
+  void showBottom({double height = 80, required Widget contentsWidget, bool isScrollControlled = true, bool isDismissible = false}) {
     Get.bottomSheet(
         Container(
           height: height,
           padding: const EdgeInsets.symmetric(vertical: 20),
-          decoration: const BoxDecoration(borderRadius: BorderRadius.only(topLeft: Radius.circular(20), topRight: Radius.circular(20)), color: Colors.white),
+          decoration: const BoxDecoration(
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(20),
+              topRight: Radius.circular(20),
+            ),
+            color: Colors.white,
+          ),
           child: SafeArea(
             child: contentsWidget,
           ),
         ),
-        isScrollControlled: scrollControlled,
-        isDismissible: dismissible);
+        isScrollControlled: isScrollControlled,
+        isDismissible: isDismissible);
+  }
+
+  void showSnackbar({required Text contentText, Duration duration = const Duration(seconds: 3), Duration animationDuration = const Duration(milliseconds: 200)}) {
+    Get.showSnackbar(
+      GetSnackBar(
+        borderRadius: 50,
+        backgroundColor: Color.fromRGBO(0, 0, 0, 0.6),
+        maxWidth: 230,
+        margin: EdgeInsets.only(
+          bottom: 100,
+        ),
+        animationDuration: animationDuration,
+        duration: duration,
+        messageText: contentText,
+      ),
+    );
   }
 }

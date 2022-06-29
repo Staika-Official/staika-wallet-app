@@ -58,7 +58,9 @@ abstract class BaseViewWidget<T extends GetxController> extends StatelessWidget 
 
   @protected
   Widget setAppbarTitleChildWidget(T? controller) {
-    return const SizedBox();
+    return const SizedBox(
+      height: 50,
+    );
   }
 
   @protected
