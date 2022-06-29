@@ -15,7 +15,7 @@ class EventService extends GetxService {
 
 class ControllerService extends GetxService {
   static ControllerService get to => Get.find();
-  late GetxController _currentCallController;
+  GetxController? _currentCallController;
   final Map<String, GetxController> _controllerStack = HashMap();
 
   void addController(String key, GetxController controller) {
@@ -29,11 +29,14 @@ class ControllerService extends GetxService {
   void previousRouteCall(String key) {
     if (_controllerStack.containsKey(key)) {
       final GetxController getXController = _controllerStack[key]!;
-      if (_currentCallController == getXController) {
-        return;
+      if (_currentCallController != null) {
+        if (_currentCallController == getXController) {
+          return;
+        }
       }
+
       _currentCallController = _controllerStack[key]!;
-      _currentCallController.onReady();
+      _currentCallController!.onReady();
     }
   }
 }
