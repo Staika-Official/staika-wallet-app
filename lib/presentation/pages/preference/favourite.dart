@@ -134,7 +134,6 @@ class Favourite extends BaseViewWidget<FavouriteController> {
           ),
         ],
       ),
-      scrollControlled: true,
     );
   }
 
