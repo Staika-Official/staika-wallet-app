@@ -15,7 +15,12 @@ abstract class BaseViewWidget<T extends GetxController> extends StatelessWidget 
   final T? controller;
   final bool useDefaultContainer;
 
-  BaseViewWidget({Key? key, this.controller, this.useDefaultContainer = true}) : super(key: key);
+
+  BaseViewWidget({
+    Key? key,
+    this.controller,
+    this.useDefaultContainer = true,
+  }) : super(key: key);
 
   Widget buildChildWidget(T? controller);
 
@@ -28,12 +33,17 @@ abstract class BaseViewWidget<T extends GetxController> extends StatelessWidget 
     return const SizedBox();
   }
 
+  bool setIsLeadingShow({bool isLeadingShow = true}) {
+    return isLeadingShow;
+  }
+
   @override
   Widget build(BuildContext context) {
     _init(context);
 
     if (useDefaultContainer) {
       return DefaultContainer(
+          isLeadingShow: setIsLeadingShow(),
           titleChild: setAppbarTitleChildWidget(controller),
           trailingChild: setAppbarTrailingChildWidget(controller),
           child: buildChildWidget(controller));
@@ -43,6 +53,7 @@ abstract class BaseViewWidget<T extends GetxController> extends StatelessWidget 
 
   _init(BuildContext context) {
     setContext(context);
+    setIsLeadingShow();
     if (controller != null) {
       Get.put(controller);
 
@@ -50,7 +61,7 @@ abstract class BaseViewWidget<T extends GetxController> extends StatelessWidget 
       if (controller is NetworkState) {
         setNetworkDataHelper(controller as NetworkState);
       }
-      if(controller is BaseGetXController){
+      if (controller is BaseGetXController) {
         ControllerService.to.addController(Get.currentRoute, controller as BaseGetXController);
       }
     }
@@ -67,7 +78,6 @@ abstract class BaseViewWidget<T extends GetxController> extends StatelessWidget 
   Widget setAppbarTrailingChildWidget(T? controller) {
     return const SizedBox();
   }
-
 }
 
 abstract class BaseTabViewWidget<T extends GetxController> extends BaseViewWidget<T> {

@@ -5,9 +5,10 @@ import 'package:get/get.dart';
 class DefaultContainer extends StatelessWidget {
   final Widget child;
   final Widget titleChild;
+  final bool isLeadingShow;
   final Widget? trailingChild;
   final Color? backgroundColor;
-  const DefaultContainer({Key? key, required this.child, this.titleChild = const SizedBox(), this.trailingChild, this.backgroundColor = Colors.white}) : super(key: key);
+  const DefaultContainer({Key? key, required this.child, this.titleChild = const SizedBox(),this.isLeadingShow = true, this.trailingChild, this.backgroundColor = Colors.white}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -18,6 +19,7 @@ class DefaultContainer extends StatelessWidget {
         backgroundColor: backgroundColor,
         elevation: 0,
         titleSpacing: 0,
+
         title: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 15),
           child: SizedBox(
@@ -30,12 +32,15 @@ class DefaultContainer extends StatelessWidget {
                   child: SizedBox(
                     width: 24,
                     height: 24,
-                    child: InkWell(
-                      borderRadius: BorderRadius.circular(24),
-                      onTap: () => Get.back(),
-                      child: SvgPicture.asset(
-                        fit: BoxFit.fitWidth,
-                        'assets/images/icons/icon_chevron_left_black.svg',
+                    child: Visibility(
+                      visible: isLeadingShow,
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(24),
+                        onTap: () => Get.back(),
+                        child: SvgPicture.asset(
+                          fit: BoxFit.fitWidth,
+                          'assets/images/icons/icon_chevron_left_black.svg',
+                        ),
                       ),
                     ),
                   ),
