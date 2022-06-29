@@ -2,13 +2,14 @@ import 'package:get/get.dart';
 import 'package:staika_app/data/models/send_friend_search_model.dart';
 import 'package:staika_app/domain/use_cases/send_usecase.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/select_favorite_imp.dart';
+import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
 /// Date: 2022/06/10
 /// Time: 11:16 오전
 ///
-class SendFriendComponentController extends GetxController
+class SendFriendComponentController extends BaseGetXController
     implements SelectFavoriteImp<SendFriendSearchModel> {
   final RxList<SendFriendSearchModel> friends = List<SendFriendSearchModel>.empty().obs;
   final RxString searchKeyword = RxString('');
@@ -16,6 +17,7 @@ class SendFriendComponentController extends GetxController
 
   @override
   void onInit() {
+    super.onInit();
     searchFriends();
 
     ///friends 이 변경되고 1초간 변화가 없을 때 호출

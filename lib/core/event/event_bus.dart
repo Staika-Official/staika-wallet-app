@@ -1,0 +1,66 @@
+import 'dart:async';
+import 'dart:collection';
+import 'package:email_validator/email_validator.dart';
+import 'package:rxdart/rxdart.dart';
+
+/// app-flutter
+/// Created by Lim JaeHyo
+/// Date: 2022/06/27
+/// Time: 1:32 오후
+class RxEventBus {
+  final BehaviorSubject<dynamic> mBehaviorSubject = BehaviorSubject(sync: true);
+  final PublishSubject<dynamic> mPublishSubject = PublishSubject(sync: true);
+  static RxEventBus? _instance;
+  final Map<String, StreamSubscription> _map = HashMap();
+
+  RxEventBus._();
+
+  static RxEventBus getInstance() {
+    return _instance ??= RxEventBus._();
+  }
+
+  void registerListener<E>(OnEventListener<E> listener) {
+    StreamSubscription listen = mPublishSubject.whereType<E>().listen((event) {
+      listener.onEvent(event);
+    });
+    _map[listener.runtimeType.toString()] = listen;
+  }
+
+  void oneEventRegisterListener<E>(OnEventListener<E> listener) {
+    if (_map.containsKey(listener.runtimeType.toString())) {
+      _map[listener.runtimeType.toString()]?.cancel();
+      _map.remove(listener.runtimeType.toString());
+    }
+
+    StreamSubscription listen = mBehaviorSubject.whereType<E>().listen((event) {
+      listener.onEvent(event);
+      _unregisterListener(listener.runtimeType);
+    });
+    _map[listener.runtimeType.toString()] = listen;
+  }
+
+  void _unregisterListener(Type key) {
+    _map[key.toString()]?.cancel();
+    if (_map.containsKey(key.toString())) {
+      _map.remove(key.toString());
+    }
+  }
+
+  void postEvent(dynamic event, {Function(void)? callback}) {
+    mPublishSubject.sink.add(event);
+    if (callback != null) {
+      callback;
+    }
+  }
+
+  void postOneEvent(dynamic event, {Function(void)? callback}) {
+    mBehaviorSubject.sink.add(event);
+    if (callback != null) {
+      callback;
+    }
+  }
+}
+
+abstract class OnEventListener<E> {
+  void onEvent(E e);
+}

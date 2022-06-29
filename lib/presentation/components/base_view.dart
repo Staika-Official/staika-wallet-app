@@ -3,6 +3,8 @@ import 'package:get/get.dart';
 import 'package:staika_app/presentation/components/default_container.dart';
 import 'package:staika_app/presentation/components/mixin/base_view_mixin.dart';
 import 'package:staika_app/presentation/components/mixin/network_data_helper.dart';
+import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
+import 'package:staika_app/presentation/manager/common/get_service.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
@@ -31,12 +33,14 @@ abstract class BaseViewWidget<T extends GetxController> extends StatelessWidget 
     _init(context);
 
     if (useDefaultContainer) {
-      return DefaultContainer(titleChild: setAppbarTitleChildWidget(controller), trailingChild: setAppbarTrailingChildWidget(controller), child: buildChildWidget(controller));
+      return DefaultContainer(
+          titleChild: setAppbarTitleChildWidget(controller),
+          trailingChild: setAppbarTrailingChildWidget(controller),
+          child: buildChildWidget(controller));
     }
     return buildChildWidget(controller);
   }
 
-  @protected
   _init(BuildContext context) {
     setContext(context);
     if (controller != null) {
@@ -45,6 +49,9 @@ abstract class BaseViewWidget<T extends GetxController> extends StatelessWidget 
       ///컨트롤러가 NetworkDataHelper 변환이 가능 하면 바인딩
       if (controller is NetworkState) {
         setNetworkDataHelper(controller as NetworkState);
+      }
+      if(controller is BaseGetXController){
+        ControllerService.to.addController(Get.currentRoute, controller as BaseGetXController);
       }
     }
   }
@@ -60,12 +67,14 @@ abstract class BaseViewWidget<T extends GetxController> extends StatelessWidget 
   Widget setAppbarTrailingChildWidget(T? controller) {
     return const SizedBox();
   }
+
 }
 
 abstract class BaseTabViewWidget<T extends GetxController> extends BaseViewWidget<T> {
   final int tabCount;
 
-  BaseTabViewWidget({Key? key, required this.tabCount, T? controller, useDefaultContainer = true}) : super(key: key, controller: controller, useDefaultContainer: useDefaultContainer);
+  BaseTabViewWidget({Key? key, required this.tabCount, T? controller, useDefaultContainer = true})
+      : super(key: key, controller: controller, useDefaultContainer: useDefaultContainer);
 
   @override
   Widget build(BuildContext context) {
@@ -74,7 +83,8 @@ abstract class BaseTabViewWidget<T extends GetxController> extends BaseViewWidge
     if (useDefaultContainer) {
       return DefaultTabController(
         length: tabCount,
-        child: DefaultContainer(titleChild: setAppbarTitleChildWidget(controller), child: buildChildWidget(controller)),
+        child: DefaultContainer(
+            titleChild: setAppbarTitleChildWidget(controller), child: buildChildWidget(controller)),
       );
     }
     return DefaultTabController(

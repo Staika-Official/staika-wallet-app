@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:qr_flutter/qr_flutter.dart';
-
 import 'package:share_plus/share_plus.dart';
-import 'package:flutter/services.dart';
-import 'package:staika_app/presentation/common/staika_app_bar.dart';
+import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/recive/coin_receive_controller.dart';
 
 /// app-flutter
@@ -12,61 +11,12 @@ import 'package:staika_app/presentation/manager/coin/wallet/recive/coin_receive_
 /// Date: 2022/06/08
 /// Time: 6:04 오후
 
-class WalletReceive extends StatelessWidget {
+class WalletReceive extends BaseViewWidget<CoinReceiveController> {
   final logic = Get.put(CoinReceiveController());
 
-  WalletReceive({Key? key}) : super(key: key);
+  WalletReceive({Key? key}) : super(key: key, controller: CoinReceiveController());
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: const StaikaAppBar(
-        title:  Text(
-          '받기',
-          style: TextStyle(color: Colors.black),
-        ),
-      ),
-      body: Column(
-        children: [
-          Expanded(
-            flex: 7,
-            child: Obx(() => setQRContents(logic),
-            ),
-          ),
-
-          Expanded(
-            flex: 2,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.end,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.only(left: 15, right: 15),
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      minimumSize: const Size(133, 55),
-                      primary: Colors.black,
-                    ),
-                    onPressed: () async {
-                      await Share.share(logic.rxQRCodeData.value);
-                    },
-                    child: const Text(
-                      '주소 공유',
-                      style: TextStyle(color: Colors.white),
-                    ),
-                  ),
-                ),
-                const SizedBox(
-                  height: 45,
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-  Widget setQRContents(CoinReceiveController controller){
+  Widget setQRContents(CoinReceiveController controller) {
     logic.getQRData();
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
@@ -98,6 +48,56 @@ class WalletReceive extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+
+  @override
+  Widget buildChildWidget(CoinReceiveController? controller) {
+    return Column(
+      children: [
+        Expanded(
+          flex: 7,
+          child: Obx(
+            () => setQRContents(logic),
+          ),
+        ),
+        Expanded(
+          flex: 2,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.end,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(left: 15, right: 15),
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    minimumSize: const Size(133, 55),
+                    primary: Colors.black,
+                  ),
+                  onPressed: () async {
+                    await Share.share(logic.rxQRCodeData.value);
+                  },
+                  child: const Text(
+                    '주소 공유',
+                    style: TextStyle(color: Colors.white),
+                  ),
+                ),
+              ),
+              const SizedBox(
+                height: 45,
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  @override
+  Widget setAppbarTitleChildWidget(CoinReceiveController? controller) {
+    return const Text(
+      '받기',
+      style: TextStyle(color: Colors.black),
     );
   }
 }

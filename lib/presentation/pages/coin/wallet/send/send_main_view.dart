@@ -61,7 +61,7 @@ class SendMainView extends BaseTabViewWidget {
   }
    @override
    Widget setAppbarTitleChildWidget(GetxController? controller) {
-     return const Expanded(child: Text('보내기',style: TextStyle(color: Colors.black,fontSize: 16),textAlign: TextAlign.center,));
+     return const Text('보내기',style: TextStyle(color: Colors.black,fontSize: 16),textAlign: TextAlign.center,);
    }
 
 }

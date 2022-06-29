@@ -14,9 +14,7 @@ class SendFriendComponent extends StatelessWidget with SendListTileMixin {
   final TextEditingController _textEditingController = TextEditingController();
 
   SendFriendComponent({Key? key})
-      : super(
-          key: key,
-        );
+      : super(key: key,);
 
   @override
   Widget build(BuildContext context) {
