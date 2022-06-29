@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
+import 'package:staika_app/presentation/manager/coin/main/coin_main_componet_controller.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/send_price_controller.dart';
 import 'package:staika_app/presentation/manager/common/get_service.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/send/send_password_confirm_view.dart';
@@ -49,8 +50,9 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
 
   @override
   Widget buildChildWidget(SendPriceController? controller) {
-    final CoinComponentController controller = Get.find<CoinComponentController>();
-    final WalletModel walletModel = controller.getSelectModel();
+    EventService coinController = Get.find<EventService>();
+    final WalletModel walletModel = coinController.eventModel.event.model;
+
     return Padding(
       padding: const EdgeInsets.only(left: 20, right: 20),
       child: Column(
@@ -60,17 +62,19 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: <Widget>[
-                const Text('0',
-                    style: TextStyle(
+                Obx(() {
+                  return Text(controller!.resultRx.value,
+                    style: const TextStyle(
                       fontSize: 30,
                       color: Colors.red,
                       fontWeight: FontWeight.w600,
                     ),
-                ),
+                  );
+                }),
                 Text('≈ ₩ ${walletModel.priceInfo.price}',
                   style: const TextStyle(
-                      fontSize: 16,
-                      color: Color.fromARGB(255, 142, 142, 142),
+                    fontSize: 16,
+                    color: Color.fromARGB(255, 142, 142, 142),
                   ),
                 ),
                 Container(
@@ -78,12 +82,12 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                   decoration: BoxDecoration(
                       color: const Color.fromARGB(255, 239, 239, 239),
                       borderRadius: BorderRadius.circular(15.0)),
-                      child: Text('전송 가능 수량 : ${controller!.maxValue}'),
+                  child: Text('전송 가능 수량 : ${controller!.maxValue}'),
                 ),
                 const Padding(
                   padding: EdgeInsets.only(top: 5.0, bottom: 5.0),
                   child: Text('잔액이 부족합니다.',
-                      style: TextStyle(color: Colors.red,
+                    style: TextStyle(color: Colors.red,
                       fontSize: 12,
                     ),
                   ),
@@ -173,7 +177,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                     children: [
                       NumberButton(
                         numberText: '4',
-                         onClick: () => controller.addStringNumber('4'),
+                        onClick: () => controller.addStringNumber('4'),
                       ),
                       NumberButton(
                         numberText: '5',
@@ -213,11 +217,11 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                       ),
                       NumberButton(
                         numberText: '0',
-                          onClick: () => controller.addStringNumber('0'),
+                        onClick: () => controller.addStringNumber('0'),
                       ),
                       NumberButton(
                         numberText: '<-',
-                      onClick: () => controller.lastStringRemove(),
+                        onClick: () => controller.lastStringRemove(),
                       ),
                     ],
                   ),
@@ -237,7 +241,9 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                       minimumSize: const Size(133, 50),
                       primary: const Color.fromARGB(255, 240, 240, 240),
                     ),
-                    onPressed: () {},
+                    onPressed: () {
+                      controller.initResultString();
+                    },
                     child: const Text(
                       '초기화',
                       style: TextStyle(color: Colors.black),
@@ -272,6 +278,177 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
           ),
         ],
       ),
+    );
+  }
+
+  Widget _bottomSheetWidget({required double height, required WalletModel walletModel}) {
+    return Column(
+      children: <Widget>[
+        Expanded(
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  margin: const EdgeInsets.symmetric(vertical: 20),
+                  child: const Text(
+                    '코인을 송금하시겠습니까?',
+                    style: TextStyle(fontSize: 16, color: Color.fromARGB(255, 123, 123, 123)),
+                  ),
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: <Widget>[
+                    Container(
+                      margin: const EdgeInsets.only(left: 12, right: 6),
+                      width: 36,
+                      height: 36,
+                      child: Image.network(walletModel.tokenInfo.logoURI),
+                    ),
+                    Text(
+                      '230 ${walletModel.tokenInfo.symbol}',
+                      style: const TextStyle(fontSize: 26),
+                    ),
+                  ],
+                ),
+                Container(
+                  margin: const EdgeInsets.only(top: 20),
+                  padding: const EdgeInsets.all(15),
+                  decoration: BoxDecoration(
+                      color: const Color.fromARGB(255, 239, 239, 239),
+                      borderRadius: BorderRadius.circular(15.0)),
+                  child: const Text(
+                    '받는 사람 : 당근이 아빠',
+                    style: TextStyle(fontSize: 16),
+                  ),
+                ),
+                Container(
+                  margin: const EdgeInsets.only(left: 20, right: 20, top: 20),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: <Widget>[
+                      const Text(
+                        '수량',
+                        style: TextStyle(fontSize: 16, color: Color.fromARGB(255, 123, 123, 123)),
+                      ),
+                      Text(
+                        '23.1 ${walletModel.tokenInfo.symbol}',
+                        style: const TextStyle(
+                            fontSize: 16, color: Color.fromARGB(255, 123, 123, 123)),
+                      ),
+                    ],
+                  ),
+                ),
+                Container(
+                  margin: const EdgeInsets.only(left: 20, right: 20, top: 20),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: <Widget>[
+                      const Text(
+                        '예상 수수료',
+                        style: TextStyle(fontSize: 16, color: Color.fromARGB(255, 123, 123, 123)),
+                      ),
+                      Text(
+                        '${walletModel.priceInfo.price} ${walletModel.tokenInfo.symbol}',
+                        style: const TextStyle(
+                            fontSize: 16, color: Color.fromARGB(255, 123, 123, 123)),
+                      ),
+                    ],
+                  ),
+                ),
+                Container(margin: const EdgeInsets.symmetric(vertical: 20), child: const Divider()),
+                Container(
+                  margin: const EdgeInsets.only(left: 20, right: 20),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: <Widget>[
+                      const Text(
+                        '총 출금액',
+                        style: TextStyle(fontSize: 16),
+                      ),
+                      Text(
+                        '23.1 ${walletModel.tokenInfo.symbol}',
+                        style: const TextStyle(
+                          fontSize: 20,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Container(
+                  margin: const EdgeInsets.only(left: 20, right: 20, top: 10),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: <Widget>[
+                      const SizedBox(),
+                      Text(
+                        '≈ ₩ ${walletModel.priceInfo.price}',
+                        style: const TextStyle(
+                            fontSize: 14, color: Color.fromARGB(255, 123, 123, 123)),
+                      ),
+                    ],
+                  ),
+                ),
+                Container(
+                    margin: const EdgeInsets.only(left: 20, right: 20),
+                    child: const Text(
+                      '· 송금이 완료되면 취소할 수 없습니다.\n· 위 자산을 지원하지 않는 서비스로 보내거나, 클레이튼 외 다른 플랫폼     주소로 보낼 시 자산을 복구할 수 없습니다. (변경 필요)',
+                      style: TextStyle(fontSize: 12, color: Color.fromARGB(255, 163, 163, 163)),
+                    )),
+              ],
+            ),
+          ),
+        ),
+        SizedBox(
+          height: 70,
+          child: Column(
+            children: [
+              Container(
+                margin: const EdgeInsets.only(left: 15, right: 15, top: 20),
+                child: Row(
+                  children: [
+                    Expanded(
+                      flex: 3,
+                      child: ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          minimumSize: const Size(133, 45),
+                          primary: const Color.fromARGB(255, 240, 240, 240),
+                        ),
+                        onPressed: () {
+
+                        },
+                        child: const Text(
+                          '초기화',
+                          style: TextStyle(color: Colors.black),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(
+                      width: 10,
+                    ),
+                    Expanded(
+                        flex: 4,
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            minimumSize: const Size(133, 45),
+                            primary: Colors.black,
+                          ),
+                          onPressed: () {
+                            Get.back();
+                            Get.to(() => SendPassWordConfirmView());
+                          },
+                          child: const Text(
+                            '보내기',
+                            style: TextStyle(color: Colors.white),
+                          ),
+                        ))
+                  ],
+                ),
+              ),
+            ],
+          ),
+        )
+      ],
     );
   }
 }

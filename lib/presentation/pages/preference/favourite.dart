@@ -133,7 +133,6 @@ class Favourite extends BaseViewWidget<FavouriteController> {
           ),
         ],
       ),
-      isScrollControlled: true,
     );
   }
 
@@ -193,7 +192,8 @@ class Favourite extends BaseViewWidget<FavouriteController> {
                     top: 95,
                     bottom: 10,
                   ),
-                  child: SvgPicture.asset('assets/images/icons/icon_favourite_empty.svg'),
+                  child: SvgPicture.asset(
+                      'assets/images/icons/icon_favourite_empty.svg'),
                 ),
                 const Text(
                   '자주쓰는 주소를 즐겨찾기에 등록해보세요',
@@ -306,7 +306,9 @@ class FavouriteListItem extends StatelessWidget {
               showSnackbar();
             },
             child: Obx(() {
-              return SvgPicture.asset(controller.favourite.value ? 'assets/images/icons/icon_star_active.svg' : 'assets/images/icons/icon_star_inactive.svg');
+              return SvgPicture.asset(controller.favourite.value
+                  ? 'assets/images/icons/icon_star_active.svg'
+                  : 'assets/images/icons/icon_star_inactive.svg');
             }),
           )
         ],
