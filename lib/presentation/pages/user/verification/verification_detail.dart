@@ -58,7 +58,9 @@ class VerificationDetail extends BaseViewWidget<VerificationDetailController> {
                     hintStyle: const TextStyle(
                       color: Color(0xffcfcfcf),
                     ),
+                    counterText: "",
                   ),
+                  maxLength: 8,
                   cursorColor: Colors.black,
                   keyboardType: TextInputType.name,
                 ),
@@ -152,32 +154,6 @@ class VerificationDetail extends BaseViewWidget<VerificationDetailController> {
             ),
           ),
         ),
-        Obx(() {
-          return Container(
-            padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
-            width: double.infinity,
-            child: MaterialButton(
-              height: 60,
-              elevation: 0,
-              color: Colors.black,
-              disabledColor: const Color(0xffe8e8e8),
-              shape: const RoundedRectangleBorder(
-                borderRadius: BorderRadius.all(
-                  Radius.circular(13),
-                ),
-              ),
-              onPressed: controller!.userGender.value.isNotEmpty && controller.userBirthday.value.isNotEmpty ? () => {Get.toNamed(Routes.verificationMobile)} : null,
-              child: Text(
-                '다음',
-                style: TextStyle(
-                  color: controller.userGender.value.isNotEmpty && controller.userBirthday.value.isNotEmpty ? Colors.white : const Color(0xff737373),
-                  fontWeight: FontWeight.w500,
-                  fontSize: 16,
-                ),
-              ),
-            ),
-          );
-        }),
       ],
     );
   }

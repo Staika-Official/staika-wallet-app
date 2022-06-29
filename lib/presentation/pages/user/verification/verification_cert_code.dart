@@ -24,6 +24,21 @@ class VerificationCertCode extends BaseViewWidget<VerificationCertCodeController
     );
   }
 
+  void showVerificationResult() {
+    showSnackbar(
+      contentText: Text(
+        '\u{1F389} 본인인증이 완료되었습니다. \u{1F389}',
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          color: Colors.white,
+          fontWeight: FontWeight.w500,
+          fontSize: 16,
+          height: 1,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget buildChildWidget(VerificationCertCodeController? controller) {
     return Column(
@@ -165,7 +180,12 @@ class VerificationCertCode extends BaseViewWidget<VerificationCertCodeController
                   Radius.circular(13),
                 ),
               ),
-              onPressed: controller!.certCode.value.isNotEmpty && controller.certCode.value.length == 6 ? () => {Get.toNamed(Routes.verificationComplete)} : null,
+              onPressed: controller!.certCode.value.isNotEmpty && controller.certCode.value.length == 6
+                  ? () {
+                      showVerificationResult();
+                      Get.offAllNamed(Routes.preferences);
+                    }
+                  : null,
               child: Text(
                 '확인',
                 style: TextStyle(
