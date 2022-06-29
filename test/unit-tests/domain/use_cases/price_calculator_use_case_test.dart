@@ -10,10 +10,10 @@ void main() {
 
   group('퍼센트 계산하기 기능', () {
     test('25 퍼센트 계산하기', () {
-      expect(25, useCase.percentageCalculator(maxPrice: '100', percent: '25'));
+      expect(25.toString(), useCase.percentageCalculator(maxPrice: '100', percent: '25').toString());
     });
     test('50 퍼센트 계산하기', () {
-      expect(50, useCase.percentageCalculator(maxPrice: '100', percent: '50'));
+      expect(160.062, useCase.percentageCalculator(maxPrice: '320.124', percent: '50'));
     });
     test('75 퍼센트 계산하기', () {
       expect(75, useCase.percentageCalculator(maxPrice :'100', percent: '75'));
@@ -24,6 +24,7 @@ void main() {
     test('200 퍼센트 계산하기', () {
       expect(160.062, useCase.percentageCalculator(maxPrice: '320.124', percent :'50'));
     });
+
   });
 
   group('점 계산하기 기능', () {

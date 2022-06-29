@@ -32,11 +32,12 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
               style: const TextStyle(fontSize: 14, color: Color.fromARGB(255, 142, 142, 142)),
             ),
             Text(
-              ' ${walletModel.isUp ? '+' : '-'}${walletModel.priceInfo.percentChange1h}%${walletModel.isUp ? '▲' : '▼'}',
+              ' ${walletModel.isUp ? '+' : '-'}${walletModel.priceInfo
+                  .percentChange1h}%${walletModel.isUp ? '▲' : '▼'}',
               style: TextStyle(
                   fontSize: 14,
                   color:
-                      walletModel.isUp ? const Color.fromARGB(255, 232, 0, 0) : Colors.blueAccent),
+                  walletModel.isUp ? const Color.fromARGB(255, 232, 0, 0) : Colors.blueAccent),
             )
           ],
         ),
@@ -72,7 +73,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                   decoration: BoxDecoration(
                       color: const Color.fromARGB(255, 251, 238, 218),
                       borderRadius: BorderRadius.circular(15.0)),
-                  child: const Text('전송 가능 수량 : 320.124'),
+                  child: Text('전송 가능 수량 : ${controller!.maxValue}'),
                 ),
               ],
             ),
@@ -115,7 +116,9 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                             color: Color.fromARGB(255, 142, 142, 142),
                           ),
                         ),
-                        Text('${walletModel.priceInfo.price}'),
+                        Obx(() {
+                          return Text('${controller.resultRx}');
+                        }),
                         Text('수수료 | 1.0000${walletModel.tokenInfo.symbol}',
                             style: const TextStyle(
                               color: Color.fromARGB(255, 142, 142, 142),
@@ -141,19 +144,19 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                     children: [
                       PercentButton(
                         percentText: '25%',
-                        onClick: () {},
+                        onClick: () => controller.percentCalculator('25'),
                       ),
                       PercentButton(
                         percentText: '50%',
-                        onClick: () {},
+                        onClick: () => controller.percentCalculator('50'),
                       ),
                       PercentButton(
                         percentText: '75%',
-                        onClick: () {},
+                        onClick: () => controller.percentCalculator('75'),
                       ),
                       PercentButton(
                         percentText: '100%',
-                        onClick: () {},
+                        onClick: () => controller.percentCalculator('100'),
                       ),
                     ],
                   ),
@@ -167,15 +170,15 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                         children: [
                           NumberButton(
                             numberText: '1',
-                            onClick: () {},
+                            onClick: () => controller.addStringNumber('1'),
                           ),
                           NumberButton(
                             numberText: '2',
-                            onClick: () {},
+                            onClick: () => controller.addStringNumber('3'),
                           ),
                           NumberButton(
                             numberText: '3',
-                            onClick: () {},
+                            onClick: () => controller.addStringNumber('3'),
                           ),
                         ],
                       ),
@@ -183,15 +186,15 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                         children: [
                           NumberButton(
                             numberText: '4',
-                            onClick: () {},
+                            onClick: () => controller.addStringNumber('4'),
                           ),
                           NumberButton(
                             numberText: '5',
-                            onClick: () {},
+                            onClick: () => controller.addStringNumber('5'),
                           ),
                           NumberButton(
                             numberText: '6',
-                            onClick: () {},
+                            onClick: () => controller.addStringNumber('6'),
                           ),
                         ],
                       ),
@@ -199,15 +202,15 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                         children: [
                           NumberButton(
                             numberText: '7',
-                            onClick: () {},
+                            onClick: () => controller.addStringNumber('7'),
                           ),
                           NumberButton(
                             numberText: '8',
-                            onClick: () {},
+                            onClick: () => controller.addStringNumber('8'),
                           ),
                           NumberButton(
                             numberText: '9',
-                            onClick: () {},
+                            onClick: () => controller.addStringNumber('9'),
                           ),
                         ],
                       ),
@@ -215,15 +218,15 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                         children: [
                           NumberButton(
                             numberText: '.',
-                            onClick: () {},
+                            onClick: () => controller.dotCalculator(),
                           ),
                           NumberButton(
                             numberText: '0',
-                            onClick: () {},
+                            onClick: () => controller.addStringNumber('0'),
                           ),
                           NumberButton(
                             numberText: '<-',
-                            onClick: () {},
+                            onClick: () => controller.lastStringRemove(),
                           ),
                         ],
                       ),
@@ -246,7 +249,9 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                       minimumSize: const Size(133, 45),
                       primary: const Color.fromARGB(255, 240, 240, 240),
                     ),
-                    onPressed: () {},
+                    onPressed: () {
+                      controller.initResultString();
+                    },
                     child: const Text(
                       '초기화',
                       style: TextStyle(color: Colors.black),
@@ -268,7 +273,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                       showBottom(
                           height: height,
                           contentsWidget:
-                              _bottomSheetWidget(height: height, walletModel: walletModel));
+                          _bottomSheetWidget(height: height, walletModel: walletModel));
                     },
                     child: const Text(
                       '보내기',
@@ -417,7 +422,9 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                           minimumSize: const Size(133, 45),
                           primary: const Color.fromARGB(255, 240, 240, 240),
                         ),
-                        onPressed: () {},
+                        onPressed: () {
+
+                        },
                         child: const Text(
                           '초기화',
                           style: TextStyle(color: Colors.black),
@@ -473,9 +480,9 @@ class NumberButton extends StatelessWidget {
             onTap: onClick,
             child: Center(
                 child: Text(
-              numberText,
-              style: TextStyle(fontSize: 26),
-            )),
+                  numberText,
+                  style: TextStyle(fontSize: 26),
+                )),
           ),
         ),
       ),

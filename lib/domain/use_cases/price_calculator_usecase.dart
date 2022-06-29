@@ -5,9 +5,11 @@ import 'package:intl/intl.dart';
 /// Date: 2022/06/28
 /// Time: 10:17 오전
 class PriceCalculatorUseCase {
-  double percentageCalculator({required String maxPrice, required String percent}) {
+  String percentageCalculator({required String maxPrice, required String percent}) {
+    int dot = maxPrice.indexOf('.');
+    dot = dot == -1 ? 0 : dot;
 
-    return  (double.parse(maxPrice) * (double.parse(percent) / 100));
+    return (double.parse(maxPrice) * (double.parse(percent) / 100)).toStringAsFixed(dot);
   }
 
   String dotCalculator({required String currentValue}) {
@@ -27,10 +29,16 @@ class PriceCalculatorUseCase {
     final String tempValue = currentValue.substring(0, currentValue.length - 1);
     return tempValue.isEmpty ? '0' : tempValue;
   }
-  String addStringNumber({required String maxValue , required String currentValue , required String inputValue}){
+
+  String addStringNumber(
+      {required String maxValue, required String currentValue, required String inputValue}) {
+    
+    if (currentValue == '0') {
+      return inputValue;
+    }
     ///현재 값이 최대갑보다 클때
     String sumValue = '$currentValue$inputValue';
-    if(double.parse(maxValue) <= (double.parse(sumValue) )) {
+    if (double.parse(maxValue) <= (double.parse(sumValue))) {
       return maxValue;
     }
     return sumValue;
