@@ -63,7 +63,7 @@ mixin BaseViewMixin {
     }
   }
 
-  void showBottom({double? height = 80, required Widget contentsWidget, bool isScrollControlled = true, bool isDismissible = false}) {
+  void showBottom({double? height, required Widget contentsWidget, bool isScrollControlled = true, bool isDismissible = false}) {
     Get.bottomSheet(
         Container(
           height: height,
