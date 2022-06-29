@@ -3,6 +3,8 @@ import 'package:get/get.dart';
 import 'package:staika_app/presentation/components/default_container.dart';
 import 'package:staika_app/presentation/components/mixin/base_view_mixin.dart';
 import 'package:staika_app/presentation/components/mixin/network_data_helper.dart';
+import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
+import 'package:staika_app/presentation/manager/common/get_service.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
@@ -47,6 +49,9 @@ abstract class BaseViewWidget<T extends GetxController> extends StatelessWidget 
       ///컨트롤러가 NetworkDataHelper 변환이 가능 하면 바인딩
       if (controller is NetworkState) {
         setNetworkDataHelper(controller as NetworkState);
+      }
+      if(controller is NetworkGetXController){
+        ControllerService.to.controllerStack[Get.currentRoute] = controller as NetworkGetXController;
       }
     }
   }

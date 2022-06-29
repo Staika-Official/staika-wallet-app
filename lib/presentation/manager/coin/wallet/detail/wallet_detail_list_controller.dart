@@ -5,15 +5,19 @@
 import 'package:get/get.dart';
 import 'package:staika_app/domain/entity/transaction_entity.dart';
 import 'package:staika_app/domain/use_cases/wallets_usecase.dart';
+import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
 
-class WalletDetailListController extends GetxController {
+class WalletDetailListController extends NetworkGetXController {
   final WalletsUseCase _walletsUseCase = WalletsUseCase();
    final RxList<TransactionEntity> list = RxList<TransactionEntity>();
 
   @override
   void onReady() {
+    super.onReady();
     getDetailList();
+    print("onReady = ${Get.currentRoute}" );
+
   }
 
    getDetailList(){
