@@ -10,6 +10,7 @@ class Preferences extends StatelessWidget with BaseViewMixin {
 
   void showLogoutConfirmation() {
     showBottom(
+      height: null,
       contentsWidget: Container(
         width: double.infinity,
         decoration: BoxDecoration(
