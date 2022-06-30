@@ -6,15 +6,11 @@ class OnBoardingController extends GetxController {
   RxList<double> ops = [1.0, 0.0, 0.0].obs;
   RxList<double> offsets = [0.0, 0.0, 0.0].obs;
 
-  OnBoardingController(){
+  OnBoardingController() {
     pageSize = imgList.length;
   }
 
-  final List<String> _content = [
-    '이제는 쉽게\n디지털 자산 투자할때',
-    '스타이카 월렛 하나로\n다양한 디지털 자산을 관리',
-    '편안한 디지털 자산 투자\n스타이카 시작합니다!'
-  ];
+  final List<String> _content = ['이제는 쉽게\n디지털 자산 투자할때', '스타이카 월렛 하나로\n다양한 디지털 자산을 관리', '편안한 디지털 자산 투자\n스타이카 시작합니다!'];
 
   final List<String> imgList = [
     'https://images.unsplash.com/photo-1520342868574-5fa3804e551c?ixlib=rb-0.3.5&ixid=eyJhcHBfaWQiOjEyMDd9&s=6ff92caffcdd63681a35134a6770ed3b&auto=format&fit=crop&w=1951&q=80',
@@ -22,33 +18,34 @@ class OnBoardingController extends GetxController {
     'https://images.unsplash.com/photo-1519125323398-675f0ddb6308?ixlib=rb-0.3.5&ixid=eyJhcHBfaWQiOjEyMDd9&s=94a1e718d89ca60a6337a6008341ca50&auto=format&fit=crop&w=1950&q=80',
   ];
 
-  String getText(int index){
+  String getText(int index) {
     return _content[index];
   }
 
-  setValue(double op){
-    if(op > 0 && op < 1){
+  setValue(double op) {
+    if (op > 0 && op < 1) {
       ops[0] = 1 - op;
       ops[1] = op;
-    }else if(op > 1 && op < 2){
+    } else if (op > 1 && op < 2) {
       ops[1] = 2 - op;
       ops[2] = -1 + op;
     }
 
-    if(op == 0.0) {
+    if (op == 0.0) {
       ops[0] = 1;
       ops[1] = ops[2] = 0;
-    }else if(op == 1.0){
+    } else if (op == 1.0) {
       ops[1] = 1;
       ops[0] = ops[2] = 0;
-    }else if(op == 2.0){
+    } else if (op == 2.0) {
       ops[2] = 1;
       ops[0] = ops[1] = 0;
     }
   }
 
-  setCurrent(int index){
+  setCurrent(int index) {
     _current.value = index;
   }
+
   get current => _current;
 }
