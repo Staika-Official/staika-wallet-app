@@ -13,11 +13,11 @@ class VerificationTerms extends BaseViewWidget<VerificationTermsController> {
   List<Widget> renderTermsList(VerificationTermsController controller) {
     return controller.terms
         .map(
-          (term) => InkWell(
-            onTap: () => controller.checkTerm(term),
-            child: ListTile(
-              contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 0),
-              leading: SizedBox(
+          (term) => ListTile(
+            contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 0),
+            leading: InkWell(
+              onTap: () => controller.checkTerm(term),
+              child: SizedBox(
                 width: 26,
                 height: 26,
                 child: Center(
@@ -26,14 +26,14 @@ class VerificationTerms extends BaseViewWidget<VerificationTermsController> {
                   ),
                 ),
               ),
-              title: Text('[${term.isRequired ? '필수' : '선택'}] ${term.title}'),
-              trailing: InkWell(
-                borderRadius: BorderRadius.circular(25),
-                onTap: () => {
-                  Get.toNamed(Routes.terms, arguments: {'termCode': term.termCode})
-                },
-                child: SvgPicture.asset('assets/images/icons/icon_chevron_right_grey.svg'),
-              ),
+            ),
+            title: Text('[${term.isRequired ? '필수' : '선택'}] ${term.title}'),
+            trailing: InkWell(
+              borderRadius: BorderRadius.circular(25),
+              onTap: () => {
+                Get.toNamed(Routes.terms, arguments: {'termCode': term.termCode})
+              },
+              child: SvgPicture.asset('assets/images/icons/icon_chevron_right_grey.svg'),
             ),
           ),
         )
@@ -52,21 +52,19 @@ class VerificationTerms extends BaseViewWidget<VerificationTermsController> {
             child: Column(
               children: [
                 ListTile(
+                  onTap: controller!.checkAll,
                   contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 0),
-                  leading: GestureDetector(
-                    onTap: controller!.checkAll,
-                    child: Container(
-                      width: 26,
-                      height: 26,
-                      padding: const EdgeInsets.all(6),
-                      decoration: BoxDecoration(
-                        color: controller.allAgreed.value ? const Color(0xfff97330) : const Color(0xffdadde4),
-                        borderRadius: BorderRadius.circular(100),
-                      ),
-                      child: Center(
-                        child: SvgPicture.asset(
-                          'assets/images/icons/icon_check_white.svg',
-                        ),
+                  leading: Container(
+                    width: 26,
+                    height: 26,
+                    padding: const EdgeInsets.all(6),
+                    decoration: BoxDecoration(
+                      color: controller.allAgreed.value ? const Color(0xfff97330) : const Color(0xffdadde4),
+                      borderRadius: BorderRadius.circular(100),
+                    ),
+                    child: Center(
+                      child: SvgPicture.asset(
+                        'assets/images/icons/icon_check_white.svg',
                       ),
                     ),
                   ),
