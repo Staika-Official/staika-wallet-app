@@ -16,54 +16,9 @@ import 'package:staika_app/presentation/pages/coin/wallet/detail/wallet_detail_v
 class SendCoinCompletionView extends BaseViewWidget {
   SendCoinCompletionView({Key? key}) : super(key: key);
 
-
   @override
-  Widget setAppbarTrailingChildWidget(GetxController? controller) {
-   return  Container(
-       width: double.infinity,
-       height: double.infinity,
-       color: Colors.amberAccent,
-       child: Row(
-          mainAxisAlignment: MainAxisAlignment.end,
-          children: [
-            SizedBox(
-              width: 24,
-              height: 24,
-              child: InkWell(
-                borderRadius: BorderRadius.circular(24),
-                onTap: () => Get.back(),
-                child: Padding(
-                  padding: const EdgeInsets.all(4),
-                  child: SizedBox(
-                    child: SvgPicture.asset(
-                      fit: BoxFit.fitWidth,
-                      'assets/images/icons/icon_close.svg',
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
-     );
-
-    // return SizedBox(
-    //   width: 24,
-    //   height: 24,
-    //   child: InkWell(
-    //     borderRadius: BorderRadius.circular(24),
-    //     onTap: () => Get.back(),
-    //     child: Padding(
-    //       padding: const EdgeInsets.all(4),
-    //       child: SizedBox(
-    //         child: SvgPicture.asset(
-    //           fit: BoxFit.fitWidth,
-    //           'assets/images/icons/icon_close.svg',
-    //         ),
-    //       ),
-    //     ),
-    //   ),
-    // );
+  bool setIsLeadingShow({bool isLeadingShow = true}) {
+    return false;
   }
 
   @override

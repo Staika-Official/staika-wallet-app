@@ -261,7 +261,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                       primary: Colors.black,
                     ),
                     onPressed: () {
-                      var height = getContext().size!.height * 0.75;
+                      var height = getContext().size!.height * 0.6;
                       showBottom(
                           height: height,
                           contentsWidget:
