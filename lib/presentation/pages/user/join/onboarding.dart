@@ -22,10 +22,9 @@ class OnBoarding extends StatelessWidget {
         left: 0,
         child: Opacity(
           opacity: _controller.ops[index],
-          child: Container(
+          child: SizedBox(
             width: MediaQuery.of(c).size.width,
             height: 52,
-            // color: Colors.red,
             child: Center(
               child: Text(
                 _controller.getText(index),
