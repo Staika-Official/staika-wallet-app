@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
+import 'package:staika_app/core/constants/test_name.dart';
 import 'package:staika_app/presentation/components/default_container.dart';
 import 'package:staika_app/presentation/manager/user/join/verification_email_confirm_controller.dart';
 import 'package:staika_app/presentation/components/page_header_title.dart';
@@ -46,7 +47,7 @@ class VerificationEmailConfirm extends StatelessWidget {
                         alignment: Alignment.centerRight,
                         children: <Widget>[
                           TextField(
-                            key: const Key('input_email'),
+                            key: const Key(TestNameKey.emailInput),
                             style: const TextStyle(
                               fontSize: 20,
                               fontWeight: FontWeight.w500,
@@ -107,7 +108,7 @@ class VerificationEmailConfirm extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               InkWell(
-                key: const Key('reInput'),
+                key: const Key(TestNameKey.emailReInput),
                 child: const Text(
                   '이메일 다시 입력하기',
                   textAlign: TextAlign.center,
@@ -128,7 +129,7 @@ class VerificationEmailConfirm extends StatelessWidget {
             height: 60,
             child: Obx(() {
               return ElevatedButton(
-                key: const Key('next'),
+                key: const Key(TestNameKey.nextButton),
                   style: ElevatedButton.styleFrom(
                     onPrimary: Colors.white,
                     primary: Colors.black,

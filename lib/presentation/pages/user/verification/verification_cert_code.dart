@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
+import 'package:staika_app/core/constants/test_name.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/user/verification/verification_cert_code_controller.dart';
@@ -77,6 +78,7 @@ class VerificationCertCode extends BaseViewWidget<VerificationCertCodeController
                       children: [
                         Expanded(
                           child: TextField(
+                            key: const Key(TestNameKey.input),
                             decoration: const InputDecoration(
                               border: InputBorder.none,
                               hintText: '인증 코드 입력',
@@ -171,6 +173,7 @@ class VerificationCertCode extends BaseViewWidget<VerificationCertCodeController
             padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
             width: double.infinity,
             child: MaterialButton(
+              key: const Key(TestNameKey.nextButton),
               height: 60,
               elevation: 0,
               color: Colors.black,

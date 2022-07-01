@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:staika_app/core/constants/test_name.dart';
 
 class DefaultContainer extends StatelessWidget {
   final Widget child;
@@ -35,6 +36,7 @@ class DefaultContainer extends StatelessWidget {
                     child: Visibility(
                       visible: isLeadingShow,
                       child: InkWell(
+                        key: const Key(TestNameKey.backButton),
                         borderRadius: BorderRadius.circular(24),
                         onTap: () => Get.back(),
                         child: SvgPicture.asset(

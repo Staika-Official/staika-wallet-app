@@ -3,6 +3,7 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
+import 'package:staika_app/core/constants/test_name.dart';
 import 'package:staika_app/presentation/manager/user/join/onboarding_controller.dart';
 
 
@@ -42,7 +43,7 @@ class OnBoarding extends StatelessWidget{
             Align(
               alignment: Alignment.centerRight,
               child: TextButton(
-                 key: const Key('skip'),
+                 key: const Key(TestNameKey.skipButton),
                 onPressed: () {
                   _ccontroller.animateToPage(_controller.pageSize - 1);
                 },
@@ -56,7 +57,7 @@ class OnBoarding extends StatelessWidget{
             ),
             Expanded(
               child: CarouselSlider(
-                key: const Key('Slider'),
+                key: const Key(TestNameKey.sliderName),
                 items: _getImageSliders(),
                 carouselController: _ccontroller,
                 options: CarouselOptions(
@@ -115,7 +116,7 @@ class OnBoarding extends StatelessWidget{
                   // visible: _controller.current.value == _controller.pageSize - 1,
                   visible: _controller.ops[_controller.pageSize - 1] > 0.9,
                   child: ElevatedButton(
-                      key: const Key('next'),
+                      key: const Key(TestNameKey.nextButton),
                       style: ElevatedButton.styleFrom(
                         onPrimary: Colors.white,
                         primary: const Color.fromARGB(255, 249, 115, 48),

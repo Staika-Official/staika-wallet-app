@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/material.dart';
+import 'package:staika_app/core/constants/test_name.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
@@ -11,7 +12,7 @@ class LoginViewBot {
   LoginViewBot(this.tester);
 
   Future<void> kakaoTest() async {
-    var btn = find.byKey(const Key('kakao'));
+    var btn = find.byKey(const Key(TestNameKey.kakaoLogin));
 
     await tester.ensureVisible(btn);
     await tester.tap(btn);
@@ -20,7 +21,7 @@ class LoginViewBot {
   }
 
   Future<void> googleTest() async {
-    var btn = find.byKey(const Key('google'));
+    var btn = find.byKey(const Key(TestNameKey.googleLogin));
     await tester.ensureVisible(btn);
     await tester.tap(btn);
     await tester.pumpAndSettle();
@@ -28,7 +29,7 @@ class LoginViewBot {
   }
 
   Future<void> joinOnboardTest() async {
-    var btn = find.byKey(const Key('Onboard'));
+    var btn = find.byKey(const Key(TestNameKey.skipOnboard));
     await tester.tap(btn);
     await tester.pumpAndSettle();
     await tester.pump(const Duration(seconds: 2));

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
+import 'package:staika_app/core/constants/test_name.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -54,6 +55,7 @@ class VerificationTerms extends BaseViewWidget<VerificationTermsController> {
                 ListTile(
                   contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 0),
                   leading: GestureDetector(
+                    key: const Key(TestNameKey.checkAllButton),
                     onTap: controller!.checkAll,
                     child: Container(
                       width: 26,
@@ -83,6 +85,7 @@ class VerificationTerms extends BaseViewWidget<VerificationTermsController> {
             ),
             width: double.infinity,
             child: MaterialButton(
+              key: const Key(TestNameKey.nextButton),
               height: 60,
               elevation: 0,
               color: Colors.black,

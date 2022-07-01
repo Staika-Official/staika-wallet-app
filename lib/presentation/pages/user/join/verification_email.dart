@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
+import 'package:staika_app/core/constants/test_name.dart';
 import 'package:staika_app/presentation/components/default_container.dart';
 import 'package:staika_app/presentation/manager/user/join/verification_email_controller.dart';
 import 'package:staika_app/presentation/components/page_header_title.dart';
@@ -42,7 +43,7 @@ class VerificationEmail extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16.0),
                   child: TextField(
-                    key: const Key('emailInput'),
+                    key: const Key(TestNameKey.emailInput),
                     style: const TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.w500,
@@ -82,7 +83,7 @@ class VerificationEmail extends StatelessWidget {
           height: 60,
           child: Obx(() {
             return ElevatedButton(
-              key: const Key('next'),
+              key: const Key(TestNameKey.nextButton),
                 style: ElevatedButton.styleFrom(
                   onPrimary: Colors.white,
                   primary: Colors.black,

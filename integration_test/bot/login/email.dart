@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:staika_app/core/constants/test_name.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
@@ -11,7 +12,7 @@ class EmailViewBot {
   EmailViewBot(this.tester);
 
   Future<void> inputEmail() async {
-    var input = find.byKey(const Key('emailInput'));
+    var input = find.byKey(const Key(TestNameKey.emailInput));
     await tester.ensureVisible(input);
     await tester.enterText(input, 'a@a.com');
     await tester.pumpAndSettle();
@@ -19,7 +20,7 @@ class EmailViewBot {
   }
 
   Future<void> nextTap() async {
-    var next = find.byKey(const Key('next'));
+    var next = find.byKey(const Key(TestNameKey.nextButton));
     await tester.ensureVisible(next);
     await tester.tap(next);
     await tester.pumpAndSettle();
@@ -33,7 +34,7 @@ class EmailConfirmViewBot {
   EmailConfirmViewBot(this.tester);
 
   Future<void> backTap() async {
-    var next = find.byKey(const Key('reInput'));
+    var next = find.byKey(const Key(TestNameKey.emailReInput));
     await tester.ensureVisible(next);
     await tester.tap(next);
     await tester.pumpAndSettle();
@@ -41,7 +42,7 @@ class EmailConfirmViewBot {
   }
 
   Future<void> reInput() async {
-    var email = find.byKey(const Key('input_email'));
+    var email = find.byKey(const Key(TestNameKey.emailInput));
     await tester.ensureVisible(email);
     await tester.enterText(email, 'eztechfin');
     await tester.pumpAndSettle();
@@ -49,7 +50,7 @@ class EmailConfirmViewBot {
   }
 
   Future<void> nextTap() async {
-    var next = find.byKey(const Key('next'));
+    var next = find.byKey(const Key(TestNameKey.nextButton));
     await tester.ensureVisible(next);
     await tester.tap(next);
     await tester.pumpAndSettle();

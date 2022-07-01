@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
+import 'package:staika_app/core/constants/test_name.dart';
 import 'package:staika_app/presentation/components/mixin/base_view_mixin.dart';
 
 class VerificationMobileController extends GetxController with BaseViewMixin {
@@ -93,6 +94,7 @@ class VerificationMobileController extends GetxController with BaseViewMixin {
             ),
             child: MaterialButton(
               height: 60,
+              key: const Key(TestNameKey.certifiedButton),
               onPressed: () {
                 _timer.cancel();
                 Get.offAllNamed(Routes.verificationName);

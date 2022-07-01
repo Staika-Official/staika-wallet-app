@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:staika_app/core/constants/test_name.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/user/verification/verification_mobile_controller.dart';
@@ -121,6 +122,7 @@ class VerificationMobile extends BaseViewWidget<VerificationMobileController> {
                         width: 120,
                         padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 16),
                         child: GestureDetector(
+                          key: const Key(TestNameKey.MobileButton),
                           onTap: showTelecomList,
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -157,6 +159,7 @@ class VerificationMobile extends BaseViewWidget<VerificationMobileController> {
                       ),
                       Expanded(
                         child: TextField(
+                          key: const Key(TestNameKey.input),
                           decoration: const InputDecoration(
                             border: InputBorder.none,
                             hintText: '-없이 입력',

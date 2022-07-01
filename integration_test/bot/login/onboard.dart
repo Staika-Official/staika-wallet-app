@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:staika_app/core/constants/test_name.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
@@ -11,7 +12,7 @@ class OnboardBot {
   OnboardBot(this.tester);
 
   Future<void> skipTap() async {
-    var skip = find.byKey(const Key('skip'));
+    var skip = find.byKey(const Key(TestNameKey.skipButton));
     await tester.ensureVisible(skip);
     await tester.tap(skip);
     await tester.pumpAndSettle();
@@ -19,7 +20,7 @@ class OnboardBot {
   }
 
   Future<void> nextTap() async {
-    var btn = find.byKey(const Key('next'));
+    var btn = find.byKey(const Key(TestNameKey.nextButton));
     await tester.ensureVisible(btn);
     await tester.tap(btn);
     await tester.pumpAndSettle();
@@ -27,7 +28,7 @@ class OnboardBot {
   }
 
   Future<void> dragTest({required bool isRight}) async {
-    var silder = find.byKey(const Key('Slider'));
+    var silder = find.byKey(const Key(TestNameKey.sliderName));
     await tester.ensureVisible(silder);
 
     if (isRight) {
