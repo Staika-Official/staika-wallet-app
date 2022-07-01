@@ -46,6 +46,7 @@ class VerificationEmailConfirm extends StatelessWidget {
                         alignment: Alignment.centerRight,
                         children: <Widget>[
                           TextField(
+                            key: const Key('input_email'),
                             style: const TextStyle(
                               fontSize: 20,
                               fontWeight: FontWeight.w500,
@@ -106,6 +107,7 @@ class VerificationEmailConfirm extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               InkWell(
+                key: const Key('reInput'),
                 child: const Text(
                   '이메일 다시 입력하기',
                   textAlign: TextAlign.center,
@@ -126,6 +128,7 @@ class VerificationEmailConfirm extends StatelessWidget {
             height: 60,
             child: Obx(() {
               return ElevatedButton(
+                key: const Key('next'),
                   style: ElevatedButton.styleFrom(
                     onPrimary: Colors.white,
                     primary: Colors.black,

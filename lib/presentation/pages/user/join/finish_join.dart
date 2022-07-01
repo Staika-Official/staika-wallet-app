@@ -63,6 +63,7 @@ class FinishJoin extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
               width: double.infinity,
               child: MaterialButton(
+                key: const Key('next'),
                 height: 60,
                 elevation: 0,
                 color: Colors.black,

@@ -11,9 +11,11 @@ Future<void> initFirebase() async {
   );
 }
 
-Future<void> initFirebasePackages() async {
+Future<void> initFirebasePackages({isTest = false}) async {
   await initDynamicLink();
   await initCrashlytics();
   await initRemoteConfig();
-  await initFcm();
+  if (!isTest) {
+    await initFcm();
+  }
 }

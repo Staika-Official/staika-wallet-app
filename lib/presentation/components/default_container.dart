@@ -8,7 +8,7 @@ class DefaultContainer extends StatelessWidget {
   final bool isLeadingShow;
   final Widget? trailingChild;
   final Color? backgroundColor;
-  const DefaultContainer({Key? key, required this.child, this.titleChild = const SizedBox(),this.isLeadingShow = true, this.trailingChild, this.backgroundColor = Colors.white}) : super(key: key);
+  const DefaultContainer({Key? key, required this.child, this.titleChild = const SizedBox(), this.isLeadingShow = true, this.trailingChild, this.backgroundColor = Colors.white}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

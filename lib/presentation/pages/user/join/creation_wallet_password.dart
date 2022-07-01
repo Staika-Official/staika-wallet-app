@@ -75,6 +75,7 @@ class CreationWalletPassword extends StatelessWidget {
                         margin: const EdgeInsets.only(
                             left: 20.0, right: 20.0, bottom: 20.0),
                         child: ElevatedButton(
+                          key: const Key('ok_button'),
                           style: ElevatedButton.styleFrom(
                             onPrimary: Colors.white,
                             primary: Colors.black,
@@ -121,6 +122,7 @@ class CreationWalletPassword extends StatelessWidget {
                       children: [
                         Expanded(
                           child: TextField(
+                            key: const Key('input_pw'),
                             obscureText: true,
                             decoration: const InputDecoration(
                               border: InputBorder.none,
@@ -149,6 +151,7 @@ class CreationWalletPassword extends StatelessWidget {
                       children: [
                         Expanded(
                           child: TextField(
+                            key: const Key('input_repw'),
                             obscureText: true,
                             decoration: const InputDecoration(
                               border: InputBorder.none,
@@ -190,6 +193,7 @@ class CreationWalletPassword extends StatelessWidget {
             width: double.infinity,
             child: Obx(() {
               return MaterialButton(
+                key: const Key('next'),
                 height: 60,
                 elevation: 0,
                 color: Colors.black,

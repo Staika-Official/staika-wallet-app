@@ -55,13 +55,14 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   //TODO. message 처리 필요
 }
 
-void main() async {
+void main({isTest = false}) async {
+
   await runZonedGuarded(() async {
     WidgetsFlutterBinding.ensureInitialized(); // async로 할 때 반드시 호출
     KakaoSdk.init(nativeAppKey: 'fa0fa3062cb5ef31a36c16fe46f0b80c');
     initLocalizely();
     await initFirebase();
-    await initFirebasePackages();
+    await initFirebasePackages(isTest: isTest);
     FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
     runApp(const MyApp());
     // runApp(

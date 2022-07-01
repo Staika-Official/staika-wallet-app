@@ -5,32 +5,27 @@ import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/presentation/manager/user/join/onboarding_controller.dart';
 
-class OnBoarding extends StatelessWidget {
+
+class OnBoarding extends StatelessWidget{
   OnBoarding({Key? key}) : super(key: key);
 
   final CarouselController _ccontroller = CarouselController();
   final OnBoardingController _controller = Get.put(OnBoardingController());
 
-  List<Widget> _getImageSliders() {
+  List<Widget> _getImageSliders(){
     return _controller.imgList.map((item) => Image.network(item)).toList();
   }
 
   List<Widget> _getTextList(BuildContext c) {
-    return List.generate(_getImageSliders().length, (index) {
-      return Positioned(
-        top: (_controller.ops[index] - 1) * 30,
-        left: 0,
-        child: Opacity(
-          opacity: _controller.ops[index],
-          child: SizedBox(
-            width: MediaQuery.of(c).size.width,
-            height: 52,
-            child: Center(
-              child: Text(
-                _controller.getText(index),
-                textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w500),
-              ),
+    return List.generate(_getImageSliders().length, (index){
+      return Opacity(
+        opacity: _controller.ops[index],
+        child: Center(
+          child: Text(_controller.getText(index),
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.w500
             ),
           ),
         ),
@@ -47,6 +42,7 @@ class OnBoarding extends StatelessWidget {
             Align(
               alignment: Alignment.centerRight,
               child: TextButton(
+                 key: const Key('skip'),
                 onPressed: () {
                   _ccontroller.animateToPage(_controller.pageSize - 1);
                 },
@@ -60,6 +56,7 @@ class OnBoarding extends StatelessWidget {
             ),
             Expanded(
               child: CarouselSlider(
+                key: const Key('Slider'),
                 items: _getImageSliders(),
                 carouselController: _ccontroller,
                 options: CarouselOptions(
@@ -71,14 +68,13 @@ class OnBoarding extends StatelessWidget {
                   onPageChanged: (index, reason) {
                     _controller.setCurrent(index);
                   },
-                  onScrolled: (op) {
+                  onScrolled: (op){
                     _controller.setValue(op!);
                   },
                 ),
               ),
             ),
-            Container(
-              height: 68,
+            Padding(
               padding: const EdgeInsets.symmetric(vertical: 8.0),
               child: Obx(() {
                 return Stack(
@@ -90,7 +86,10 @@ class OnBoarding extends StatelessWidget {
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: _controller.imgList.asMap().entries.map((entry) {
+              children: _controller.imgList
+                  .asMap()
+                  .entries
+                  .map((entry) {
                 return GestureDetector(
                   onTap: () => _ccontroller.animateToPage(entry.key),
                   child: Obx(() {
@@ -99,8 +98,8 @@ class OnBoarding extends StatelessWidget {
                       height: 8.0,
                       margin: const EdgeInsets.only(top: 8.0, left: 4.0, right: 4.0, bottom: 16.0),
                       decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: _controller.current.value == entry.key ? const Color.fromARGB(255, 64, 64, 64) : const Color.fromARGB(255, 235, 235, 235),
+                          shape: BoxShape.circle,
+                          color: _controller.current.value == entry.key ? const Color.fromARGB(255, 64, 64, 64) : const Color.fromARGB(255, 235, 235, 235)
                       ),
                     );
                   }),
@@ -116,6 +115,7 @@ class OnBoarding extends StatelessWidget {
                   // visible: _controller.current.value == _controller.pageSize - 1,
                   visible: _controller.ops[_controller.pageSize - 1] > 0.9,
                   child: ElevatedButton(
+                      key: const Key('next'),
                       style: ElevatedButton.styleFrom(
                         onPrimary: Colors.white,
                         primary: const Color.fromARGB(255, 249, 115, 48),
@@ -136,3 +136,4 @@ class OnBoarding extends StatelessWidget {
     );
   }
 }
+

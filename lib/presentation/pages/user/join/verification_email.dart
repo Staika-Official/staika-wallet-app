@@ -42,6 +42,7 @@ class VerificationEmail extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16.0),
                   child: TextField(
+                    key: const Key('emailInput'),
                     style: const TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.w500,
@@ -81,6 +82,7 @@ class VerificationEmail extends StatelessWidget {
           height: 60,
           child: Obx(() {
             return ElevatedButton(
+              key: const Key('next'),
                 style: ElevatedButton.styleFrom(
                   onPrimary: Colors.white,
                   primary: Colors.black,

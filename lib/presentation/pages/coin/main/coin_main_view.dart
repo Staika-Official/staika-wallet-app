@@ -17,6 +17,7 @@ class CoinMainView extends StatelessWidget {
   Widget build(BuildContext context) {
 
     return DefaultTabController(
+      key: Key("tap_cont"),
       length: 2,
       child: Scaffold(
         appBar: AppBar(

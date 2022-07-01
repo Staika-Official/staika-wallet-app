@@ -18,7 +18,7 @@ class Login extends StatelessWidget {
             Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
-                children: const <Widget>[
+                children:  <Widget>[
                   CircleAvatar(
                     minRadius: 55.0,
                     child: Text('STIK'),
@@ -26,9 +26,16 @@ class Login extends StatelessWidget {
                   SizedBox(
                     height: 10.0,
                   ),
-                  Text(
-                    'STAIKA',
-                    textScaleFactor: 1.5,
+                  InkWell(
+                    key: const Key('Onboard'),
+                    onTap: () {
+                      _loginController.login(SocialType.TEST);
+                      Get.toNamed(Routes.joinOnboard);
+                    },
+                    child: Text(
+                      'STAIKA',
+                      textScaleFactor: 1.5,
+                    ),
                   ),
                 ],
               ),
@@ -39,15 +46,15 @@ class Login extends StatelessWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
-                    LoginButton(filename: 'social_login_kakao', onTap: () {
+                    LoginButton(key: const Key('kakao') ,filename: 'social_login_kakao', onTap: () {
                       _loginController.login(SocialType.KAKAO).then((value) => value ? Get.toNamed(Routes.joinOnboard) : '');
                     }),
                     const SizedBox(height: 8),
-                    LoginButton(filename: 'social_login_apple', onTap: () {
+                    LoginButton(key: const Key('apple'), filename: 'social_login_apple', onTap: () {
                       _loginController.login(SocialType.APPLE).then((value) => value ? Get.toNamed(Routes.joinOnboard) : '');
                     }),
                     const SizedBox(height: 8),
-                    LoginButton(filename: 'social_login_google', onTap: () {
+                    LoginButton(key: const Key('google'), filename: 'social_login_google', onTap: () {
                       _loginController.login(SocialType.GOOGLE).then((value) => value ? Get.toNamed(Routes.joinOnboard) : '');
                     }),
                   ],

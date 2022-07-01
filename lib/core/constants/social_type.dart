@@ -1,3 +1,3 @@
 enum SocialType{
-  KAKAO, GOOGLE, APPLE
+  KAKAO, GOOGLE, APPLE,TEST
 }

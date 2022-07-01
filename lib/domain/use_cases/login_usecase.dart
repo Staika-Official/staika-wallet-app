@@ -1,6 +1,7 @@
 import 'dart:developer';
+
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/foundation.dart';
+
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:kakao_flutter_sdk/kakao_flutter_sdk.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
@@ -49,6 +50,13 @@ class KakaoLogin implements SocialLogin {
     return '';
   }
 }
+class TestLogin implements SocialLogin{
+  @override
+  Future<String> getToken() {
+    return Future.value('test');
+  }
+
+}
 
 class AppleLogin implements SocialLogin {
   @override
@@ -80,6 +88,9 @@ class LoginUseCase{
   Future<bool> login(SocialType type) async{
     SocialLogin? socialLogin;
     switch (type) {
+      case SocialType.TEST:
+        socialLogin = TestLogin();
+        break;
       case SocialType.KAKAO:
         socialLogin = KakaoLogin();
         break;
