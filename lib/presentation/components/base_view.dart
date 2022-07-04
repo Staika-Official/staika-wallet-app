@@ -14,11 +14,13 @@ import 'package:staika_app/presentation/manager/common/get_service.dart';
 abstract class BaseViewWidget<T extends GetxController> extends StatelessWidget with BaseViewMixin {
   final T? controller;
   final bool useDefaultContainer;
+  final bool disableSafeArea;
 
   BaseViewWidget({
     Key? key,
     this.controller,
     this.useDefaultContainer = true,
+    this.disableSafeArea = false,
   }) : super(key: key);
 
   Widget buildChildWidget(T? controller);
@@ -45,6 +47,7 @@ abstract class BaseViewWidget<T extends GetxController> extends StatelessWidget 
         isLeadingShow: setIsLeadingShow(),
         titleChild: setAppbarTitleChildWidget(controller),
         trailingChild: setAppbarTrailingChildWidget(controller),
+        disableSafeArea: disableSafeArea,
         child: buildChildWidget(controller),
       );
     }

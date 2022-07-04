@@ -8,7 +8,16 @@ class DefaultContainer extends StatelessWidget {
   final bool isLeadingShow;
   final Widget? trailingChild;
   final Color? backgroundColor;
-  const DefaultContainer({Key? key, required this.child, this.titleChild = const SizedBox(),this.isLeadingShow = true, this.trailingChild, this.backgroundColor = Colors.white}) : super(key: key);
+  final bool disableSafeArea;
+  const DefaultContainer({
+    Key? key,
+    required this.child,
+    this.titleChild = const SizedBox(),
+    this.isLeadingShow = true,
+    this.trailingChild,
+    this.backgroundColor = Colors.white,
+    this.disableSafeArea = false,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +28,6 @@ class DefaultContainer extends StatelessWidget {
         backgroundColor: backgroundColor,
         elevation: 0,
         titleSpacing: 0,
-
         title: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 15),
           child: SizedBox(
@@ -55,9 +63,13 @@ class DefaultContainer extends StatelessWidget {
           ),
         ),
       ),
-      body: SafeArea(
-        child: child,
-      ),
+      body: disableSafeArea
+          ? Container(
+              child: child,
+            )
+          : SafeArea(
+              child: child,
+            ),
     );
   }
 }
