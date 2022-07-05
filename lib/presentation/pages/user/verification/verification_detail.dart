@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/constants/test_name.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/l10n/l10n.dart';

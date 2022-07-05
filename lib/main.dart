@@ -20,7 +20,7 @@ import 'package:staika_app/presentation/pages/event/event_invitation.dart';
 import 'package:staika_app/presentation/pages/preference/accordion_board.dart';
 import 'package:staika_app/presentation/pages/preference/index.dart';
 import 'package:staika_app/presentation/pages/preference/notification_alert.dart';
-import 'package:staika_app/presentation/pages/user/edit_profile.dart';
+import 'package:staika_app/presentation/pages/preference/edit_profile.dart';
 import 'package:staika_app/presentation/pages/user/join/creation_wallet_password.dart';
 import 'package:staika_app/presentation/pages/coin/detail.dart';
 import 'package:staika_app/presentation/pages/coin/main/coin_main_view.dart';
@@ -35,18 +35,17 @@ import 'package:staika_app/presentation/pages/user/join/verification_email.dart'
 import 'package:staika_app/presentation/pages/user/join/verification_email_confirm.dart';
 import 'package:staika_app/presentation/pages/user/login.dart';
 import 'package:staika_app/presentation/pages/user/join/onboarding.dart';
-import 'package:staika_app/presentation/pages/user/my_page.dart';
+import 'package:staika_app/presentation/pages/preference/my_page.dart';
 import 'package:staika_app/presentation/pages/user/verification/verification_cert_code.dart';
 import 'package:staika_app/presentation/pages/user/verification/verification_complete.dart';
 import 'package:staika_app/presentation/pages/user/verification/verification_detail.dart';
 import 'package:staika_app/presentation/pages/user/verification/verification_mobile.dart';
 import 'package:staika_app/presentation/pages/user/verification/verification_name.dart';
 import 'package:staika_app/presentation/pages/user/verification/verification_terms.dart';
-import 'package:staika_app/presentation/pages/event/index.dart';
 
 import 'package:staika_app/presentation/pages/user/wallet_password.dart';
-import 'package:staika_app/presentation/pages/user/withdraw_account.dart';
-import 'package:staika_app/presentation/pages/user/withdraw_complete.dart';
+import 'package:staika_app/presentation/pages/user/withdrawal/withdraw_account.dart';
+import 'package:staika_app/presentation/pages/user/withdrawal/withdraw_complete.dart';
 import 'flavors.dart';
 
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
@@ -120,7 +119,6 @@ class MyApp extends StatelessWidget {
         GetPage(name: Routes.verificationMobile, page: () => VerificationMobile()),
         GetPage(name: Routes.verificationCertCode, page: () => VerificationCertCode()),
         GetPage(name: Routes.verificationComplete, page: () => VerificationComplete()),
-        GetPage(name: Routes.event, page: () => Event()),
         GetPage(name: Routes.eventDetail, page: () => EventDetail()),
         GetPage(name: Routes.eventInvitation, page: () => EventInvitation()),
         GetPage(name: Routes.preferences, page: () => Preferences()),

@@ -14,7 +14,7 @@ class EventDetail extends StatelessWidget {
     return DefaultContainer(
       titleChild: const Text(
         '친구 초대하고 **스타이카 받아요!',
-        style: const TextStyle(
+        style: TextStyle(
           color: Colors.black,
           fontSize: 16,
           fontWeight: FontWeight.w400,
@@ -32,19 +32,19 @@ class EventDetail extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Text('친구 초대하기'),
+          const Text('친구 초대하기'),
           Padding(
-            padding: EdgeInsets.only(
+            padding: const EdgeInsets.only(
               top: 20,
             ),
             child: ElevatedButton(
               key: const Key(TestNameKey.certifiedButton),
-              child: Text('초대 전 본인인증하기'),
+              child: const Text('초대 전 본인인증하기'),
               onPressed: () => Get.toNamed(Routes.verificationTerm),
             ),
           ),
           Padding(
-            padding: EdgeInsets.only(
+            padding: const EdgeInsets.only(
               top: 20,
             ),
             child: Row(
@@ -53,12 +53,12 @@ class EventDetail extends StatelessWidget {
                 //TODO. 다이나믹 링크 생성!
                 ElevatedButton(
                   onPressed: () => Share.share('dynamicUrl'),
-                  child: Text('코드 복사하기'),
+                  child: const Text('코드 복사하기'),
                 ),
                 ElevatedButton(
                   key: const Key(TestNameKey.input),
                   onPressed: () => Get.toNamed(Routes.eventInvitation),
-                  child: Text('코드 입력하기'),
+                  child: const Text('코드 입력하기'),
                 ),
               ],
             ),

@@ -9,130 +9,153 @@ class Favourite extends BaseViewWidget<FavouriteController> {
 
   bool isEmpty = false;
 
-  void showAddFavourite() {
-    showBottom(
-      height: getContext().size!.height * 0.75,
-      contentsWidget: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Expanded(
+  void showAddFavourite(FavouriteController controller) {
+    Get.bottomSheet(
+      isScrollControlled: true,
+      Obx(() {
+        return Container(
+          margin: controller.isKeyboardVisible.value ? const EdgeInsets.only(top: 100) : EdgeInsets.zero,
+          height: controller.isKeyboardVisible.value ? double.infinity : 440,
+          decoration: const BoxDecoration(
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(20),
+              topRight: Radius.circular(20),
+            ),
+            color: Colors.white,
+          ),
+          child: SafeArea(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Padding(
-                  padding: EdgeInsets.all(30),
-                  child: const Text(
-                    '닉네임과 주소를 입력해 주세요',
-                    style: TextStyle(
-                      color: Colors.black,
-                      fontSize: 18,
-                      fontWeight: FontWeight.w500,
-                      height: 16 / 18,
-                    ),
+                Expanded(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Padding(
+                        padding: EdgeInsets.all(30),
+                        child: Text(
+                          '닉네임과 주소를 입력해 주세요',
+                          style: TextStyle(
+                            color: Colors.black,
+                            fontSize: 18,
+                            fontWeight: FontWeight.w500,
+                            height: 16 / 18,
+                          ),
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                        child: TextField(
+                          autofocus: true,
+                          decoration: InputDecoration(
+                            focusedBorder: OutlineInputBorder(
+                              borderSide: const BorderSide(
+                                color: Color(0xffE7E7E7),
+                                width: 2,
+                              ),
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                              borderSide: const BorderSide(
+                                color: Color(0xffE7E7E7),
+                                width: 2,
+                              ),
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            hintText: "닉네임",
+                            hintStyle: const TextStyle(
+                              color: Color(0xffcfcfcf),
+                              fontSize: 20,
+                              fontWeight: FontWeight.w500,
+                              height: 1,
+                            ),
+                            contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 15,
+                              vertical: 18,
+                            ),
+                          ),
+                          style: const TextStyle(
+                            color: Colors.black,
+                            fontSize: 20,
+                            fontWeight: FontWeight.w500,
+                            height: 1,
+                          ),
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 20, top: 10, right: 20),
+                        child: TextField(
+                          maxLines: 2,
+                          minLines: 2,
+                          decoration: InputDecoration(
+                            focusedBorder: OutlineInputBorder(
+                              borderSide: const BorderSide(
+                                color: Color(0xffE7E7E7),
+                                width: 2,
+                              ),
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                              borderSide: const BorderSide(
+                                color: Color(0xffE7E7E7),
+                                width: 2,
+                              ),
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            hintText: "지갑주소",
+                            hintStyle: const TextStyle(
+                              color: Color(0xffcfcfcf),
+                              fontSize: 20,
+                              fontWeight: FontWeight.w500,
+                              height: 1,
+                            ),
+                            contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 15,
+                              vertical: 18,
+                            ),
+                          ),
+                          style: const TextStyle(
+                            color: Colors.black,
+                            fontSize: 20,
+                            fontWeight: FontWeight.w500,
+                            height: 1,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: TextField(
-                    autofocus: true,
-                    decoration: InputDecoration(
-                      focusedBorder: OutlineInputBorder(
-                        borderSide: const BorderSide(
-                          color: Color(0xffE7E7E7),
-                          width: 2,
-                        ),
-                        borderRadius: BorderRadius.circular(10),
+                Container(
+                  width: double.infinity,
+                  padding: controller.isKeyboardVisible.value ? EdgeInsets.zero : const EdgeInsets.all(15),
+                  child: MaterialButton(
+                    height: 60,
+                    elevation: 0,
+                    color: Colors.black,
+                    disabledColor: const Color(0xffe8e8e8),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(
+                        controller.isKeyboardVisible.value ? 0 : 15,
                       ),
-                      enabledBorder: OutlineInputBorder(
-                        borderSide: const BorderSide(
-                          color: Color(0xffE7E7E7),
-                          width: 2,
-                        ),
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      hintText: "닉네임",
-                      hintStyle: const TextStyle(
-                        color: const Color(0xffcfcfcf),
-                        fontSize: 20,
+                    ),
+                    onPressed: () {
+                      Get.back();
+                    },
+                    child: const Text(
+                      '확인',
+                      style: TextStyle(
+                        color: Colors.white,
                         fontWeight: FontWeight.w500,
-                        height: 1,
+                        fontSize: 16,
                       ),
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 15,
-                        vertical: 18,
-                      ),
-                    ),
-                    style: const TextStyle(
-                      color: Colors.black,
-                      fontSize: 20,
-                      fontWeight: FontWeight.w500,
-                      height: 1,
-                    ),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.only(left: 20, top: 10, right: 20),
-                  child: TextField(
-                    maxLines: 2,
-                    minLines: 2,
-                    decoration: InputDecoration(
-                      focusedBorder: OutlineInputBorder(
-                        borderSide: const BorderSide(
-                          color: Color(0xffE7E7E7),
-                          width: 2,
-                        ),
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderSide: const BorderSide(
-                          color: Color(0xffE7E7E7),
-                          width: 2,
-                        ),
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      hintText: "지갑주소",
-                      hintStyle: const TextStyle(
-                        color: const Color(0xffcfcfcf),
-                        fontSize: 20,
-                        fontWeight: FontWeight.w500,
-                        height: 1,
-                      ),
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 15,
-                        vertical: 18,
-                      ),
-                    ),
-                    style: const TextStyle(
-                      color: Colors.black,
-                      fontSize: 20,
-                      fontWeight: FontWeight.w500,
-                      height: 1,
                     ),
                   ),
                 ),
               ],
             ),
           ),
-          SizedBox(
-            width: double.infinity,
-            child: MaterialButton(
-              height: 60,
-              elevation: 0,
-              color: Colors.black,
-              disabledColor: const Color(0xffe8e8e8),
-              onPressed: () => {Get.back()},
-              child: const Text(
-                '확인',
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w500,
-                  fontSize: 16,
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
+        );
+      }),
     );
   }
 
@@ -152,21 +175,21 @@ class Favourite extends BaseViewWidget<FavouriteController> {
   @override
   Widget setAppbarTrailingChildWidget(FavouriteController? controller) {
     return InkWell(
-      onTap: () => showAddFavourite(),
+      onTap: () => showAddFavourite(controller!),
       child: Row(
-        children: [
-          const SizedBox(
+        children: const [
+          SizedBox(
             height: 24,
             width: 24,
-            child: const Icon(
+            child: Icon(
               Icons.add,
               size: 12,
               color: Color(0xff7b7b7b),
             ),
           ),
-          const Text(
+          Text(
             '추가',
-            style: const TextStyle(
+            style: TextStyle(
               color: Color(0xff7b7b7b),
               fontSize: 14,
               fontWeight: FontWeight.w500,
@@ -192,13 +215,12 @@ class Favourite extends BaseViewWidget<FavouriteController> {
                     top: 95,
                     bottom: 10,
                   ),
-                  child: SvgPicture.asset(
-                      'assets/images/icons/icon_favourite_empty.svg'),
+                  child: SvgPicture.asset('assets/images/icons/icon_favourite_empty.svg'),
                 ),
                 const Text(
                   '자주쓰는 주소를 즐겨찾기에 등록해보세요',
-                  style: const TextStyle(
-                    color: const Color(0xffa5a5a5),
+                  style: TextStyle(
+                    color: Color(0xffa5a5a5),
                     fontSize: 18,
                     fontWeight: FontWeight.w500,
                     height: 1,
@@ -272,8 +294,8 @@ class FavouriteListItem extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 10),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
+                children: const [
+                  Text(
                     '당근이 아빠님1',
                     style: TextStyle(
                       color: Colors.black,
@@ -283,12 +305,12 @@ class FavouriteListItem extends StatelessWidget {
                       letterSpacing: -0.5,
                     ),
                   ),
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.only(top: 6),
-                    child: const Text(
+                    child: Text(
                       'abcd@abc.com',
                       style: TextStyle(
-                        color: const Color(0xffa5a5a5),
+                        color: Color(0xffa5a5a5),
                         fontSize: 14,
                         fontWeight: FontWeight.w500,
                         height: 1,
@@ -306,9 +328,7 @@ class FavouriteListItem extends StatelessWidget {
               showSnackbar();
             },
             child: Obx(() {
-              return SvgPicture.asset(controller.favourite.value
-                  ? 'assets/images/icons/icon_star_active.svg'
-                  : 'assets/images/icons/icon_star_inactive.svg');
+              return SvgPicture.asset(controller.favourite.value ? 'assets/images/icons/icon_star_active.svg' : 'assets/images/icons/icon_star_inactive.svg');
             }),
           )
         ],

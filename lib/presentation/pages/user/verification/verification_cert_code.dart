@@ -12,7 +12,7 @@ class VerificationCertCode extends BaseViewWidget<VerificationCertCodeController
 
   void showConfirmationSnackbar() {
     showSnackbar(
-      contentText: Text(
+      contentText: const Text(
         '인증코드가 재전송 되었습니다.',
         textAlign: TextAlign.center,
         style: TextStyle(
@@ -27,7 +27,7 @@ class VerificationCertCode extends BaseViewWidget<VerificationCertCodeController
 
   void showVerificationResult() {
     showSnackbar(
-      contentText: Text(
+      contentText: const Text(
         '\u{1F389} 본인인증이 완료되었습니다. \u{1F389}',
         textAlign: TextAlign.center,
         style: TextStyle(

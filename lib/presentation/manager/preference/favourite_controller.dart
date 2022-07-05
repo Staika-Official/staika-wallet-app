@@ -1,35 +1,28 @@
-import 'package:flutter/widgets.dart';
+import 'dart:async';
+
+import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 import 'package:get/get.dart';
 
-class FavouriteController extends GetxController with WidgetsBindingObserver {
+class FavouriteController extends GetxController {
   final RxBool favourite = true.obs;
   final RxString nickname = ''.obs;
   final RxString walletAddress = ''.obs;
-  final RxBool isKeypadEnabled = false.obs;
+  final RxBool isKeyboardVisible = false.obs;
+  late final StreamSubscription<bool> keyboardSubscription;
 
   @override
   void onInit() {
-    WidgetsBinding.instance.addObserver(this);
+    KeyboardVisibilityController keyboardController = KeyboardVisibilityController();
+    keyboardSubscription = keyboardController.onChange.listen((bool visible) {
+      isKeyboardVisible.value = visible;
+    });
     super.onInit();
   }
 
   @override
   void onClose() {
-    WidgetsBinding.instance.addObserver(this);
+    keyboardSubscription.cancel();
     super.onClose();
-  }
-
-  @override
-  void didChangeMetrics() {
-    catchKeyboardEvent();
-  }
-
-  void catchKeyboardEvent() {
-    if (Get.mediaQuery.viewInsets.bottom > 100) {
-      isKeypadEnabled.value = true;
-    } else {
-      isKeypadEnabled.value = false;
-    }
   }
 
   void toggleFavourite() {

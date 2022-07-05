@@ -12,7 +12,7 @@ class EventInvitation extends StatelessWidget {
     return DefaultContainer(
       titleChild: const Text(
         '초대코드 입력하기',
-        style: const TextStyle(
+        style: TextStyle(
           color: Colors.black,
           height: 18 / 16,
           fontWeight: FontWeight.w500,
@@ -44,7 +44,7 @@ class EventInvitation extends StatelessWidget {
                         ),
                       ),
                       Padding(
-                        padding: EdgeInsets.only(
+                        padding: const EdgeInsets.only(
                           top: 12,
                         ),
                         child: Column(
@@ -58,8 +58,8 @@ class EventInvitation extends StatelessWidget {
                                     child: Container(
                                       width: 4,
                                       height: 4,
-                                      decoration: BoxDecoration(
-                                        color: const Color(0xffd9d9d9),
+                                      decoration: const BoxDecoration(
+                                        color: Color(0xffd9d9d9),
                                         shape: BoxShape.circle,
                                       ),
                                     ),
@@ -75,7 +75,7 @@ class EventInvitation extends StatelessWidget {
                                 ),
                               ],
                             ),
-                            Divider(height: 10, color: Colors.transparent),
+                            const Divider(height: 10, color: Colors.transparent),
                             Row(
                               children: [
                                 SizedBox(
@@ -85,8 +85,8 @@ class EventInvitation extends StatelessWidget {
                                     child: Container(
                                       width: 4,
                                       height: 4,
-                                      decoration: BoxDecoration(
-                                        color: const Color(0xffd9d9d9),
+                                      decoration: const BoxDecoration(
+                                        color: Color(0xffd9d9d9),
                                         shape: BoxShape.circle,
                                       ),
                                     ),
@@ -112,18 +112,18 @@ class EventInvitation extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 15),
                 width: double.infinity,
-                child: MaterialButton(
+                child: const MaterialButton(
                   height: 60,
                   elevation: 0,
                   color: Colors.black,
-                  disabledColor: const Color(0xffe8e8e8),
-                  shape: const RoundedRectangleBorder(
+                  disabledColor: Color(0xffe8e8e8),
+                  shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.all(
                       Radius.circular(13),
                     ),
                   ),
                   onPressed: null,
-                  child: const Text(
+                  child: Text(
                     '초대코드 입력',
                     style: TextStyle(
                       color: Colors.white,
@@ -148,16 +148,16 @@ class EventInvitation extends StatelessWidget {
                     ),
                     child: Container(
                       width: double.infinity,
-                      padding: EdgeInsets.all(30),
+                      padding: const EdgeInsets.all(30),
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(15),
                         border: Border.all(
-                          color: Color(0xffeeeeee),
+                          color: const Color(0xffeeeeee),
                           width: 1,
                           style: BorderStyle.solid,
                         ),
-                        boxShadow: [
+                        boxShadow: const [
                           BoxShadow(
                             color: Color.fromRGBO(0, 0, 0, 0.05),
                             offset: Offset(1, 2),
@@ -173,13 +173,13 @@ class EventInvitation extends StatelessWidget {
                             width: 40,
                             height: 40,
                           ),
-                          Divider(
+                          const Divider(
                             color: Colors.transparent,
                             height: 20,
                           ),
                           RichText(
                             textAlign: TextAlign.center,
-                            text: TextSpan(
+                            text: const TextSpan(
                               style: TextStyle(
                                 color: Color(0xff838383),
                                 fontWeight: FontWeight.w700,
