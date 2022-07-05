@@ -7,7 +7,6 @@ import 'package:staika_app/presentation/pages/user/withdrawal/withdraw_info_comp
 class WithdrawAccount extends BaseViewWidget<WithdrawAccountController> {
   WithdrawAccount({Key? key}) : super(key: key, controller: WithdrawAccountController());
 
-  @override
   Widget setAppBarTitleChildWidget(WithdrawAccountController? controller) {
     return const Text(
       '회원 탈퇴 신청',

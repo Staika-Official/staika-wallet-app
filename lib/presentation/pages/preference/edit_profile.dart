@@ -10,8 +10,9 @@ class EditProfile extends BaseViewWidget<EditProfileController> {
 
   EditProfile({Key? key}) : super(key: key, controller: EditProfileController(), disableSafeArea: true);
 
+  @override
   Widget setAppbarTitleChildWidget(EditProfileController? controller) {
-    return Center(
+    return const Center(
       child: Text(
         '프로필 수정',
         textAlign: TextAlign.center,
@@ -25,6 +26,7 @@ class EditProfile extends BaseViewWidget<EditProfileController> {
   @override
   Widget buildChildWidget(EditProfileController? controller) {
     return SafeArea(
+      bottom: true,
       child: Column(
         mainAxisSize: MainAxisSize.max,
         children: <Widget>[
@@ -33,13 +35,12 @@ class EditProfile extends BaseViewWidget<EditProfileController> {
             children: <Widget>[
               SizedBox(
                 width: double.infinity,
-                // height: context.height * 0.25,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: <Widget>[
                     Center(
                       child: Padding(
-                        padding: EdgeInsets.only(top: 20),
+                        padding: const EdgeInsets.only(top: 20),
                         child: Stack(
                           alignment: Alignment.bottomRight,
                           children: <Widget>[
@@ -65,24 +66,24 @@ class EditProfile extends BaseViewWidget<EditProfileController> {
                           onChanged: (nickName) => controller!.updateNickName(nickName),
                           cursorColor: Colors.black,
                           textAlign: TextAlign.center,
-                          style: TextStyle(
+                          style: const TextStyle(
                             color: Colors.black,
                             fontSize: 16,
                             height: 1,
                             fontWeight: FontWeight.w500,
                           ),
                           decoration: InputDecoration(
-                            contentPadding: EdgeInsets.symmetric(
+                            contentPadding: const EdgeInsets.symmetric(
                               vertical: 10,
                             ),
-                            focusedBorder: UnderlineInputBorder(
+                            focusedBorder: const UnderlineInputBorder(
                               borderSide: BorderSide(
                                 color: Color(0xffA5A5A5),
                                 width: 1,
                                 style: BorderStyle.solid,
                               ),
                             ),
-                            border: UnderlineInputBorder(
+                            border: const UnderlineInputBorder(
                               borderSide: BorderSide(
                                 color: Color(0xffA5A5A5),
                                 width: 1,
@@ -92,7 +93,7 @@ class EditProfile extends BaseViewWidget<EditProfileController> {
                             counter: Center(
                               child: RichText(
                                 text: TextSpan(
-                                  style: TextStyle(
+                                  style: const TextStyle(
                                     color: Color(0xffa8a8a8),
                                     fontSize: 12,
                                     fontWeight: FontWeight.w500,
@@ -102,12 +103,12 @@ class EditProfile extends BaseViewWidget<EditProfileController> {
                                   children: [
                                     TextSpan(
                                       text: controller!.nickname.value.length.toString(),
-                                      style: TextStyle(
+                                      style: const TextStyle(
                                         color: Colors.black,
                                         fontSize: 13,
                                       ),
                                     ),
-                                    TextSpan(
+                                    const TextSpan(
                                       text: ' / ',
                                     ),
                                     TextSpan(text: controller.maxNickNameLength.toString()),
@@ -123,11 +124,6 @@ class EditProfile extends BaseViewWidget<EditProfileController> {
                   ],
                 ),
               ),
-              // Expanded(
-              //   child: Container(
-              //     color: Colors.white,
-              //   ),
-              // ),
             ],
           ),
           Expanded(
@@ -138,21 +134,21 @@ class EditProfile extends BaseViewWidget<EditProfileController> {
                 child: Obx(() {
                   return Container(
                     width: double.infinity,
-                    padding: controller!.isKeyboardVisible.value ? EdgeInsets.zero : EdgeInsets.symmetric(horizontal: 15),
+                    padding: controller!.isKeyboardVisible.value ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
                     child: MaterialButton(
                       height: 60,
                       elevation: 0,
                       color: Colors.black,
                       disabledColor: const Color(0xffe8e8e8),
                       shape: RoundedRectangleBorder(
-                        borderRadius: controller!.isKeyboardVisible.value
+                        borderRadius: controller.isKeyboardVisible.value
                             ? BorderRadius.zero
-                            : BorderRadius.all(
+                            : const BorderRadius.all(
                                 Radius.circular(13),
                               ),
                       ),
                       onPressed: () => {Get.back()},
-                      child: Text(
+                      child: const Text(
                         '확인',
                         style: TextStyle(
                           color: Colors.white,

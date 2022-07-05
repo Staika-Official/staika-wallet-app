@@ -11,7 +11,7 @@ class AccordionBoard extends BaseViewWidget<BoardController> {
     return Obx(() {
       return Text(
         controller!.boardName.value,
-        style: TextStyle(
+        style: const TextStyle(
           color: Colors.black,
           fontSize: 16,
           fontWeight: FontWeight.w500,
@@ -31,29 +31,29 @@ class AccordionBoard extends BaseViewWidget<BoardController> {
             return Theme(
               data: ThemeData().copyWith(dividerColor: Colors.transparent),
               child: ExpansionTile(
-                tilePadding: EdgeInsets.only(
+                tilePadding: const EdgeInsets.only(
                   left: 20,
                   // top: 14,
                   right: 15,
                   // bottom: 14,
                 ),
-                iconColor: Color(0xff292929),
-                collapsedIconColor: Color(0xff292929),
-                textColor: Color(0xff292929),
-                collapsedTextColor: Color(0xff292929),
+                iconColor: const Color(0xff292929),
+                collapsedIconColor: const Color(0xff292929),
+                textColor: const Color(0xff292929),
+                collapsedTextColor: const Color(0xff292929),
                 initiallyExpanded: index == controller.selectedItem.value,
                 onExpansionChanged: (newState) => controller.toggleItems(newState, index),
                 title: Text(
                   controller.boardList.value[index].title,
-                  style: TextStyle(
-                    color: Color(0xff292929),
+                  style: const TextStyle(
+                    color: const Color(0xff292929),
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
                 subtitle: Text(
                   controller.boardList.value[index].date,
-                  style: TextStyle(
+                  style: const TextStyle(
                     color: Color(0xffb7b7b7),
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
@@ -61,13 +61,13 @@ class AccordionBoard extends BaseViewWidget<BoardController> {
                 ),
                 children: [
                   Container(
-                    padding: EdgeInsets.only(
+                    padding: const EdgeInsets.only(
                       left: 20,
                       top: 15,
                       right: 20,
                       bottom: 40,
                     ),
-                    decoration: BoxDecoration(
+                    decoration: const BoxDecoration(
                       border: Border(
                         top: BorderSide(
                           color: Color(0xfff2f3f5),
@@ -78,7 +78,7 @@ class AccordionBoard extends BaseViewWidget<BoardController> {
                     ),
                     child: Text(
                       controller.boardList.value[index].content,
-                      style: TextStyle(
+                      style: const TextStyle(
                         color: Color(0xffb7b7b7),
                         fontSize: 14,
                         fontWeight: FontWeight.w500,

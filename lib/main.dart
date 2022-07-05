@@ -42,7 +42,6 @@ import 'package:staika_app/presentation/pages/user/verification/verification_det
 import 'package:staika_app/presentation/pages/user/verification/verification_mobile.dart';
 import 'package:staika_app/presentation/pages/user/verification/verification_name.dart';
 import 'package:staika_app/presentation/pages/user/verification/verification_terms.dart';
-import 'package:staika_app/presentation/pages/event/index.dart';
 
 import 'package:staika_app/presentation/pages/user/wallet_password.dart';
 import 'package:staika_app/presentation/pages/user/withdrawal/withdraw_account.dart';
@@ -119,7 +118,6 @@ class MyApp extends StatelessWidget {
         GetPage(name: Routes.verificationMobile, page: () => VerificationMobile()),
         GetPage(name: Routes.verificationCertCode, page: () => VerificationCertCode()),
         GetPage(name: Routes.verificationComplete, page: () => VerificationComplete()),
-        GetPage(name: Routes.event, page: () => Event()),
         GetPage(name: Routes.eventDetail, page: () => EventDetail()),
         GetPage(name: Routes.eventInvitation, page: () => EventInvitation()),
         GetPage(name: Routes.preferences, page: () => Preferences()),

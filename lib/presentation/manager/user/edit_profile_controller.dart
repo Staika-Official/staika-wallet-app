@@ -11,9 +11,8 @@ class EditProfileController extends GetxController {
 
   @override
   void onInit() {
-    KeyboardVisibilityController _keyboardController = KeyboardVisibilityController();
-    keyboardSubscription = _keyboardController.onChange.listen((bool visible) {
-      print(visible);
+    KeyboardVisibilityController keyboardController = KeyboardVisibilityController();
+    keyboardSubscription = keyboardController.onChange.listen((bool visible) {
       isKeyboardVisible.value = visible;
     });
     super.onInit();

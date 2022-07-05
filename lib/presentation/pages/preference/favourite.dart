@@ -14,8 +14,8 @@ class Favourite extends BaseViewWidget<FavouriteController> {
       isScrollControlled: true,
       Obx(() {
         return Container(
-          margin: controller.isKeypadEnabled.value ? EdgeInsets.only(top: 100) : EdgeInsets.zero,
-          height: controller.isKeypadEnabled.value ? double.infinity : 440,
+          margin: controller.isKeyboardVisible.value ? const EdgeInsets.only(top: 100) : EdgeInsets.zero,
+          height: controller.isKeyboardVisible.value ? double.infinity : 440,
           decoration: const BoxDecoration(
             borderRadius: BorderRadius.only(
               topLeft: Radius.circular(20),
@@ -33,7 +33,7 @@ class Favourite extends BaseViewWidget<FavouriteController> {
                     children: [
                       const Padding(
                         padding: EdgeInsets.all(30),
-                        child: const Text(
+                        child: Text(
                           '닉네임과 주소를 입력해 주세요',
                           style: TextStyle(
                             color: Colors.black,
@@ -64,7 +64,7 @@ class Favourite extends BaseViewWidget<FavouriteController> {
                             ),
                             hintText: "닉네임",
                             hintStyle: const TextStyle(
-                              color: const Color(0xffcfcfcf),
+                              color: Color(0xffcfcfcf),
                               fontSize: 20,
                               fontWeight: FontWeight.w500,
                               height: 1,
@@ -104,7 +104,7 @@ class Favourite extends BaseViewWidget<FavouriteController> {
                             ),
                             hintText: "지갑주소",
                             hintStyle: const TextStyle(
-                              color: const Color(0xffcfcfcf),
+                              color: Color(0xffcfcfcf),
                               fontSize: 20,
                               fontWeight: FontWeight.w500,
                               height: 1,
@@ -125,21 +125,25 @@ class Favourite extends BaseViewWidget<FavouriteController> {
                     ],
                   ),
                 ),
-                SizedBox(
+                Container(
                   width: double.infinity,
+                  padding: controller.isKeyboardVisible.value ? EdgeInsets.zero : const EdgeInsets.all(15),
                   child: MaterialButton(
                     height: 60,
                     elevation: 0,
                     color: Colors.black,
                     disabledColor: const Color(0xffe8e8e8),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(MediaQuery.of(getContext()).viewInsets.bottom > 300 ? 0 : 0)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(
+                        controller.isKeyboardVisible.value ? 0 : 15,
+                      ),
+                    ),
                     onPressed: () {
-                      print(MediaQuery.of(getContext()).viewInsets.bottom);
                       Get.back();
                     },
                     child: const Text(
                       '확인',
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.w500,
                         fontSize: 16,
@@ -173,19 +177,19 @@ class Favourite extends BaseViewWidget<FavouriteController> {
     return InkWell(
       onTap: () => showAddFavourite(controller!),
       child: Row(
-        children: [
-          const SizedBox(
+        children: const [
+          SizedBox(
             height: 24,
             width: 24,
-            child: const Icon(
+            child: Icon(
               Icons.add,
               size: 12,
               color: Color(0xff7b7b7b),
             ),
           ),
-          const Text(
+          Text(
             '추가',
-            style: const TextStyle(
+            style: TextStyle(
               color: Color(0xff7b7b7b),
               fontSize: 14,
               fontWeight: FontWeight.w500,
@@ -215,8 +219,8 @@ class Favourite extends BaseViewWidget<FavouriteController> {
                 ),
                 const Text(
                   '자주쓰는 주소를 즐겨찾기에 등록해보세요',
-                  style: const TextStyle(
-                    color: const Color(0xffa5a5a5),
+                  style: TextStyle(
+                    color: Color(0xffa5a5a5),
                     fontSize: 18,
                     fontWeight: FontWeight.w500,
                     height: 1,
@@ -290,8 +294,8 @@ class FavouriteListItem extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 10),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
+                children: const [
+                  Text(
                     '당근이 아빠님1',
                     style: TextStyle(
                       color: Colors.black,
@@ -301,12 +305,12 @@ class FavouriteListItem extends StatelessWidget {
                       letterSpacing: -0.5,
                     ),
                   ),
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.only(top: 6),
-                    child: const Text(
+                    child: Text(
                       'abcd@abc.com',
                       style: TextStyle(
-                        color: const Color(0xffa5a5a5),
+                        color: Color(0xffa5a5a5),
                         fontSize: 14,
                         fontWeight: FontWeight.w500,
                         height: 1,

@@ -38,8 +38,8 @@ class WalletPassword extends BaseViewWidget<PasswordController> {
           child: Container(
             width: 4,
             height: 4,
-            decoration: BoxDecoration(
-              color: const Color(0xffd9d9d9),
+            decoration: const BoxDecoration(
+              color: Color(0xffd9d9d9),
               shape: BoxShape.circle,
             ),
           ),

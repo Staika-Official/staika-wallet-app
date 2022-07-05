@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
-import 'package:staika_app/presentation/components/default_container.dart';
 import 'package:staika_app/presentation/manager/preference/notification_controller.dart';
 
 class NotificationAlert extends BaseViewWidget<NotificationController> {
   NotificationAlert({Key? key}) : super(key: key, controller: NotificationController());
 
-  @override
   Widget setAppBarTitleChildWidget(NotificationController? controller) {
     return const Text(
       '알림',
@@ -72,7 +70,7 @@ class NotificationAlert extends BaseViewWidget<NotificationController> {
               const Text(
                 '신규 앱 & 이벤트 알림',
                 style: TextStyle(
-                  color: const Color(0xff3a3a3a),
+                  color: Color(0xff3a3a3a),
                   fontSize: 16,
                   fontWeight: FontWeight.w500,
                   letterSpacing: -0.5,

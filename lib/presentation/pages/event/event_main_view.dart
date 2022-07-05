@@ -2,23 +2,21 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
-import 'package:staika_app/presentation/pages/event/event_main_controller.dart';
+import 'package:staika_app/presentation/manager/event/event_main_controller.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
 /// Date: 2022/06/09
 /// Time: 10:43 오전
 class EventMainView extends BaseViewWidget<EventMainController> {
-
-  EventMainView({Key? key}) : super(key: key,controller: EventMainController() ,useDefaultContainer: false);
-
+  EventMainView({Key? key}) : super(key: key, controller: EventMainController(), useDefaultContainer: false);
 
   @override
   Widget buildChildWidget(EventMainController? controller) {
     return Padding(
       padding: const EdgeInsets.only(top: 16, bottom: 16),
       child: Obx(
-            () => ListView.builder(
+        () => ListView.builder(
           scrollDirection: Axis.vertical,
           itemCount: controller!.rxItems.length,
           itemBuilder: (context, index) {
