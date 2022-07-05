@@ -1,23 +1,22 @@
 import 'package:get/get.dart';
 import 'package:staika_app/data/models/term_list_item_model.dart';
-import 'package:staika_app/data/repositories/join_terms_list_repo_impl.dart';
-import 'package:staika_app/domain/repositories/terms_list_repo.dart';
 import 'package:staika_app/domain/use_cases/join_terms_usecase.dart';
+import 'package:staika_app/presentation/components/mixin/network_data_helper.dart';
 
-class JoinTermController extends GetxController{
+class JoinTermController extends GetxController with NetworkState{
   final JoinTermsUseCase _joinTermsUseCase = JoinTermsUseCase();
   final RxBool allAgreed = false.obs;
   final RxList<TermListItem> terms = List<TermListItem>.empty().obs;
 
   @override
-  void onReady() {
-    _getTermsList();
+  void onInit() {
+    super.onInit();
+    _joinTermsUseCase.setNetworkDataHelper(getNetworkDataHelper());
   }
 
-  _getTermsList() async{
-    final List<TermListItem> items = await _joinTermsUseCase.getTermsList();
-    await Future.delayed(Duration(seconds: 1));
-    terms.value = items;
+  @override
+  void onReady() async {
+    terms.value = await _joinTermsUseCase.getTermsList();
   }
 
   void checkTerm(TermListItem term) {
