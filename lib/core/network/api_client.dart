@@ -11,20 +11,20 @@ class APIClient {
    RestClient? restClient;
   final Dio _dio = Dio();
 
-  APIClient({this.needToken = false, this.baseUrl, this.restClient}) {
+  APIClient({this.needToken = true, this.baseUrl, this.restClient}) {
     restClient ??= baseUrl == null ? RestClient(_dio) : RestClient(_dio, baseUrl: baseUrl!);
   }
 
   RestClient getApiClient() {
     if (needToken) {
-      return restClient!;
-    }
-    _dio.interceptors.clear();
-    _dio.interceptors.add(InterceptorsWrapper(
-      onRequest: (options, handler) => requestInterceptor(options, handler),
-      onError: (error, handler) => onErrorInterceptor(error, handler, _dio),
+      _dio.interceptors.clear();
+      _dio.interceptors.add(InterceptorsWrapper(
+        onRequest: (options, handler) => requestInterceptor(options, handler),
+        onError: (error, handler) => onErrorInterceptor(error, handler, _dio),
 
-    ));
+      ));
+    }
+
     return restClient!;
   }
 

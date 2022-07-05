@@ -9,7 +9,7 @@ abstract class BaseRepositoryImpl {
 
   abstract BaseUrl baseUrl;
 
-  RestClient getAPIClient({bool needToken = false}){
+  RestClient getAPIClient({bool needToken = true}){
     return  APIClient(needToken: needToken ,baseUrl: baseUrl.value).getApiClient();
   }
 }
