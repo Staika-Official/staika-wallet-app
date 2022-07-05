@@ -24,6 +24,8 @@ class APIClient {
         onError: (error, handler) => onErrorInterceptor(error, handler, _dio),
       ));
     }
+
+
     return restClient!;
   }
 
