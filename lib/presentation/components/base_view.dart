@@ -15,12 +15,14 @@ abstract class BaseViewWidget<T extends GetxController> extends StatelessWidget 
   final T? controller;
   final bool useDefaultContainer;
   final bool disableSafeArea;
+  final Color? backgroundColor;
 
   BaseViewWidget({
     Key? key,
     this.controller,
     this.useDefaultContainer = true,
     this.disableSafeArea = false,
+    this.backgroundColor = Colors.white,
   }) : super(key: key);
 
   Widget buildChildWidget(T? controller);
@@ -48,6 +50,7 @@ abstract class BaseViewWidget<T extends GetxController> extends StatelessWidget 
         titleChild: setAppbarTitleChildWidget(controller),
         trailingChild: setAppbarTrailingChildWidget(controller),
         disableSafeArea: disableSafeArea,
+        backgroundColor: backgroundColor,
         child: buildChildWidget(controller),
       );
     }

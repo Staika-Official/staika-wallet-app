@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 class EditProfileController extends GetxController {
   final RxString nickname = ''.obs;
   final int maxNickNameLength = 20;
+  final RxBool isEditMode = false.obs;
   final RxBool isKeyboardVisible = false.obs;
   late final StreamSubscription<bool> keyboardSubscription;
 
@@ -22,6 +23,10 @@ class EditProfileController extends GetxController {
   void onClose() {
     keyboardSubscription.cancel();
     super.onClose();
+  }
+
+  void toggleEditMode() {
+    isEditMode.value = !isEditMode.value;
   }
 
   void updateNickName(nickname) {
