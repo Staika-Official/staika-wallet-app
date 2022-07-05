@@ -39,13 +39,16 @@ class NetworkDataHelper {
     _setState(NetWorkState.Idle);
     _setState(NetWorkState.Loading);
 
+    ///중복 호출 방지용
     if (_cancelToken.containsKey(item.runtimeType.toString())) {
       return;
     }
 
     var cancelToken = CancelToken();
-    _cancelToken[item.runtimeType.toString()] = cancelToken;
-
+    ///캔슬이 필요할경우 관리 등록
+    if (item.runtimeType.toString().contains('CancelToken')) {
+      _cancelToken[item.runtimeType.toString()] = cancelToken;
+    }
     item(cancelToken).then((value) {
       _logger.d(value);
       data(value);

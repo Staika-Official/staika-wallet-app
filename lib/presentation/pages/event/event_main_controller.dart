@@ -20,10 +20,6 @@ class EventMainController extends GetxController with NetworkState {
           return _im.getEventList(cancelToken);
         }, (items) => rxItems.value = items,
         error: (error) => print(error));
-
-
-    getNetworkDataHelper().cancelAll();
-
   }
 
   @override

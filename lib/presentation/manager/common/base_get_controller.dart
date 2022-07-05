@@ -12,6 +12,7 @@ class BaseGetXController extends GetxController with NetworkState{
   @override
   void onClose() {
     ControllerService.to.previousRouteCall(Get.previousRoute);
+    getNetworkDataHelper().cancelAll();
     super.onClose();
   }
 }
