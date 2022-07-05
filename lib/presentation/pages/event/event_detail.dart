@@ -3,6 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:staika_app/core/constants/route_names.dart';
+import 'package:staika_app/core/constants/test_name.dart';
 import 'package:staika_app/presentation/components/default_container.dart';
 
 class EventDetail extends StatelessWidget {
@@ -37,6 +38,7 @@ class EventDetail extends StatelessWidget {
               top: 20,
             ),
             child: ElevatedButton(
+              key: const Key(TestNameKey.certifiedButton),
               child: Text('초대 전 본인인증하기'),
               onPressed: () => Get.toNamed(Routes.verificationTerm),
             ),
@@ -54,6 +56,7 @@ class EventDetail extends StatelessWidget {
                   child: Text('코드 복사하기'),
                 ),
                 ElevatedButton(
+                  key: const Key(TestNameKey.input),
                   onPressed: () => Get.toNamed(Routes.eventInvitation),
                   child: Text('코드 입력하기'),
                 ),

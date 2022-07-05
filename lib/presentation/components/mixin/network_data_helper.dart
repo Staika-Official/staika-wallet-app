@@ -1,3 +1,4 @@
+import 'dart:collection';
 import 'package:dio/dio.dart';
 import 'package:get/get.dart';
 import 'package:logger/logger.dart';
@@ -10,22 +11,52 @@ import 'package:logger/logger.dart';
 class NetworkDataHelper {
   final Logger _logger = Logger();
   final Rx<NetWorkState> networkState = NetWorkState.Idle.obs;
+  final Map<String, CancelToken> _cancelToken = HashMap();
 
   _setState(NetWorkState state) {
     networkState.value = state;
   }
 
-  execute<T>(Future<T> item, Function(T) data, {Function(String)? error})  {
+  cancelAll() {
+    for (var element in _cancelToken.keys) {
+      _cancelToken[element]!.cancel('cancel');
+    }
+  }
+
+  _removeCancelToken(String key) {
+    Future.delayed(
+      const Duration(seconds: 1),
+      () {
+        _cancelToken.remove(key);
+      },
+    );
+  }
+
+  //
+
+  execute<T>(Future<T> Function(CancelToken cancelToken) item, Function(T) data,
+      {Function(String)? error}) {
     _setState(NetWorkState.Idle);
     _setState(NetWorkState.Loading);
 
-    item.then((value) {
+    ///중복 호출 방지용
+    if (_cancelToken.containsKey(item.runtimeType.toString())) {
+      return;
+    }
+
+    var cancelToken = CancelToken();
+    ///캔슬이 필요할경우 관리 등록
+    if (item.runtimeType.toString().contains('CancelToken')) {
+      _cancelToken[item.runtimeType.toString()] = cancelToken;
+    }
+    item(cancelToken).then((value) {
       _logger.d(value);
       data(value);
       _setState(NetWorkState.Completion);
+      _removeCancelToken(item.runtimeType.toString());
     }).catchError((Object obj) {
       _setState(NetWorkState.Error);
-
+      _removeCancelToken(item.runtimeType.toString());
       switch (obj.runtimeType) {
         case DioError:
           final res = (obj as DioError).response;

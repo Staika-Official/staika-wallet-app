@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
+import 'package:staika_app/core/constants/test_name.dart';
 import 'package:staika_app/domain/use_cases/creation_wallet_password_usecase.dart';
 import 'package:staika_app/presentation/components/default_container.dart';
 import 'package:staika_app/presentation/manager/user/join/creation_wallet_password_controller.dart';
@@ -75,7 +76,7 @@ class CreationWalletPassword extends StatelessWidget {
                         margin: const EdgeInsets.only(
                             left: 20.0, right: 20.0, bottom: 20.0),
                         child: ElevatedButton(
-                          key: const Key('ok_button'),
+                          key: const Key(TestNameKey.certifiedButton),
                           style: ElevatedButton.styleFrom(
                             onPrimary: Colors.white,
                             primary: Colors.black,
@@ -122,7 +123,7 @@ class CreationWalletPassword extends StatelessWidget {
                       children: [
                         Expanded(
                           child: TextField(
-                            key: const Key('input_pw'),
+                            key: const Key(TestNameKey.pwInput),
                             obscureText: true,
                             decoration: const InputDecoration(
                               border: InputBorder.none,
@@ -151,7 +152,7 @@ class CreationWalletPassword extends StatelessWidget {
                       children: [
                         Expanded(
                           child: TextField(
-                            key: const Key('input_repw'),
+                            key: const Key(TestNameKey.pwReInput),
                             obscureText: true,
                             decoration: const InputDecoration(
                               border: InputBorder.none,
@@ -193,7 +194,7 @@ class CreationWalletPassword extends StatelessWidget {
             width: double.infinity,
             child: Obx(() {
               return MaterialButton(
-                key: const Key('next'),
+                key: const Key(TestNameKey.nextButton),
                 height: 60,
                 elevation: 0,
                 color: Colors.black,

@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/data/models/event_list_model.dart';
 import 'package:staika_app/data/repositories/event_list_repo_impl.dart';
@@ -13,10 +14,12 @@ class EventMainController extends GetxController with NetworkState {
 
   @override
   void onReady() {
+
     getNetworkDataHelper().execute<List<EventListModel>>(
-        _im.getEventList(), (items) => rxItems.value = items,
+        (cancelToken) {
+          return _im.getEventList(cancelToken);
+        }, (items) => rxItems.value = items,
         error: (error) => print(error));
-    // getImages();
   }
 
   @override

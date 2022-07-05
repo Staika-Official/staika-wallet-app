@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
+import 'package:staika_app/core/constants/test_name.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/user/verification/verification_detail_controller.dart';
@@ -33,6 +34,7 @@ class VerificationDetail extends BaseViewWidget<VerificationDetailController> {
                   ),
                 ),
                 TextField(
+                  key: const Key(TestNameKey.birthdayInput),
                   style: const TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.w500,
@@ -84,6 +86,7 @@ class VerificationDetail extends BaseViewWidget<VerificationDetailController> {
                     children: [
                       Expanded(
                         child: MaterialButton(
+                          key: const Key(TestNameKey.manButton),
                           height: 55,
                           elevation: 0,
                           focusElevation: 0,
@@ -118,6 +121,7 @@ class VerificationDetail extends BaseViewWidget<VerificationDetailController> {
                       ),
                       Expanded(
                         child: MaterialButton(
+                          key: const Key(TestNameKey.femaleButton),
                           height: 55,
                           elevation: 0,
                           focusElevation: 0,

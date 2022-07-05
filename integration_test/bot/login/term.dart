@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:staika_app/core/constants/test_name.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo 
@@ -11,7 +12,7 @@ class TermBot {
   TermBot(this.tester);
 
   Future<void> onCheckAll() async{
-    var all = find.byKey(const Key('checkAll'));
+    var all = find.byKey(const Key(TestNameKey.checkAllButton));
     await tester.tap(all);
     await tester.pumpAndSettle();
     await tester.pump(const Duration(seconds: 1));
@@ -39,7 +40,7 @@ class TermBot {
   }
 
   Future<void> nextTap() async{
-    var next = find.byKey(const Key('next'));
+    var next = find.byKey(const Key(TestNameKey.nextButton));
     await tester.tap(next);
     await tester.pumpAndSettle();
     await tester.pump(const Duration(seconds: 1));

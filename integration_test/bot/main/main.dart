@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:staika_app/core/constants/test_name.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
@@ -11,7 +12,7 @@ class CoinMainViewBot {
   CoinMainViewBot(this.tester);
 
   Future<void> dragTest({required bool isRight}) async {
-    var silder = find.byKey(const Key('tap_view'));
+    var silder = find.byKey(const Key(TestNameKey.tapView));
     await tester.ensureVisible(silder);
 
     if (isRight) {
@@ -23,5 +24,5 @@ class CoinMainViewBot {
     }
     await tester.pump(const Duration(seconds: 1));
   }
-
 }
+

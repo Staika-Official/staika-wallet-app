@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/constants/social_type.dart';
+import 'package:staika_app/core/constants/test_name.dart';
 import 'package:staika_app/presentation/manager/user/login_controller.dart';
 
 
@@ -27,7 +28,7 @@ class Login extends StatelessWidget {
                     height: 10.0,
                   ),
                   InkWell(
-                    key: const Key('Onboard'),
+                    key: const Key(TestNameKey.skipOnboard),
                     onTap: () {
                       _loginController.login(SocialType.TEST);
                       Get.toNamed(Routes.joinOnboard);
@@ -46,15 +47,15 @@ class Login extends StatelessWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
-                    LoginButton(key: const Key('kakao') ,filename: 'social_login_kakao', onTap: () {
+                    LoginButton(key: const Key(TestNameKey.kakaoLogin) ,filename: 'social_login_kakao', onTap: () {
                       _loginController.login(SocialType.KAKAO).then((value) => value ? Get.toNamed(Routes.joinOnboard) : '');
                     }),
                     const SizedBox(height: 8),
-                    LoginButton(key: const Key('apple'), filename: 'social_login_apple', onTap: () {
+                    LoginButton(key: const Key(TestNameKey.appleLogin), filename: 'social_login_apple', onTap: () {
                       _loginController.login(SocialType.APPLE).then((value) => value ? Get.toNamed(Routes.joinOnboard) : '');
                     }),
                     const SizedBox(height: 8),
-                    LoginButton(key: const Key('google'), filename: 'social_login_google', onTap: () {
+                    LoginButton(key: const Key(TestNameKey.googleLogin), filename: 'social_login_google', onTap: () {
                       _loginController.login(SocialType.GOOGLE).then((value) => value ? Get.toNamed(Routes.joinOnboard) : '');
                     }),
                   ],

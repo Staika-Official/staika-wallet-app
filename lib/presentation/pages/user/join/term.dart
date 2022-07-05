@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/constants/social_type.dart';
+import 'package:staika_app/core/constants/test_name.dart';
 import 'package:staika_app/presentation/components/default_container.dart';
 import 'package:staika_app/presentation/manager/user/join/term_controller.dart';
 import 'package:staika_app/presentation/manager/user/login_controller.dart';
@@ -53,7 +54,7 @@ class JoinTerm extends StatelessWidget {
                       if (_controller.terms.isNotEmpty) {
                         return ListView(shrinkWrap: true, children: [
                           ListTile(
-                            key: const Key('checkAll'),
+                            key: const Key(TestNameKey.checkAllButton),
                             onTap: _controller.checkAll,
                             contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 0),
                             leading: Container(
@@ -90,7 +91,7 @@ class JoinTerm extends StatelessWidget {
             height: 60,
             child: Obx(() {
               return ElevatedButton(
-                key: const Key('next'),
+                key: const Key(TestNameKey.nextButton),
                   style: ElevatedButton.styleFrom(
                     onPrimary: Colors.white,
                     primary: Colors.black,

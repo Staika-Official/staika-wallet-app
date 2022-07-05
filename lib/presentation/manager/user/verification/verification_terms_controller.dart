@@ -15,7 +15,7 @@ class VerificationTermsController extends GetxController with NetworkState {
   }
 
   void getTermsList() async {
-    getNetworkDataHelper().execute<List<TermListItem>>(_im.getTermsList(), (termsList) {
+    getNetworkDataHelper().execute<List<TermListItem>>((cancelToken) =>_im.getTermsList(), (termsList) {
       terms.value = termsList;
     });
   }

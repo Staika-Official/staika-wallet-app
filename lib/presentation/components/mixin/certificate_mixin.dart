@@ -9,7 +9,7 @@ import 'package:staika_app/presentation/pages/coin/wallet/send/send_main_view.da
 /// Time: 6:02 오후
 mixin CertificateMixIn {
 
-  Widget bottomWidget() {
+  Widget certificateBottomWidget() {
     return Column(
       children: [
         Expanded(
