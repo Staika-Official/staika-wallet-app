@@ -16,7 +16,7 @@ abstract class RestClient {
   factory RestClient(Dio dio, {String baseUrl}) = _RestClient;
 
   @GET("/v2/list")
-  Future<List<EventListModel>> getEventList();
+  Future<List<EventListModel>> getEventList(@CancelRequest() CancelToken cancelToken);
 
   ///회원의 Sol 와 SPL-Token 목록 조회
   @GET("/wallet/account")

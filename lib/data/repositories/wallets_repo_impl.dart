@@ -19,7 +19,7 @@ import 'package:staika_app/domain/repositories/wallets_repo.dart';
 /// Created by Lim JaeHyo
 /// Date: 2022/06/07
 /// Time: 3:54 오후
-class WalletsRepositoryImpl extends BaseRepositoryImpl implements GetWalletsRepository {
+class WalletsRepositoryImpl extends BaseRepository implements GetWalletsRepository {
   @override
   BaseUrl baseUrl = BaseUrl.wallet;
 
@@ -29,7 +29,7 @@ class WalletsRepositoryImpl extends BaseRepositoryImpl implements GetWalletsRepo
   }
 }
 
-class WalletAccountInfoRepositoryImpl extends BaseRepositoryImpl implements GetAccountInfoRepository {
+class WalletAccountInfoRepositoryImpl extends BaseRepository implements GetAccountInfoRepository {
   @override
   BaseUrl baseUrl = BaseUrl.wallet;
 
@@ -65,7 +65,7 @@ class WalletAccountInfoRepositoryImpl extends BaseRepositoryImpl implements GetA
   }
 }
 
-class WalletPriceRepositoryImpl extends BaseRepositoryImpl implements GetPriceInfoRepository {
+class WalletPriceRepositoryImpl extends BaseRepository implements GetPriceInfoRepository {
   @override
   BaseUrl baseUrl = BaseUrl.wallet;
 
@@ -86,7 +86,7 @@ class WalletPriceRepositoryImpl extends BaseRepositoryImpl implements GetPriceIn
 }
 
 
-class WalletTransactionRepositoryImpl extends BaseRepositoryImpl implements GetTransactionRepository {
+class WalletTransactionRepositoryImpl extends BaseRepository implements GetTransactionRepository {
   @override
   BaseUrl baseUrl = BaseUrl.wallet;
 
@@ -159,7 +159,7 @@ class WalletTransactionRepositoryImpl extends BaseRepositoryImpl implements GetT
   }
 
 }
-class SendRepositoryImpl  extends BaseRepositoryImpl implements SendRepository{
+class SendRepositoryImpl  extends BaseRepository implements SendRepository{
   @override
   BaseUrl baseUrl = BaseUrl.wallet;
 

@@ -146,7 +146,7 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                             onPressed: () {
                               showBottom(
                                   height: getContext().size!.height * 0.5,
-                                  contentsWidget: bottomWidget());
+                                  contentsWidget: certificateBottomWidget());
                             },
                             child: const Text(
                               '보내기',

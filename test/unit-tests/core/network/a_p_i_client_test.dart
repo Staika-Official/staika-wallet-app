@@ -16,7 +16,9 @@ void main() {
 
     APIClient apiClient = APIClient(restClient: mockRestClient);
     // apiClient.setInterceptors(o);
-    when(mockRestClient.getEventList()).thenThrow(DioError(
+    var cancelToken = CancelToken();
+
+    when(mockRestClient.getEventList(cancelToken)).thenThrow(DioError(
       response: Response(
         statusCode: 401,
         statusMessage: 'AccessToken 만료',
@@ -26,7 +28,8 @@ void main() {
     ));
 
     try {
-      await apiClient.getApiClient().getEventList();
+
+      await apiClient.getApiClient().getEventList(cancelToken);
     } catch (e) {
       DioError a = e as DioError;
       expect(a.response?.statusCode, 401);

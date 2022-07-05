@@ -8,31 +8,28 @@ RestClient 객체 생성 클래스
 class APIClient {
   final bool needToken;
   final String? baseUrl;
-   RestClient? restClient;
+  RestClient? restClient;
   final Dio _dio = Dio();
 
-  APIClient({this.needToken = false, this.baseUrl, this.restClient}) {
+  APIClient({this.needToken = true, this.baseUrl, this.restClient}) {
     restClient ??= baseUrl == null ? RestClient(_dio) : RestClient(_dio, baseUrl: baseUrl!);
+
   }
 
   RestClient getApiClient() {
     if (needToken) {
-      return restClient!;
+      _dio.interceptors.clear();
+      _dio.interceptors.add(InterceptorsWrapper(
+        onRequest: (options, handler) => requestInterceptor(options, handler),
+        onError: (error, handler) => onErrorInterceptor(error, handler, _dio),
+      ));
     }
-    _dio.interceptors.clear();
-    _dio.interceptors.add(InterceptorsWrapper(
-      onRequest: (options, handler) => requestInterceptor(options, handler),
-      onError: (error, handler) => onErrorInterceptor(error, handler, _dio),
-
-    ));
     return restClient!;
   }
 
-  requestInterceptor(
-      RequestOptions options, RequestInterceptorHandler handler) {
+  requestInterceptor(RequestOptions options, RequestInterceptorHandler handler) {
     var logger = Logger();
-    logger.d(
-        "--> ${options.method.toUpperCase()} ${"${options.baseUrl}${options.path}"}");
+    logger.d("--> ${options.method.toUpperCase()} ${"${options.baseUrl}${options.path}"}");
     //FixMe : 기기에 저장된 AccessToken 로드
     final accessToken = '';
 
@@ -40,12 +37,10 @@ class APIClient {
     handler.next(options);
   }
 
-  onErrorInterceptor(
-      DioError error, ErrorInterceptorHandler handler, Dio dio) async {
-
+  onErrorInterceptor(DioError error, ErrorInterceptorHandler handler, Dio dio) async {
     var logger = Logger();
     logger.d(
-        "--> ${error.response?.statusCode} ${"${error.response?.statusMessage}"}");
+        "--> ${error.response?.statusCode} ${"${error.response?.statusMessage} ${error.message}"}");
     //FixMe :  AccessToken 만료 코드 처리
     switch (error.response?.statusCode) {
       // AccessToken 만료
