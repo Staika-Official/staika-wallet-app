@@ -1,53 +1,51 @@
 import 'dart:async';
 
-import 'package:device_preview/device_preview.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:get/get.dart';
 import 'package:kakao_flutter_sdk/kakao_flutter_sdk.dart';
 import 'package:kakao_flutter_sdk_user/kakao_flutter_sdk_user.dart';
-
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/firebase/core.dart';
 import 'package:staika_app/core/firebase/crashlytics.dart';
 import 'package:staika_app/core/localizely.dart';
-import 'package:staika_app/data/repositories/shared_pref.dart';
 import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/common/get_service.dart';
-import 'package:staika_app/presentation/pages/event/event_detail.dart';
-import 'package:staika_app/presentation/pages/event/event_invitation.dart';
-import 'package:staika_app/presentation/pages/preference/accordion_board.dart';
-import 'package:staika_app/presentation/pages/preference/index.dart';
-import 'package:staika_app/presentation/pages/preference/notification_alert.dart';
-import 'package:staika_app/presentation/pages/preference/edit_profile.dart';
-import 'package:staika_app/presentation/pages/user/join/creation_wallet_password.dart';
 import 'package:staika_app/presentation/pages/coin/detail.dart';
 import 'package:staika_app/presentation/pages/coin/main/coin_main_view.dart';
 import 'package:staika_app/presentation/pages/coin/receive.dart';
 import 'package:staika_app/presentation/pages/coin/send.dart';
 import 'package:staika_app/presentation/pages/coin/transactions.dart';
+import 'package:staika_app/presentation/pages/event/event_detail.dart';
+import 'package:staika_app/presentation/pages/event/event_invitation.dart';
+import 'package:staika_app/presentation/pages/preference/accordion_board.dart';
+import 'package:staika_app/presentation/pages/preference/edit_profile.dart';
 import 'package:staika_app/presentation/pages/preference/favourite.dart';
+import 'package:staika_app/presentation/pages/preference/index.dart';
+import 'package:staika_app/presentation/pages/preference/my_page.dart';
+import 'package:staika_app/presentation/pages/preference/notification_alert.dart';
 import 'package:staika_app/presentation/pages/terms/index.dart';
+import 'package:staika_app/presentation/pages/user/join/creation_wallet_password.dart';
 import 'package:staika_app/presentation/pages/user/join/finish_join.dart';
+import 'package:staika_app/presentation/pages/user/join/onboarding.dart';
 import 'package:staika_app/presentation/pages/user/join/term.dart';
 import 'package:staika_app/presentation/pages/user/join/verification_email.dart';
 import 'package:staika_app/presentation/pages/user/join/verification_email_confirm.dart';
 import 'package:staika_app/presentation/pages/user/login.dart';
-import 'package:staika_app/presentation/pages/user/join/onboarding.dart';
-import 'package:staika_app/presentation/pages/preference/my_page.dart';
 import 'package:staika_app/presentation/pages/user/verification/verification_cert_code.dart';
 import 'package:staika_app/presentation/pages/user/verification/verification_complete.dart';
 import 'package:staika_app/presentation/pages/user/verification/verification_detail.dart';
 import 'package:staika_app/presentation/pages/user/verification/verification_mobile.dart';
 import 'package:staika_app/presentation/pages/user/verification/verification_name.dart';
 import 'package:staika_app/presentation/pages/user/verification/verification_terms.dart';
-
 import 'package:staika_app/presentation/pages/user/wallet_password.dart';
 import 'package:staika_app/presentation/pages/user/withdrawal/withdraw_account.dart';
 import 'package:staika_app/presentation/pages/user/withdrawal/withdraw_complete.dart';
+
 import 'flavors.dart';
+import 'presentation/components/auth_middleware.dart';
 
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await initFirebase();
@@ -64,8 +62,8 @@ void main({isTest = false}) async {
     await initFirebase();
     await initFirebasePackages(isTest: isTest);
     FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
-    bool hasToken = await _checkHasToken();
-    runApp(MyApp(hasToken: hasToken));
+
+    runApp(MyApp());
     // runApp(
     //   DevicePreview(builder: (context) => const MyApp())
     // );
@@ -74,15 +72,11 @@ void main({isTest = false}) async {
   });
 }
 
-Future<bool> _checkHasToken() async{
-  String? at = await SharedPref.getInstance().loadData(PrefKey.accessToken);
-  String? rt = await SharedPref.getInstance().loadData(PrefKey.refreshToken);
-  return (at != null && rt != null);
-}
+
 
 class MyApp extends StatelessWidget {
-  bool hasToken;
-  MyApp({Key? key, required this.hasToken}) : super(key: key);
+
+  const MyApp({Key? key}) : super(key: key);
 
   static FirebaseAnalytics analytics = FirebaseAnalytics.instance;
   static FirebaseAnalyticsObserver observer = FirebaseAnalyticsObserver(analytics: analytics);
@@ -97,6 +91,7 @@ class MyApp extends StatelessWidget {
         primaryColor: Color(0xffe5e5e5),
       ),
       initialBinding: BindingsBuilder(() {
+        Get.put(AuthService());
         Get.put(EventService());
         Get.put(ControllerService());
       }),
@@ -108,9 +103,10 @@ class MyApp extends StatelessWidget {
       ],
       supportedLocales: Lang.delegate.supportedLocales,
       navigatorObservers: <NavigatorObserver>[observer],
-      home: _flavorBanner(child: hasToken ? CoinMainView() : Login() , show: F.isDev),
+      initialRoute: Routes.init,
       getPages: [
-        GetPage(name: Routes.login, page: () => Login()),
+        GetPage(name: Routes.init, middlewares : [ AuthMiddleware()] ,page: () => _flavorBanner(child: Login() , show: F.isDev)),
+        GetPage(name: Routes.login,page: () => Login()),
         GetPage(name: Routes.joinOnboard, page: () => OnBoarding()),
         GetPage(name: Routes.joinTerms, page: () => JoinTerm()),
         GetPage(name: Routes.joinVerificationEmail, page: () => VerificationEmail()),

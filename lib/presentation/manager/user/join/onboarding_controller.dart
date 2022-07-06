@@ -1,4 +1,7 @@
 import 'package:get/get.dart';
+import 'package:staika_app/core/constants/enums.dart';
+import 'package:staika_app/core/constants/route_names.dart';
+import 'package:staika_app/data/repositories/shared_pref.dart';
 
 class OnBoardingController extends GetxController {
   final RxInt _current = 0.obs;
@@ -48,4 +51,10 @@ class OnBoardingController extends GetxController {
   }
 
   get current => _current;
+
+  void nextStep(){
+    SharedPref.getInstance().saveData(PrefKey.signInStep, SignInStep.terms.name);
+    Get.toNamed(Routes.joinTerms);
+  }
 }
+

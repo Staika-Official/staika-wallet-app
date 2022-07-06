@@ -1,7 +1,9 @@
 import 'dart:collection';
 
 import 'package:get/get.dart';
+import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/event/on_event/select_wallet_model_impl.dart';
+import 'package:staika_app/data/repositories/shared_pref.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
@@ -11,6 +13,28 @@ class EventService extends GetxService {
   static EventService get to => Get.find();
 
   final SelectWalletModelEvent eventModel = SelectWalletModelEvent();
+}
+
+class AuthService extends GetxService {
+  static AuthService get to => Get.find();
+  final RxBool hasToken = RxBool(false);
+  final Rx<SignInStep> sinInStep = Rx(SignInStep.init);
+
+  AuthService() {
+    _checkHasToken().then((value) => hasToken.value = value);
+    _sinInStep().then((value) => sinInStep.value = value);
+  }
+
+  Future<bool> _checkHasToken() async {
+    String? at = await SharedPref.getInstance().loadData(PrefKey.accessToken);
+    String? rt = await SharedPref.getInstance().loadData(PrefKey.refreshToken);
+    return (at != null && rt != null);
+  }
+
+  Future<SignInStep> _sinInStep() async {
+    String? step = await SharedPref.getInstance().loadData(PrefKey.signInStep);
+    return SignInStep.values.where((element) => element.name == step).first;
+  }
 }
 
 class ControllerService extends GetxService {

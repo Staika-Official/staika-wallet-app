@@ -50,19 +50,20 @@ class NetworkDataHelper {
       _cancelToken[item.runtimeType.toString()] = cancelToken;
     }
     item(cancelToken).then((value) {
-      _logger.d(value);
+      _logger.d('$value');
       data(value);
       _setState(NetWorkState.Completion);
       _removeCancelToken(item.runtimeType.toString());
     }).catchError((Object obj) {
+      _logger.e(" error : ${obj.toString()}");
       _setState(NetWorkState.Error);
       _removeCancelToken(item.runtimeType.toString());
       switch (obj.runtimeType) {
         case DioError:
           final res = (obj as DioError).response;
-          _logger.e("Got error : ${res?.statusCode} -> ${res?.statusMessage}");
+          _logger.e("Got error : ${res?.statusCode} -> ${res?.statusMessage} ->  ${res?.statusMessage}");
           if (error != null) {
-            error(res?.statusMessage ?? '');
+            error(res?.data['errorMessage'] ??= res.statusMessage ?? 'UnknownError');
           }
           break;
         default:

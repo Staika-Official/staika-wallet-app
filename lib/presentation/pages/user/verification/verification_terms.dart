@@ -23,15 +23,15 @@ class VerificationTerms extends BaseViewWidget<VerificationTermsController> {
                 height: 26,
                 child: Center(
                   child: SvgPicture.asset(
-                    term.isChecked ? 'assets/images/icons/icon_check_theme.svg' : 'assets/images/icons/icon_check_grey.svg',
+                    true ? 'assets/images/icons/icon_check_theme.svg' : 'assets/images/icons/icon_check_grey.svg',
                   ),
                 ),
               ),
-              title: Text('[${term.isRequired ? '필수' : '선택'}] ${term.title}'),
+              title: Text('[${true ? '필수' : '선택'}] ${term.title}'),
               trailing: InkWell(
                 borderRadius: BorderRadius.circular(25),
                 onTap: () => {
-                  Get.toNamed(Routes.terms, arguments: {'termCode': term.termCode})
+                  Get.toNamed(Routes.terms, arguments: {'termCode': true})
                 },
                 child: SvgPicture.asset('assets/images/icons/icon_chevron_right_grey.svg'),
               ),

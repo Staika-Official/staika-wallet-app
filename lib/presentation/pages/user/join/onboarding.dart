@@ -2,8 +2,10 @@ import 'package:carousel_slider/carousel_controller.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/constants/test_name.dart';
+import 'package:staika_app/data/repositories/shared_pref.dart';
 import 'package:staika_app/presentation/manager/user/join/onboarding_controller.dart';
 
 
@@ -126,7 +128,7 @@ class OnBoarding extends StatelessWidget{
                       ),
                       child: const Text('스타이카 시작하기'),
                       onPressed: () {
-                        Get.toNamed(Routes.joinTerms);
+                        _controller.nextStep();
                       }),
                 );
               }),

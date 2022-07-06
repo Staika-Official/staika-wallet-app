@@ -23,6 +23,7 @@ class Routes {
   static const String withdrawComplete = '/withdraw-complete';
   static const String terms = '/terms/:termCode';
   static const String login = '/login';
+  static const String init = '/';
   static const String joinOnboard = '/join/onboard';
   static const String joinTerms = '/join/terms';
   static const String joinVerificationEmail = '/join/verification_email';

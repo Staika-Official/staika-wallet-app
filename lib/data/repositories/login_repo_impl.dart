@@ -6,7 +6,7 @@ import 'package:staika_app/domain/repositories/login_repo.dart';
 class LoginRepositoryImpl extends BaseRepository implements LoginRepository{
   @override
   Future<TokenEntity> sendToken(SignInSocialModel model) {
-    return getAPIClient().postToken(model);
+    return getAPIClient(needToken: false).postToken(model);
   }
 
   @override

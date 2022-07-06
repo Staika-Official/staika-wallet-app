@@ -1,6 +1,6 @@
 import 'dart:collection';
 
-import 'package:dio/dio.dart';
+import 'package:staika_app/core/constants/server_url.dart';
 import 'package:staika_app/core/network/api_client.dart';
 import 'package:staika_app/core/network/rest_client.dart';
 import 'package:staika_app/flavors.dart';
@@ -12,43 +12,38 @@ import 'package:staika_app/flavors.dart';
 abstract class BaseRepository {
 
   abstract BaseUrl baseUrl;
-  // Type getType();
-  final Map<String ,CancelToken> cancelMap = HashMap();
+  final Map<String,String> queriesMap = {};
 
   RestClient getAPIClient({bool needToken = true}){
     return  APIClient(needToken: needToken ,baseUrl: baseUrl.value).getApiClient();
   }
-  BaseRepository(){
 
-  }
-  _cancelRegister(){
-    // cancelMap[getType().runtimeType.toString()] =
-  }
-  cancelExecute(String key){
-
-  }
 
 }
 
 enum BaseUrl{
-  photos ,wallet, uaa
+  wallet, uaa ,board, member
 }
 
 extension UrlExtension on BaseUrl {
   String get value{
     switch(this){
-      case BaseUrl.photos:
-        return F.isDev
-            ? 'https://picsum.photos/'
-            : 'https://picsum.photos/';
       case BaseUrl.wallet:
         return F.isDev
-            ? 'https://picsum.photos/'
-            : 'https://picsum.photos/';
+            ? '${ServerUrl.dev}/services/wallet'
+            : '${ServerUrl.prod}/services/wallet';
       case BaseUrl.uaa:
         return F.isDev
-            ? 'http://api.dev.staika.io:8080/services/uaa/api'
-            : 'http://api.dev.staika.io:8080/services/uaa/api';
+            ? '${ServerUrl.dev}/services/uaa'
+            : '${ServerUrl.prod}/services/uaa';
+      case BaseUrl.board:
+        return F.isDev
+            ? '${ServerUrl.dev}/services/board'
+            : '${ServerUrl.prod}/services/board';
+      case BaseUrl.member:
+        return F.isDev
+            ? '${ServerUrl.dev}/services/member'
+            : '${ServerUrl.prod}/services/member';
     }
   }
 }
