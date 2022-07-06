@@ -3,6 +3,7 @@ import 'dart:collection';
 import 'package:dio/dio.dart';
 import 'package:staika_app/core/network/api_client.dart';
 import 'package:staika_app/core/network/rest_client.dart';
+import 'package:staika_app/flavors.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo 
@@ -30,18 +31,24 @@ abstract class BaseRepository {
 }
 
 enum BaseUrl{
-  photos ,wallet
+  photos ,wallet, uaa
 }
 
 extension UrlExtension on BaseUrl {
   String get value{
     switch(this){
-
       case BaseUrl.photos:
-        return 'https://picsum.photos/';
-
+        return F.isDev
+            ? 'https://picsum.photos/'
+            : 'https://picsum.photos/';
       case BaseUrl.wallet:
-        return 'https://picsum.photos/';
+        return F.isDev
+            ? 'https://picsum.photos/'
+            : 'https://picsum.photos/';
+      case BaseUrl.uaa:
+        return F.isDev
+            ? 'http://api.dev.staika.io:8080/services/uaa/api'
+            : 'http://api.dev.staika.io:8080/services/uaa/api';
     }
   }
 }

@@ -13,6 +13,7 @@ import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/firebase/core.dart';
 import 'package:staika_app/core/firebase/crashlytics.dart';
 import 'package:staika_app/core/localizely.dart';
+import 'package:staika_app/data/repositories/shared_pref.dart';
 import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/common/get_service.dart';
 import 'package:staika_app/presentation/pages/event/event_detail.dart';
@@ -63,7 +64,8 @@ void main({isTest = false}) async {
     await initFirebase();
     await initFirebasePackages(isTest: isTest);
     FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
-    runApp(const MyApp());
+    bool hasToken = await _checkHasToken();
+    runApp(MyApp(hasToken: hasToken));
     // runApp(
     //   DevicePreview(builder: (context) => const MyApp())
     // );
@@ -72,8 +74,15 @@ void main({isTest = false}) async {
   });
 }
 
+Future<bool> _checkHasToken() async{
+  String? at = await SharedPref.getInstance().loadData(PrefKey.accessToken);
+  String? rt = await SharedPref.getInstance().loadData(PrefKey.refreshToken);
+  return (at != null && rt != null);
+}
+
 class MyApp extends StatelessWidget {
-  const MyApp({Key? key}) : super(key: key);
+  bool hasToken;
+  MyApp({Key? key, required this.hasToken}) : super(key: key);
 
   static FirebaseAnalytics analytics = FirebaseAnalytics.instance;
   static FirebaseAnalyticsObserver observer = FirebaseAnalyticsObserver(analytics: analytics);
@@ -99,7 +108,7 @@ class MyApp extends StatelessWidget {
       ],
       supportedLocales: Lang.delegate.supportedLocales,
       navigatorObservers: <NavigatorObserver>[observer],
-      home: _flavorBanner(child: CoinMainView(), show: F.isDev),
+      home: _flavorBanner(child: hasToken ? CoinMainView() : Login() , show: F.isDev),
       getPages: [
         GetPage(name: Routes.login, page: () => Login()),
         GetPage(name: Routes.joinOnboard, page: () => OnBoarding()),

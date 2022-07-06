@@ -1,4 +1,6 @@
+import 'package:staika_app/data/models/sign_in_social_model.dart';
+import 'package:staika_app/domain/entity/token_entity.dart';
 
 abstract class LoginRepository {
-  Future<void> sendToken(String token, String provider);
+  Future<TokenEntity> sendToken(SignInSocialModel model);
 }

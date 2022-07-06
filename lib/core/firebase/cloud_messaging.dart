@@ -1,6 +1,7 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart' show defaultTargetPlatform, TargetPlatform;
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:staika_app/data/repositories/shared_pref.dart';
 
 late AndroidNotificationChannel channel;
 late FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin;
@@ -9,14 +10,14 @@ late FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin;
 Future<void> initFcm() async {
   await requestPermission();
 
-  final fcmToken = await FirebaseMessaging.instance.getToken();
+  final fcmToken = await FirebaseMessaging.instance.getToken().then((value) => SharedPref.getInstance().saveData(PrefKey.fcmToken, value));
 
   FirebaseMessaging.instance.onTokenRefresh.listen((fcmToken) {
     // TODO: 필요하면 토큰을 서버로 보내도록 한다.
-
+    SharedPref.getInstance().saveData(PrefKey.fcmToken, fcmToken);
     // Note: 이 콜백은 매번 앱이 실행되거나 새로운 토큰이 생성되었을 때 실행된다.
   }).onError((err) {
-    // TODO: 에러 처리 (Crashlytics??)
+    print('onTokenRefreshErr $err');
   });
 
   await setForegroundConfig();

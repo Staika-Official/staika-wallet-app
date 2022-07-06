@@ -3,9 +3,11 @@ import 'package:dio/dio.dart';
 import 'package:staika_app/data/models/event_list_model.dart';
 import 'package:staika_app/data/models/send_favorite_model.dart';
 import 'package:staika_app/data/models/send_transfer_model.dart';
+import 'package:staika_app/data/models/sign_in_social_model.dart';
 import 'package:staika_app/domain/entity/Favorites_entity.dart';
 import 'package:staika_app/domain/entity/account_info_entity.dart';
 import 'package:staika_app/domain/entity/price_Info_entity.dart';
+import 'package:staika_app/domain/entity/token_entity.dart';
 import 'package:staika_app/domain/entity/transaction_entity.dart';
 import 'package:staika_app/data/models/term_list_item_model.dart';
 
@@ -48,4 +50,7 @@ abstract class RestClient {
 
   @GET("/v2/list")
   Future<List<TermListItem>> getTermsList();
+
+  @POST("/sign-in/social")
+  Future<TokenEntity> postToken(@Body() SignInSocialModel signInSocialModel);
 }
