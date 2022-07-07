@@ -14,7 +14,7 @@ class AuthMiddleware extends GetMiddleware {
   @override
   RouteSettings? redirect(String? route) {
     if(AuthService.to.hasToken.value) {
-      final SignInStep step = SignInStep.values.where((element) => element == AuthService.to.sinInStep.value).first;
+      final SignInStep step = SignInStep.values.where((element) => element == AuthService.to.signInStep.value).first;
       if (step.name == SignInStep.init.name) {
         return null;
       }

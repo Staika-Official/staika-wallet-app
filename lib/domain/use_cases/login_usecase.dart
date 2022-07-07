@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -28,7 +29,7 @@ class LoginUseCase{
 
     if(token.isNotEmpty) {
       String? fcmToken = await localSaveUseCase.loadData(key: PrefKey.fcmToken);
-      printLongString('id = $token');
+      log('id = $token');
 
       if (type == SocialType.TEST) {
         localSaveUseCase.saveData(key: PrefKey.accessToken, value: SocialType.TEST.accessToken);
@@ -51,9 +52,4 @@ class LoginUseCase{
     return completer.future;
   }
 
-
-  void printLongString(String text) {
-    final RegExp pattern = RegExp('.{1,800}'); // 800 is the size of each chunk
-    pattern.allMatches(text).forEach((RegExpMatch match) =>   print(match.group(0)));
-  }
 }

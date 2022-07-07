@@ -36,7 +36,7 @@ class JoinTerm extends BaseViewWidget<JoinTermController>{
             title: Text('[${term.isRequired ? '필수' : '선택'}] ${term.title}'),
             trailing: GestureDetector(
               onTap: () => {
-                Get.toNamed(Routes.terms, arguments: {'content': term.content})
+                Get.toNamed(Routes.terms, arguments: {'title': term.title, 'content': term.content})
               },
               child: SvgPicture.asset('assets/images/icons/icon_chevron_right_grey.svg'),
             ),

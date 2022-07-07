@@ -63,7 +63,7 @@ extension SignInStepName on SignInStep {
 }
 
 enum PrefKey {
-  fcmToken, accessToken, refreshToken,signInStep
+  fcmToken, accessToken, refreshToken, signInStep
 }
 
 extension PrefKeyName on PrefKey {
@@ -76,7 +76,7 @@ extension PrefKeyName on PrefKey {
       case PrefKey.refreshToken:
         return 'REFRESH_TOKEN';
       case PrefKey.signInStep:
-        return "SIN_IN_STEP";
+        return "SIGN_IN_STEP";
     }
   }
 }

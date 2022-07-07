@@ -10,8 +10,8 @@ class Terms extends BaseViewWidget<TermsController> {
   Widget setAppbarTitleChildWidget(TermsController? controller) {
     return Obx(() {
       return Text(
-        controller!.termContent.value,
-        style: TextStyle(
+        controller!.termTitle.value,
+        style: const TextStyle(
           color: Colors.black,
           fontSize: 16,
           fontWeight: FontWeight.w500,
@@ -23,11 +23,10 @@ class Terms extends BaseViewWidget<TermsController> {
 
   @override
   Widget buildChildWidget(TermsController? controller) {
-    // TODO: implement buildChildWidget
-    return Container(
-      child: Obx(() {
-        return Text(controller!.termContent.value);
-      }),
-    );
+    return Obx(() {
+      return SingleChildScrollView(
+          child: Text(controller!.termContent.value)
+      );
+    });
   }
 }

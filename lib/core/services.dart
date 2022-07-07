@@ -18,12 +18,12 @@ class EventService extends GetxService {
 class AuthService extends GetxService {
   static AuthService get to => Get.find();
   final RxBool hasToken = RxBool(false);
-  final Rx<SignInStep> sinInStep = Rx(SignInStep.init);
+  final Rx<SignInStep> signInStep = Rx(SignInStep.init);
   final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
 
   AuthService() {
     _checkHasToken().then((value) => hasToken.value = value);
-    _sinInStep().then((value) => sinInStep.value = value);
+    _signInStep().then((value) => signInStep.value = value);
   }
 
   Future<bool> _checkHasToken() async {
@@ -32,7 +32,7 @@ class AuthService extends GetxService {
     return (at != null && rt != null);
   }
 
-  Future<SignInStep> _sinInStep() async {
+  Future<SignInStep> _signInStep() async {
     String? step = await localSaveUseCase.loadData(key: PrefKey.signInStep);
     return SignInStep.values.where((element) => element.name == step).first;
   }
