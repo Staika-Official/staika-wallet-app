@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:kakao_flutter_sdk/kakao_flutter_sdk.dart';
@@ -77,23 +79,12 @@ class TestLogin implements SocialLogin {
 class AppleLogin implements SocialLogin {
   @override
   Future<String> getToken() async {
-    UserCredential userCredential = await _signInWithApple();
-    return userCredential.toString();
-  }
-
-  Future<UserCredential> _signInWithApple() async {
     final appleCredential = await SignInWithApple.getAppleIDCredential(
       scopes: [
         AppleIDAuthorizationScopes.email,
         AppleIDAuthorizationScopes.fullName,
       ],
     );
-
-    final oauthCredential = OAuthProvider("apple.com").credential(
-      idToken: appleCredential.identityToken,
-      accessToken: appleCredential.authorizationCode,
-    );
-
-    return await FirebaseAuth.instance.signInWithCredential(oauthCredential);
+    return appleCredential.authorizationCode;
   }
 }

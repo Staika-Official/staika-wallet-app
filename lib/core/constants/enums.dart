@@ -26,7 +26,7 @@ extension SocialTypeName on SocialType {
       case SocialType.APPLE:
         return '';
       case SocialType.TEST:
-        return 'eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJleGl0MTE5MEBuYXZlci5jb20iLCJhdXRoIjoiUk9MRV9VU0VSIiwiZXhwIjoxNjU3MjQ3NDk2LCJ1c2VySWQiOiIxMCJ9.NVOK4xjm_18UkIx8XP1DmyqZfA9WdBVUdbGSWp3NZILobFhbnYuZ6yBg1pE1UMkupOJIwc4q7HZXep1tGYADyA';
+        return 'eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJleGl0MTE5MEBlenRlY2hmaW4uY28ua3IiLCJhdXRoIjoiUk9MRV9VU0VSIiwiZXhwIjoxNjU3MjY5MDc1LCJ1c2VySWQiOiI5In0.Ns-r8LGKQ3_JtdaYoy_9U4e0gCsj-Ogtr-LGlLBKhqOiRJFozgaIWXq05OmwpdsGwz5tD-cJrL1MyIlbD4bxOA';
     }
   }
 
@@ -38,7 +38,7 @@ extension SocialTypeName on SocialType {
       case SocialType.APPLE:
         return '';
       case SocialType.TEST:
-        return 'eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJleGl0MTE5MEBuYXZlci5jb20iLCJhdXRoIjoiIiwiZXhwIjoxNjU5NjY5Nzc0LCJ1c2VySWQiOiIxMCJ9.CPrkZEIoraFHxzId4XCVfjcHB1TRHQCKQqlLJsAaTh_jiUMkxVxQulCY6zA6YzTDDrSYrmrufRwcPb1qOP8p7g';
+        return 'eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJleGl0MTE5MEBlenRlY2hmaW4uY28ua3IiLCJhdXRoIjoiUk9MRV9VU0VSIiwiZXhwIjoxNjU5Nzc0Njc1LCJ1c2VySWQiOiI5In0.eDRog8hQEpDROTf2MHWDjx_xgwxaQRUCgRcbQZk-tuYhvarU0vGgegfv2KnW34rI2wI9TJwXNrg2-2sPXxR77Q';
     }
   }
 }
