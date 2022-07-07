@@ -2,20 +2,40 @@ import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/data/repositories/local_repository.dart';
 
 /// app-flutter
-/// Created by Lim JaeHyo 
+/// Created by Lim JaeHyo
 /// Date: 2022/07/07
 /// Time: 10:08 오전
 ///
-class LocalSaveUseCase{
+class LocalSaveUseCase {
+  final LocalRepository _localRepository = LocalRepository();
 
-final LocalRepository _localRepository = LocalRepository();
-
-
-  void saveData({required PrefKey key , required value}){
-    _localRepository.sharedPrefSave(key: key, value: value);
+  void saveAccessToken({required String accessToken}){
+    _localRepository.sharedPrefSave(key: PrefKey.accessToken, value: accessToken);
   }
-  Future<String?> loadData({required PrefKey key}){
-    return _localRepository.sharedPrefLoad(key: key);
+  void saveRefreshToken({required String refreshToken}){
+    _localRepository.sharedPrefSave(key: PrefKey.refreshToken, value: refreshToken);
+  }
+  void saveSignInStep({required SignInStep step}) {
+    _localRepository.sharedPrefSave(key: PrefKey.signInStep, value: step.name);
+  }
+  void saveSocialType({required SocialType type}){
+    _localRepository.sharedPrefSave(key: PrefKey.socialType, value: type.name);
+  }
+
+  Future<String?> loadFcmTokenData() {
+    return _localRepository.sharedPrefLoad(key: PrefKey.fcmToken);
+  }
+  Future<String?> loadAccessTokenData() {
+    return _localRepository.sharedPrefLoad(key: PrefKey.accessToken);
+  }
+  Future<String?> loadRefreshTokenData() {
+    return _localRepository.sharedPrefLoad(key: PrefKey.refreshToken);
+  }
+  Future<String?> loadSignInStepData() {
+    return _localRepository.sharedPrefLoad(key: PrefKey.signInStep);
+  }
+  Future<String?> loadSocialTypeData() {
+    return _localRepository.sharedPrefLoad(key: PrefKey.socialType);
   }
 
 }

@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'dart:collection';
-import 'package:email_validator/email_validator.dart';
+
 import 'package:rxdart/rxdart.dart';
 
 /// app-flutter
@@ -34,12 +34,12 @@ class RxEventBus {
 
     StreamSubscription listen = mBehaviorSubject.whereType<E>().listen((event) {
       listener.onEvent(event);
-      _unregisterListener(listener.runtimeType);
+      unRegisterListener(listener.runtimeType);
     });
     _map[listener.runtimeType.toString()] = listen;
   }
 
-  void _unregisterListener(Type key) {
+  void unRegisterListener(Type key) {
     _map[key.toString()]?.cancel();
     if (_map.containsKey(key.toString())) {
       _map.remove(key.toString());

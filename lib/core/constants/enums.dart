@@ -1,9 +1,9 @@
 import 'route_names.dart';
 
-enum SocialType { KAKAO, GOOGLE, APPLE, TEST }
+enum SocialType { EMPTY,KAKAO, GOOGLE, APPLE, TEST }
 
 extension SocialTypeName on SocialType {
-  String get value {
+  String get name {
     switch (this) {
       case SocialType.KAKAO:
         return 'KAKAO';
@@ -13,22 +13,27 @@ extension SocialTypeName on SocialType {
         return 'APPLE';
       case SocialType.TEST:
         return 'TEST';
+      case SocialType.EMPTY:
+        return 'EMPTY';
+
     }
   }
 
   String get accessToken {
     switch (this) {
+      case SocialType.EMPTY:
       case SocialType.KAKAO:
       case SocialType.GOOGLE:
       case SocialType.APPLE:
         return '';
       case SocialType.TEST:
-        return 'eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJleGl0MTE5MEBuYXZlci5jb20iLCJhdXRoIjoiIiwiZXhwIjoxNjU3MTY0MTc0LCJ1c2VySWQiOiIxMCJ9.BPRUAcR1na2BcjbGSQt32Kj7qK2oZpSqLqKguHV64p7MewoWYrdh-b6XJR48Gv95FRc2drO1hX45kSaBhfagSw';
+        return 'eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJleGl0MTE5MEBuYXZlci5jb20iLCJhdXRoIjoiUk9MRV9VU0VSIiwiZXhwIjoxNjU3MjQ3NDk2LCJ1c2VySWQiOiIxMCJ9.NVOK4xjm_18UkIx8XP1DmyqZfA9WdBVUdbGSWp3NZILobFhbnYuZ6yBg1pE1UMkupOJIwc4q7HZXep1tGYADyA';
     }
   }
 
   String get refreshToken {
     switch (this) {
+      case SocialType.EMPTY:
       case SocialType.KAKAO:
       case SocialType.GOOGLE:
       case SocialType.APPLE:
@@ -39,7 +44,7 @@ extension SocialTypeName on SocialType {
   }
 }
 
-enum SignInStep { init ,board, terms, email, emailConfirm, password, finish }
+enum SignInStep { init, board, terms, email, emailConfirm, password, finish }
 
 extension SignInStepName on SignInStep {
   String get name {
@@ -62,9 +67,7 @@ extension SignInStepName on SignInStep {
   }
 }
 
-enum PrefKey {
-  fcmToken, accessToken, refreshToken, signInStep
-}
+enum PrefKey { fcmToken, accessToken, refreshToken, signInStep, socialType }
 
 extension PrefKeyName on PrefKey {
   String get name{
@@ -76,7 +79,9 @@ extension PrefKeyName on PrefKey {
       case PrefKey.refreshToken:
         return 'REFRESH_TOKEN';
       case PrefKey.signInStep:
-        return "SIGN_IN_STEP";
+        return "SIN_IN_STEP";
+      case PrefKey.socialType:
+        return "SOCIAL_TYPE";
     }
   }
 }

@@ -28,20 +28,20 @@ class LoginUseCase{
     final Completer<bool> completer = Completer();
 
     if(token.isNotEmpty) {
-      String? fcmToken = await localSaveUseCase.loadData(key: PrefKey.fcmToken);
+      String? fcmToken = await localSaveUseCase.loadFcmTokenData();
       log('id = $token');
 
       if (type == SocialType.TEST) {
-        localSaveUseCase.saveData(key: PrefKey.accessToken, value: SocialType.TEST.accessToken);
-        localSaveUseCase.saveData(key: PrefKey.refreshToken, value: SocialType.TEST.refreshToken);
+        localSaveUseCase.saveAccessToken(accessToken: SocialType.TEST.accessToken);
+        localSaveUseCase.saveRefreshToken( refreshToken: SocialType.TEST.refreshToken);
         completer.complete(true);
         return completer.future;
       }
 
-      final SignInSocialModel signInSocialModel = SignInSocialModel(fcmToken: fcmToken ??= '', provider: type.value, token: token, deviceId: 'deviceId');
+      final SignInSocialModel signInSocialModel = SignInSocialModel(fcmToken: fcmToken ??= '', provider: type.name, token: token, deviceId: 'deviceId');
       _networkDataHelper.execute<TokenEntity>((cancelToken) => repository.sendToken(signInSocialModel), (data){
-        localSaveUseCase.saveData(key: PrefKey.accessToken, value: data.accessToken);
-        localSaveUseCase.saveData(key: PrefKey.refreshToken, value: data.refreshToken);
+        localSaveUseCase.saveAccessToken( accessToken: data.accessToken);
+        localSaveUseCase.saveRefreshToken( refreshToken: data.refreshToken);
         completer.complete(true);
       },error: (p0) {
         print('error = $p0');

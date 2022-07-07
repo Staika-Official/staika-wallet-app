@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
-import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/services.dart';
 
 /// app-flutter
@@ -13,14 +12,20 @@ class AuthMiddleware extends GetMiddleware {
 
   @override
   RouteSettings? redirect(String? route) {
-    if(AuthService.to.hasToken.value) {
-      final SignInStep step = SignInStep.values.where((element) => element == AuthService.to.signInStep.value).first;
-      if (step.name == SignInStep.init.name) {
+    switch (AuthService.to.socialType.value) {
+      case SocialType.TEST:
+      case SocialType.EMPTY:
         return null;
-      }
-      return RouteSettings(name: step.name );
+      case SocialType.KAKAO:
+      case SocialType.GOOGLE:
+      case SocialType.APPLE:
+        final SignInStep step =
+            SignInStep.values.where((element) => element == AuthService.to.signInStep.value).first;
+        if (step.name == SignInStep.init.name) {
+          return null;
+        }
+        print('asdf= ${step.name}');
+        return RouteSettings(name: step.name);
     }
-    return const RouteSettings(name: Routes.login);
-
   }
 }

@@ -1,5 +1,4 @@
 import 'package:staika_app/core/constants/enums.dart';
-import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
 
 

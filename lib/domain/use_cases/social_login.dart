@@ -15,6 +15,7 @@ abstract class SocialLogin {
 class SocialLoginFactory {
   SocialLogin getSocialObject(SocialType type) {
     switch (type) {
+      case SocialType.EMPTY:
       case SocialType.TEST:
         return TestLogin();
       case SocialType.KAKAO:

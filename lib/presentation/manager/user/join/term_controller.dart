@@ -1,12 +1,17 @@
 import 'package:get/get.dart';
+import 'package:staika_app/core/constants/enums.dart';
+import 'package:staika_app/core/constants/route_names.dart';
+import 'package:staika_app/core/services.dart';
 import 'package:staika_app/data/models/board_post_model.dart';
 import 'package:staika_app/domain/use_cases/join_terms_usecase.dart';
+import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/presentation/components/mixin/network_data_helper.dart';
 
 class JoinTermController extends GetxController with NetworkState {
   final JoinTermsUseCase _joinTermsUseCase = JoinTermsUseCase();
   final RxBool allAgreed = false.obs;
   final RxList<BoardPostsModel> terms = List<BoardPostsModel>.empty().obs;
+  final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
 
   @override
   void onInit() {
@@ -28,19 +33,20 @@ class JoinTermController extends GetxController with NetworkState {
     terms.value = _joinTermsUseCase.checkAll(list: terms, allAgreed: allAgreed.value);
     allAgreed.value = !allAgreed.value;
   }
-  void next(){
-    //fixme : 약관 체크 완료  RxEvent 소셜 타입 파싱후 이동 처리
-    // final LoginController loginController = Get.find<LoginController>();
-    // switch (loginController.socialType) {
-    //   case SocialType.TEST:
-    //   case SocialType.KAKAO:
-    //   case SocialType.GOOGLE:
-    //   // 지갑생성 비밀번호 UI
-    //     Get.toNamed(Routes.joinVerificationEmail);
-    //     break;
-    //   case SocialType.APPLE:
-    //     Get.toNamed(Routes.joinVerificationEmail);
-    //     break;
-    // }
+
+  void next() {
+    switch (AuthService.to.socialType.value) {
+      case SocialType.APPLE:
+      case SocialType.EMPTY:
+      case SocialType.TEST:
+        localSaveUseCase.saveSignInStep(step: SignInStep.email);
+        Get.toNamed(Routes.joinVerificationEmail);
+        break;
+      case SocialType.KAKAO:
+      case SocialType.GOOGLE:
+        localSaveUseCase.saveSignInStep(step: SignInStep.password);
+        Get.toNamed(Routes.joinCreationWalletPassword);
+        break;
+    }
   }
 }
