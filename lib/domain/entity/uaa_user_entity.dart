@@ -10,18 +10,18 @@ part 'uaa_user_entity.freezed.dart';
 @freezed
 class UserEntity with _$UserEntity {
   const factory UserEntity({
-    required bool activated,
-    required List<String> authorities,
-    required String createdDate,
-    required String email,
     required int id,
-    required String login,
-    required String nickname,
-    required String phone,
-    required String profileImageUrl,
-    required String provider,
-    required String terminationDate,
-    required String userCode,
+    @Default(false) bool activated,
+    @Default([]) List<String> authorities,
+    @Default('') String createdDate,
+    @Default('') String email,
+    @Default('') String login,
+    @Default('') String nickname,
+    @Default('') String phone,
+    @Default('') String profileImageUrl,
+    @Default('') String provider,
+    @Default('') String terminationDate,
+    @Default('') String userCode,
   }) = _UserEntity;
 
   factory UserEntity.fromJson(Map<String, dynamic> json) => _$UserEntityFromJson(json);

@@ -58,7 +58,7 @@ class OnBoardingController extends GetxController {
   get current => _current;
 
   void nextStep() {
-    localSaveUseCase.saveSignInStep( step: SignInStep.terms);
+    localSaveUseCase.saveSignInStep(step: SignInStep.terms);
     Get.toNamed(Routes.joinTerms);
   }
 }

@@ -10,7 +10,9 @@ import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/data/models/sign_in_social_model.dart';
 import 'package:staika_app/data/repositories/login_repo_impl.dart';
 import 'package:staika_app/data/repositories/shared_pref.dart';
+import 'package:staika_app/data/repositories/uaa_repo_impl.dart';
 import 'package:staika_app/domain/entity/token_entity.dart';
+import 'package:staika_app/domain/entity/uaa_user_entity.dart';
 import 'package:staika_app/domain/repositories/login_repo.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/domain/use_cases/social_login.dart';
@@ -18,6 +20,7 @@ import 'package:staika_app/presentation/components/mixin/network_data_helper.dar
 
 class LoginUseCase{
   final LoginRepository repository = LoginRepositoryImpl();
+  final UaaAccountRepoImpl _uaaAccountRepo = UaaAccountRepoImpl();
   late NetworkDataHelper _networkDataHelper;
 
   void setNetworkDataHelper(NetworkDataHelper networkDataHelper) {
@@ -34,7 +37,11 @@ class LoginUseCase{
       if (type == SocialType.TEST) {
         localSaveUseCase.saveAccessToken(accessToken: SocialType.TEST.accessToken);
         localSaveUseCase.saveRefreshToken( refreshToken: SocialType.TEST.refreshToken);
-        completer.complete(true);
+        _networkDataHelper.execute<UserEntity>((cancelToken) => _uaaAccountRepo.getUaaAccount(), (value) {
+          localSaveUseCase.saveUaaID(id: value.id.toString());
+          completer.complete(true);
+        });
+
         return completer.future;
       }
 
@@ -42,7 +49,12 @@ class LoginUseCase{
       _networkDataHelper.execute<TokenEntity>((cancelToken) => repository.sendToken(signInSocialModel), (data){
         localSaveUseCase.saveAccessToken( accessToken: data.accessToken);
         localSaveUseCase.saveRefreshToken( refreshToken: data.refreshToken);
-        completer.complete(true);
+
+        _networkDataHelper.execute<UserEntity>((cancelToken) => _uaaAccountRepo.getUaaAccount(), (value) {
+          localSaveUseCase.saveUaaID(id: value.id.toString());
+          completer.complete(true);
+        });
+
       },error: (p0) {
         print('error = $p0');
       },);

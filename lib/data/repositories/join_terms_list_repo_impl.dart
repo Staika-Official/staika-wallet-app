@@ -4,6 +4,7 @@ import 'package:staika_app/domain/repositories/terms_list_repo.dart';
 
 
 class JoinTermsListRepoImpl extends BaseRepository implements TermsListRepository {
+
   @override
   BaseUrl baseUrl = BaseUrl.board;
 

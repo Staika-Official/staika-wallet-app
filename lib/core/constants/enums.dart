@@ -69,7 +69,7 @@ extension SignInStepName on SignInStep {
   }
 }
 
-enum PrefKey { fcmToken, accessToken, refreshToken, signInStep, socialType }
+enum PrefKey { fcmToken, accessToken, refreshToken, signInStep, socialType ,uaaId }
 
 extension PrefKeyName on PrefKey {
   String get name {
@@ -84,6 +84,9 @@ extension PrefKeyName on PrefKey {
         return "SIN_IN_STEP";
       case PrefKey.socialType:
         return "SOCIAL_TYPE";
+      case PrefKey.uaaId:
+        return "UAA_ID";
+        break;
     }
   }
 }

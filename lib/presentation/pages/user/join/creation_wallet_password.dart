@@ -143,7 +143,7 @@ class CreationWalletPassword extends BaseViewWidget<CreationWalletPasswordContro
   }
 
   void showOneTimeBottom(){
-    showBottom(height: getContext().size!.height * 0.55, contentsWidget: Column(
+    showBottom(height: getContext().height * 0.55, contentsWidget: Column(
       children: <Widget>[
         Expanded(
           child: Column(

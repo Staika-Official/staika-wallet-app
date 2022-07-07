@@ -15,6 +15,9 @@ class LocalSaveUseCase {
   void saveRefreshToken({required String refreshToken}){
     _localRepository.sharedPrefSave(key: PrefKey.refreshToken, value: refreshToken);
   }
+  void saveUaaID({required String id}){
+    _localRepository.sharedPrefSave(key: PrefKey.uaaId, value: id);
+  }
   void saveSignInStep({required SignInStep step}) {
     _localRepository.sharedPrefSave(key: PrefKey.signInStep, value: step.name);
   }

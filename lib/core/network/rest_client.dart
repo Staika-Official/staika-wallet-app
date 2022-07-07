@@ -31,6 +31,7 @@ abstract class RestClient {
   @POST("/api/wallet")
   Future<WalletEntity> postWallet();
 
+  /// Wallet 생성후 시크릿키 암호화 후 전송
   @POST("/api/wallet/{wallet}/secretkey")
   Future<void> postSecretKey(@Path() String wallet ,@Body() WalletSecretKeyModel secretKey);
 
@@ -58,12 +59,15 @@ abstract class RestClient {
   @POST("/api/sign-in/social")
   Future<TokenEntity> postToken(@Body() SignInSocialModel signInSocialModel);
 
+  ///로그아웃
   @DELETE("/api/sign-out")
   Future<void> deleteSignOut();
 
+  ///로그인후 id 얻기위한 uua account
   @GET("/api/account")
   Future<UserEntity> getUaaAccount();
 
+  ///보드 로드
   @GET("/api/posts/list")
   Future<List<BoardPostsEntity>> getPosts(@Queries() Map<String,String> model);
 }
