@@ -10,6 +10,7 @@ import 'package:staika_app/presentation/components/mixin/network_data_helper.dar
 class JoinTermController extends GetxController with NetworkState {
   final JoinTermsUseCase _joinTermsUseCase = JoinTermsUseCase();
   final RxBool allAgreed = false.obs;
+  final RxBool isRequiredAgreed = false.obs;
   final RxList<BoardPostsModel> terms = List<BoardPostsModel>.empty().obs;
   final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
 
@@ -27,11 +28,13 @@ class JoinTermController extends GetxController with NetworkState {
   void checkTerm(BoardPostsModel term) {
     terms.value = _joinTermsUseCase.checkTerm(list: terms, selectTerm: term);
     allAgreed.value = terms.every((term) => term.isChecked);
+    isRequiredAgreed.value = terms.every((element) => !element.isRequired || (element.isRequired && element.isChecked));
   }
 
   void checkAll() {
     terms.value = _joinTermsUseCase.checkAll(list: terms, allAgreed: allAgreed.value);
     allAgreed.value = !allAgreed.value;
+    isRequiredAgreed.value = !allAgreed.value;
   }
 
   void next() {

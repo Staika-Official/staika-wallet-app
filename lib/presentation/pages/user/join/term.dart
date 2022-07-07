@@ -130,7 +130,7 @@ class JoinTerm extends BaseViewWidget<JoinTermController>{
                     borderRadius: BorderRadius.circular(10),
                   ),
                 ),
-                onPressed: controller!.allAgreed.value
+                onPressed: controller!.isRequiredAgreed.value
                     ? () {
                   controller.next();
 

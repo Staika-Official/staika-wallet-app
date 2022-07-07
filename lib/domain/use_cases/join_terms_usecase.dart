@@ -22,7 +22,7 @@ class JoinTermsUseCase{
             reserved: e.reserved, attach: e.attach, readCount: e.readCount, commentCount: e.commentCount, ip: e.ip,
             showStartDate: e.showStartDate, showEndDate: e.showEndDate, createdId: e.createdId, createdBy: e.createdBy,
             createdDate: e.createdDate, lastModifiedBy: e.lastModifiedBy, lastModifiedDate: e.lastModifiedDate,
-            isRequired:  e.meta == 'required');
+            isRequired:  e.meta != 'selection');
       }).toList());
     } , error: error);
     return completer.future;
