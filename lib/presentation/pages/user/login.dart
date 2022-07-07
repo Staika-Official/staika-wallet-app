@@ -1,17 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:staika_app/core/constants/route_names.dart';
-import 'package:staika_app/core/constants/social_type.dart';
+import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/test_name.dart';
+import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/manager/user/login_controller.dart';
 
 
-class Login extends StatelessWidget {
-  const Login({Key? key}) : super(key: key);
+class Login extends BaseViewWidget<LoginController> {
+   Login({Key? key}) : super(key: key,controller: LoginController(),useDefaultContainer: false);
 
   @override
-  Widget build(BuildContext context) {
-    final LoginController _loginController = Get.put(LoginController());
+  Widget buildChildWidget(LoginController? controller) {
     return Scaffold(
       body: SafeArea(
         child: Stack(
@@ -30,8 +28,7 @@ class Login extends StatelessWidget {
                   InkWell(
                     key: const Key(TestNameKey.skipOnboard),
                     onTap: () {
-                      _loginController.login(SocialType.TEST);
-                      Get.toNamed(Routes.joinOnboard);
+                      controller!.login(SocialType.TEST);
                     },
                     child: Text(
                       'STAIKA',
@@ -48,15 +45,15 @@ class Login extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     LoginButton(key: const Key(TestNameKey.kakaoLogin) ,filename: 'social_login_kakao', onTap: () {
-                      _loginController.login(SocialType.KAKAO).then((value) => value ? Get.toNamed(Routes.joinOnboard) : '');
+                      controller!.login(SocialType.KAKAO);
                     }),
                     const SizedBox(height: 8),
                     LoginButton(key: const Key(TestNameKey.appleLogin), filename: 'social_login_apple', onTap: () {
-                      _loginController.login(SocialType.APPLE).then((value) => value ? Get.toNamed(Routes.joinOnboard) : '');
+                      controller!.login(SocialType.APPLE);
                     }),
                     const SizedBox(height: 8),
                     LoginButton(key: const Key(TestNameKey.googleLogin), filename: 'social_login_google', onTap: () {
-                      _loginController.login(SocialType.GOOGLE).then((value) => value ? Get.toNamed(Routes.joinOnboard) : '');
+                      controller!.login(SocialType.GOOGLE);
                     }),
                   ],
                 ),

@@ -6,10 +6,11 @@ import 'package:staika_app/data/models/send_transfer_model.dart';
 import 'package:staika_app/data/models/sign_in_social_model.dart';
 import 'package:staika_app/domain/entity/Favorites_entity.dart';
 import 'package:staika_app/domain/entity/account_info_entity.dart';
+import 'package:staika_app/domain/entity/board_posts_entity.dart';
 import 'package:staika_app/domain/entity/price_Info_entity.dart';
 import 'package:staika_app/domain/entity/token_entity.dart';
 import 'package:staika_app/domain/entity/transaction_entity.dart';
-import 'package:staika_app/data/models/term_list_item_model.dart';
+import 'package:staika_app/domain/entity/uaa_user_entity.dart';
 
 part 'rest_client.g.dart';
 
@@ -48,9 +49,16 @@ abstract class RestClient {
   @GET("/favorites")
   Future<FavoritesEntity> getFavoritesEntity();
 
-  @GET("/v2/list")
-  Future<List<TermListItem>> getTermsList();
-
-  @POST("/sign-in/social")
+  ///소셜 로그인
+  @POST("/api/sign-in/social")
   Future<TokenEntity> postToken(@Body() SignInSocialModel signInSocialModel);
+
+  @DELETE("/api/sign-out")
+  Future<void> deleteSignOut();
+
+  @GET("/api/account")
+  Future<UserEntity> getUaaAccount();
+
+  @GET("/api/posts/list")
+  Future<List<BoardPostsEntity>> getPosts(@Queries() Map<String,String> model);
 }

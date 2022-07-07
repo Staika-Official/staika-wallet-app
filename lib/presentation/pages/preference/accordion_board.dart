@@ -25,7 +25,7 @@ class AccordionBoard extends BaseViewWidget<BoardController> {
   Widget buildChildWidget(BoardController? controller) {
     return Obx(() {
       return ListView.builder(
-          itemCount: controller!.boardList.length,
+          itemCount: 0,
           physics: const ClampingScrollPhysics(),
           itemBuilder: (context, index) {
             return Theme(
@@ -41,10 +41,10 @@ class AccordionBoard extends BaseViewWidget<BoardController> {
                 collapsedIconColor: const Color(0xff292929),
                 textColor: const Color(0xff292929),
                 collapsedTextColor: const Color(0xff292929),
-                initiallyExpanded: index == controller.selectedItem.value,
-                onExpansionChanged: (newState) => controller.toggleItems(newState, index),
+                // initiallyExpanded: index == controller.selectedItem.value,
+                // onExpansionChanged: (newState) => controller.toggleItems(newState, index),
                 title: Text(
-                  controller.boardList.value[index].title,
+                  "controller.boardList.value[index].title",
                   style: const TextStyle(
                     color: const Color(0xff292929),
                     fontSize: 16,
@@ -52,7 +52,7 @@ class AccordionBoard extends BaseViewWidget<BoardController> {
                   ),
                 ),
                 subtitle: Text(
-                  controller.boardList.value[index].date,
+                  "controller.boardList.value[index].date",
                   style: const TextStyle(
                     color: Color(0xffb7b7b7),
                     fontSize: 12,
@@ -77,7 +77,7 @@ class AccordionBoard extends BaseViewWidget<BoardController> {
                       ),
                     ),
                     child: Text(
-                      controller.boardList.value[index].content,
+                      "controller.boardList.value[index].content",
                       style: const TextStyle(
                         color: Color(0xffb7b7b7),
                         fontSize: 14,

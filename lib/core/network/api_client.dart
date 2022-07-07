@@ -1,6 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:logger/logger.dart';
+import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/network/rest_client.dart';
+import 'package:staika_app/data/repositories/shared_pref.dart';
 
 /*
 RestClient 객체 생성 클래스
@@ -13,36 +15,45 @@ class APIClient {
 
   APIClient({this.needToken = true, this.baseUrl, this.restClient}) {
     restClient ??= baseUrl == null ? RestClient(_dio) : RestClient(_dio, baseUrl: baseUrl!);
-
   }
 
   RestClient getApiClient() {
-    if (needToken) {
-      _dio.interceptors.clear();
-      _dio.interceptors.add(InterceptorsWrapper(
-        onRequest: (options, handler) => requestInterceptor(options, handler),
-        onError: (error, handler) => onErrorInterceptor(error, handler, _dio),
-      ));
-    }
-
-
+    _dio.interceptors.clear();
+    _dio.interceptors.add(InterceptorsWrapper(
+      // onResponse: (e, handler) => response(e, handler),
+      onRequest: (options, handler) => requestInterceptor(options, handler, needToken),
+      onError: (error, handler) => onErrorInterceptor(error, handler, _dio),
+    ));
     return restClient!;
   }
 
-  requestInterceptor(RequestOptions options, RequestInterceptorHandler handler) {
+  response(Response e, ResponseInterceptorHandler handler) {
     var logger = Logger();
-    logger.d("--> ${options.method.toUpperCase()} ${"${options.baseUrl}${options.path}"}");
-    //FixMe : 기기에 저장된 AccessToken 로드
-    final accessToken = '';
+    logger.d(e.data);
+  }
 
-    options.headers['Authorization'] = 'Bearer $accessToken';
+  requestInterceptor(
+      RequestOptions options, RequestInterceptorHandler handler, bool needToken) async {
+    var logger = Logger();
+    final StringBuffer buffer = StringBuffer();
+    buffer.write("--> ${options.method.toUpperCase()}");
+    buffer.write(" ${options.baseUrl}${options.path}");
+
+    if (needToken) {
+      final accessToken = await SharedPref.getInstance().loadData(PrefKey.accessToken);
+      options.headers['Authorization'] = 'Bearer $accessToken';
+      buffer.write("\n headers -> ${options.headers}");
+    }
+    buffer.write("\n queryParameters -> ${options.queryParameters}");
+    buffer.write("\n params -> ${options.data}");
+    logger.d(buffer.toString());
     handler.next(options);
   }
 
   onErrorInterceptor(DioError error, ErrorInterceptorHandler handler, Dio dio) async {
     var logger = Logger();
-    logger.d(
-        "--> ${error.response?.statusCode} ${"${error.response?.statusMessage} ${error.message}"}");
+
+    logger.d("--> ${error.response?.statusCode} ${"${error.response?.statusMessage} }"}");
     //FixMe :  AccessToken 만료 코드 처리
     switch (error.response?.statusCode) {
       // AccessToken 만료

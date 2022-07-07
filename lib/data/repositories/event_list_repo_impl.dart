@@ -9,7 +9,7 @@ import 'package:dio/dio.dart';
 /// Time: 11:25 오전
 class EventListRepositoryImpl extends BaseRepository implements GetEventListRepository {
   @override
-  BaseUrl baseUrl = BaseUrl.photos;
+  BaseUrl baseUrl = BaseUrl.board;
 
   @override
   Future<List<EventListModel>> getEventList(CancelToken cancelToken) async {

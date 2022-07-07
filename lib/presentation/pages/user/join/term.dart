@@ -2,14 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
-import 'package:staika_app/core/constants/social_type.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
-import 'package:staika_app/presentation/manager/user/join/term_controller.dart';
-import 'package:staika_app/presentation/manager/user/login_controller.dart';
 import 'package:staika_app/presentation/components/page_header_title.dart';
+import 'package:staika_app/presentation/manager/user/join/term_controller.dart';
 
 class JoinTerm extends BaseViewWidget<JoinTermController>{
-  JoinTerm({Key? key}) : super(key: key, controller: JoinTermController(), useDefaultContainer: true);
+  JoinTerm({Key? key}) : super(key: key, controller: JoinTermController() );
+
+  @override
+  bool setIsLeadingShow({bool isLeadingShow = true}) {
+    return Get.previousRoute == Get.currentRoute ? false : true;
+  }
 
   List<Widget> renderTermsList(JoinTermController controller) {
     return controller.terms
@@ -33,7 +36,7 @@ class JoinTerm extends BaseViewWidget<JoinTermController>{
             title: Text('[${term.isRequired ? '필수' : '선택'}] ${term.title}'),
             trailing: GestureDetector(
               onTap: () => {
-                Get.toNamed(Routes.terms, arguments: {'termCode': term.termCode})
+                Get.toNamed(Routes.terms, arguments: {'title': term.title, 'content': term.content})
               },
               child: SvgPicture.asset('assets/images/icons/icon_chevron_right_grey.svg'),
             ),
@@ -129,19 +132,9 @@ class JoinTerm extends BaseViewWidget<JoinTermController>{
                 ),
                 onPressed: controller!.allAgreed.value
                     ? () {
-                  // tempdodo
-                  final LoginController loginController = Get.find<LoginController>();
-                  switch (loginController.socialType) {
-                    case SocialType.TEST:
-                    case SocialType.KAKAO:
-                    case SocialType.GOOGLE:
-                    // 지갑생성 비밀번호 UI
-                      Get.toNamed(Routes.joinVerificationEmail);
-                      break;
-                    case SocialType.APPLE:
-                      Get.toNamed(Routes.joinVerificationEmail);
-                      break;
-                  }
+                  controller.next();
+
+
                 }
                     : null,
                 child: const Text('다음'));

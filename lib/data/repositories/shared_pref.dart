@@ -1,25 +1,8 @@
 import 'package:shared_preferences/shared_preferences.dart';
-
-enum PrefKey {
-  fcmToken, accessToken, refreshToken,
-}
-
-extension PrefKeyName on PrefKey {
-  String get name{
-    switch(this){
-      case PrefKey.fcmToken:
-        return 'FCM_TOKEN';
-      case PrefKey.accessToken:
-        return 'ACCESS_TOKEN';
-      case PrefKey.refreshToken:
-        return 'REFRESH_TOKEN';
-    }
-  }
-}
+import 'package:staika_app/core/constants/enums.dart';
 
 class SharedPref{
   SharedPreferences? _prefs;
-
   static SharedPref? _instance;
   SharedPref._();
 

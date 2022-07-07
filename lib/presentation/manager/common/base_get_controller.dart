@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
 import 'package:staika_app/presentation/components/mixin/network_data_helper.dart';
-import 'package:staika_app/presentation/manager/common/get_service.dart';
+import 'package:staika_app/core/services.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo 
