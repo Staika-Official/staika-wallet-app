@@ -1,6 +1,6 @@
 import 'route_names.dart';
 
-enum SocialType { EMPTY,KAKAO, GOOGLE, APPLE, TEST }
+enum SocialType { EMPTY, KAKAO, GOOGLE, APPLE, TEST }
 
 extension SocialTypeName on SocialType {
   String get name {
@@ -15,7 +15,6 @@ extension SocialTypeName on SocialType {
         return 'TEST';
       case SocialType.EMPTY:
         return 'EMPTY';
-
     }
   }
 
@@ -44,7 +43,7 @@ extension SocialTypeName on SocialType {
   }
 }
 
-enum SignInStep { init, board, terms, email, emailConfirm, password, finish }
+enum SignInStep { init, board, terms, email, emailConfirm, password, finish ,complete}
 
 extension SignInStepName on SignInStep {
   String get name {
@@ -63,6 +62,9 @@ extension SignInStepName on SignInStep {
         return Routes.joinFinish;
       case SignInStep.init:
         return Routes.init;
+      case SignInStep.complete:
+        return Routes.coinList;
+
     }
   }
 }
@@ -70,8 +72,8 @@ extension SignInStepName on SignInStep {
 enum PrefKey { fcmToken, accessToken, refreshToken, signInStep, socialType }
 
 extension PrefKeyName on PrefKey {
-  String get name{
-    switch(this){
+  String get name {
+    switch (this) {
       case PrefKey.fcmToken:
         return 'FCM_TOKEN';
       case PrefKey.accessToken:
@@ -82,6 +84,21 @@ extension PrefKeyName on PrefKey {
         return "SIN_IN_STEP";
       case PrefKey.socialType:
         return "SOCIAL_TYPE";
+    }
+  }
+}
+
+enum HiveKey { password, publicKey, secretKey }
+
+extension HiveKeyName on HiveKey {
+  String get name {
+    switch (this) {
+      case HiveKey.password:
+        return "password";
+      case HiveKey.publicKey:
+        return "publicKey";
+      case HiveKey.secretKey:
+        return "secretKey";
     }
   }
 }

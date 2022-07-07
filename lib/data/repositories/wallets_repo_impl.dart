@@ -2,6 +2,7 @@ import 'package:staika_app/data/models/send_favorite_model.dart';
 import 'package:staika_app/data/models/send_friend_search_model.dart';
 import 'package:staika_app/data/models/send_recent_model.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
+import 'package:staika_app/data/models/wallet_secretkey_moel.dart';
 import 'package:staika_app/data/repositories/base_repository_jmpl.dart';
 import 'package:staika_app/domain/entity/Favorites_entity.dart';
 import 'package:staika_app/domain/entity/account_entity.dart';
@@ -11,6 +12,7 @@ import 'package:staika_app/domain/entity/feeInfo_entity.dart';
 import 'package:staika_app/domain/entity/price_Info_entity.dart';
 import 'package:staika_app/domain/entity/token_info_entity.dart';
 import 'package:staika_app/domain/entity/transaction_entity.dart';
+import 'package:staika_app/domain/entity/wallet_entitiy.dart';
 import 'package:staika_app/domain/entity/wallet_info_entity.dart';
 import 'package:staika_app/domain/repositories/wallets_repo.dart';
 
@@ -29,6 +31,26 @@ class WalletsRepositoryImpl extends BaseRepository implements GetWalletsReposito
   }
 }
 
+class PostWalletSecretKeyRepositoryImpl extends BaseRepository implements PostWalletSecretKeyRepository{
+  @override
+  BaseUrl baseUrl = BaseUrl.wallet;
+
+  @override
+  Future<void> postWalletSecretKey(String wallet , WalletSecretKeyModel model) {
+    return getAPIClient().postSecretKey(wallet, model);
+  }
+
+}
+class CreateWalletRepositoryImpl extends BaseRepository implements CreateWalletRepository{
+  @override
+  BaseUrl baseUrl = BaseUrl.wallet;
+
+  @override
+  Future<WalletEntity> createWallet() {
+    return getAPIClient().postWallet();
+  }
+
+}
 class WalletAccountInfoRepositoryImpl extends BaseRepository implements GetAccountInfoRepository {
   @override
   BaseUrl baseUrl = BaseUrl.wallet;

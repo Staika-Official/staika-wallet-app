@@ -21,6 +21,15 @@ class LocalSaveUseCase {
   void saveSocialType({required SocialType type}){
     _localRepository.sharedPrefSave(key: PrefKey.socialType, value: type.name);
   }
+  void savePassword({required String value}){
+    _localRepository.hiveSave(key: HiveKey.password, value: value);
+  }
+  void savePublicKey({required String value}){
+    _localRepository.hiveSave(key: HiveKey.publicKey, value: value);
+  }
+  void saveSecretKey({required String value}){
+    _localRepository.hiveSave(key: HiveKey.secretKey, value: value);
+  }
 
   Future<String?> loadFcmTokenData() {
     return _localRepository.sharedPrefLoad(key: PrefKey.fcmToken);

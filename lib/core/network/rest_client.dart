@@ -4,6 +4,7 @@ import 'package:staika_app/data/models/event_list_model.dart';
 import 'package:staika_app/data/models/send_favorite_model.dart';
 import 'package:staika_app/data/models/send_transfer_model.dart';
 import 'package:staika_app/data/models/sign_in_social_model.dart';
+import 'package:staika_app/data/models/wallet_secretkey_moel.dart';
 import 'package:staika_app/domain/entity/Favorites_entity.dart';
 import 'package:staika_app/domain/entity/account_info_entity.dart';
 import 'package:staika_app/domain/entity/board_posts_entity.dart';
@@ -11,6 +12,7 @@ import 'package:staika_app/domain/entity/price_Info_entity.dart';
 import 'package:staika_app/domain/entity/token_entity.dart';
 import 'package:staika_app/domain/entity/transaction_entity.dart';
 import 'package:staika_app/domain/entity/uaa_user_entity.dart';
+import 'package:staika_app/domain/entity/wallet_entitiy.dart';
 
 part 'rest_client.g.dart';
 
@@ -26,8 +28,11 @@ abstract class RestClient {
   Future<List<AccountInfoEntity>> getWalletAccount();
 
   ///회원 Solana Wallet 생성
-  @POST("/wallet")
-  Future<void> postWallet();
+  @POST("/api/wallet")
+  Future<WalletEntity> postWallet();
+
+  @POST("/api/wallet/{wallet}/secretkey")
+  Future<void> postSecretKey(@Path() String wallet ,@Body() WalletSecretKeyModel secretKey);
 
   ///코인(토큰) 시세 조회
   @GET("/coin/{symbol}/quotes")

@@ -1,12 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
+import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
+import 'package:staika_app/presentation/components/base_view.dart';
+import 'package:staika_app/presentation/manager/user/join/finish_join_controller.dart';
 
-class FinishJoin extends StatelessWidget {
-  const FinishJoin({Key? key}) : super(key: key);
+class FinishJoin extends BaseViewWidget<FinishJoinController> {
+  FinishJoin({Key? key})
+      : super(key: key, controller: FinishJoinController(), useDefaultContainer: false);
 
   @override
-  Widget build(BuildContext context) {
+  bool setIsLeadingShow({bool isLeadingShow = true}) {
+    return false;
+  }
+
+  @override
+  Widget buildChildWidget(FinishJoinController? controller) {
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -14,27 +24,27 @@ class FinishJoin extends StatelessWidget {
             Expanded(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
-                children: <Widget>[
-                  Image.network("https://picsum.photos/100/100",
-                    fit: BoxFit.cover,
+                children: const <Widget>[
+                  SizedBox(
+                    width: 121,
+                      height: 138,
+
+                      child: Image(image: AssetImage("assets/images/ic_staika.png"),fit: BoxFit.contain,)),
+                  SizedBox(height: 24.0),
+                  Text(
+                    '회원가입이 완료 되었습니다.',
+                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.w500),
                   ),
-                  const SizedBox(height: 24.0),
-                  const Text('회원가입이 완료 되었습니다.',
-                    style: TextStyle(
-                      fontSize: 22,
-                      fontWeight: FontWeight.w500
-                    ),
-                  ),
-                  const SizedBox(height: 24.0),
-                  const Text('이제 스타이카와 함께 편안한\n디지털 자산관리를 시작해보세요.',
+                  SizedBox(height: 24.0),
+                  Text(
+                    '이제 스타이카와 함께 편안한\n디지털 자산관리를 시작해보세요.',
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      fontSize: 16,
-                      color: Color.fromARGB(255, 165, 165, 165),
-                      fontWeight: FontWeight.w500
-                    ),
+                        fontSize: 16,
+                        color: Color.fromARGB(255, 165, 165, 165),
+                        fontWeight: FontWeight.w500),
                   ),
-                  const SizedBox(height: 24.0),
+                  SizedBox(height: 24.0),
                 ],
               ),
             ),
@@ -42,13 +52,13 @@ class FinishJoin extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 InkWell(
-                  child: const Text('친구 초대코드 입력하러가기 >>',
+                  child: const Text(
+                    '친구 초대코드 입력하러가기 >>',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w500,
-                        color: Color.fromARGB(255, 58, 58, 58)
-                    ),
+                        color: Color.fromARGB(255, 58, 58, 58)),
                   ),
                   onTap: () {
                     // tododo
@@ -73,10 +83,11 @@ class FinishJoin extends StatelessWidget {
                     Radius.circular(13),
                   ),
                 ),
-                onPressed: (){
+                onPressed: () {
                   Get.offAndToNamed(Routes.coinList);
                 },
-                child: const Text('확인',
+                child: const Text(
+                  '확인',
                   style: TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.w500,
