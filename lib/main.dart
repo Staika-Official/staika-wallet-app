@@ -74,7 +74,7 @@ void main({isTest = false}) async {
   });
 }
 
-Future<bool> _checkHasToken() async{
+Future<bool> _checkHasToken() async {
   String? at = await SharedPref.getInstance().loadData(PrefKey.accessToken);
   String? rt = await SharedPref.getInstance().loadData(PrefKey.refreshToken);
   return (at != null && rt != null);
@@ -108,7 +108,7 @@ class MyApp extends StatelessWidget {
       ],
       supportedLocales: Lang.delegate.supportedLocales,
       navigatorObservers: <NavigatorObserver>[observer],
-      home: _flavorBanner(child: hasToken ? CoinMainView() : Login() , show: F.isDev),
+      home: _flavorBanner(child: hasToken ? CoinMainView() : Login(), show: F.isDev),
       getPages: [
         GetPage(name: Routes.login, page: () => Login()),
         GetPage(name: Routes.joinOnboard, page: () => OnBoarding()),
