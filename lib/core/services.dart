@@ -3,7 +3,7 @@ import 'dart:collection';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/event/on_event/select_wallet_model_impl.dart';
-import 'package:staika_app/data/repositories/shared_pref.dart';
+import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
@@ -19,6 +19,7 @@ class AuthService extends GetxService {
   static AuthService get to => Get.find();
   final RxBool hasToken = RxBool(false);
   final Rx<SignInStep> sinInStep = Rx(SignInStep.init);
+  final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
 
   AuthService() {
     _checkHasToken().then((value) => hasToken.value = value);
@@ -26,13 +27,13 @@ class AuthService extends GetxService {
   }
 
   Future<bool> _checkHasToken() async {
-    String? at = await SharedPref.getInstance().loadData(PrefKey.accessToken);
-    String? rt = await SharedPref.getInstance().loadData(PrefKey.refreshToken);
+    String? at = await localSaveUseCase.loadData(key: PrefKey.accessToken);
+    String? rt = await localSaveUseCase.loadData(key: PrefKey.refreshToken);
     return (at != null && rt != null);
   }
 
   Future<SignInStep> _sinInStep() async {
-    String? step = await SharedPref.getInstance().loadData(PrefKey.signInStep);
+    String? step = await localSaveUseCase.loadData(key: PrefKey.signInStep);
     return SignInStep.values.where((element) => element.name == step).first;
   }
 }

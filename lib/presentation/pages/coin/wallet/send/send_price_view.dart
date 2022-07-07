@@ -4,7 +4,7 @@ import 'package:staika_app/data/models/wallet_model.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/manager/coin/main/coin_main_componet_controller.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/send_price_controller.dart';
-import 'package:staika_app/presentation/manager/common/get_service.dart';
+import 'package:staika_app/core/services.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/send/send_password_confirm_view.dart';
 
 /// app-flutter

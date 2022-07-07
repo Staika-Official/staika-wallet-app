@@ -1,19 +1,24 @@
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
-import 'package:staika_app/data/repositories/shared_pref.dart';
+import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 
 class OnBoardingController extends GetxController {
   final RxInt _current = 0.obs;
   late final int pageSize;
   RxList<double> ops = [1.0, 0.0, 0.0].obs;
   RxList<double> offsets = [0.0, 0.0, 0.0].obs;
+  final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
 
   OnBoardingController() {
     pageSize = imgList.length;
   }
 
-  final List<String> _content = ['이제는 쉽게\n디지털 자산 투자할때', '스타이카 월렛 하나로\n다양한 디지털 자산을 관리', '편안한 디지털 자산 투자\n스타이카 시작합니다!'];
+  final List<String> _content = [
+    '이제는 쉽게\n디지털 자산 투자할때',
+    '스타이카 월렛 하나로\n다양한 디지털 자산을 관리',
+    '편안한 디지털 자산 투자\n스타이카 시작합니다!'
+  ];
 
   final List<String> imgList = [
     'https://images.unsplash.com/photo-1520342868574-5fa3804e551c?ixlib=rb-0.3.5&ixid=eyJhcHBfaWQiOjEyMDd9&s=6ff92caffcdd63681a35134a6770ed3b&auto=format&fit=crop&w=1951&q=80',
@@ -52,9 +57,8 @@ class OnBoardingController extends GetxController {
 
   get current => _current;
 
-  void nextStep(){
-    SharedPref.getInstance().saveData(PrefKey.signInStep, SignInStep.terms.name);
+  void nextStep() {
+    localSaveUseCase.saveData(key: PrefKey.signInStep, value: SignInStep.terms.name);
     Get.toNamed(Routes.joinTerms);
   }
 }
-

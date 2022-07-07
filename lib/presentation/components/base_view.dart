@@ -4,7 +4,7 @@ import 'package:staika_app/presentation/components/default_container.dart';
 import 'package:staika_app/presentation/components/mixin/base_view_mixin.dart';
 import 'package:staika_app/presentation/components/mixin/network_data_helper.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
-import 'package:staika_app/presentation/manager/common/get_service.dart';
+import 'package:staika_app/core/services.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo

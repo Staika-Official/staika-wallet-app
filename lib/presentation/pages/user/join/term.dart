@@ -5,7 +5,6 @@ import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/components/page_header_title.dart';
 import 'package:staika_app/presentation/manager/user/join/term_controller.dart';
-import 'package:staika_app/presentation/manager/user/login_controller.dart';
 
 class JoinTerm extends BaseViewWidget<JoinTermController>{
   JoinTerm({Key? key}) : super(key: key, controller: JoinTermController() );
@@ -37,7 +36,7 @@ class JoinTerm extends BaseViewWidget<JoinTermController>{
             title: Text('[${term.isRequired ? '필수' : '선택'}] ${term.title}'),
             trailing: GestureDetector(
               onTap: () => {
-                Get.toNamed(Routes.terms, arguments: {'termCode': 01})
+                Get.toNamed(Routes.terms, arguments: {'content': term.content})
               },
               child: SvgPicture.asset('assets/images/icons/icon_chevron_right_grey.svg'),
             ),

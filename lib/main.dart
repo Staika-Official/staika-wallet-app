@@ -12,7 +12,7 @@ import 'package:staika_app/core/firebase/core.dart';
 import 'package:staika_app/core/firebase/crashlytics.dart';
 import 'package:staika_app/core/localizely.dart';
 import 'package:staika_app/presentation/l10n/l10n.dart';
-import 'package:staika_app/presentation/manager/common/get_service.dart';
+import 'package:staika_app/core/services.dart';
 import 'package:staika_app/presentation/pages/coin/detail.dart';
 import 'package:staika_app/presentation/pages/coin/main/coin_main_view.dart';
 import 'package:staika_app/presentation/pages/coin/receive.dart';

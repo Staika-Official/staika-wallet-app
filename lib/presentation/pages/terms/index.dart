@@ -10,7 +10,7 @@ class Terms extends BaseViewWidget<TermsController> {
   Widget setAppbarTitleChildWidget(TermsController? controller) {
     return Obx(() {
       return Text(
-        controller!.termName.value,
+        controller!.termContent.value,
         style: TextStyle(
           color: Colors.black,
           fontSize: 16,

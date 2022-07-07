@@ -6,7 +6,7 @@ import 'package:staika_app/data/models/coin_main_profile_model.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
 import 'package:staika_app/data/repositories/profile_repo_impl.dart';
 import 'package:staika_app/domain/use_cases/wallets_usecase.dart';
-import 'package:staika_app/presentation/manager/common/get_service.dart';
+import 'package:staika_app/core/services.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo

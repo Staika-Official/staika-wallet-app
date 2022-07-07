@@ -29,7 +29,6 @@ class Login extends BaseViewWidget<LoginController> {
                     key: const Key(TestNameKey.skipOnboard),
                     onTap: () {
                       controller!.login(SocialType.TEST);
-
                     },
                     child: Text(
                       'STAIKA',

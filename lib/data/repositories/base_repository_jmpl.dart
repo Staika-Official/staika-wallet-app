@@ -17,8 +17,6 @@ abstract class BaseRepository {
   RestClient getAPIClient({bool needToken = true}){
     return  APIClient(needToken: needToken ,baseUrl: baseUrl.value).getApiClient();
   }
-
-
 }
 
 enum BaseUrl{
