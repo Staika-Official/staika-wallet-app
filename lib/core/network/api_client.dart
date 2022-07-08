@@ -1,5 +1,7 @@
+import 'dart:collection';
+
 import 'package:dio/dio.dart';
-import 'package:get/get.dart';
+import 'package:get/get.dart' as getx;
 import 'package:logger/logger.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
@@ -24,19 +26,23 @@ class APIClient {
   RestClient getApiClient() {
     _dio.interceptors.clear();
     _dio.interceptors.add(InterceptorsWrapper(
-      // onResponse: (e, handler) => response(e, handler),
+      onResponse: (e, handler) => response(e, handler),
       onRequest: (options, handler) => requestInterceptor(options, handler, needToken),
       onError: (error, handler) => onErrorInterceptor(error, handler, _dio),
     ));
-    restClient.
     return restClient!;
   }
 
   response(Response e, ResponseInterceptorHandler handler) {
     var logger = Logger();
-
-
     logger.d(e.data);
+    if (e.data is Map<String, dynamic>) {
+      final Map<String, dynamic> temp = Map.of(e.data as Map<String, dynamic>);
+      temp['statusCode'] = e.statusCode;
+      e.data = temp;
+      handler.next(e);
+    }
+
   }
 
   requestInterceptor(
@@ -73,12 +79,11 @@ class APIClient {
 
         /// 토큰 갱신 API 요청 시 AccessToken(만료), RefreshToken 포함
         refreshDio.options.headers['Authorization'] = 'Bearer $refreshToken';
-         print('${BaseUrl.uaa.value}/services/uaa/api/sign-in/token');
+        print('${BaseUrl.uaa.value}/services/uaa/api/sign-in/token');
 
         /// 토큰 갱신 API 요청
         try {
-          final refreshResponse =
-              await refreshDio.post('${BaseUrl.uaa.value}/api/sign-in/token');
+          final refreshResponse = await refreshDio.post('${BaseUrl.uaa.value}/api/sign-in/token');
 
           final Map<String, dynamic> map = refreshResponse.data;
           final newAccessToken = map['accessToken'];
@@ -110,12 +115,12 @@ class APIClient {
     }
   }
 
- ///refreshToken 만료시
+  ///refreshToken 만료시
   onDioError(DioError error) async {
     final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
     if (error.response?.statusCode == 401) {
       localSaveUseCase.allRemoveData();
-      Get.offAllNamed(Routes.init);
+      getx.Get.offAllNamed(Routes.init);
     }
   }
 }
