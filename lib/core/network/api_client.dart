@@ -2,7 +2,9 @@ import 'package:dio/dio.dart';
 import 'package:logger/logger.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/network/rest_client.dart';
+import 'package:staika_app/data/repositories/base_repository_jmpl.dart';
 import 'package:staika_app/data/repositories/shared_pref.dart';
+import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 
 /*
 RestClient 객체 생성 클래스
@@ -58,45 +60,54 @@ class APIClient {
     switch (error.response?.statusCode) {
       // AccessToken 만료
       case 401:
-        //FixMe :  AccessToken /refreshToken 로드
+        final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
+        // final refreshToken = await localSaveUseCase.loadRefreshTokenData();
+        final refreshToken = SocialType.TEST.refreshToken;
 
-        // final accessToken = '';
-        // final refreshToken = '';
-        //
-        // var refreshDio = Dio();
-        // // 토큰 갱신 API 요청 시 AccessToken(만료), RefreshToken 포함
-        // refreshDio.options.headers['Authorization'] = 'Bearer $accessToken';
-        // refreshDio.options.headers['Refresh'] = 'Bearer $refreshToken';
-        //
-        // // 토큰 갱신 API 요청
-        // final refreshResponse = await refreshDio.get('/token/refresh');
-        //
-        // // response로부터 새로 갱신된 AccessToken과 RefreshToken 파싱
-        // final newAccessToken = refreshResponse.headers['Authorization']![0];
-        // final newRefreshToken = refreshResponse.headers['Refresh']![0];
-        //
-        // //FixMe :  기기에 저장된 AccessToken 과 RefreshToken 갱신
-        // // await storage.write(key: 'ACCESS_TOKEN', value: newAccessToken);
-        // // await storage.write(key: 'REFRESH_TOK/EN', value: newRefreshToken);
-        //
-        // // AccessToken의 만료로 수행하지 못했던 API 요청에 담겼던 AccessToken 갱신
-        // error.requestOptions.headers['Authorization'] =
-        //     'Bearer $newAccessToken';
-        //
-        // // 수행하지 못했던 API 요청 복사본 생성
-        // final clonedRequest = await dio.request(error.requestOptions.path,
-        //     options: Options(
-        //         method: error.requestOptions.method,
-        //         headers: error.requestOptions.headers),
-        //     data: error.requestOptions.data,
-        //     queryParameters: error.requestOptions.queryParameters);
+        var refreshDio = Dio();
 
-        // API 복사본으로 재요청
-        // return handler.resolve(clonedRequest);
+        /// 토큰 갱신 API 요청 시 AccessToken(만료), RefreshToken 포함
+        refreshDio.options.headers['Authorization'] = 'Bearer $refreshToken';
+
+        /// 토큰 갱신 API 요청
+        try {
+          final refreshResponse =
+              await refreshDio.post('http://api.dev.staika.io:8080/services/uaa/api/sign-in/token');
+          final Map<String, dynamic> map = refreshResponse.data;
+          final newAccessToken = map['accessToken'];
+          final newRefreshToken = map['refreshToken'];
+          localSaveUseCase.saveAccessToken(accessToken: newAccessToken);
+          localSaveUseCase.saveRefreshToken(refreshToken: newRefreshToken);
+
+          /// AccessToken의 만료로 수행하지 못했던 API 요청에 담겼던 AccessToken 갱신
+          error.requestOptions.headers['Authorization'] = 'Bearer $newAccessToken';
+
+          /// 수행하지 못했던 API 요청 복사본 생성
+          final clonedRequest = await dio.request(error.requestOptions.path,
+              options: Options(
+                  method: error.requestOptions.method, headers: error.requestOptions.headers),
+              data: error.requestOptions.data,
+              queryParameters: error.requestOptions.queryParameters);
+
+          ///API 복사본으로 재요청
+          return handler.resolve(clonedRequest);
+        } catch (e) {
+          DioError a = e as DioError;
+          onDioError(a);
+        }
+
         return 'ok';
 
       default:
         return handler.next(error);
+    }
+  }
+
+ ///refreshToken 만료시
+  onDioError(DioError error) async {
+    final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
+    if (error.response?.statusCode == 401) {
+      localSaveUseCase.allRemoveData();
     }
   }
 }

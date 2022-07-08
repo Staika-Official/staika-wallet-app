@@ -10,7 +10,10 @@ class SharedPref{
     _instance ??= SharedPref._();
     return _instance!;
   }
-
+  Future<bool> clearData() async{
+    _prefs ??= await SharedPreferences.getInstance();
+    return _prefs!.clear();
+  }
   Future<bool> saveData(PrefKey key, dynamic value) async{
     _prefs ??= await SharedPreferences.getInstance();
 

@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/widgets.dart';
 import 'package:staika_app/core/network/api_client.dart';
 import 'package:staika_app/core/network/rest_client.dart';
 import 'package:staika_app/data/models/event_list_model.dart';
@@ -13,7 +14,7 @@ import 'a_p_i_client_test.mocks.dart';
 void main() {
   test('토큰 테스트', () async {
     var mockRestClient = MockRestClient();
-
+    WidgetsFlutterBinding.ensureInitialized();
     APIClient apiClient = APIClient(restClient: mockRestClient);
     // apiClient.setInterceptors(o);
     var cancelToken = CancelToken();
@@ -33,7 +34,12 @@ void main() {
     } catch (e) {
       DioError a = e as DioError;
       expect(a.response?.statusCode, 401);
-      expect('ok', await apiClient.onErrorInterceptor(a, ErrorInterceptorHandler(), Dio()));
+      try {
+        expect('ok', await apiClient.onErrorInterceptor(a, ErrorInterceptorHandler(), Dio()));
+      } catch (e) {
+        DioError a = e as DioError;
+        print(a.error.toString());
+      }
 
     }
   });

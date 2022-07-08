@@ -59,6 +59,10 @@ abstract class RestClient {
   @POST("/api/sign-in/social")
   Future<TokenEntity> postToken(@Body() SignInSocialModel signInSocialModel);
 
+  ///accessToken 만료
+  @POST("/api/sign-in/token")
+  Future<TokenEntity> postRefreshToken();
+
   ///로그아웃
   @DELETE("/api/sign-out")
   Future<void> deleteSignOut();

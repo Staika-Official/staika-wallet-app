@@ -24,4 +24,7 @@ class LocalRepository {
     final Box box = await Hive.openBox('user');
     return box.get(key.name);
   }
+  void shardPrefRemove(){
+    SharedPref.getInstance().clearData();
+  }
 }

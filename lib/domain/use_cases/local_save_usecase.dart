@@ -50,4 +50,8 @@ class LocalSaveUseCase {
     return _localRepository.sharedPrefLoad(key: PrefKey.socialType);
   }
 
+  void allRemoveData(){
+    return _localRepository.shardPrefRemove();
+
+  }
 }
