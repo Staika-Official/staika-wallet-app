@@ -20,7 +20,7 @@ class LocalRepository {
     box.put(key.name, value);
   }
 
-  Future<String> hiveLode({required HiveKey key}) async {
+  Future<String> hiveLoad({required HiveKey key}) async {
     final Box box = await Hive.openBox('user');
     return box.get(key.name);
   }

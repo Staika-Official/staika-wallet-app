@@ -81,12 +81,11 @@ extension PrefKeyName on PrefKey {
       case PrefKey.refreshToken:
         return 'REFRESH_TOKEN';
       case PrefKey.signInStep:
-        return "SIN_IN_STEP";
+        return "SIGN_IN_STEP";
       case PrefKey.socialType:
         return "SOCIAL_TYPE";
       case PrefKey.uaaId:
         return "UAA_ID";
-        break;
     }
   }
 }

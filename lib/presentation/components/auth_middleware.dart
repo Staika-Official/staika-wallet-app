@@ -24,7 +24,6 @@ class AuthMiddleware extends GetMiddleware {
         if (step.name == SignInStep.init.name) {
           return null;
         }
-        print('asdf= ${step.name}');
         return RouteSettings(name: step.name);
     }
   }

@@ -61,18 +61,20 @@ class APIClient {
       // AccessToken 만료
       case 401:
         final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
-        // final refreshToken = await localSaveUseCase.loadRefreshTokenData();
-        final refreshToken = SocialType.TEST.refreshToken;
+        final refreshToken = await localSaveUseCase.loadRefreshTokenData();
+        // final refreshToken = SocialType.TEST.refreshToken;
 
         var refreshDio = Dio();
 
         /// 토큰 갱신 API 요청 시 AccessToken(만료), RefreshToken 포함
         refreshDio.options.headers['Authorization'] = 'Bearer $refreshToken';
+         print('${BaseUrl.uaa.value}/services/uaa/api/sign-in/token');
 
         /// 토큰 갱신 API 요청
         try {
           final refreshResponse =
-              await refreshDio.post('http://api.dev.staika.io:8080/services/uaa/api/sign-in/token');
+              await refreshDio.post('${BaseUrl.uaa.value}/api/sign-in/token');
+
           final Map<String, dynamic> map = refreshResponse.data;
           final newAccessToken = map['accessToken'];
           final newRefreshToken = map['refreshToken'];
