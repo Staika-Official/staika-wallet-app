@@ -51,7 +51,8 @@ class LocalSaveUseCase {
   }
 
   void allRemoveData(){
-    return _localRepository.shardPrefRemove();
+    _localRepository.sharedPrefRemove();
+    _localRepository.hiveRemove();
 
   }
 }

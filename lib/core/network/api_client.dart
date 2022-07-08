@@ -1,6 +1,8 @@
 import 'package:dio/dio.dart';
+import 'package:get/get.dart';
 import 'package:logger/logger.dart';
 import 'package:staika_app/core/constants/enums.dart';
+import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/network/rest_client.dart';
 import 'package:staika_app/data/repositories/base_repository_jmpl.dart';
 import 'package:staika_app/data/repositories/shared_pref.dart';
@@ -26,11 +28,14 @@ class APIClient {
       onRequest: (options, handler) => requestInterceptor(options, handler, needToken),
       onError: (error, handler) => onErrorInterceptor(error, handler, _dio),
     ));
+    restClient.
     return restClient!;
   }
 
   response(Response e, ResponseInterceptorHandler handler) {
     var logger = Logger();
+
+
     logger.d(e.data);
   }
 
@@ -110,6 +115,7 @@ class APIClient {
     final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
     if (error.response?.statusCode == 401) {
       localSaveUseCase.allRemoveData();
+      Get.offAllNamed(Routes.init);
     }
   }
 }
