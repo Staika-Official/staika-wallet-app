@@ -3,19 +3,17 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/constants/test_name.dart';
+import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/components/default_container.dart';
 import 'package:staika_app/presentation/manager/user/join/verification_email_controller.dart';
 import 'package:staika_app/presentation/components/page_header_title.dart';
 
-class VerificationEmail extends StatelessWidget {
-  VerificationEmail({Key? key}) : super(key: key);
-
-  final VerificationEmailController _controller = Get.put(VerificationEmailController());
+class VerificationEmail extends BaseViewWidget<VerificationEmailController> {
+  VerificationEmail({Key? key}) : super(key: key, controller: VerificationEmailController());
 
   @override
-  Widget build(BuildContext context) {
-    return DefaultContainer(
-        child: Column(
+  Widget buildChildWidget(VerificationEmailController? controller) {
+    return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
         const PageHeaderTitle('앗! 소셜 로그인 이메일 공유를\n원치 않으셨군요.'),
@@ -49,7 +47,7 @@ class VerificationEmail extends StatelessWidget {
                       fontWeight: FontWeight.w500,
                       height: 1,
                     ),
-                    onChanged: (email) => _controller.setEmail(email),
+                    onChanged: (email) => controller!.setEmail(email),
                     decoration: InputDecoration(
                       focusedBorder: OutlineInputBorder(
                         borderSide: const BorderSide(
@@ -83,7 +81,7 @@ class VerificationEmail extends StatelessWidget {
           height: 60,
           child: Obx(() {
             return ElevatedButton(
-              key: const Key(TestNameKey.nextButton),
+                key: const Key(TestNameKey.nextButton),
                 style: ElevatedButton.styleFrom(
                   onPrimary: Colors.white,
                   primary: Colors.black,
@@ -91,15 +89,15 @@ class VerificationEmail extends StatelessWidget {
                     borderRadius: BorderRadius.circular(10),
                   ),
                 ),
-                onPressed: _controller.isValidEmail.value
+                onPressed: controller!.isValidEmail.value
                     ? () {
-                        Get.toNamed(Routes.joinVerificationEmailConfirm, arguments: {'email' : _controller.email});
-                      }
+                  Get.toNamed(Routes.joinVerificationEmailConfirm, arguments: {'email' : controller.email});
+                }
                     : null,
                 child: const Text('인증 코드 발송'));
           }),
         ),
       ],
-    ));
+    );
   }
 }
