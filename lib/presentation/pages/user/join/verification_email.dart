@@ -12,6 +12,14 @@ class VerificationEmail extends BaseViewWidget<VerificationEmailController> {
   VerificationEmail({Key? key}) : super(key: key, controller: VerificationEmailController());
 
   @override
+  bool setIsLeadingShow({bool isLeadingShow = true}) {
+    if(Get.previousRoute.isEmpty){
+      return false;
+    }
+    return Get.previousRoute != Get.currentRoute;
+  }
+
+  @override
   Widget buildChildWidget(VerificationEmailController? controller) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

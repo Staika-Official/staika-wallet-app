@@ -13,6 +13,14 @@ class VerificationEmailConfirm extends BaseViewWidget<VerificationEmailConfirmCo
   final String _email = Get.arguments['email'];
 
   @override
+  bool setIsLeadingShow({bool isLeadingShow = true}) {
+    if(Get.previousRoute.isEmpty){
+      return false;
+    }
+    return Get.previousRoute != Get.currentRoute;
+  }
+
+  @override
   Widget buildChildWidget(VerificationEmailConfirmController? controller) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
