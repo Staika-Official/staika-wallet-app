@@ -41,6 +41,9 @@ class LocalSaveUseCase {
     _localRepository.hiveSave(key: HiveKey.secretKey, value: value);
   }
 
+  Future<String?> loadIdData() {
+    return _localRepository.sharedPrefLoad(key: PrefKey.uaaId);
+  }
   Future<String?> loadFcmTokenData() {
     return _localRepository.sharedPrefLoad(key: PrefKey.fcmToken);
   }

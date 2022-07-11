@@ -14,11 +14,10 @@ import 'package:staika_app/core/firebase/crashlytics.dart';
 import 'package:staika_app/core/localizely.dart';
 import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/core/services.dart';
-import 'package:staika_app/presentation/pages/coin/detail.dart';
 import 'package:staika_app/presentation/pages/coin/main/coin_main_view.dart';
-import 'package:staika_app/presentation/pages/coin/receive.dart';
-import 'package:staika_app/presentation/pages/coin/send.dart';
-import 'package:staika_app/presentation/pages/coin/transactions.dart';
+import 'package:staika_app/presentation/pages/coin/wallet/detail/wallet_detail_view.dart';
+import 'package:staika_app/presentation/pages/coin/wallet/recive/wallet_receive_view.dart';
+import 'package:staika_app/presentation/pages/coin/wallet/send/send_main_view.dart';
 import 'package:staika_app/presentation/pages/event/event_detail.dart';
 import 'package:staika_app/presentation/pages/event/event_invitation.dart';
 import 'package:staika_app/presentation/pages/preference/accordion_board.dart';
@@ -113,11 +112,10 @@ class MyApp extends StatelessWidget {
         GetPage(name: Routes.joinVerificationEmailConfirm, page: () => VerificationEmailConfirm()),
         GetPage(name: Routes.joinCreationWalletPassword, page: () => CreationWalletPassword()),
         GetPage(name: Routes.joinFinish, page: () => FinishJoin()),
-        GetPage(name: Routes.coinList, page: () => CoinMainView()),
-        GetPage(name: Routes.coinDetail, page: () => CoinDetail()),
-        GetPage(name: Routes.coinSend, page: () => CoinSend()),
-        GetPage(name: Routes.coinReceive, page: () => CoinReceive()),
-        GetPage(name: Routes.coinTransactions, page: () => CoinTransactions()),
+        GetPage(name: Routes.coinList, page: () => const CoinMainView()),
+        GetPage(name: Routes.coinDetail, page: () => WalletDetailView()),
+        GetPage(name: Routes.coinSend, page: () => SendMainView()),
+        GetPage(name: Routes.coinReceive, page: () => WalletReceive()),
         GetPage(name: Routes.verificationTerm, page: () => VerificationTerms()),
         GetPage(name: Routes.verificationName, page: () => VerificationName()),
         GetPage(name: Routes.verificationDetail, page: () => VerificationDetail()),

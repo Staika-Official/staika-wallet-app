@@ -8,6 +8,7 @@ import 'package:staika_app/data/models/wallet_secretkey_moel.dart';
 import 'package:staika_app/domain/entity/Favorites_entity.dart';
 import 'package:staika_app/domain/entity/account_info_entity.dart';
 import 'package:staika_app/domain/entity/board_posts_entity.dart';
+import 'package:staika_app/domain/entity/member_user_entity.dart';
 import 'package:staika_app/domain/entity/price_Info_entity.dart';
 import 'package:staika_app/domain/entity/token_entity.dart';
 import 'package:staika_app/domain/entity/transaction_entity.dart';
@@ -74,4 +75,10 @@ abstract class RestClient {
   ///보드 로드
   @GET("/api/posts/list")
   Future<List<BoardPostsEntity>> getPosts(@Queries() Map<String,String> model);
+
+  ///member userInfo
+  @GET("/api/users/{id}")
+  Future<MemberUserEntity> getUserInfo(@Path() String id);
+
+
 }
