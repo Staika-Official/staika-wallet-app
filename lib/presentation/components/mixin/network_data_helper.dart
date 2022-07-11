@@ -2,6 +2,8 @@ import 'dart:collection';
 import 'package:dio/dio.dart';
 import 'package:get/get.dart';
 import 'package:logger/logger.dart';
+import 'package:staika_app/core/constants/route_names.dart';
+import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
@@ -61,7 +63,13 @@ class NetworkDataHelper {
       switch (obj.runtimeType) {
         case DioError:
           final res = (obj as DioError).response;
-          _logger.e("Got error : ${res?.statusCode} -> ${res?.statusMessage} ->  ${res?.statusMessage}");
+          _logger.e("Got error : ${res?.statusCode} -> ${res?.statusMessage} ");
+          if (res?.statusCode == 600 && res?.statusMessage == 'reLogin') {
+            final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
+              localSaveUseCase.allRemoveData();
+              Get.offAllNamed(Routes.init);
+              return;
+          }
           if (error != null) {
             error(res?.data['errorMessage'] ??= res.statusMessage ?? 'UnknownError');
           }

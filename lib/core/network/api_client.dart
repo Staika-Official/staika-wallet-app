@@ -1,10 +1,8 @@
 import 'dart:collection';
 
 import 'package:dio/dio.dart';
-import 'package:get/get.dart' as getx;
 import 'package:logger/logger.dart';
 import 'package:staika_app/core/constants/enums.dart';
-import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/network/rest_client.dart';
 import 'package:staika_app/data/repositories/base_repository_jmpl.dart';
 import 'package:staika_app/data/repositories/shared_pref.dart';
@@ -34,8 +32,19 @@ class APIClient {
   }
 
   response(Response e, ResponseInterceptorHandler handler) {
-    var logger = Logger();
-    logger.d(e.data);
+    // var logger = Logger();
+    // logger.d(e.data);
+    if(e.data is List<dynamic>) {
+      List<dynamic> tempList = [];
+      (e.data as List<dynamic>).forEach((element) {
+        Map<String,dynamic> tempMap = element;
+        element['statusCode'] = e.statusCode;
+        tempList.add(tempMap);
+      });
+      e.data = tempList;
+      handler.next(e);
+      return;
+    }
     if (e.data is Map<String, dynamic>) {
       final Map<String, dynamic> temp = Map.of(e.data as Map<String, dynamic>);
       temp['statusCode'] = e.statusCode;
@@ -84,7 +93,6 @@ class APIClient {
         /// 토큰 갱신 API 요청
         try {
           final refreshResponse = await refreshDio.post('${BaseUrl.uaa.value}/api/sign-in/token');
-
           final Map<String, dynamic> map = refreshResponse.data;
           final newAccessToken = map['accessToken'];
           final newRefreshToken = map['refreshToken'];
@@ -104,8 +112,9 @@ class APIClient {
           ///API 복사본으로 재요청
           return handler.resolve(clonedRequest);
         } catch (e) {
-          DioError a = e as DioError;
-          onDioError(a);
+          error.response?.statusCode = 600;
+          error.response?.statusMessage = "reLogin";
+          handler.next(error);
         }
 
         return 'ok';
@@ -115,12 +124,5 @@ class APIClient {
     }
   }
 
-  ///refreshToken 만료시
-  onDioError(DioError error) async {
-    final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
-    if (error.response?.statusCode == 401) {
-      localSaveUseCase.allRemoveData();
-      getx.Get.offAllNamed(Routes.init);
-    }
-  }
+
 }
