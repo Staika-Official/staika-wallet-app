@@ -26,10 +26,11 @@ mixin BaseViewMixin {
       switch (state) {
         case NetWorkState.Idle:
           isErrorProgress.value = false;
-          isProgress.value = false;
+          isProgress.value = true;
           break;
         case NetWorkState.Completion:
           isProgress.value = false;
+          isErrorProgress.value = false;
           break;
         case NetWorkState.Error:
           isProgress.value = false;
@@ -37,6 +38,7 @@ mixin BaseViewMixin {
           break;
         case NetWorkState.Loading:
           isProgress.value = true;
+          isErrorProgress.value = false;
           break;
       }
     });
