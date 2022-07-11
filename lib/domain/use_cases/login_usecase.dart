@@ -37,6 +37,7 @@ class LoginUseCase extends BaseUseCase{
         localSaveUseCase.saveRefreshToken( refreshToken: SocialType.TEST.refreshToken);
         helper.execute<UserEntity>((cancelToken) => _uaaAccountRepo.getUaaAccount(), (value) {
           localSaveUseCase.saveUaaID(id: value.id.toString());
+          localSaveUseCase.saveEmail(email: value.email.toString());
           completer.complete(true);
         });
 
@@ -50,6 +51,7 @@ class LoginUseCase extends BaseUseCase{
 
         helper.execute<UserEntity>((cancelToken) => _uaaAccountRepo.getUaaAccount(), (value) {
           localSaveUseCase.saveUaaID(id: value.id.toString());
+          localSaveUseCase.saveEmail(email: value.email.toString());
           completer.complete(true);
         });
 

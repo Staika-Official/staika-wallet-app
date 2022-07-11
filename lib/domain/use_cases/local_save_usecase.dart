@@ -1,3 +1,4 @@
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/services.dart';
 import 'package:staika_app/data/repositories/local_repository.dart';
@@ -18,6 +19,9 @@ class LocalSaveUseCase {
   }
   void saveUaaID({required String id}){
     _localRepository.sharedPrefSave(key: PrefKey.uaaId, value: id);
+  }
+  void saveEmail({required String email}){
+    _localRepository.sharedPrefSave(key: PrefKey.email, value: email);
   }
   void saveSignInStep({required SignInStep step}) {
     _localRepository.sharedPrefSave(key: PrefKey.signInStep, value: step.name);
@@ -45,6 +49,12 @@ class LocalSaveUseCase {
   }
   Future<String?> loadRefreshTokenData() {
     return _localRepository.sharedPrefLoad(key: PrefKey.refreshToken);
+  }
+  Future<String?> loadEmailData() {
+    return _localRepository.sharedPrefLoad(key: PrefKey.email);
+  }
+  Future<String?> loadPasswordData() {
+    return _localRepository.hiveLoad(key: HiveKey.password);
   }
   Future<String?> loadSignInStepData() {
     return _localRepository.sharedPrefLoad(key: PrefKey.signInStep);
