@@ -34,7 +34,7 @@ class JoinTermController extends GetxController with NetworkState {
   void checkAll() {
     terms.value = _joinTermsUseCase.checkAll(list: terms, allAgreed: allAgreed.value);
     allAgreed.value = !allAgreed.value;
-    isRequiredAgreed.value = !allAgreed.value;
+    isRequiredAgreed.value = allAgreed.value;
   }
 
   void next() {

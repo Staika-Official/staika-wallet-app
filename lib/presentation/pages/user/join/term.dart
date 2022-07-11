@@ -11,7 +11,10 @@ class JoinTerm extends BaseViewWidget<JoinTermController>{
 
   @override
   bool setIsLeadingShow({bool isLeadingShow = true}) {
-    return Get.previousRoute == Get.currentRoute ? false : true;
+    if(Get.previousRoute.isEmpty){
+      return false;
+    }
+    return Get.previousRoute != Get.currentRoute;
   }
 
   List<Widget> renderTermsList(JoinTermController controller) {

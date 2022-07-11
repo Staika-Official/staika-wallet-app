@@ -2,31 +2,38 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/constants/test_name.dart';
+import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/components/default_container.dart';
 import 'package:staika_app/presentation/manager/user/join/verification_email_confirm_controller.dart';
 import 'package:staika_app/presentation/components/page_header_title.dart';
 
-class VerificationEmailConfirm extends StatelessWidget {
-  VerificationEmailConfirm({Key? key}) : super(key: key);
-
-  final VerificationEmailConfirmController _controller = Get.put(VerificationEmailConfirmController());
+class VerificationEmailConfirm extends BaseViewWidget<VerificationEmailConfirmController> {
+  VerificationEmailConfirm({Key? key}) : super(key: key, controller: VerificationEmailConfirmController());
 
   final String _email = Get.arguments['email'];
 
   @override
-  Widget build(BuildContext context) {
-    return DefaultContainer(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: <Widget>[
-          PageHeaderTitle('$_email\n입력하신 메일 주소로\n인증코드가 발송 되었습니다.'),
-          Expanded(
-            child: SizedBox(
-              width: double.infinity,
-              height: double.infinity,
+  bool setIsLeadingShow({bool isLeadingShow = true}) {
+    if(Get.previousRoute.isEmpty){
+      return false;
+    }
+    return Get.previousRoute != Get.currentRoute;
+  }
+
+  @override
+  Widget buildChildWidget(VerificationEmailConfirmController? controller) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        Expanded(
+          child: SizedBox(
+            width: double.infinity,
+            height: double.infinity,
+            child: SingleChildScrollView(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
+                  PageHeaderTitle('$_email\n입력하신 메일 주소로\n인증코드가 발송 되었습니다.'),
                   const Padding(
                     padding: EdgeInsets.only(left: 32.0, right: 16.0, top: 24.0),
                     child: Text(
@@ -53,7 +60,7 @@ class VerificationEmailConfirm extends StatelessWidget {
                               fontWeight: FontWeight.w500,
                               height: 1,
                             ),
-                            onChanged: (code) => _controller.setCode(code),
+                            onChanged: (code) => controller!.setCode(code),
                             decoration: InputDecoration(
                               focusedBorder: OutlineInputBorder(
                                 borderSide: const BorderSide(
@@ -80,7 +87,7 @@ class VerificationEmailConfirm extends StatelessWidget {
                             padding: const EdgeInsets.only(right: 8.0),
                             child: Obx(() {
                               return Text(
-                                _controller.time.value,
+                                controller!.time.value,
                                 style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: Color.fromARGB(255, 222, 0, 0)),
                               );
                             }),
@@ -91,7 +98,7 @@ class VerificationEmailConfirm extends StatelessWidget {
                     padding: const EdgeInsets.only(left: 16.0, right: 16.0, top: 16.0),
                     child: Obx(() {
                       return Text(
-                        _controller.errorMsg.value,
+                        controller!.errorMsg.value,
                         style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w400,
@@ -104,51 +111,51 @@ class VerificationEmailConfirm extends StatelessWidget {
               ),
             ),
           ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              InkWell(
-                key: const Key(TestNameKey.emailReInput),
-                child: const Text(
-                  '이메일 다시 입력하기',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 16, decoration: TextDecoration.underline, color: Color.fromARGB(255, 165, 165, 165)),
-                ),
-                onTap: () {
-                  Get.back();
-                },
+        ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            InkWell(
+              key: const Key(TestNameKey.emailReInput),
+              child: const Text(
+                '이메일 다시 입력하기',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 16, decoration: TextDecoration.underline, color: Color.fromARGB(255, 165, 165, 165)),
               ),
-            ],
-          ),
-          const SizedBox(
-            height: 16.0,
-          ),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
-            width: double.infinity,
-            height: 60,
-            child: Obx(() {
-              return ElevatedButton(
+              onTap: () {
+                Get.back();
+              },
+            ),
+          ],
+        ),
+        const SizedBox(
+          height: 16.0,
+        ),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
+          width: double.infinity,
+          height: 60,
+          child: Obx(() {
+            return ElevatedButton(
                 key: const Key(TestNameKey.nextButton),
-                  style: ElevatedButton.styleFrom(
-                    onPrimary: Colors.white,
-                    primary: Colors.black,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
+                style: ElevatedButton.styleFrom(
+                  onPrimary: Colors.white,
+                  primary: Colors.black,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
                   ),
-                  onPressed: _controller.validConfirm.value
-                      ? () {
-                          if (_controller.confirmCode()) {
-                            Get.offAndToNamed(Routes.joinCreationWalletPassword);
-                          }
-                        }
-                      : null,
-                  child: const Text('확인'));
-            }),
-          ),
-        ],
-      ),
+                ),
+                onPressed: controller!.validConfirm.value
+                    ? () {
+                  if (controller.confirmCode()) {
+                    Get.offAndToNamed(Routes.joinCreationWalletPassword);
+                  }
+                }
+                    : null,
+                child: const Text('확인'));
+          }),
+        ),
+      ],
     );
   }
 }
