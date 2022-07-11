@@ -1,7 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-part 'Favorites_entity.freezed.dart';
-part 'Favorites_entity.g.dart';
+part 'favorites_entity.freezed.dart';
+part 'favorites_entity.g.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo

@@ -5,7 +5,7 @@ import 'package:staika_app/data/models/send_favorite_model.dart';
 import 'package:staika_app/data/models/send_transfer_model.dart';
 import 'package:staika_app/data/models/sign_in_social_model.dart';
 import 'package:staika_app/data/models/wallet_secretkey_moel.dart';
-import 'package:staika_app/domain/entity/Favorites_entity.dart';
+import 'package:staika_app/domain/entity/favorites_entity1.dart';
 import 'package:staika_app/domain/entity/account_info_entity.dart';
 import 'package:staika_app/domain/entity/board_posts_entity.dart';
 import 'package:staika_app/domain/entity/price_Info_entity.dart';
@@ -33,7 +33,7 @@ abstract class RestClient {
 
   /// Wallet 생성후 시크릿키 암호화 후 전송
   @POST("/api/wallet/{wallet}/secretkey")
-  Future<void> postSecretKey(@Path() String wallet ,@Body() WalletSecretKeyModel secretKey);
+  Future<void> postSecretKey(@Path() String wallet, @Body() WalletSecretKeyModel secretKey);
 
   ///코인(토큰) 시세 조회
   @GET("/coin/{symbol}/quotes")
@@ -73,5 +73,5 @@ abstract class RestClient {
 
   ///보드 로드
   @GET("/api/posts/list")
-  Future<List<BoardPostsEntity>> getPosts(@Queries() Map<String,String> model);
+  Future<List<BoardPostsEntity>> getPosts(@Queries() Map<String, dynamic> model);
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/manager/preference/board_controller.dart';
 
@@ -25,7 +26,7 @@ class AccordionBoard extends BaseViewWidget<BoardController> {
   Widget buildChildWidget(BoardController? controller) {
     return Obx(() {
       return ListView.builder(
-          itemCount: 0,
+          itemCount: controller!.boardList.length,
           physics: const ClampingScrollPhysics(),
           itemBuilder: (context, index) {
             return Theme(
@@ -44,7 +45,7 @@ class AccordionBoard extends BaseViewWidget<BoardController> {
                 // initiallyExpanded: index == controller.selectedItem.value,
                 // onExpansionChanged: (newState) => controller.toggleItems(newState, index),
                 title: Text(
-                  "controller.boardList.value[index].title",
+                  controller.boardList[index].title,
                   style: const TextStyle(
                     color: const Color(0xff292929),
                     fontSize: 16,
@@ -52,7 +53,7 @@ class AccordionBoard extends BaseViewWidget<BoardController> {
                   ),
                 ),
                 subtitle: Text(
-                  "controller.boardList.value[index].date",
+                  DateFormat('yyyy.MM.dd').format(DateTime.parse(controller.boardList[index].lastModifiedDate)),
                   style: const TextStyle(
                     color: Color(0xffb7b7b7),
                     fontSize: 12,
@@ -77,7 +78,7 @@ class AccordionBoard extends BaseViewWidget<BoardController> {
                       ),
                     ),
                     child: Text(
-                      "controller.boardList.value[index].content",
+                      controller.boardList[index].content,
                       style: const TextStyle(
                         color: Color(0xffb7b7b7),
                         fontSize: 14,

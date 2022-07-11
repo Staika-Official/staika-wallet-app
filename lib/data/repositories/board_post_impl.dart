@@ -1,0 +1,16 @@
+import 'package:staika_app/data/repositories/base_repository_jmpl.dart';
+import 'package:staika_app/domain/entity/board_posts_entity.dart';
+import 'package:staika_app/domain/repositories/board_post_repo.dart';
+
+class BoardPostRepositoryImpl extends BaseRepository implements BoardPostRepository {
+  @override
+  BaseUrl baseUrl = BaseUrl.board;
+
+  @override
+  Future<List<BoardPostsEntity>> getPosts({required String boardType, String status = 'ACTIVED'}) async {
+    final map = queriesMap;
+    map['boardType'] = boardType;
+    map['status'] = status;
+    return await getAPIClient().getPosts(map);
+  }
+}
