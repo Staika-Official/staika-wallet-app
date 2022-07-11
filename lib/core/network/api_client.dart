@@ -101,14 +101,12 @@ class APIClient {
 
           /// AccessToken의 만료로 수행하지 못했던 API 요청에 담겼던 AccessToken 갱신
           error.requestOptions.headers['Authorization'] = 'Bearer $newAccessToken';
-
           /// 수행하지 못했던 API 요청 복사본 생성
-          final clonedRequest = await dio.request(error.requestOptions.path,
+          final clonedRequest = await dio.request(error.requestOptions.baseUrl + error.requestOptions.path,
               options: Options(
                   method: error.requestOptions.method, headers: error.requestOptions.headers),
               data: error.requestOptions.data,
               queryParameters: error.requestOptions.queryParameters);
-
           ///API 복사본으로 재요청
           return handler.resolve(clonedRequest);
         } catch (e) {
