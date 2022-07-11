@@ -1,4 +1,5 @@
 import 'package:staika_app/core/constants/enums.dart';
+import 'package:staika_app/core/services.dart';
 import 'package:staika_app/data/repositories/local_repository.dart';
 
 /// app-flutter
@@ -20,9 +21,11 @@ class LocalSaveUseCase {
   }
   void saveSignInStep({required SignInStep step}) {
     _localRepository.sharedPrefSave(key: PrefKey.signInStep, value: step.name);
+    AuthService.to.signInStep.value = step;
   }
   void saveSocialType({required SocialType type}){
     _localRepository.sharedPrefSave(key: PrefKey.socialType, value: type.name);
+    AuthService.to.socialType.value = type;
   }
   void savePassword({required String value}){
     _localRepository.hiveSave(key: HiveKey.password, value: value);

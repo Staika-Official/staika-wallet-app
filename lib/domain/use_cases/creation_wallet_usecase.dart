@@ -29,7 +29,7 @@ class CreationWalletUseCase extends BaseUseCase{
         return _postWalletSecretKeyRepository.postWalletSecretKey(wallet.publicKey, model);
       } , (value) {
         completer.complete(true);
-      },error: (p0) => print("error = $p0"),);
+      });
 
     });
     return completer.future;
