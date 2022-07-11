@@ -47,6 +47,7 @@ import 'package:staika_app/presentation/pages/user/withdrawal/withdraw_complete.
 
 import 'flavors.dart';
 import 'presentation/components/auth_middleware.dart';
+import 'presentation/pages/user/join/creation_wallet.dart';
 
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await initFirebase();
@@ -105,6 +106,7 @@ class MyApp extends StatelessWidget {
       getPages: [
         GetPage(name: Routes.init, middlewares: [AuthMiddleware()], page: () => _flavorBanner(child: Login(), show: F.isDev)),
         GetPage(name: Routes.login, page: () => Login()),
+        GetPage(name: Routes.joinCreationWallet, page: () => CreationWallet()),
         GetPage(name: Routes.joinOnboard, page: () => OnBoarding()),
         GetPage(name: Routes.joinTerms, page: () => JoinTerm()),
         GetPage(name: Routes.joinVerificationEmail, page: () => VerificationEmail()),

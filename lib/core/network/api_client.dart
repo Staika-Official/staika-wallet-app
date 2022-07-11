@@ -42,16 +42,14 @@ class APIClient {
         tempList.add(tempMap);
       });
       e.data = tempList;
-      handler.next(e);
-      return;
     }
+
     if (e.data is Map<String, dynamic>) {
       final Map<String, dynamic> temp = Map.of(e.data as Map<String, dynamic>);
       temp['statusCode'] = e.statusCode;
       e.data = temp;
-      handler.next(e);
     }
-
+    handler.next(e);
   }
 
   requestInterceptor(

@@ -8,6 +8,7 @@ import 'package:staika_app/presentation/components/mixin/network_data_helper.dar
 /// Time: 6:58 오후
 mixin BaseViewMixin {
   final RxBool isProgress = RxBool(false);
+  final RxBool isErrorProgress = RxBool(false);
   final Rxn<BuildContext> _context = Rxn<BuildContext>();
 
   setContext(BuildContext context) {
@@ -15,7 +16,7 @@ mixin BaseViewMixin {
 
     ///프로그래스바 설정
     isProgress.listen((value) {
-      value ? _showProgressBarUI() : _dismissProgressBarUI();
+      value ? showProgressBarUI() : dismissProgressBarUI();
     });
   }
 
@@ -24,9 +25,15 @@ mixin BaseViewMixin {
     state.getNetWorkState().listen((state) {
       switch (state) {
         case NetWorkState.Idle:
+          isErrorProgress.value = false;
+          isProgress.value = false;
+          break;
         case NetWorkState.Completion:
+          isProgress.value = false;
+          break;
         case NetWorkState.Error:
           isProgress.value = false;
+          isErrorProgress.value = true;
           break;
         case NetWorkState.Loading:
           isProgress.value = true;
@@ -47,11 +54,12 @@ mixin BaseViewMixin {
     isProgress.value = false;
   }
 
-  void _showProgressBarUI() {
-    Get.dialog(const Center(child: CircularProgressIndicator()), useSafeArea: true, barrierDismissible: false);
+  void showProgressBarUI() {
+    Get.dialog(const Center(child: CircularProgressIndicator()),
+        useSafeArea: true, barrierDismissible: false);
   }
 
-  void _dismissProgressBarUI() {
+  void dismissProgressBarUI() {
     if (Get.isDialogOpen ?? false) {
       Get.back();
     }
@@ -63,7 +71,11 @@ mixin BaseViewMixin {
     }
   }
 
-  void showBottom({double? height, required Widget contentsWidget, bool isScrollControlled = true, bool isDismissible = false}) {
+  void showBottom(
+      {double? height,
+      required Widget contentsWidget,
+      bool isScrollControlled = true,
+      bool isDismissible = false}) {
     Get.bottomSheet(
         Container(
           height: height,
@@ -83,7 +95,10 @@ mixin BaseViewMixin {
         isDismissible: isDismissible);
   }
 
-  void showSnackbar({required Text contentText, Duration duration = const Duration(seconds: 3), Duration animationDuration = const Duration(milliseconds: 200)}) {
+  void showSnackbar(
+      {required Text contentText,
+      Duration duration = const Duration(seconds: 3),
+      Duration animationDuration = const Duration(milliseconds: 200)}) {
     Get.showSnackbar(
       GetSnackBar(
         borderRadius: 50,

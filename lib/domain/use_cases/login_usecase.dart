@@ -14,18 +14,16 @@ import 'package:staika_app/data/repositories/uaa_repo_impl.dart';
 import 'package:staika_app/domain/entity/token_entity.dart';
 import 'package:staika_app/domain/entity/uaa_user_entity.dart';
 import 'package:staika_app/domain/repositories/login_repo.dart';
+import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/domain/use_cases/social_login.dart';
 import 'package:staika_app/presentation/components/mixin/network_data_helper.dart';
 
-class LoginUseCase{
+class LoginUseCase extends BaseUseCase{
   final LoginRepository repository = LoginRepositoryImpl();
   final UaaAccountRepoImpl _uaaAccountRepo = UaaAccountRepoImpl();
-  late NetworkDataHelper _networkDataHelper;
 
-  void setNetworkDataHelper(NetworkDataHelper networkDataHelper) {
-    _networkDataHelper = networkDataHelper;
-  }
+
   Future<bool> login(SocialType type ,LocalSaveUseCase localSaveUseCase) async{
     final String token = await SocialLoginFactory().getSocialObject(type).getToken();
     final Completer<bool> completer = Completer();
@@ -37,7 +35,7 @@ class LoginUseCase{
       if (type == SocialType.TEST) {
         localSaveUseCase.saveAccessToken(accessToken: SocialType.TEST.accessToken);
         localSaveUseCase.saveRefreshToken( refreshToken: SocialType.TEST.refreshToken);
-        _networkDataHelper.execute<UserEntity>((cancelToken) => _uaaAccountRepo.getUaaAccount(), (value) {
+        helper.execute<UserEntity>((cancelToken) => _uaaAccountRepo.getUaaAccount(), (value) {
           localSaveUseCase.saveUaaID(id: value.id.toString());
           completer.complete(true);
         });
@@ -46,11 +44,11 @@ class LoginUseCase{
       }
 
       final SignInSocialModel signInSocialModel = SignInSocialModel(fcmToken: fcmToken ??= '', provider: type.name, token: token, deviceId: 'deviceId');
-      _networkDataHelper.execute<TokenEntity>((cancelToken) => repository.sendToken(signInSocialModel), (data){
+      helper.execute<TokenEntity>((cancelToken) => repository.sendToken(signInSocialModel), (data){
         localSaveUseCase.saveAccessToken( accessToken: data.accessToken);
         localSaveUseCase.saveRefreshToken( refreshToken: data.refreshToken);
 
-        _networkDataHelper.execute<UserEntity>((cancelToken) => _uaaAccountRepo.getUaaAccount(), (value) {
+        helper.execute<UserEntity>((cancelToken) => _uaaAccountRepo.getUaaAccount(), (value) {
           localSaveUseCase.saveUaaID(id: value.id.toString());
           completer.complete(true);
         });

@@ -6,6 +6,7 @@ import 'package:staika_app/data/models/wallet_secretkey_moel.dart';
 import 'package:staika_app/data/repositories/wallets_repo_impl.dart';
 import 'package:staika_app/domain/entity/wallet_entitiy.dart';
 import 'package:staika_app/domain/repositories/wallets_repo.dart';
+import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/presentation/components/mixin/network_data_helper.dart';
 
@@ -43,25 +44,22 @@ extension ErrorStatusExtension on ErrorStatus {
   }
 }
 
-class CreationWalletPasswordUseCase {
+class CreationWalletPasswordUseCase extends BaseUseCase{
   final RegExp regExp =
       RegExp(r'^(?=.*[A-Za-z])(?=.*\d)(?=.*[$@$!%*#?&])[A-Za-z\d$@$!%*#?&]{8,16}$');
   final RxString _password = ''.obs;
   final RxString _confirmPassword = ''.obs;
   final Rx<FormStatus> _passwordFormStatus = Rx(FormStatus.empty);
   final Rx<ErrorStatus> _errorStatus = Rx(ErrorStatus.basic);
-  late NetworkDataHelper helper;
+
   late Stream<bool> _isSamePassword;
-  final CreateWalletRepository _createWalletRepository = CreateWalletRepositoryImpl();
-  final PostWalletSecretKeyRepository _postWalletSecretKeyRepository = PostWalletSecretKeyRepositoryImpl();
+
 
   CreationWalletPasswordUseCase() {
     _isSamePassword = RX.CombineLatestStream.combine2<String, String, bool>(
         _password.stream, _confirmPassword.stream, (a, b) => a == b);
   }
-  void setNetworkDataHelper (NetworkDataHelper networkDataHelper){
-    helper = networkDataHelper;
-  }
+
 
   Stream<bool> isEnableNextStep() {
     return RX.CombineLatestStream.combine2<FormStatus, bool, bool>(
@@ -118,22 +116,5 @@ class CreationWalletPasswordUseCase {
     return FormStatus.sufficient;
   }
 
-  Future<bool> createWallet(LocalSaveUseCase localSaveUseCase){
-    final Completer<bool> completer = Completer();
-    helper.execute<WalletEntity>((cancelToken) => _createWalletRepository.createWallet(), (wallet) {
-      localSaveUseCase.savePublicKey(value: wallet.publicKey);
-      localSaveUseCase.saveSecretKey(value: wallet.secretKey);
-
-      //fixme: 시크릿키 암호화 필요
-      helper.execute((cancelToken) {
-        final WalletSecretKeyModel model = WalletSecretKeyModel(secretKey: wallet.secretKey);
-        return _postWalletSecretKeyRepository.postWalletSecretKey(wallet.publicKey, model);
-      } , (value) {
-        completer.complete(true);
-      });
-
-    });
-    return completer.future;
-  }
 
 }
