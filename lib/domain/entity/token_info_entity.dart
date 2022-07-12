@@ -11,8 +11,9 @@ part 'token_info_entity.g.dart';
 class TokenInfoEntity with _$TokenInfoEntity {
   const factory TokenInfoEntity({
     @Default('') String name,
-    @Default('') String logoURI,
+    @Default('') String logoUrl,
     @Default('') String symbol,
+    @Default('') String publicKey,
     @Default(0) int decimals,
   }) = _TokenInfoEntity;
 

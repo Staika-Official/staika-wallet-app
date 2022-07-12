@@ -10,15 +10,16 @@ part 'wallet_info_entity.g.dart';
 @freezed
 class WalletInfoEntity with _$WalletInfoEntity {
   const factory WalletInfoEntity({
+    @Default(0) int walletId,
+    @Default('') String walletName,
     @Default('') String publicKey,
-    @Default('') String secretKey,
-    required String address,
-    @Default('') String memberIcon,
-    @Default('') String memberName,
-    @Default('') String memberEmail,
-    @Default('') String favoritesName,
+    required int userId,
+    @Default('') String profileImageUrl,
+    @Default('') String nickname,
+    @Default('') String email,
+    @Default(0) int favoritesId,
   }) = _WalletInfoEntity;
 
-  factory WalletInfoEntity.fromJson(Map<String, Object?> json) =>
+  factory WalletInfoEntity.fromJson(Map<String, dynamic> json) =>
       _$WalletInfoEntityFromJson(json);
 }

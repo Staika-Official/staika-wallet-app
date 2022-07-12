@@ -1,4 +1,4 @@
-import 'dart:collection';
+
 
 import 'package:dio/dio.dart';
 import 'package:logger/logger.dart';
@@ -39,11 +39,11 @@ class APIClient {
     // logger.d(e.data);
     if (e.data is List<dynamic>) {
       List<dynamic> tempList = [];
-      (e.data as List<dynamic>).forEach((element) {
-        Map<String, dynamic> tempMap = element;
-        element['statusCode'] = e.statusCode;
-        tempList.add(tempMap);
-      });
+      for (var element in (e.data as List<dynamic>)) {
+        final Map<String, dynamic> temp = Map.of(element as Map<String, dynamic>);
+        temp['statusCode'] = e.statusCode;
+        tempList.add(temp);
+      }
       e.data = tempList;
     }
 
@@ -80,19 +80,18 @@ class APIClient {
 
     logger.d(
         "--> ${error.response?.statusCode} ${"${error.response?.statusMessage} }"}");
-    //FixMe :  AccessToken 만료 코드 처리
+
     switch (error.response?.statusCode) {
       // AccessToken 만료
       case 401:
         final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
-        final refreshToken = await localSaveUseCase.loadRefreshTokenData();
+        final refreshToken = await localSaveUseCase.loadRefreshToken();
         // final refreshToken = SocialType.TEST.refreshToken;
 
         var refreshDio = Dio();
 
         /// 토큰 갱신 API 요청 시 AccessToken(만료), RefreshToken 포함
         refreshDio.options.headers['Authorization'] = 'Bearer $refreshToken';
-        print('${BaseUrl.uaa.value}/services/uaa/api/sign-in/token');
 
         /// 토큰 갱신 API 요청
         try {

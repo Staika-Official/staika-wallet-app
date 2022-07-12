@@ -48,19 +48,20 @@ class LocalSaveUseCase {
     _localRepository.hiveSave(key: HiveKey.secretKey, value: value);
   }
 
-  Future<String?> loadIdData() {
+
+  Future<String?> loadId() {
     return _localRepository.sharedPrefLoad(key: PrefKey.uaaId);
   }
 
-  Future<String?> loadFcmTokenData() {
+  Future<String?> loadFcmToken() {
     return _localRepository.sharedPrefLoad(key: PrefKey.fcmToken);
   }
 
-  Future<String?> loadAccessTokenData() {
+  Future<String?> loadAccessToken() {
     return _localRepository.sharedPrefLoad(key: PrefKey.accessToken);
   }
 
-  Future<String?> loadRefreshTokenData() {
+  Future<String?> loadRefreshToken() {
     return _localRepository.sharedPrefLoad(key: PrefKey.refreshToken);
   }
 
@@ -68,20 +69,29 @@ class LocalSaveUseCase {
     return _localRepository.sharedPrefLoad(key: PrefKey.uaaId);
   }
 
-  Future<String?> loadEmailData() {
+  Future<String?> loadEmail() {
     return _localRepository.sharedPrefLoad(key: PrefKey.email);
   }
 
-  Future<String?> loadPasswordData() {
+  Future<String?> loadPassword() {
     return _localRepository.hiveLoad(key: HiveKey.password);
   }
 
-  Future<String?> loadSignInStepData() {
+  Future<String?> loadSignInStep() {
     return _localRepository.sharedPrefLoad(key: PrefKey.signInStep);
   }
 
-  Future<String?> loadSocialTypeData() {
+  Future<String?> loadSocialType() {
     return _localRepository.sharedPrefLoad(key: PrefKey.socialType);
+  }
+  Future<String?> loadPassword() {
+    return _localRepository.hiveLoad(key: HiveKey.password);
+  }
+  Future<String?> loadSecretKey() {
+    return _localRepository.hiveLoad(key: HiveKey.secretKey);
+  }
+  Future<String?> loadPublicKey() {
+    return _localRepository.hiveLoad(key: HiveKey.publicKey);
   }
 
   void allRemoveData() {

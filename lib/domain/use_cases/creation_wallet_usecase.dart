@@ -23,7 +23,7 @@ class CreationWalletUseCase extends BaseUseCase{
     helper.execute<WalletEntity>((cancelToken) => _createWalletRepository.createWallet(), (wallet) async{
       useCase.savePublicKey(value: wallet.publicKey);
 
-      String? email = await useCase.loadEmailData();
+      String? email = await useCase.loadEmail();
       String? password = await useCase.loadPasswordData();
       if(email != null && password != null){
         String encryptedKey = _verificationPrivateKeyUseCase.encrypt(wallet.secretKey, email, password);

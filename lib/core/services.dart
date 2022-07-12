@@ -29,8 +29,8 @@ class AuthService extends GetxService {
   }
 
   Future<bool> _checkHasToken() async {
-    String? at = await localSaveUseCase.loadAccessTokenData();
-    String? rt = await localSaveUseCase.loadRefreshTokenData();
+    String? at = await localSaveUseCase.loadAccessToken();
+    String? rt = await localSaveUseCase.loadRefreshToken();
     return (at != null && rt != null);
   }
 

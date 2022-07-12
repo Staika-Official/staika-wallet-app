@@ -27,6 +27,8 @@ abstract class PostWalletSecretKeyRepository {
 
 abstract class GetAccountInfoRepository {
   List<AccountInfoEntity> getAccountInfo();
+abstract class GetAccountInfoRepository{
+  Future<List<AccountInfoEntity>> getAccountInfo(String wallet);
 }
 
 abstract class GetPriceInfoRepository {

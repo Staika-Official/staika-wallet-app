@@ -12,7 +12,6 @@ part 'amount_entity.g.dart';
 @freezed
 class AmountEntity with _$AmountEntity {
   const factory AmountEntity({
-    required TokenInfoEntity tokenInfo,
     @Default(0) int amount,
     @Default('') String uiAmountString,
   }) = _AmountEntity;

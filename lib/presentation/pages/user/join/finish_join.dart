@@ -84,7 +84,7 @@ class FinishJoin extends BaseViewWidget<FinishJoinController> {
                   ),
                 ),
                 onPressed: () {
-                  Get.offAndToNamed(Routes.coinList);
+                  controller!.next();
                 },
                 child: const Text(
                   '확인',

@@ -57,7 +57,7 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                           margin: const EdgeInsets.only(right: 5),
                           width: 20,
                           height: 20,
-                          child: Image.network(walletModel.tokenInfo.logoURI),
+                          child: Image.network(walletModel.tokenInfo.logoUrl),
                         ),
                         Text(
                           walletModel.tokenInfo.name,
@@ -234,7 +234,7 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                             width: 46,
                           ),
                           Text(
-                            controller.list[index].source.owner.memberName,
+                            controller.list[index].source.owner.nickname,
                             style: const TextStyle(
                                 color: Color.fromARGB(255, 165, 165, 165), fontSize: 12),
                           ),
@@ -248,7 +248,7 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                             ),
                           ),
                           Text(
-                            controller.list[index].source.owner.address,
+                            controller.list[index].source.owner.publicKey,
                             style: const TextStyle(
                                 color: Color.fromARGB(255, 165, 165, 165), fontSize: 12),
                           ),
