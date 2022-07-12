@@ -3,14 +3,14 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 import 'package:get/get.dart';
-import 'package:staika_app/data/models/user_model.dart';
+import 'package:staika_app/data/models/member_user_model.dart';
 import 'package:staika_app/data/repositories/member_repo_impl.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 
 class MyPageController extends GetxController {
   final MemberRepositoryImpl _memberRepositoryImpl = MemberRepositoryImpl();
   final LocalSaveUseCase _localSaveUseCase = LocalSaveUseCase();
-  late final Rx<UserModel> user = UserModel(id: -1).obs;
+  late final Rx<MemberUserModel> user = MemberUserModel(id: -1).obs;
   final RxString address = ''.obs;
   final int maxNickNameLength = 20;
   final RxBool isEditMode = false.obs;

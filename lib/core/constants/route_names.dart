@@ -28,6 +28,7 @@ class Routes {
   static const String joinVerificationEmail = '/join/verification_email';
   static const String joinVerificationEmailConfirm = '/join/verification_email_confirm';
   static const String joinCreationWalletPassword = '/join/creation_wallet_password';
+  static const String joinCreationWallet = '/join/creation_wallet';
   static const String joinFinish = '/join/finish_join';
   static const String walletPassword = '/password';
 }

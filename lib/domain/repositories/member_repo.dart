@@ -1,5 +1,5 @@
-import 'package:staika_app/data/models/user_model.dart';
+import 'package:staika_app/data/models/member_user_model.dart';
 
 abstract class MemberRepository {
-  Future<UserModel> getMemberInfo(String id);
+  Future<MemberUserModel> getMemberInfo(String id);
 }

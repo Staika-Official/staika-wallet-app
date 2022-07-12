@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
-import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
+import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/creation_wallet_password_usecase.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
@@ -16,9 +16,13 @@ class CreationWalletPasswordController extends BaseGetXController {
   final RxBool isOneTime = true.obs;
 
   @override
+  List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
+    return list..add(_useCase);
+  }
+
+  @override
   void onInit() {
     super.onInit();
-    _useCase.setNetworkDataHelper(getNetworkDataHelper());
     _useCase.isEnableNextStep().listen((isEnableNext) {
       this.isEnableNext.value = isEnableNext;
     });
@@ -47,8 +51,10 @@ class CreationWalletPasswordController extends BaseGetXController {
   }
 
   void nextStep() {
-    _localSaveUseCase.saveSignInStep(step: SignInStep.finish);
     _localSaveUseCase.savePassword(value: _useCase.getPassword());
-    _useCase.createWallet(_localSaveUseCase).then((value) => Get.offAllNamed(Routes.joinFinish));
+    Get.offAllNamed(Routes.joinCreationWallet);
+
   }
+
+
 }

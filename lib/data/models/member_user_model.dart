@@ -2,35 +2,25 @@ import 'package:json_annotation/json_annotation.dart';
 part 'user_model.g.dart';
 
 @JsonSerializable()
-class UserModel {
+class MemberUserModel {
   int id;
-  bool activated;
-  List<String>? authorities;
-  String createdDate;
   String email;
-  String login;
   String nickname;
   String phone;
   String profileImageUrl;
   String provider;
-  String terminationDate;
   String userCode;
 
-  UserModel({
+  MemberUserModel({
     required this.id,
-    this.activated = false,
-    this.authorities,
-    this.createdDate = '',
     this.email = '',
-    this.login = '',
     this.nickname = '',
     this.phone = '',
     this.profileImageUrl = '',
     this.provider = '',
-    this.terminationDate = '',
     this.userCode = '',
   });
 
-  factory UserModel.fromJson(Map<String, dynamic> json) => _$UserModelFromJson(json);
+  factory MemberUserModel.fromJson(Map<String, dynamic> json) => _$UserModelFromJson(json);
   Map<String, dynamic> toJson() => _$UserModelToJson(this);
 }

@@ -3,12 +3,13 @@ import 'package:staika_app/data/repositories/wallets_repo_impl.dart';
 import 'package:staika_app/domain/entity/account_info_entity.dart';
 import 'package:staika_app/domain/entity/price_Info_entity.dart';
 import 'package:staika_app/domain/entity/transaction_entity.dart';
+import 'package:staika_app/domain/use_cases/base_usecase.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
 /// Date: 2022/06/17
 /// Time: 11:53 오전
-class WalletsUseCase {
+class WalletsUseCase extends BaseUseCase{
   final WalletAccountInfoRepositoryImpl _infoRepo = WalletAccountInfoRepositoryImpl();
   final WalletPriceRepositoryImpl _priceRepo = WalletPriceRepositoryImpl();
   final WalletTransactionRepositoryImpl _transaction = WalletTransactionRepositoryImpl();

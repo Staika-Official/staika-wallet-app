@@ -15,14 +15,17 @@ class LocalRepository {
     return await SharedPref.getInstance().loadData(key);
   }
 
-  void hiveSave({required HiveKey key, required String value}) async {
-    final LazyBox box = await Hive.openLazyBox('user');
-    box.put(key.name, value);
+  Future<void> hiveSave({required HiveKey key, required String value}) async {
+    final Box box = await Hive.openBox('user');
+    await box.put(key.name, value);
+    await box.close();
   }
 
   Future<String> hiveLoad({required HiveKey key}) async {
     final Box box = await Hive.openBox('user');
-    return box.get(key.name);
+    String loadData = await box.get(key.name);
+    await box.close();
+    return loadData;
   }
   void sharedPrefRemove() async{
     SharedPref.getInstance().clearData();

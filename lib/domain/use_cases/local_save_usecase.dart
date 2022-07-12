@@ -1,4 +1,5 @@
 import 'package:staika_app/core/constants/enums.dart';
+import 'package:staika_app/core/services.dart';
 import 'package:staika_app/data/repositories/local_repository.dart';
 
 /// app-flutter
@@ -21,12 +22,18 @@ class LocalSaveUseCase {
     _localRepository.sharedPrefSave(key: PrefKey.uaaId, value: id);
   }
 
+  void saveEmail({required String email}) {
+    _localRepository.sharedPrefSave(key: PrefKey.email, value: email);
+  }
+
   void saveSignInStep({required SignInStep step}) {
     _localRepository.sharedPrefSave(key: PrefKey.signInStep, value: step.name);
+    AuthService.to.signInStep.value = step;
   }
 
   void saveSocialType({required SocialType type}) {
     _localRepository.sharedPrefSave(key: PrefKey.socialType, value: type.name);
+    AuthService.to.socialType.value = type;
   }
 
   void savePassword({required String value}) {
@@ -39,6 +46,10 @@ class LocalSaveUseCase {
 
   void saveSecretKey({required String value}) {
     _localRepository.hiveSave(key: HiveKey.secretKey, value: value);
+  }
+
+  Future<String?> loadIdData() {
+    return _localRepository.sharedPrefLoad(key: PrefKey.uaaId);
   }
 
   Future<String?> loadFcmTokenData() {
@@ -55,6 +66,14 @@ class LocalSaveUseCase {
 
   Future<String?> loadUaaID() {
     return _localRepository.sharedPrefLoad(key: PrefKey.uaaId);
+  }
+
+  Future<String?> loadEmailData() {
+    return _localRepository.sharedPrefLoad(key: PrefKey.email);
+  }
+
+  Future<String?> loadPasswordData() {
+    return _localRepository.hiveLoad(key: HiveKey.password);
   }
 
   Future<String?> loadSignInStepData() {

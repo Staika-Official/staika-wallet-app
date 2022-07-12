@@ -14,11 +14,10 @@ import 'package:staika_app/core/firebase/crashlytics.dart';
 import 'package:staika_app/core/localizely.dart';
 import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/core/services.dart';
-import 'package:staika_app/presentation/pages/coin/detail.dart';
 import 'package:staika_app/presentation/pages/coin/main/coin_main_view.dart';
-import 'package:staika_app/presentation/pages/coin/receive.dart';
-import 'package:staika_app/presentation/pages/coin/send.dart';
-import 'package:staika_app/presentation/pages/coin/transactions.dart';
+import 'package:staika_app/presentation/pages/coin/wallet/detail/wallet_detail_view.dart';
+import 'package:staika_app/presentation/pages/coin/wallet/recive/wallet_receive_view.dart';
+import 'package:staika_app/presentation/pages/coin/wallet/send/send_main_view.dart';
 import 'package:staika_app/presentation/pages/event/event_detail.dart';
 import 'package:staika_app/presentation/pages/event/event_invitation.dart';
 import 'package:staika_app/presentation/pages/preference/accordion_board.dart';
@@ -46,6 +45,7 @@ import 'package:staika_app/presentation/pages/user/withdrawal/withdraw_complete.
 
 import 'flavors.dart';
 import 'presentation/components/auth_middleware.dart';
+import 'presentation/pages/user/join/creation_wallet.dart';
 
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await initFirebase();
@@ -104,17 +104,17 @@ class MyApp extends StatelessWidget {
       getPages: [
         GetPage(name: Routes.init, middlewares: [AuthMiddleware()], page: () => _flavorBanner(child: Login(), show: F.isDev)),
         GetPage(name: Routes.login, page: () => Login()),
+        GetPage(name: Routes.joinCreationWallet, page: () => CreationWallet()),
         GetPage(name: Routes.joinOnboard, page: () => OnBoarding()),
         GetPage(name: Routes.joinTerms, page: () => JoinTerm()),
         GetPage(name: Routes.joinVerificationEmail, page: () => VerificationEmail()),
         GetPage(name: Routes.joinVerificationEmailConfirm, page: () => VerificationEmailConfirm()),
         GetPage(name: Routes.joinCreationWalletPassword, page: () => CreationWalletPassword()),
         GetPage(name: Routes.joinFinish, page: () => FinishJoin()),
-        GetPage(name: Routes.coinList, page: () => CoinMainView()),
-        GetPage(name: Routes.coinDetail, page: () => CoinDetail()),
-        GetPage(name: Routes.coinSend, page: () => CoinSend()),
-        GetPage(name: Routes.coinReceive, page: () => CoinReceive()),
-        GetPage(name: Routes.coinTransactions, page: () => CoinTransactions()),
+        GetPage(name: Routes.coinList, page: () => const CoinMainView()),
+        GetPage(name: Routes.coinDetail, page: () => WalletDetailView()),
+        GetPage(name: Routes.coinSend, page: () => SendMainView()),
+        GetPage(name: Routes.coinReceive, page: () => WalletReceive()),
         GetPage(name: Routes.verificationTerm, page: () => VerificationTerms()),
         GetPage(name: Routes.verificationName, page: () => VerificationName()),
         GetPage(name: Routes.verificationDetail, page: () => VerificationDetail()),

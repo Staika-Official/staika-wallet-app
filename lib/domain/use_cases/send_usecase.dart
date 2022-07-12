@@ -3,13 +3,14 @@ import 'package:staika_app/data/models/send_favorite_model.dart';
 import 'package:staika_app/data/models/send_friend_search_model.dart';
 import 'package:staika_app/data/models/send_recent_model.dart';
 import 'package:staika_app/data/repositories/wallets_repo_impl.dart';
+import 'package:staika_app/domain/use_cases/base_usecase.dart';
 
 
 /// app-flutter
 /// Created by Lim JaeHyo
 /// Date: 2022/06/20
 /// Time: 4:38 오후
-class SendUseCase {
+class SendUseCase extends BaseUseCase{
   final SendRepositoryImpl _impl = SendRepositoryImpl();
   late List<SendFriendSearchModel> _originalFriends;
 
