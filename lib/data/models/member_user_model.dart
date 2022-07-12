@@ -1,5 +1,5 @@
 import 'package:json_annotation/json_annotation.dart';
-part 'user_model.g.dart';
+part 'member_user_model.g.dart';
 
 @JsonSerializable()
 class MemberUserModel {
@@ -21,6 +21,6 @@ class MemberUserModel {
     this.userCode = '',
   });
 
-  factory MemberUserModel.fromJson(Map<String, dynamic> json) => _$UserModelFromJson(json);
-  Map<String, dynamic> toJson() => _$UserModelToJson(this);
+  factory MemberUserModel.fromJson(Map<String, dynamic> json) => _$MemberUserModelFromJson(json);
+  Map<String, dynamic> toJson() => _$MemberUserModelToJson(this);
 }
