@@ -15,12 +15,13 @@ part 'account_info_entity.g.dart';
 class AccountInfoEntity with _$AccountInfoEntity {
   const factory AccountInfoEntity({
     @Default('') String publicKey,
+    @Default(0) int statusCode,
     required WalletInfoEntity owner,
     required TokenInfoEntity tokenInfo,
     required AmountEntity balance,
   }) = _AccountInfoEntity;
 
-  factory AccountInfoEntity.fromJson(Map<String, Object?> json) =>
+  factory AccountInfoEntity.fromJson(Map<String, dynamic> json) =>
       _$AccountInfoEntityFromJson(json);
 }
 

@@ -52,18 +52,18 @@ class NetworkDataHelper {
       _cancelToken[item.runtimeType.toString()] = cancelToken;
     }
     item(cancelToken).then((value) {
-      _logger.d('$value');
+      _logger.log(Level.debug, value);
       data(value);
       _setState(NetWorkState.Completion);
       _removeCancelToken(item.runtimeType.toString());
     }).catchError((Object obj) {
-      _logger.e(" error : ${obj.toString()}");
+      _logger.log(Level.error, obj.toString());
       _setState(NetWorkState.Error);
       _removeCancelToken(item.runtimeType.toString());
       switch (obj.runtimeType) {
         case DioError:
           final res = (obj as DioError).response;
-          _logger.e("Got error : ${res?.statusCode} -> ${res?.statusMessage} ");
+          _logger.log(Level.error, 'Got error : ${res?.statusCode} -> ${res?.statusMessage}');
           if (res?.statusCode == 600 && res?.statusMessage == 'reLogin') {
             final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
               localSaveUseCase.allRemoveData();

@@ -42,10 +42,10 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
                     height: 60,
                     width: 60,
                     alignment: Alignment.topCenter,
-                    child: logic.memberInfo.value!.profileImageUrl.toString().isNotEmpty
+                    child: logic.memberInfo.value.profileImageUrl.toString().isNotEmpty
                         ? ClipRRect(
                             borderRadius: BorderRadius.circular(60 / 2),
-                            child: Image.network(logic.memberInfo.value!.profileImageUrl,
+                            child: Image.network(logic.memberInfo.value.profileImageUrl,
                                 height: 60, fit: BoxFit.cover))
                         : ClipRRect(
                             borderRadius: BorderRadius.circular(60 / 2),
@@ -62,7 +62,7 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
               height: 8,
             ),
             Text(
-              logic.memberInfo.value!.nickname,
+              logic.memberInfo.value.nickname,
               style: const TextStyle(fontSize: 14, color: Colors.grey),
             ),
             const SizedBox(
@@ -119,7 +119,7 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
                       Container(
                         margin: const EdgeInsets.only(right: 11),
                         width: 36,
-                        child: Image.network(item.tokenInfo.logoURI),
+                        child: Image.network(item.tokenInfo.logoUrl),
                       ),
                       SizedBox(
                         width: 36,
@@ -176,7 +176,7 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
                       const SizedBox(
                         width: 2,
                       ),
-                      Text(item.balance.tokenInfo.symbol, style: const TextStyle(fontSize: 14)),
+                      Text(item.tokenInfo.symbol, style: const TextStyle(fontSize: 14)),
                     ],
                   ),
                   Text('₩ ${item.priceInfo.price}',

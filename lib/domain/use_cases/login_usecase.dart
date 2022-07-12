@@ -29,7 +29,7 @@ class LoginUseCase extends BaseUseCase{
     final Completer<bool> completer = Completer();
 
     if(token.isNotEmpty) {
-      String? fcmToken = await localSaveUseCase.loadFcmTokenData();
+      String? fcmToken = await localSaveUseCase.loadFcmToken();
       log('id = $token');
 
       if (type == SocialType.TEST) {

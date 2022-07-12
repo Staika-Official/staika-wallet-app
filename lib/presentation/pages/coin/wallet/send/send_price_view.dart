@@ -107,7 +107,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                   margin: const EdgeInsets.only(left: 12),
                   width: 36,
                   height: 36,
-                  child: Image.network(walletModel.tokenInfo.logoURI),
+                  child: Image.network(walletModel.tokenInfo.logoUrl),
                 ),
                 Expanded(
                   flex: 1,
@@ -303,7 +303,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                       margin: const EdgeInsets.only(left: 12, right: 6),
                       width: 36,
                       height: 36,
-                      child: Image.network(walletModel.tokenInfo.logoURI),
+                      child: Image.network(walletModel.tokenInfo.logoUrl),
                     ),
                     Text(
                       '230 ${walletModel.tokenInfo.symbol}',

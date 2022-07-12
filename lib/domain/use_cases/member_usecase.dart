@@ -15,7 +15,7 @@ class MemberUseCase extends BaseUseCase {
   Future<MemberUserEntity> getMemberUserInfo() async {
     final Completer<MemberUserEntity> completer = Completer();
     final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
-    String? id = await localSaveUseCase.loadIdData();
+    String? id = await localSaveUseCase.loadId();
     helper.execute<MemberUserEntity>((cancelToken) => _getMemberUserImpl.getUserInfo(id ?? ""),
         (value) => completer.complete(value));
     return completer.future;

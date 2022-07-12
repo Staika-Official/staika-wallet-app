@@ -1,4 +1,4 @@
-import 'dart:collection';
+import 'dart:developer';
 
 import 'package:dio/dio.dart';
 import 'package:logger/logger.dart';
@@ -32,15 +32,15 @@ class APIClient {
   }
 
   response(Response e, ResponseInterceptorHandler handler) {
-    // var logger = Logger();
-    // logger.d(e.data);
-    if(e.data is List<dynamic>) {
+    log('Server Response = ${e.data}');
+
+    if (e.data is List<dynamic>) {
       List<dynamic> tempList = [];
-      (e.data as List<dynamic>).forEach((element) {
-        Map<String,dynamic> tempMap = element;
-        element['statusCode'] = e.statusCode;
-        tempList.add(tempMap);
-      });
+      for (var element in (e.data as List<dynamic>)) {
+        final Map<String, dynamic> temp = Map.of(element as Map<String, dynamic>);
+        temp['statusCode'] = e.statusCode;
+        tempList.add(temp);
+      }
       e.data = tempList;
     }
 
@@ -73,20 +73,19 @@ class APIClient {
   onErrorInterceptor(DioError error, ErrorInterceptorHandler handler, Dio dio) async {
     var logger = Logger();
 
-    logger.d("--> ${error.response?.statusCode} ${"${error.response?.statusMessage} }"}");
-    //FixMe :  AccessToken 만료 코드 처리
+    logger.d(
+        "--> ${error.response?.statusCode} ${error.response?.statusMessage} errorMessage = '${error.response?.data['errorMessage']}'");
     switch (error.response?.statusCode) {
       // AccessToken 만료
       case 401:
         final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
-        final refreshToken = await localSaveUseCase.loadRefreshTokenData();
+        final refreshToken = await localSaveUseCase.loadRefreshToken();
         // final refreshToken = SocialType.TEST.refreshToken;
 
         var refreshDio = Dio();
 
         /// 토큰 갱신 API 요청 시 AccessToken(만료), RefreshToken 포함
         refreshDio.options.headers['Authorization'] = 'Bearer $refreshToken';
-        print('${BaseUrl.uaa.value}/services/uaa/api/sign-in/token');
 
         /// 토큰 갱신 API 요청
         try {
@@ -99,12 +98,15 @@ class APIClient {
 
           /// AccessToken의 만료로 수행하지 못했던 API 요청에 담겼던 AccessToken 갱신
           error.requestOptions.headers['Authorization'] = 'Bearer $newAccessToken';
+
           /// 수행하지 못했던 API 요청 복사본 생성
-          final clonedRequest = await dio.request(error.requestOptions.baseUrl + error.requestOptions.path,
+          final clonedRequest = await dio.request(
+              error.requestOptions.baseUrl + error.requestOptions.path,
               options: Options(
                   method: error.requestOptions.method, headers: error.requestOptions.headers),
               data: error.requestOptions.data,
               queryParameters: error.requestOptions.queryParameters);
+
           ///API 복사본으로 재요청
           return handler.resolve(clonedRequest);
         } catch (e) {
@@ -119,6 +121,4 @@ class APIClient {
         return handler.next(error);
     }
   }
-
-
 }

@@ -25,8 +25,8 @@ abstract class RestClient {
   Future<List<EventListModel>> getEventList(@CancelRequest() CancelToken cancelToken);
 
   ///회원의 Sol 와 SPL-Token 목록 조회
-  @GET("/wallet/account")
-  Future<List<AccountInfoEntity>> getWalletAccount();
+  @GET("/api/wallet/{wallet}/token")
+  Future<List<AccountInfoEntity>> getWalletAccount(@Path() String wallet);
 
   ///회원 Solana Wallet 생성
   @POST("/api/wallet")

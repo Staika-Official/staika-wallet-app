@@ -56,7 +56,7 @@ class SendCoinCompletionView extends BaseViewWidget {
                         margin: const EdgeInsets.only(left: 12),
                         width: 36,
                         height: 36,
-                        child: Image.network(walletModel.tokenInfo.logoURI),
+                        child: Image.network(walletModel.tokenInfo.logoUrl),
                       ),
                       const SizedBox(width: 6),
                       Text(

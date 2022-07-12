@@ -30,6 +30,8 @@ class CoinComponentController extends BaseGetXController {
   void onReady() {
     super.onReady();
     getMemberUser();
+    _walletsUseCase.getInfo();
+
   }
   void getMemberUser() async{
     final MemberUserEntity entity = await _memberUseCase.getMemberUserInfo();
