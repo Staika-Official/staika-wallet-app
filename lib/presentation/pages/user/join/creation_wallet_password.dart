@@ -15,8 +15,8 @@ class CreationWalletPassword extends BaseViewWidget<CreationWalletPasswordContro
   @override
   Widget buildChildWidget(CreationWalletPasswordController? controller) {
     controller!.isOneTime.listen((p0) {
-      if(p0 == false){
-        controller.oneTime( showOneTimeBottom);
+      if(p0){
+        showOneTimeBottom2();
       }
     });
     return Column(
@@ -142,8 +142,81 @@ class CreationWalletPassword extends BaseViewWidget<CreationWalletPasswordContro
     );
   }
 
+  void showOneTimeBottom2(){
+    Get.bottomSheet(
+      Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(50),
+        ),
+        child: Column(
+          children: <Widget>[
+            Expanded(
+              child: Column(
+                children: <Widget>[
+                  Container(
+                    margin: const EdgeInsets.only(top: 60, bottom: 25),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    width: 80,
+                    height: 80,
+                    clipBehavior: Clip.antiAlias,
+                    child: const Image(
+                      image: AssetImage("assets/images/ic_alert.png"),
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                  const Text(
+                    '확인해주세요',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontWeight: FontWeight.w500,
+                      fontSize: 22,
+                      height: 30 / 22,
+                    ),
+                  ),
+                  const Padding(
+                    padding: EdgeInsets.only(top: 14),
+                    child: Text(
+                      '스타이카 월렛은 회원님의 비밀번호를\n저장하지 않기 때문에 비밀번호 찾기 또한\n불가능 합니다. 설정하신 비밀번호는\n반드시 안전하게 보관해 주시길 바랍니다.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontWeight: FontWeight.w500,
+                        fontSize: 16,
+                        height: 24 / 16,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Container(
+              height: 60,
+              width: double.infinity,
+              margin: const EdgeInsets.only(
+                  left: 20.0, right: 20.0, bottom: 35.0),
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  onPrimary: Colors.white,
+                  primary: Colors.black,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+                onPressed: () => Get.back(),
+                child: const Text('확인했습니다'),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   void showOneTimeBottom(){
-    showBottom(height: getContext().height * 0.55, contentsWidget: Column(
+    showBottom(height: getContext().height * 0.55, contentsWidget:
+    Column(
       children: <Widget>[
         Expanded(
           child: Column(

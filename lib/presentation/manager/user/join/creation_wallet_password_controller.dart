@@ -13,7 +13,7 @@ class CreationWalletPasswordController extends BaseGetXController {
   final Rx<FormStatus> confirmPasswordFormStatus = Rx(FormStatus.empty);
   final RxBool isEnableNext = false.obs;
   final Rx<ErrorStatus> errorMsg = Rx(ErrorStatus.basic);
-  final RxBool isOneTime = true.obs;
+  final RxBool isOneTime = false.obs;
 
   @override
   List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
@@ -34,12 +34,12 @@ class CreationWalletPasswordController extends BaseGetXController {
 
   @override
   void onReady() {
-    isOneTime.value = false;
+    isOneTime.value = true;
   }
 
-  void oneTime(Function function) {
-    isOneTime.value = true;
-    Future.delayed(const Duration(seconds: 3), function());
+  @override
+  void onClose() {
+    isOneTime.value = false;
   }
 
   updatePassword(String password) {
