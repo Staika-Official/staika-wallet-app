@@ -4,6 +4,7 @@ import 'package:staika_app/data/models/event_list_model.dart';
 import 'package:staika_app/data/models/send_favorite_model.dart';
 import 'package:staika_app/data/models/send_transfer_model.dart';
 import 'package:staika_app/data/models/sign_in_social_model.dart';
+import 'package:staika_app/data/models/user_model.dart';
 import 'package:staika_app/data/models/wallet_secretkey_moel.dart';
 import 'package:staika_app/domain/entity/favorites_entity.dart';
 import 'package:staika_app/domain/entity/account_info_entity.dart';
@@ -70,6 +71,10 @@ abstract class RestClient {
   ///로그인후 id 얻기위한 uua account
   @GET("/api/account")
   Future<UserEntity> getUaaAccount();
+
+  /// 내정보 가저오기                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               account
+  @GET("/api/users/{id}")
+  Future<UserModel> getMemberInfo(@Path() String id);
 
   ///보드 로드
   @GET("/api/posts/list")

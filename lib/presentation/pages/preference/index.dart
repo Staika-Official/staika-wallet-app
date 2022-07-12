@@ -151,6 +151,7 @@ class Preferences extends StatelessWidget with BaseViewMixin {
                                   fontWeight: FontWeight.w500,
                                   height: 12 / 14,
                                   letterSpacing: -0.5,
+                                  color: Color(0xff878787),
                                 ),
                               ),
                             ),

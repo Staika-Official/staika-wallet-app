@@ -5,21 +5,22 @@ import 'package:image_picker/image_picker.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:flutter_svg_provider/flutter_svg_provider.dart' as SvgProvider;
-import 'package:staika_app/presentation/manager/user/edit_profile_controller.dart';
+import 'package:staika_app/presentation/manager/preference/my_page_controller.dart';
 
-class MyPage extends BaseViewWidget<EditProfileController> {
+class MyPage extends BaseViewWidget<MyPageController> {
   final ImagePicker _picker = ImagePicker();
+  final TextEditingController _nickname_controller = TextEditingController();
 
   MyPage({Key? key})
       : super(
           key: key,
-          controller: EditProfileController(),
+          controller: MyPageController(),
           backgroundColor: Color(0xffF6F7F7),
           disableSafeArea: true,
         );
 
   @override
-  Widget setAppbarTitleChildWidget(EditProfileController? controller) {
+  Widget setAppbarTitleChildWidget(MyPageController? controller) {
     return const Center(
       child: Text(
         '계정 정보',
@@ -32,7 +33,7 @@ class MyPage extends BaseViewWidget<EditProfileController> {
   }
 
   @override
-  Widget buildChildWidget(EditProfileController? controller) {
+  Widget buildChildWidget(MyPageController? controller) {
     return SafeArea(
       child: Column(
         children: <Widget>[
@@ -68,6 +69,7 @@ class MyPage extends BaseViewWidget<EditProfileController> {
                     padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
                     child: controller!.isEditMode.value
                         ? TextField(
+                            controller: _nickname_controller,
                             onChanged: (nickName) => controller.updateNickName(nickName),
                             cursorColor: Colors.black,
                             textAlign: TextAlign.center,
@@ -107,7 +109,7 @@ class MyPage extends BaseViewWidget<EditProfileController> {
                                     ),
                                     children: [
                                       TextSpan(
-                                        text: controller.nickname.value.length.toString(),
+                                        text: controller.user.value.nickname.length.toString(),
                                         style: const TextStyle(
                                           color: Colors.black,
                                           fontSize: 13,
@@ -127,13 +129,13 @@ class MyPage extends BaseViewWidget<EditProfileController> {
                         : Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: <Widget>[
-                              const Text(
-                                '나는야 박춘복',
+                              Text(
+                                controller.user.value.nickname.isNotEmpty ? controller.user.value.nickname : '닉네임 없으요',
                                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
                               ),
                               InkWell(
                                 borderRadius: BorderRadius.circular(50),
-                                onTap: () => controller.toggleEditMode(),
+                                onTap: () => controller.toggleEditMode(textController: _nickname_controller),
                                 child: SvgPicture.asset('assets/images/icons/icon_edit.svg'),
                               ),
                             ],
@@ -236,19 +238,15 @@ class MyPage extends BaseViewWidget<EditProfileController> {
                                   Expanded(
                                     child: Row(
                                       mainAxisAlignment: MainAxisAlignment.end,
-                                      children: const <Widget>[
-                                        Text(
-                                          '카카오',
-                                          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: Color.fromARGB(255, 168, 168, 168)),
-                                        ),
-                                        SizedBox(
-                                          width: 8.0,
-                                        ),
-                                        Text(
-                                          'GOOGLE',
-                                          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: Color.fromARGB(255, 168, 168, 168)),
-                                        ),
-                                      ],
+                                      children: controller.providerList.value.map((provider) {
+                                        return Padding(
+                                          padding: const EdgeInsets.only(left: 8.0),
+                                          child: Text(
+                                            provider,
+                                            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: Color.fromARGB(255, 168, 168, 168)),
+                                          ),
+                                        );
+                                      }).toList(),
                                     ),
                                   )
                                 ],
@@ -266,15 +264,25 @@ class MyPage extends BaseViewWidget<EditProfileController> {
                               padding: const EdgeInsets.all(8.0),
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: const <Widget>[
+                                children: <Widget>[
                                   Text(
                                     '이메일 주소',
-                                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: Color.fromARGB(255, 58, 58, 58)),
+                                    style: TextStyle(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w500,
+                                      color: Color.fromARGB(255, 58, 58, 58),
+                                    ),
                                   ),
-                                  Text(
-                                    'dodocap@eztechfin.co.kr',
-                                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: Color.fromARGB(255, 168, 168, 168)),
-                                  ),
+                                  Obx(() {
+                                    return Text(
+                                      controller.user.value.email,
+                                      style: TextStyle(
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w500,
+                                        color: Color.fromARGB(255, 168, 168, 168),
+                                      ),
+                                    );
+                                  }),
                                 ],
                               ),
                             ),
@@ -290,7 +298,11 @@ class MyPage extends BaseViewWidget<EditProfileController> {
                               padding: EdgeInsets.all(8.0),
                               child: Text(
                                 '탈퇴하기',
-                                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: Color.fromARGB(255, 58, 58, 58)),
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w500,
+                                  color: Color.fromARGB(255, 58, 58, 58),
+                                ),
                               ),
                             ),
                             trailing: SvgPicture.asset('assets/images/icons/icon_chevron_right_grey.svg'),

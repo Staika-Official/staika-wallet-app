@@ -1,10 +1,8 @@
-import 'package:staika_app/data/repositories/base_repository_jmpl.dart';
+import 'package:staika_app/data/repositories/base_repository_impl.dart';
 import 'package:staika_app/domain/entity/board_posts_entity.dart';
 import 'package:staika_app/domain/repositories/terms_list_repo.dart';
 
-
 class JoinTermsListRepoImpl extends BaseRepository implements TermsListRepository {
-
   @override
   BaseUrl baseUrl = BaseUrl.board;
 
@@ -16,5 +14,4 @@ class JoinTermsListRepoImpl extends BaseRepository implements TermsListRepositor
 
     return getAPIClient().getPosts(map);
   }
-
 }

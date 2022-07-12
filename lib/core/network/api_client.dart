@@ -4,7 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:logger/logger.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/network/rest_client.dart';
-import 'package:staika_app/data/repositories/base_repository_jmpl.dart';
+import 'package:staika_app/data/repositories/base_repository_impl.dart';
 import 'package:staika_app/data/repositories/shared_pref.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 
@@ -34,10 +34,10 @@ class APIClient {
   response(Response e, ResponseInterceptorHandler handler) {
     // var logger = Logger();
     // logger.d(e.data);
-    if(e.data is List<dynamic>) {
+    if (e.data is List<dynamic>) {
       List<dynamic> tempList = [];
       (e.data as List<dynamic>).forEach((element) {
-        Map<String,dynamic> tempMap = element;
+        Map<String, dynamic> tempMap = element;
         element['statusCode'] = e.statusCode;
         tempList.add(tempMap);
       });
@@ -51,11 +51,9 @@ class APIClient {
       e.data = temp;
       handler.next(e);
     }
-
   }
 
-  requestInterceptor(
-      RequestOptions options, RequestInterceptorHandler handler, bool needToken) async {
+  requestInterceptor(RequestOptions options, RequestInterceptorHandler handler, bool needToken) async {
     var logger = Logger();
     final StringBuffer buffer = StringBuffer();
     buffer.write("--> ${options.method.toUpperCase()}");
@@ -101,12 +99,11 @@ class APIClient {
 
           /// AccessToken의 만료로 수행하지 못했던 API 요청에 담겼던 AccessToken 갱신
           error.requestOptions.headers['Authorization'] = 'Bearer $newAccessToken';
+
           /// 수행하지 못했던 API 요청 복사본 생성
           final clonedRequest = await dio.request(error.requestOptions.baseUrl + error.requestOptions.path,
-              options: Options(
-                  method: error.requestOptions.method, headers: error.requestOptions.headers),
-              data: error.requestOptions.data,
-              queryParameters: error.requestOptions.queryParameters);
+              options: Options(method: error.requestOptions.method, headers: error.requestOptions.headers), data: error.requestOptions.data, queryParameters: error.requestOptions.queryParameters);
+
           ///API 복사본으로 재요청
           return handler.resolve(clonedRequest);
         } catch (e) {
@@ -121,6 +118,4 @@ class APIClient {
         return handler.next(error);
     }
   }
-
-
 }

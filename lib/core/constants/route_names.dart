@@ -18,7 +18,6 @@ class Routes {
   static const String preferenceNotificationAlert = '/preferences/notification';
   static const String preferenceBoard = '/preferences/board/:boardType';
   static const String myPage = '/my-page';
-  static const String editProfile = '/edit-profile';
   static const String withdrawAccount = '/withdraw';
   static const String withdrawComplete = '/withdraw-complete';
   static const String terms = '/terms/:termCode';

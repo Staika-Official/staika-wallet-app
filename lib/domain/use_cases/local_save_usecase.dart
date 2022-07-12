@@ -9,50 +9,64 @@ import 'package:staika_app/data/repositories/local_repository.dart';
 class LocalSaveUseCase {
   final LocalRepository _localRepository = LocalRepository();
 
-  void saveAccessToken({required String accessToken}){
+  void saveAccessToken({required String accessToken}) {
     _localRepository.sharedPrefSave(key: PrefKey.accessToken, value: accessToken);
   }
-  void saveRefreshToken({required String refreshToken}){
+
+  void saveRefreshToken({required String refreshToken}) {
     _localRepository.sharedPrefSave(key: PrefKey.refreshToken, value: refreshToken);
   }
-  void saveUaaID({required String id}){
+
+  void saveUaaID({required String id}) {
     _localRepository.sharedPrefSave(key: PrefKey.uaaId, value: id);
   }
+
   void saveSignInStep({required SignInStep step}) {
     _localRepository.sharedPrefSave(key: PrefKey.signInStep, value: step.name);
   }
-  void saveSocialType({required SocialType type}){
+
+  void saveSocialType({required SocialType type}) {
     _localRepository.sharedPrefSave(key: PrefKey.socialType, value: type.name);
   }
-  void savePassword({required String value}){
+
+  void savePassword({required String value}) {
     _localRepository.hiveSave(key: HiveKey.password, value: value);
   }
-  void savePublicKey({required String value}){
+
+  void savePublicKey({required String value}) {
     _localRepository.hiveSave(key: HiveKey.publicKey, value: value);
   }
-  void saveSecretKey({required String value}){
+
+  void saveSecretKey({required String value}) {
     _localRepository.hiveSave(key: HiveKey.secretKey, value: value);
   }
 
   Future<String?> loadFcmTokenData() {
     return _localRepository.sharedPrefLoad(key: PrefKey.fcmToken);
   }
+
   Future<String?> loadAccessTokenData() {
     return _localRepository.sharedPrefLoad(key: PrefKey.accessToken);
   }
+
   Future<String?> loadRefreshTokenData() {
     return _localRepository.sharedPrefLoad(key: PrefKey.refreshToken);
   }
+
+  Future<String?> loadUaaID() {
+    return _localRepository.sharedPrefLoad(key: PrefKey.uaaId);
+  }
+
   Future<String?> loadSignInStepData() {
     return _localRepository.sharedPrefLoad(key: PrefKey.signInStep);
   }
+
   Future<String?> loadSocialTypeData() {
     return _localRepository.sharedPrefLoad(key: PrefKey.socialType);
   }
 
-  void allRemoveData(){
+  void allRemoveData() {
     _localRepository.sharedPrefRemove();
     _localRepository.hiveRemove();
-
   }
 }

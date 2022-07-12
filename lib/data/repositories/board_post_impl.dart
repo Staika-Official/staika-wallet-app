@@ -1,4 +1,4 @@
-import 'package:staika_app/data/repositories/base_repository_jmpl.dart';
+import 'package:staika_app/data/repositories/base_repository_impl.dart';
 import 'package:staika_app/domain/entity/board_posts_entity.dart';
 import 'package:staika_app/domain/repositories/board_post_repo.dart';
 

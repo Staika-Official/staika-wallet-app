@@ -22,7 +22,6 @@ import 'package:staika_app/presentation/pages/coin/transactions.dart';
 import 'package:staika_app/presentation/pages/event/event_detail.dart';
 import 'package:staika_app/presentation/pages/event/event_invitation.dart';
 import 'package:staika_app/presentation/pages/preference/accordion_board.dart';
-import 'package:staika_app/presentation/pages/preference/edit_profile.dart';
 import 'package:staika_app/presentation/pages/preference/favourite.dart';
 import 'package:staika_app/presentation/pages/preference/index.dart';
 import 'package:staika_app/presentation/pages/preference/my_page.dart';
@@ -129,7 +128,6 @@ class MyApp extends StatelessWidget {
         GetPage(name: Routes.preferenceBoard, page: () => AccordionBoard()),
         GetPage(name: Routes.preferenceNotificationAlert, page: () => NotificationAlert()),
         GetPage(name: Routes.myPage, page: () => MyPage()),
-        GetPage(name: Routes.editProfile, page: () => EditProfile()),
         GetPage(name: Routes.withdrawAccount, page: () => WithdrawAccount()),
         GetPage(name: Routes.withdrawComplete, page: () => WithdrawComplete()),
         GetPage(name: Routes.terms, page: () => Terms()),
