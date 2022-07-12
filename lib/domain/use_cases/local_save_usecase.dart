@@ -73,10 +73,6 @@ class LocalSaveUseCase {
     return _localRepository.sharedPrefLoad(key: PrefKey.email);
   }
 
-  Future<String?> loadPassword() {
-    return _localRepository.hiveLoad(key: HiveKey.password);
-  }
-
   Future<String?> loadSignInStep() {
     return _localRepository.sharedPrefLoad(key: PrefKey.signInStep);
   }

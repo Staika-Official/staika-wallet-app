@@ -25,8 +25,6 @@ abstract class PostWalletSecretKeyRepository {
   Future<void> postWalletSecretKey(String wallet, WalletSecretKeyModel model);
 }
 
-abstract class GetAccountInfoRepository {
-  List<AccountInfoEntity> getAccountInfo();
 abstract class GetAccountInfoRepository{
   Future<List<AccountInfoEntity>> getAccountInfo(String wallet);
 }

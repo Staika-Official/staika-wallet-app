@@ -36,7 +36,7 @@ class AuthService extends GetxService {
 
 
   Future<SignInStep> _signInStep() async {
-    String? step = await localSaveUseCase.loadSignInStepData();
+    String? step = await localSaveUseCase.loadSignInStep();
     if (step == null) {
       return Future.value(SignInStep.init);
     }
@@ -44,7 +44,7 @@ class AuthService extends GetxService {
   }
 
   Future<SocialType> _socialType() async {
-    String? socialType = await localSaveUseCase.loadSocialTypeData();
+    String? socialType = await localSaveUseCase.loadSocialType();
     if (socialType == null) {
       return Future.value(SocialType.EMPTY);
     }

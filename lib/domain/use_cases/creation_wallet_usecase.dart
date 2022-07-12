@@ -24,7 +24,7 @@ class CreationWalletUseCase extends BaseUseCase{
       useCase.savePublicKey(value: wallet.publicKey);
 
       String? email = await useCase.loadEmail();
-      String? password = await useCase.loadPasswordData();
+      String? password = await useCase.loadPassword();
       if(email != null && password != null){
         String encryptedKey = _verificationPrivateKeyUseCase.encrypt(wallet.secretKey, email, password);
         useCase.saveSecretKey(value: encryptedKey);
