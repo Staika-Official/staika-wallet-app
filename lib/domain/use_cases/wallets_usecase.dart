@@ -32,7 +32,7 @@ class WalletsUseCase extends BaseUseCase {
   Future<List<WalletModel>> getWalletModels() {
     Completer<List<WalletModel>> completer = Completer();
 
-    helper.syncExecute2<List<AccountInfoEntity>,List<PriceInfoEntity>,List<WalletModel>>((cancelToken) => _getInfo(), (cancelToken, item) {
+    helper.syncExecute2<List<AccountInfoEntity>,List<PriceInfoEntity>>((cancelToken) => _getInfo(), (cancelToken, item) {
       StringBuffer sb = StringBuffer();
       for (var element in item) {
         if (element.tokenInfo.publicKey.isNotEmpty) {

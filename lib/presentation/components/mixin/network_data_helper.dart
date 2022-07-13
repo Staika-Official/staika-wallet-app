@@ -37,7 +37,7 @@ class NetworkDataHelper {
 
   //
 
-  execute<T>(Future<T> Function(CancelToken cancelToken) item, Function(T) data,
+  execute<T>(Future<T> Function(CancelToken ct) item, Function(T) data,
       {Function(String)? error}) {
     _setState(NetWorkState.Idle);
     _setState(NetWorkState.Loading);
@@ -79,7 +79,7 @@ class NetworkDataHelper {
 ///       log(item2.toString());
 ///     }
 ///     );
-  syncExecute2<A,B,R>(Future<A> Function(CancelToken cancelToken) item , Future<B> Function(CancelToken, A) item2,Function(A,B) data2 ,{Function(String)? error}) async {
+  syncExecute2<A, B>(Future<A> Function(CancelToken ct) item, Future<B> Function(CancelToken ct, A a) item2, Function(A a,B b) data2 ,{Function(String)? error}) async {
     _setState(NetWorkState.Idle);
     _setState(NetWorkState.Loading);
     ///중복 호출 방지용
@@ -87,8 +87,8 @@ class NetworkDataHelper {
       return;
     }
 
-    var cancelToken = CancelToken();
     try {
+      var cancelToken = CancelToken();
       if (item.runtimeType.toString().contains('CancelToken')) {
         _cancelToken[item.runtimeType.toString()] = cancelToken;
       }
@@ -112,16 +112,16 @@ class NetworkDataHelper {
     }
 
   }
-  syncExecute3<A,B,C,R>(Future<A> Function(CancelToken cancelToken) item , Future<B> Function(CancelToken, A) item2 ,Future<C> Function(CancelToken,A ,B ) item3,Function(A,B,C) data3 ,{Function(String)? error}) async {
+  syncExecute3<A, B, C>(Future<A> Function(CancelToken ct) item, Future<B> Function(CancelToken ct, A a) item2, Future<C> Function(CancelToken ct, A a, B b) item3, Function(A a, B b, C c) data3 ,{Function(String)? error}) async {
     _setState(NetWorkState.Idle);
     _setState(NetWorkState.Loading);
     ///중복 호출 방지용
     if (_cancelToken.containsKey(item.runtimeType.toString())) {
       return;
     }
-    var cancelToken = CancelToken();
 
     try {
+      var cancelToken = CancelToken();
       if (item.runtimeType.toString().contains('CancelToken')) {
         _cancelToken[item.runtimeType.toString()] = cancelToken;
       }
@@ -161,7 +161,7 @@ class NetworkDataHelper {
   ///     },(p0) async{
   ///     log(p0.toString());
   ///     },);
-  multiExecute(List<Future<dynamic>> Function(CancelToken cancelToken) item,Function(List<dynamic>) data, {Function(String)? error}) async{
+  multiExecute(List<Future<dynamic>> Function(CancelToken ct) item, Function(List<dynamic>) data, {Function(String)? error}) async{
     _setState(NetWorkState.Idle);
     _setState(NetWorkState.Loading);
 
