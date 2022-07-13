@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
-import 'package:staika_app/presentation/components/default_container.dart';
-import 'package:staika_app/presentation/components/mixin/base_view_mixin.dart';
+import 'package:staika_app/presentation/components/base_view.dart';
+import 'package:staika_app/presentation/manager/preference/preference_controller.dart';
 
-class Preferences extends StatelessWidget with BaseViewMixin {
-  Preferences({Key? key}) : super(key: key);
+class Preferences extends BaseViewWidget<PreferenceController> {
+  Preferences({Key? key}) : super(key: key, controller: PreferenceController());
 
   void showLogoutConfirmation() {
     showBottom(
@@ -96,146 +96,148 @@ class Preferences extends StatelessWidget with BaseViewMixin {
   }
 
   @override
-  Widget build(BuildContext context) {
-    return DefaultContainer(
-      titleChild: const Text(
-        '설정',
-        style: TextStyle(
-          color: Colors.black,
-          fontSize: 16,
-          height: 18 / 16,
-          fontWeight: FontWeight.w500,
-        ),
+  Widget setAppbarTitleChildWidget(PreferenceController? controller) {
+    return const Text(
+      '설정',
+      style: TextStyle(
+        color: Colors.black,
+        fontSize: 16,
+        height: 18 / 16,
+        fontWeight: FontWeight.w500,
       ),
-      child: SingleChildScrollView(
-        physics: const ClampingScrollPhysics(),
-        child: Column(
-          children: [
-            InkWell(
-              onTap: () => Get.toNamed(Routes.myPage),
-              child: Container(
-                height: 80,
-                padding: const EdgeInsets.symmetric(horizontal: 15),
-                child: Row(
-                  children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(45),
-                      child: Image.network(
-                        'https://picsum.photos/45/45',
-                        width: 45,
-                        height: 45,
-                      ),
+    );
+  }
+
+  @override
+  Widget buildChildWidget(PreferenceController? controller) {
+    return SingleChildScrollView(
+      physics: const ClampingScrollPhysics(),
+      child: Column(
+        children: [
+          InkWell(
+            onTap: () => Get.toNamed(Routes.myPage),
+            child: Container(
+              height: 80,
+              padding: const EdgeInsets.symmetric(horizontal: 15),
+              child: Row(
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(45),
+                    child: Image.network(
+                      'https://picsum.photos/45/45',
+                      width: 45,
+                      height: 45,
                     ),
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 10),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: const [
-                            Text(
-                              '나는야 박춘복',
+                  ),
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            controller!.user.value.nickname,
+                            style: const TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w500,
+                              height: 18 / 16,
+                              letterSpacing: -0.5,
+                            ),
+                          ),
+                          const Padding(
+                            padding: EdgeInsets.only(top: 8),
+                            child: Text(
+                              '계정 정보',
                               style: TextStyle(
-                                fontSize: 18,
+                                fontSize: 14,
                                 fontWeight: FontWeight.w500,
-                                height: 18 / 16,
+                                height: 12 / 14,
                                 letterSpacing: -0.5,
+                                color: Color(0xff878787),
                               ),
                             ),
-                            Padding(
-                              padding: EdgeInsets.only(top: 8),
-                              child: Text(
-                                '계정 정보',
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w500,
-                                  height: 12 / 14,
-                                  letterSpacing: -0.5,
-                                  color: Color(0xff878787),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
                     ),
-                    SvgPicture.asset('assets/images/icons/icon_chevron_right_black.svg')
-                  ],
+                  ),
+                  SvgPicture.asset('assets/images/icons/icon_chevron_right_black.svg')
+                ],
+              ),
+            ),
+          ),
+          SectionBox(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                  child: GestureDetector(
+                    onTap: () => Get.toNamed(Routes.eventDetail),
+                    child: Image.asset(
+                      'assets/images/banner_event.png',
+                      width: double.infinity,
+                    ),
+                  ),
                 ),
-              ),
+                PreferenceItem(
+                  title: '즐겨찾기',
+                  onTap: () => Get.toNamed(Routes.preferenceFavourite),
+                ),
+                PreferenceItem(
+                  title: '본인인증',
+                  onTap: () => Get.toNamed(Routes.verificationTerm),
+                ),
+                PreferenceItem(
+                  title: '알림',
+                  onTap: () => Get.toNamed(Routes.preferenceNotificationAlert),
+                ),
+              ],
             ),
-            SectionBox(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                    child: GestureDetector(
-                      onTap: () => Get.toNamed(Routes.eventDetail),
-                      child: Image.asset(
-                        'assets/images/banner_event.png',
-                        width: double.infinity,
-                      ),
-                    ),
-                  ),
-                  PreferenceItem(
-                    title: '즐겨찾기',
-                    onTap: () => Get.toNamed(Routes.preferenceFavourite),
-                  ),
-                  PreferenceItem(
-                    title: '본인인증',
-                    onTap: () => Get.toNamed(Routes.verificationTerm),
-                  ),
-                  PreferenceItem(
-                    title: '알림',
-                    onTap: () => Get.toNamed(Routes.preferenceNotificationAlert),
-                  ),
-                ],
-              ),
+          ),
+          SectionBox(
+            child: Column(
+              children: [
+                PreferenceItem(
+                  title: '공지사항',
+                  onTap: () => Get.toNamed(Routes.preferenceBoard, arguments: {'boardType': 'NOTICE'}),
+                ),
+                PreferenceItem(
+                  title: 'FAQ',
+                  onTap: () => Get.toNamed(Routes.preferenceBoard, arguments: {'boardType': 'FAQ'}),
+                ),
+                PreferenceItem(
+                  title: '이용약관',
+                  onTap: () => Get.toNamed(Routes.terms, arguments: {'termCode': '01'}),
+                ),
+                PreferenceItem(
+                  title: '개인정보 처리방침',
+                  onTap: () => Get.toNamed(Routes.terms, arguments: {'termCode': '02'}),
+                ),
+                PreferenceItem(
+                  title: '마케팅 동의',
+                  onTap: () => Get.toNamed(Routes.terms, arguments: {'termCode': '03'}),
+                ),
+              ],
             ),
-            SectionBox(
-              child: Column(
-                children: [
-                  PreferenceItem(
-                    title: '공지사항',
-                    onTap: () => Get.toNamed(Routes.preferenceBoard, arguments: {'boardType': 'NOTICE'}),
-                  ),
-                  PreferenceItem(
-                    title: 'FAQ',
-                    onTap: () => Get.toNamed(Routes.preferenceBoard, arguments: {'boardType': 'FAQ'}),
-                  ),
-                  PreferenceItem(
-                    title: '이용약관',
-                    onTap: () => Get.toNamed(Routes.terms, arguments: {'termCode': '01'}),
-                  ),
-                  PreferenceItem(
-                    title: '개인정보 처리방침',
-                    onTap: () => Get.toNamed(Routes.terms, arguments: {'termCode': '02'}),
-                  ),
-                  PreferenceItem(
-                    title: '마케팅 동의',
-                    onTap: () => Get.toNamed(Routes.terms, arguments: {'termCode': '03'}),
-                  ),
-                ],
-              ),
+          ),
+          SectionBox(
+            child: Column(
+              children: [
+                PreferenceItem(
+                  title: '로그아웃',
+                  onTap: () => showLogoutConfirmation(),
+                ),
+                const PreferenceItem(
+                  title: '버전정보',
+                  type: ItemType.descriptive,
+                  description: 'v1.0.0',
+                ),
+              ],
             ),
-            SectionBox(
-              child: Column(
-                children: [
-                  PreferenceItem(
-                    title: '로그아웃',
-                    onTap: () => showLogoutConfirmation(),
-                  ),
-                  const PreferenceItem(
-                    title: '버전정보',
-                    type: ItemType.descriptive,
-                    description: 'v1.0.0',
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

@@ -4,12 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/data/models/member_user_model.dart';
-import 'package:staika_app/data/repositories/member_repo_impl.dart';
-import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
+import 'package:staika_app/domain/use_cases/base_usecase.dart';
+import 'package:staika_app/domain/use_cases/member_usecase.dart';
+import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
-class MyPageController extends GetxController {
-  final MemberRepositoryImpl _memberRepositoryImpl = MemberRepositoryImpl();
-  final LocalSaveUseCase _localSaveUseCase = LocalSaveUseCase();
+class MyPageController extends BaseGetXController {
+  final MemberUseCase _memberUseCase = MemberUseCase();
   late final Rx<MemberUserModel> user = MemberUserModel(id: -1).obs;
   final RxString address = ''.obs;
   final int maxNickNameLength = 20;
@@ -19,6 +19,11 @@ class MyPageController extends GetxController {
 
   RxList<String> get providerList {
     return user.value.provider.split(',').obs;
+  }
+
+  @override
+  List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
+    return list..add(_memberUseCase);
   }
 
   @override
@@ -49,9 +54,6 @@ class MyPageController extends GetxController {
   }
 
   Future<void> getMemberInfo() async {
-    String? memberId = await _localSaveUseCase.loadUaaID();
-    _memberRepositoryImpl.getMemberInfo(memberId!).then((member) {
-      user.value = member;
-    });
+    user.value = await _memberUseCase.getMemberUserInfo();
   }
 }
