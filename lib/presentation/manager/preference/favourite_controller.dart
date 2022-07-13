@@ -1,21 +1,19 @@
 import 'dart:async';
 
-import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 import 'package:get/get.dart';
+import 'package:staika_app/presentation/components/mixin/keyboard_visibility_mixin.dart';
 
-class FavouriteController extends GetxController {
+class FavouriteController extends GetxController with KeyboardVisibilityMixin {
   final RxBool favourite = true.obs;
   final RxString nickname = ''.obs;
   final RxString walletAddress = ''.obs;
   final RxBool isKeyboardVisible = false.obs;
-  late final StreamSubscription<bool> keyboardSubscription;
+  late final StreamSubscription keyboardSubscription;
 
   @override
   void onInit() {
-    KeyboardVisibilityController keyboardController = KeyboardVisibilityController();
-    keyboardSubscription = keyboardController.onChange.listen((bool visible) {
-      isKeyboardVisible.value = visible;
-    });
+    keyboardSubscription = initKeyboardVisibilityListener(isKeyboardVisible);
+
     super.onInit();
   }
 

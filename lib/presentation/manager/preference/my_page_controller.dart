@@ -6,16 +6,17 @@ import 'package:get/get.dart';
 import 'package:staika_app/data/models/member_user_model.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/member_usecase.dart';
+import 'package:staika_app/presentation/components/mixin/keyboard_visibility_mixin.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
-class MyPageController extends BaseGetXController {
+class MyPageController extends BaseGetXController with KeyboardVisibilityMixin {
   final MemberUseCase _memberUseCase = MemberUseCase();
   late final Rx<MemberUserModel> user = MemberUserModel(id: -1).obs;
   final RxString address = ''.obs;
   final int maxNickNameLength = 20;
   final RxBool isEditMode = false.obs;
   final RxBool isKeyboardVisible = false.obs;
-  late final StreamSubscription<bool> keyboardSubscription;
+  late final StreamSubscription keyboardSubscription;
 
   RxList<String> get providerList {
     return user.value.provider.split(',').obs;
@@ -28,10 +29,7 @@ class MyPageController extends BaseGetXController {
 
   @override
   void onInit() {
-    KeyboardVisibilityController keyboardController = KeyboardVisibilityController();
-    keyboardSubscription = keyboardController.onChange.listen((bool visible) {
-      isKeyboardVisible.value = visible;
-    });
+    keyboardSubscription = initKeyboardVisibilityListener(isKeyboardVisible);
     getMemberInfo();
     super.onInit();
   }
