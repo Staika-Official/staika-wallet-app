@@ -13,7 +13,7 @@ class WalletInfoEntity with _$WalletInfoEntity {
     @Default(0) int walletId,
     @Default('') String walletName,
     @Default('') String publicKey,
-    required int userId,
+    @Default(0) int userId,
     @Default('') String profileImageUrl,
     @Default('') String nickname,
     @Default('') String email,

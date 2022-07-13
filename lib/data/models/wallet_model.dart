@@ -26,13 +26,14 @@ class WalletModel {
     this.publicKey = '',
     this.isUp = false,
     this.isNew = false,
-    required this.owner,
-    required this.tokenInfo,
-    required this.balance,
-    required this.priceInfo,
+    this.owner = const WalletInfoEntity(),
+    this.tokenInfo = const TokenInfoEntity(),
+    this.balance = const AmountEntity(),
+    this.priceInfo = const PriceInfo(),
   });
 
   factory WalletModel.fromJson(Map<String, dynamic> json) =>
       _$WalletModelFromJson(json);
   Map<String, dynamic> toJson() => _$WalletModelToJson(this);
+
 }

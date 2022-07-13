@@ -65,17 +65,8 @@ class WalletPriceRepositoryImpl extends BaseRepository implements GetPriceInfoRe
   BaseUrl baseUrl = BaseUrl.wallet;
 
   @override
-  List<PriceInfoEntity> getPriceInfo() {
-    return [
-      const PriceInfoEntity(
-          tokenInfo: TokenInfoEntity(
-            symbol: 'SOL',
-            name: 'Solana',
-            logoUrl: 'https://raw.githubusercontent.com/solana-labs/token-list/main/assets/mainnet/gr6V8YHjagNd4DvTBMrHY14GTu4b9CdFegQ7oCkvVNM/logo.png',
-            decimals: 9,
-          ),
-          priceInfo: PriceInfo())
-    ];
+  Future<List<PriceInfoEntity>> getPriceInfo(String mint) {
+    return getAPIClient().getPriceInfo(mint);
   }
 }
 

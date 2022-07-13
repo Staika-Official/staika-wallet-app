@@ -24,14 +24,14 @@ class PriceInfo with _$PriceInfo {
   const factory PriceInfo({
     @Default('') String currency,
     @Default(0.0) double price,
-    @Default(0) int volume24h,
-    @Default(0) int volumeChange24h,
-    @Default(0) int percentChange1h,
-    @Default(0) int percentChange24h,
-    @Default(0) int percentChange7d,
-    @Default(0) int marketCap,
-    @Default(0) int marketCapDominance,
-    @Default(0) int fullyDilutedMarketCap,
+    @Default(0.0) double volume24h,
+    @Default(0.0) double volumeChange24h,
+    @Default(0.0) double percentChange1h,
+    @Default(0.0) double percentChange24h,
+    @Default(0.0) double percentChange7d,
+    @Default(0.0) double marketCap,
+    @Default(0.0) double marketCapDominance,
+    @Default(0.0) double fullyDilutedMarketCap,
     @Default('') String lastUpdated,
 }) = _PriceInfo;
 
