@@ -2,7 +2,7 @@ import 'package:staika_app/data/models/send_favorite_model.dart';
 import 'package:staika_app/data/models/send_friend_search_model.dart';
 import 'package:staika_app/data/models/send_recent_model.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
-import 'package:staika_app/data/models/wallet_secretkey_moel.dart';
+import 'package:staika_app/data/models/wallet_secretkey_model.dart';
 import 'package:staika_app/data/repositories/base_repository_impl.dart';
 import 'package:staika_app/domain/entity/favorites_entity.dart';
 import 'package:staika_app/domain/entity/account_entity.dart';
@@ -12,7 +12,7 @@ import 'package:staika_app/domain/entity/feeInfo_entity.dart';
 import 'package:staika_app/domain/entity/price_Info_entity.dart';
 import 'package:staika_app/domain/entity/token_info_entity.dart';
 import 'package:staika_app/domain/entity/transaction_entity.dart';
-import 'package:staika_app/domain/entity/wallet_entitiy.dart';
+import 'package:staika_app/domain/entity/wallet_entity.dart';
 import 'package:staika_app/domain/entity/wallet_info_entity.dart';
 import 'package:staika_app/domain/repositories/wallets_repo.dart';
 
@@ -86,38 +86,33 @@ class WalletTransactionRepositoryImpl extends BaseRepository implements GetTrans
   @override
   List<TransactionEntity> getTransactions() {
     return [
-     const  TransactionEntity(
+      const TransactionEntity(
           signature: 'string',
           timestamp: '2022-05-25T08:31:44+09:00',
           type: 'IN',
           source: AccountEntity(
             publicKey: 'CNTiAjxAuQbXzGw6EieEwaxo9ubEENRgrpVMyVkbfPJZ',
-            owner: WalletInfoEntity(userId: 14
-
-            ), tokenInfo: TokenInfoEntity(
-            name: 'Solana',
-            decimals: 9,
-            logoUrl: 'https://raw.githubusercontent.com/solana-labs/token-list/main/assets/mainnet/gr6V8YHjagNd4DvTBMrHY14GTu4b9CdFegQ7oCkvVNM/logo.png',
-            symbol: 'SOL',
-          ),
+            owner: WalletInfoEntity(userId: 14),
+            tokenInfo: TokenInfoEntity(
+              name: 'Solana',
+              decimals: 9,
+              logoUrl: 'https://raw.githubusercontent.com/solana-labs/token-list/main/assets/mainnet/gr6V8YHjagNd4DvTBMrHY14GTu4b9CdFegQ7oCkvVNM/logo.png',
+              symbol: 'SOL',
+            ),
           ),
           destination: AccountEntity(
             publicKey: 'CNTiAjxAuQbXzGw6EieEwaxo9ubEENRgrpVMyVkbfPJZ',
-            owner: WalletInfoEntity(
-               userId: 14
-            ), tokenInfo: TokenInfoEntity(
-            name: 'Solana',
-            decimals: 9,
-            logoUrl: 'https://raw.githubusercontent.com/solana-labs/token-list/main/assets/mainnet/gr6V8YHjagNd4DvTBMrHY14GTu4b9CdFegQ7oCkvVNM/logo.png',
-            symbol: 'SOL',
+            owner: WalletInfoEntity(userId: 14),
+            tokenInfo: TokenInfoEntity(
+              name: 'Solana',
+              decimals: 9,
+              logoUrl: 'https://raw.githubusercontent.com/solana-labs/token-list/main/assets/mainnet/gr6V8YHjagNd4DvTBMrHY14GTu4b9CdFegQ7oCkvVNM/logo.png',
+              symbol: 'SOL',
+            ),
           ),
-          ),
-          amount: AmountEntity(amount: 7000000,uiAmountString: '0.007'),
-          postBalance: AmountEntity(amount: 7000000,uiAmountString: '0.007'),
-          fee: FeeInfoEntity(transferFee: AmountEntity(amount: 5000,uiAmountString: '0.0000005'
-          ),createAccountFee: AmountEntity(amount: 2039280,uiAmountString: '0.00203928'
-          ))
-      )
+          amount: AmountEntity(amount: 7000000, uiAmountString: '0.007'),
+          postBalance: AmountEntity(amount: 7000000, uiAmountString: '0.007'),
+          fee: FeeInfoEntity(transferFee: AmountEntity(amount: 5000, uiAmountString: '0.0000005'), createAccountFee: AmountEntity(amount: 2039280, uiAmountString: '0.00203928')))
     ];
   }
 }
