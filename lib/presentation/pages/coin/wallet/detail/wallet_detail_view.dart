@@ -19,7 +19,7 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
   @override
   Widget buildChildWidget(WalletDetailListController? controller) {
     EventService coinController = Get.find<EventService>();
-    final WalletItemModel walletModel = coinController.eventModel.event.model;
+    final WalletItemModel itemModel = coinController.eventModel.event.model;
 
     return Scaffold(
       body: CustomScrollView(
@@ -57,16 +57,17 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                           margin: const EdgeInsets.only(right: 5),
                           width: 20,
                           height: 20,
-                          child: Image.network(walletModel.tokenInfo.logoUrl),
+                          child: ClipRRect(
+                                borderRadius: BorderRadius.circular(20),
+                              child: Image.network(itemModel.tokenInfo.logoUrl)),
                         ),
                         Text(
-                          walletModel.tokenInfo.name,
+                          itemModel.tokenInfo.name,
                           style: const TextStyle(fontSize: 18, color: Colors.black),
                         ),
                       ],
                     ),
                   ),
-
                 ],
               ),
             ),
@@ -79,20 +80,20 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        '1 ${walletModel.tokenInfo.symbol}',
+                        '1 ${itemModel.tokenInfo.symbol}',
                         style: const TextStyle(
                             fontSize: 14, color: Color.fromARGB(255, 142, 142, 142)),
                       ),
                       Text(
-                        '≈ ₩${walletModel.priceInfo.price}',
+                        '≈ ₩${itemModel.priceInfo.priceUI}',
                         style: const TextStyle(
                             fontSize: 14, color: Color.fromARGB(255, 142, 142, 142)),
                       ),
                       Text(
-                        ' ${true ? '+' : '-'}${walletModel.priceInfo.percentChange1h}%${walletModel.isUp ? '▲' : '▼'}',
+                        ' ${itemModel.isUp ? "+${itemModel.priceInfo.percentChange1hUI}" : itemModel.priceInfo.percentChange1hUI}%${itemModel.isUp ? '▲' : '▼'}',
                         style: TextStyle(
                             fontSize: 14,
-                            color: walletModel.isUp
+                            color: itemModel.isUp
                                 ? const Color.fromARGB(255, 232, 0, 0)
                                 : Colors.blueAccent),
                       )
@@ -103,10 +104,10 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                   const SizedBox(
                     height: 22,
                   ),
-                  Text('${walletModel.priceInfo.price} ${walletModel.tokenInfo.symbol}',
+                  Text('${itemModel.priceInfo.priceUI} ${itemModel.tokenInfo.symbol}',
                       style: const TextStyle(fontSize: 30, color: Colors.black)),
                   Text(
-                    '≈ ₩${walletModel.priceInfo.price}',
+                    '≈ ₩${itemModel.priceInfo.priceUI}',
                     style: const TextStyle(fontSize: 16, color: Color.fromARGB(255, 123, 123, 123)),
                   ),
                   const SizedBox(
@@ -254,7 +255,6 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                       Row(
                         children: const [
                           Expanded(
-
                               child: Text('자세히보기',
                                   style: TextStyle(
                                       color: Color.fromARGB(255, 207, 207, 207), fontSize: 12),

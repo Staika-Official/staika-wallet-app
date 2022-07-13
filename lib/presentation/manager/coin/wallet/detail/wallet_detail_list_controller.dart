@@ -24,7 +24,7 @@ class WalletDetailListController extends BaseGetXController {
     print("onReady = ${Get.currentRoute}");
   }
 
-  getDetailList() {
-    list.value = _walletsUseCase.getTransactions().obs;
+  getDetailList() async{
+    list.value = await _walletsUseCase.getTransactions();
   }
 }

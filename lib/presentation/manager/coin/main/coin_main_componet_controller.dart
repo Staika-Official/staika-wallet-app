@@ -1,4 +1,6 @@
 import 'package:get/get.dart';
+import 'package:staika_app/core/constants/route_names.dart';
+import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/core/services.dart';
 import 'package:staika_app/data/models/member_user_model.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
@@ -34,7 +36,6 @@ class CoinComponentController extends BaseGetXController {
     super.onReady();
     getMemberUser();
     getWallets();
-
   }
 
   void getMemberUser() async {
@@ -42,7 +43,9 @@ class CoinComponentController extends BaseGetXController {
     memberInfo.value = model;
   }
 
-  void selectModelItem(WalletItemModel item) {
-    Get.find<EventService>().eventModel.eventPost(item);
+  void next(WalletItemModel item){
+    RxEventBus.getInstance().postOneEvent(item);
+    Get.toNamed(Routes.coinDetail);
+
   }
 }

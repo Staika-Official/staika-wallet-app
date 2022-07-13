@@ -41,8 +41,8 @@ abstract class RestClient {
   Future<List<PriceInfoEntity>> getPriceInfo(@Query('mint') String mint);
 
   ///SPL-Token account 의 거래내역 조회
-  @GET("/wallet/account/{publicKey}/transaction")
-  Future<TransactionEntity> getTransaction(@Path() String publicKey);
+  @GET("/api/wallet/{wallet}/token/{account}/transaction")
+  Future<List<TransactionEntity>> getTransaction(@Path() String wallet,@Path() String account);
 
   @POST("/wallet/account/{publicKey}/transfer")
   Future<void> postTransfer(@Path() String publicKey, @Body() SendTransferModel transferModel);

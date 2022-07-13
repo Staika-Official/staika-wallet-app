@@ -69,14 +69,23 @@ class WalletsUseCase extends BaseUseCase {
 
       final double result =
           sumPriceList.fold(0, (previousValue, element) => previousValue + element);
-      final WalletModel walletModel = WalletModel(currentSumPrice: result, currentSumPriceUI: NumberFormatUtil().getNumberToWon(result,4), itemList: tempList);
+      final WalletModel walletModel = WalletModel(
+          currentSumPrice: result,
+          currentSumPriceUI: NumberFormatUtil().getNumberToWon(result, 4),
+          itemList: tempList);
       completer.complete(walletModel);
     });
 
     return completer.future;
   }
 
-  List<TransactionEntity> getTransactions() {
-    return _transaction.getTransactions();
+  Future<List<TransactionEntity>> getTransactions() {
+    final Completer<List<TransactionEntity>> completer = Completer();
+    helper.execute<List<TransactionEntity>>(
+        (cancelToken) => _transaction.getTransactions(
+            '63Dj3oMqkAxUTTQrJBobpKmA1TXYa9U4emVpzeyENRn2',
+            '63Dj3oMqkAxUTTQrJBobpKmA1TXYa9U4emVpzeyENRn2'),
+        (value) => completer.complete(value));
+    return completer.future;
   }
 }
