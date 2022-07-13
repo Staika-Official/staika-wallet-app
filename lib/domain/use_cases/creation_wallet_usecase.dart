@@ -20,26 +20,27 @@ class CreationWalletUseCase extends BaseUseCase{
   Future<bool> createWallet() {
     final LocalSaveUseCase useCase = LocalSaveUseCase();
     final Completer<bool> completer = Completer();
-    helper.execute<WalletEntity>((cancelToken) => _createWalletRepository.createWallet(), (wallet) async{
-      useCase.savePublicKey(value: wallet.publicKey);
 
-      String? email = await useCase.loadEmail();
-      String? password = await useCase.loadPassword();
-      if(email != null && password != null){
-        String encryptedKey = _verificationPrivateKeyUseCase.encrypt(wallet.secretKey, email, password);
-        useCase.saveSecretKey(value: encryptedKey);
+    helper.syncExecute2<WalletEntity, void>(
+          (cancelToken) => _createWalletRepository.createWallet(),
+          (cancelToken, itemA) async{
+            useCase.savePublicKey(value: itemA.publicKey);
 
-        helper.execute((cancelToken) {
-          final WalletSecretKeyModel model = WalletSecretKeyModel(secretKey: encryptedKey);
-          return _postWalletSecretKeyRepository.postWalletSecretKey(wallet.publicKey, model);
-        } , (value) {
-          completer.complete(true);
-        },error: (p0) => print("error = $p0"),);
-      }
-      else{
-        completer.complete(false);
-      }
-    });
+            String? email = await useCase.loadEmail();
+            String? password = await useCase.loadPassword();
+
+            if(email != null && password != null){
+              String encryptedKey = _verificationPrivateKeyUseCase.encrypt(itemA.secretKey, email, password);
+              useCase.saveSecretKey(value: encryptedKey);
+
+              final WalletSecretKeyModel model = WalletSecretKeyModel(secretKey: encryptedKey);
+              return _postWalletSecretKeyRepository.postWalletSecretKey(itemA.publicKey, model);
+            }
+            else{
+              completer.complete(false);
+            }
+          },
+          (itemA, itemB) => completer.complete(true));
     return completer.future;
   }
 }
