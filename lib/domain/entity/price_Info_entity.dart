@@ -11,8 +11,8 @@ part 'price_Info_entity.g.dart';
 @freezed
 class PriceInfoEntity with _$PriceInfoEntity {
   const factory PriceInfoEntity({
-    required PriceInfo priceInfo,
-    required TokenInfoEntity tokenInfo,
+    @Default(PriceInfo()) PriceInfo priceInfo,
+    @Default(TokenInfoEntity()) TokenInfoEntity tokenInfo,
 
 }) = _PriceInfoEntity;
   factory PriceInfoEntity.fromJson(Map<String, Object?> json) =>
@@ -23,15 +23,15 @@ class PriceInfoEntity with _$PriceInfoEntity {
 class PriceInfo with _$PriceInfo {
   const factory PriceInfo({
     @Default('') String currency,
-    @Default(0.0) double price,
-    @Default(0.0) double volume24h,
-    @Default(0.0) double volumeChange24h,
-    @Default(0.0) double percentChange1h,
-    @Default(0.0) double percentChange24h,
-    @Default(0.0) double percentChange7d,
-    @Default(0.0) double marketCap,
-    @Default(0.0) double marketCapDominance,
-    @Default(0.0) double fullyDilutedMarketCap,
+    @Default(0) double price,
+    @Default(0) double volume24h,
+    @Default(0) double volumeChange24h,
+    @Default(0) double percentChange1h,
+    @Default(0) double percentChange24h,
+    @Default(0) double percentChange7d,
+    @Default(0) double marketCap,
+    @Default(0) double marketCapDominance,
+    @Default(0) double fullyDilutedMarketCap,
     @Default('') String lastUpdated,
 }) = _PriceInfo;
 

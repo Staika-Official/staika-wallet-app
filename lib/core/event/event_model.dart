@@ -7,7 +7,7 @@ import 'package:staika_app/data/models/wallet_model.dart';
 /// Date: 2022/06/27
 /// Time: 1:44 오후
 class WalletModelEvent {
-  late WalletModel model;
+  late WalletItemModel model;
 }
 
 class SocialTypeEvent{

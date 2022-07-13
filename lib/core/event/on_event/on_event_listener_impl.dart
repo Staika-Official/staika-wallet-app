@@ -21,7 +21,7 @@ class SelectWalletModelEvent implements OnEventListener<WalletModelEvent> {
     event = e;
   }
 
-  void eventPost(WalletModel model ,{Function(void)? callback}) async {
+  void eventPost(WalletItemModel model ,{Function(void)? callback}) async {
     final WalletModelEvent f = WalletModelEvent();
     f.model = model;
     RxEventBus.getInstance().postOneEvent(f,callback: callback);

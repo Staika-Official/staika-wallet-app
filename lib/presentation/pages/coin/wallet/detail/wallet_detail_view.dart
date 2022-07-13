@@ -19,7 +19,7 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
   @override
   Widget buildChildWidget(WalletDetailListController? controller) {
     EventService coinController = Get.find<EventService>();
-    final WalletModel walletModel = coinController.eventModel.event.model;
+    final WalletItemModel walletModel = coinController.eventModel.event.model;
 
     return Scaffold(
       body: CustomScrollView(
@@ -169,12 +169,6 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
               ),
             ),
           ),
-
-          // SliverPersistentHeader(
-          //   pinned: true,
-          //   delegate: HeaderDelegate(),
-          // ),
-
           Obx(() {
             return SliverFixedExtentList(
                 delegate: SliverChildBuilderDelegate(

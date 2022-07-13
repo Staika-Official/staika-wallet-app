@@ -14,10 +14,29 @@ import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 class NetworkDataHelper {
   final Logger _logger = Logger();
   final Rx<NetWorkState> networkState = NetWorkState.Idle.obs;
+  final List<NetWorkState> tempList = [];
   final Map<String, CancelToken> _cancelToken = HashMap();
 
   _setState(NetWorkState state) {
-    networkState.value = state;
+    switch(state){
+      case NetWorkState.Idle:
+        networkState.value = state;
+        break;
+      case NetWorkState.Loading:
+        tempList.add(state);
+        networkState.value = state;
+        break;
+      case NetWorkState.Completion:
+      case NetWorkState.Error:
+      final int index = tempList.indexOf(NetWorkState.Loading);
+      tempList.removeAt(index);
+      if(tempList.isEmpty) {
+        networkState.value = state;
+      }
+      break;
+    }
+
+
   }
 
   cancelAll() {

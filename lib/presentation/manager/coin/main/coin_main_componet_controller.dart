@@ -15,7 +15,7 @@ class CoinComponentController extends BaseGetXController {
   final WalletsUseCase _walletsUseCase = WalletsUseCase();
   final MemberUseCase _memberUseCase = MemberUseCase();
   final Rx<MemberUserModel> memberInfo = Rx(MemberUserModel(id: 0));
-  final RxList<WalletModel> walletModelItems = List<WalletModel>.empty().obs;
+  final Rx<WalletModel> walletModelItems = Rx(WalletModel(itemList: []));
 
   @override
   List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
@@ -25,7 +25,8 @@ class CoinComponentController extends BaseGetXController {
   }
 
   void getWallets() async{
-    walletModelItems.value = await _walletsUseCase.getWalletModels();
+    _walletsUseCase.getWalletModels().then((value) => walletModelItems.value = value);
+
   }
 
   @override
@@ -41,7 +42,7 @@ class CoinComponentController extends BaseGetXController {
     memberInfo.value = model;
   }
 
-  void selectModelItem(WalletModel item) {
+  void selectModelItem(WalletItemModel item) {
     Get.find<EventService>().eventModel.eventPost(item);
   }
 }
