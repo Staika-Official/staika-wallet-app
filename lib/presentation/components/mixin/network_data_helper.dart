@@ -134,9 +134,7 @@ class NetworkDataHelper {
       }
       var temp2Item = await item2(cancelToken,tempItem);
       _logger.log(Level.debug, temp2Item);
-      _setState(NetWorkState.Completion);
       _removeCancelToken(item2.runtimeType.toString());
-
       if (item3.runtimeType.toString().contains('CancelToken')) {
         _cancelToken[item3.runtimeType.toString()] = cancelToken;
       }
@@ -146,6 +144,7 @@ class NetworkDataHelper {
       data3(tempItem,temp2Item,temp3Item);
       _setState(NetWorkState.Completion);
       _removeCancelToken(item2.runtimeType.toString());
+      _setState(NetWorkState.Completion);
     } catch (obj) {
       _logger.log(Level.error, obj.toString());
       _setState(NetWorkState.Error);
