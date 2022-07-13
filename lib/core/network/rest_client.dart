@@ -37,8 +37,8 @@ abstract class RestClient {
   Future<void> postSecretKey(@Path() String wallet, @Body() WalletSecretKeyModel secretKey);
 
   ///코인(토큰) 시세 조회
-  @GET("/coin/{symbol}/quotes")
-  Future<List<PriceInfoEntity>> getPriceInfo(@Path() String symbol);
+  @GET("/api/coin/solana/quotes")
+  Future<List<PriceInfoEntity>> getPriceInfo(@Query('mint') String mint);
 
   ///SPL-Token account 의 거래내역 조회
   @GET("/wallet/account/{publicKey}/transaction")

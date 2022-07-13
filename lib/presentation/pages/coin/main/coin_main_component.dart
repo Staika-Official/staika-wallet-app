@@ -92,7 +92,7 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
             ),
             Column(
               children: <Widget>[
-                ...logic.getWallets().map((e) => _getWalletItemWidget(e)),
+                ...logic.walletModelItems.map((e) => _getWalletItemWidget(e)),
               ],
             ),
           ],

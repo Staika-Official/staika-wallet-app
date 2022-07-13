@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:collection';
 import 'package:dio/dio.dart';
 import 'package:get/get.dart';
@@ -47,6 +48,7 @@ class NetworkDataHelper {
     }
 
     var cancelToken = CancelToken();
+
     ///캔슬이 필요할경우 관리 등록
     if (item.runtimeType.toString().contains('CancelToken')) {
       _cancelToken[item.runtimeType.toString()] = cancelToken;
@@ -60,25 +62,152 @@ class NetworkDataHelper {
       _logger.log(Level.error, obj.toString());
       _setState(NetWorkState.Error);
       _removeCancelToken(item.runtimeType.toString());
-      switch (obj.runtimeType) {
-        case DioError:
-          final res = (obj as DioError).response;
-          _logger.log(Level.error, 'Got error : ${res?.statusCode} -> ${res?.statusMessage}');
-          if (res?.statusCode == 600 && res?.statusMessage == 'reLogin') {
-            final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
-              localSaveUseCase.allRemoveData();
-              Get.offAllNamed(Routes.init);
-              return;
-          }
-          if (error != null) {
-            error(res?.data['errorMessage'] ??= res.statusMessage ?? 'UnknownError');
-          }
-          break;
-        default:
-          break;
-      }
+      _errorHandler(_logger,obj,error: error);
     });
   }
+
+/// ex) helper.syncExecute2<List<AccountInfoEntity>,List<PriceInfoEntity>,List<WalletModel>>((cancelToken) => _getInfo(), (cancelToken, item) {
+///       StringBuffer sb = StringBuffer();
+///       for (var element in item) {
+///         if (element.tokenInfo.publicKey.isNotEmpty) {
+///           sb.write('${element.tokenInfo.publicKey},');
+///         }
+///       }
+///       return _getPriceInfo(sb.toString());
+///     } , (item ,item2) {
+///       log(item.toString());
+///       log(item2.toString());
+///     }
+///     );
+  syncExecute2<A,B,R>(Future<A> Function(CancelToken cancelToken) item , Future<B> Function(CancelToken, A) item2,Function(A,B) data2 ,{Function(String)? error}) async {
+    _setState(NetWorkState.Idle);
+    _setState(NetWorkState.Loading);
+    ///중복 호출 방지용
+    if (_cancelToken.containsKey(item.runtimeType.toString())) {
+      return;
+    }
+
+    var cancelToken = CancelToken();
+    try {
+      if (item.runtimeType.toString().contains('CancelToken')) {
+        _cancelToken[item.runtimeType.toString()] = cancelToken;
+      }
+      var tempItem = await item(cancelToken);
+      _logger.log(Level.debug, tempItem);
+      _removeCancelToken(item.runtimeType.toString());
+      cancelToken = CancelToken();
+      if (item2.runtimeType.toString().contains('CancelToken')) {
+        _cancelToken[item2.runtimeType.toString()] = cancelToken;
+      }
+      var temp2Item = await item2(cancelToken ,tempItem);
+      _logger.log(Level.debug, temp2Item);
+      data2(tempItem,temp2Item);
+      _setState(NetWorkState.Completion);
+      _removeCancelToken(item2.runtimeType.toString());
+    } catch (obj) {
+      _logger.log(Level.error, obj.toString());
+      _setState(NetWorkState.Error);
+      _removeCancelToken(item.runtimeType.toString());
+      _errorHandler(_logger,obj,error: error);
+    }
+
+  }
+  syncExecute3<A,B,C,R>(Future<A> Function(CancelToken cancelToken) item , Future<B> Function(CancelToken, A) item2 ,Future<C> Function(CancelToken,A ,B ) item3,Function(A,B,C) data3 ,{Function(String)? error}) async {
+    _setState(NetWorkState.Idle);
+    _setState(NetWorkState.Loading);
+    ///중복 호출 방지용
+    if (_cancelToken.containsKey(item.runtimeType.toString())) {
+      return;
+    }
+    var cancelToken = CancelToken();
+
+    try {
+      if (item.runtimeType.toString().contains('CancelToken')) {
+        _cancelToken[item.runtimeType.toString()] = cancelToken;
+      }
+      var tempItem = await item(cancelToken);
+      _logger.log(Level.debug, tempItem);
+      _removeCancelToken(item.runtimeType.toString());
+      cancelToken = CancelToken();
+      if (item2.runtimeType.toString().contains('CancelToken')) {
+        _cancelToken[item2.runtimeType.toString()] = cancelToken;
+      }
+      var temp2Item = await item2(cancelToken,tempItem);
+      _logger.log(Level.debug, temp2Item);
+      _setState(NetWorkState.Completion);
+      _removeCancelToken(item2.runtimeType.toString());
+
+      if (item3.runtimeType.toString().contains('CancelToken')) {
+        _cancelToken[item3.runtimeType.toString()] = cancelToken;
+      }
+      cancelToken = CancelToken();
+      var temp3Item = await item3(cancelToken,tempItem,temp2Item);
+      _logger.log(Level.debug, temp3Item);
+      data3(tempItem,temp2Item,temp3Item);
+      _setState(NetWorkState.Completion);
+      _removeCancelToken(item2.runtimeType.toString());
+    } catch (obj) {
+      _logger.log(Level.error, obj.toString());
+      _setState(NetWorkState.Error);
+      _removeCancelToken(item.runtimeType.toString());
+      _errorHandler(_logger,obj,error: error);
+    }
+
+  }
+  /// ex)  helper.multiExecute((cancelToken) {
+  ///     List<Future<dynamic>> temp = [];
+  ///     temp.add(_getInfo());
+  ///     temp.add(_getInfo());
+  ///     return temp;
+  ///     },(p0) async{
+  ///     log(p0.toString());
+  ///     },);
+  multiExecute(List<Future<dynamic>> Function(CancelToken cancelToken) item,Function(List<dynamic>) data, {Function(String)? error}) async{
+    _setState(NetWorkState.Idle);
+    _setState(NetWorkState.Loading);
+
+    ///중복 호출 방지용
+    if (_cancelToken.containsKey(item.runtimeType.toString())) {
+      return;
+    }
+    var cancelToken = CancelToken();
+    ///캔슬이 필요할경우 관리 등록
+    if (item.runtimeType.toString().contains('CancelToken')) {
+      _cancelToken[item.runtimeType.toString()] = cancelToken;
+    }
+    await Future.wait(item(cancelToken)).then((value) {
+      _logger.log(Level.debug, value.toString());
+      _setState(NetWorkState.Completion);
+      data(value) ;
+    } ).catchError((Object obj) {
+      _logger.log(Level.error, obj.toString());
+      _setState(NetWorkState.Error);
+      _removeCancelToken(item.runtimeType.toString());
+      _errorHandler(_logger,obj,error: error);
+    });
+  }
+
+  _errorHandler(Logger logger ,Object obj, {Function(String)? error}){
+
+    switch (obj.runtimeType) {
+      case DioError:
+        final res = (obj as DioError).response;
+        _logger.log(Level.error, 'Got error : ${res?.statusCode} -> ${res?.statusMessage}');
+        if (res?.statusCode == 600 && res?.statusMessage == 'reLogin') {
+          final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
+          localSaveUseCase.allRemoveData();
+          Get.offAllNamed(Routes.init);
+          return;
+        }
+        if (error != null) {
+          error(res?.data['errorMessage'] ??= res.statusMessage ?? 'UnknownError');
+        }
+        break;
+      default:
+        break;
+    }
+  }
+
 }
 
 mixin NetworkState {

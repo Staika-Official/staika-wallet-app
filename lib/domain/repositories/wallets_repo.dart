@@ -30,7 +30,7 @@ abstract class GetAccountInfoRepository{
 }
 
 abstract class GetPriceInfoRepository {
-  List<PriceInfoEntity> getPriceInfo();
+  Future<List<PriceInfoEntity>> getPriceInfo(String mint);
 }
 
 abstract class GetTransactionRepository {
