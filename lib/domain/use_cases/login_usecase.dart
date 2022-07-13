@@ -1,10 +1,12 @@
 import 'dart:async';
 import 'dart:developer';
+import 'dart:io';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:kakao_flutter_sdk/kakao_flutter_sdk.dart';
 import 'package:logger/logger.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/data/models/sign_in_social_model.dart';
@@ -44,7 +46,8 @@ class LoginUseCase extends BaseUseCase{
         return completer.future;
       }
 
-      final SignInSocialModel signInSocialModel = SignInSocialModel(fcmToken: fcmToken ??= '', provider: type.name, token: token, deviceId: 'deviceId');
+      PackageInfo info = await PackageInfo.fromPlatform();
+      final SignInSocialModel signInSocialModel = SignInSocialModel(fcmToken: fcmToken ??= '', provider: type.name, token: token, deviceId: 'deviceId', appVersion: info.version, platform: Platform.isAndroid ? 'Android' : 'iOS');
       helper.execute<TokenEntity>((cancelToken) => repository.sendToken(signInSocialModel), (data){
         localSaveUseCase.saveAccessToken( accessToken: data.accessToken);
         localSaveUseCase.saveRefreshToken( refreshToken: data.refreshToken);

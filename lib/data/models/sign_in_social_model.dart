@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:json_annotation/json_annotation.dart';
 
 part 'sign_in_social_model.g.dart';
@@ -8,8 +10,11 @@ class SignInSocialModel {
   final String fcmToken;
   final String provider;
   final String token;
+  final String appVersion;
+  final String platform;
+  final String clientId;
 
-  SignInSocialModel({this.deviceId = '', required this.fcmToken, required this.provider, required this.token});
+  SignInSocialModel({this.deviceId = '', required this.fcmToken, required this.provider, required this.token, required this.appVersion, required this.platform, this.clientId = 'WALLET'});
 
   factory SignInSocialModel.fromJson(Map<String, dynamic> json) =>
       _$SignInSocialModelFromJson(json);
