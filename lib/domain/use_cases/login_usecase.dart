@@ -22,24 +22,24 @@ import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/domain/use_cases/social_login.dart';
 import 'package:staika_app/presentation/components/mixin/network_data_helper.dart';
 
-class LoginUseCase extends BaseUseCase{
+class LoginUseCase extends BaseUseCase {
   final LoginRepository repository = LoginRepositoryImpl();
   final UaaAccountRepoImpl _uaaAccountRepo = UaaAccountRepoImpl();
 
-
-  Future<LoginStatus> login(SocialType type ,LocalSaveUseCase localSaveUseCase) async{
+  Future<LoginStatus> login(SocialType type, LocalSaveUseCase localSaveUseCase) async {
     final String token = await SocialLoginFactory().getSocialObject(type).getToken();
     final Completer<LoginStatus> completer = Completer();
 
-    if(token.isNotEmpty) {
+    if (token.isNotEmpty) {
       String? fcmToken = await localSaveUseCase.loadFcmToken();
       log('id = $token');
 
       if (type == SocialType.TEST) {
         localSaveUseCase.saveAccessToken(accessToken: SocialType.TEST.accessToken);
-        localSaveUseCase.saveRefreshToken( refreshToken: SocialType.TEST.refreshToken);
+        localSaveUseCase.saveRefreshToken(refreshToken: SocialType.TEST.refreshToken);
         helper.execute<UserEntity>((cancelToken) => _uaaAccountRepo.getUaaAccount(), (value) {
           localSaveUseCase.saveUaaID(id: value.id.toString());
+          localSaveUseCase.saveNickname(nickname: value.nickname.toString());
           localSaveUseCase.saveEmail(email: value.email.toString());
           completer.complete(LoginStatus.created);
         });
@@ -48,18 +48,20 @@ class LoginUseCase extends BaseUseCase{
       }
 
       PackageInfo info = await PackageInfo.fromPlatform();
-      final SignInSocialModel signInSocialModel = SignInSocialModel(fcmToken: fcmToken ??= '', provider: type.name, token: token, deviceId: 'deviceId', appVersion: info.version, platform: Platform.isAndroid ? 'Android' : 'iOS');
-      helper.execute<TokenEntity>((cancelToken) => repository.sendToken(signInSocialModel), (data){
-        localSaveUseCase.saveAccessToken( accessToken: data.accessToken);
-        localSaveUseCase.saveRefreshToken( refreshToken: data.refreshToken);
+      final SignInSocialModel signInSocialModel =
+          SignInSocialModel(fcmToken: fcmToken ??= '', provider: type.name, token: token, deviceId: 'deviceId', appVersion: info.version, platform: Platform.isAndroid ? 'Android' : 'iOS');
+      helper.execute<TokenEntity>((cancelToken) => repository.sendToken(signInSocialModel), (data) {
+        localSaveUseCase.saveAccessToken(accessToken: data.accessToken);
+        localSaveUseCase.saveRefreshToken(refreshToken: data.refreshToken);
 
         helper.execute<UserEntity>((cancelToken) => _uaaAccountRepo.getUaaAccount(), (value) {
           localSaveUseCase.saveUaaID(id: value.id.toString());
+          localSaveUseCase.saveNickname(nickname: value.nickname.toString());
           localSaveUseCase.saveEmail(email: value.email.toString());
 
-          if(data.statusCode == ResponseStatus.success){
+          if (data.statusCode == ResponseStatus.success) {
             completer.complete(LoginStatus.success);
-          }else if(data.statusCode == ResponseStatus.created){
+          } else if (data.statusCode == ResponseStatus.created) {
             completer.complete(LoginStatus.created);
           }
         }, error: (p0) {
@@ -70,10 +72,9 @@ class LoginUseCase extends BaseUseCase{
         print('sendToken error = $p0');
         completer.complete(LoginStatus.failed);
       });
-    }else{
+    } else {
       completer.complete(LoginStatus.failed);
     }
     return completer.future;
   }
-
 }

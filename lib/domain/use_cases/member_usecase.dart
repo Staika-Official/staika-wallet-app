@@ -19,4 +19,11 @@ class MemberUseCase extends BaseUseCase {
     helper.execute<MemberUserModel>((cancelToken) => _getMemberUserImpl.getMemberInfo(id ?? ""), (value) => completer.complete(value));
     return completer.future;
   }
+
+  Future<String> getNickname() async {
+    final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
+    String? nickname = await localSaveUseCase.loadNickName();
+    String? email = await localSaveUseCase.loadEmail();
+    return (nickname == null || nickname == email) ? '스타이카 사용자' : nickname;
+  }
 }

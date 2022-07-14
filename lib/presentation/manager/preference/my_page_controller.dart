@@ -11,6 +11,7 @@ import 'package:staika_app/presentation/manager/common/base_get_controller.dart'
 class MyPageController extends BaseGetXController with KeyboardVisibilityMixin {
   final MemberUseCase _memberUseCase = MemberUseCase();
   final Rx<MemberUserModel> user = MemberUserModel(id: -1).obs;
+  final RxString displayNickname = ''.obs;
   final RxString address = ''.obs;
   final int maxNickNameLength = 20;
   final RxBool isEditMode = false.obs;
@@ -29,11 +30,12 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin {
   void onInit() {
     keyboardSubscription = initKeyboardVisibilityListener(isKeyboardVisible);
     getMemberInfo();
+    getNickname();
     super.onInit();
   }
 
   void toggleEditMode({TextEditingController? textController}) {
-    textController!.text = user.value.nickname;
+    textController?.text = user.value.nickname;
     isEditMode.value = !isEditMode.value;
   }
 
@@ -43,7 +45,11 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin {
     });
   }
 
-  Future<void> getMemberInfo() async {
+  void getMemberInfo() async {
     user.value = await _memberUseCase.getMemberUserInfo();
+  }
+
+  void getNickname() async {
+    displayNickname.value = await _memberUseCase.getNickname();
   }
 }

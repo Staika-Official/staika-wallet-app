@@ -130,7 +130,7 @@ class MyPage extends BaseViewWidget<MyPageController> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: <Widget>[
                               Text(
-                                controller.user.value.nickname.isNotEmpty ? controller.user.value.nickname : '닉네임 없으요',
+                                controller.displayNickname.value,
                                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
                               ),
                               InkWell(

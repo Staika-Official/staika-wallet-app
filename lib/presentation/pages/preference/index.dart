@@ -124,9 +124,10 @@ class Preferences extends BaseViewWidget<PreferenceController> {
                   ClipRRect(
                     borderRadius: BorderRadius.circular(45),
                     child: Image.network(
-                      'https://picsum.photos/45/45',
+                      'https://picsum.photos/80/80',
                       width: 45,
                       height: 45,
+                      fit: BoxFit.fitWidth,
                     ),
                   ),
                   Expanded(
@@ -136,15 +137,17 @@ class Preferences extends BaseViewWidget<PreferenceController> {
                         mainAxisSize: MainAxisSize.min,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            controller!.user.value.nickname,
-                            style: const TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w500,
-                              height: 18 / 16,
-                              letterSpacing: -0.5,
-                            ),
-                          ),
+                          Obx(() {
+                            return Text(
+                              controller!.displayNickname.value,
+                              style: const TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w500,
+                                height: 18 / 16,
+                                letterSpacing: -0.5,
+                              ),
+                            );
+                          }),
                           const Padding(
                             padding: EdgeInsets.only(top: 8),
                             child: Text(
@@ -245,6 +248,7 @@ class Preferences extends BaseViewWidget<PreferenceController> {
 
 class SectionBox extends StatelessWidget {
   final Widget child;
+
   const SectionBox({Key? key, required this.child}) : super(key: key);
 
   @override
@@ -267,6 +271,7 @@ class PreferenceItem extends StatelessWidget {
   final ItemType type;
   final VoidCallback? onTap;
   final String? description;
+
   const PreferenceItem({Key? key, required this.title, this.type = ItemType.functional, this.onTap, this.description}) : super(key: key);
 
   @override
