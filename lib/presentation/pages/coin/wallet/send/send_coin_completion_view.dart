@@ -23,8 +23,8 @@ class SendCoinCompletionView extends BaseViewWidget {
 
   @override
   Widget buildChildWidget(GetxController? controller) {
-    EventService coinController = Get.find<EventService>();
-    final WalletItemModel walletModel = coinController.eventModel.event.model;
+    // EventService coinController = Get.find<EventService>();
+    final WalletItemModel walletModel = WalletItemModel(priceInfo: PriceInfoModel());
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
