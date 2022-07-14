@@ -1,6 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-part 'wallet_secretkey_moel.g.dart';
+part 'wallet_secretkey_model.g.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
@@ -12,8 +12,7 @@ class WalletSecretKeyModel {
 
   WalletSecretKeyModel({required this.secretKey});
 
-  factory WalletSecretKeyModel.fromJson(Map<String, dynamic> json) =>
-      _$WalletSecretKeyModelFromJson(json);
+  factory WalletSecretKeyModel.fromJson(Map<String, dynamic> json) => _$WalletSecretKeyModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$WalletSecretKeyModelToJson(this);
 }

@@ -2,13 +2,13 @@ import 'package:staika_app/data/models/send_favorite_model.dart';
 import 'package:staika_app/data/models/send_friend_search_model.dart';
 import 'package:staika_app/data/models/send_recent_model.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
-import 'package:staika_app/data/models/wallet_secretkey_moel.dart';
+import 'package:staika_app/data/models/wallet_secretkey_model.dart';
 import 'package:staika_app/data/repositories/base_repository_impl.dart';
 import 'package:staika_app/domain/entity/account_info_entity.dart';
 import 'package:staika_app/domain/entity/favorites_entity.dart';
 import 'package:staika_app/domain/entity/price_Info_entity.dart';
 import 'package:staika_app/domain/entity/transaction_entity.dart';
-import 'package:staika_app/domain/entity/wallet_entitiy.dart';
+import 'package:staika_app/domain/entity/wallet_entity.dart';
 import 'package:staika_app/domain/repositories/wallets_repo.dart';
 
 /// app-flutter

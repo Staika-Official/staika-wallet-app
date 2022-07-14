@@ -1,40 +1,35 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/data/models/member_user_model.dart';
-import 'package:staika_app/data/repositories/member_repo_impl.dart';
-import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
+import 'package:staika_app/domain/use_cases/base_usecase.dart';
+import 'package:staika_app/domain/use_cases/member_usecase.dart';
+import 'package:staika_app/presentation/components/mixin/keyboard_visibility_mixin.dart';
+import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
-class MyPageController extends GetxController {
-  final MemberRepositoryImpl _memberRepositoryImpl = MemberRepositoryImpl();
-  final LocalSaveUseCase _localSaveUseCase = LocalSaveUseCase();
-  late final Rx<MemberUserModel> user = MemberUserModel(id: -1).obs;
+class MyPageController extends BaseGetXController with KeyboardVisibilityMixin {
+  final MemberUseCase _memberUseCase = MemberUseCase();
+  final Rx<MemberUserModel> user = MemberUserModel(id: -1).obs;
   final RxString address = ''.obs;
   final int maxNickNameLength = 20;
   final RxBool isEditMode = false.obs;
   final RxBool isKeyboardVisible = false.obs;
-  late final StreamSubscription<bool> keyboardSubscription;
 
   RxList<String> get providerList {
     return user.value.provider.split(',').obs;
   }
 
   @override
-  void onInit() {
-    KeyboardVisibilityController keyboardController = KeyboardVisibilityController();
-    keyboardSubscription = keyboardController.onChange.listen((bool visible) {
-      isKeyboardVisible.value = visible;
-    });
-    getMemberInfo();
-    super.onInit();
+  List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
+    return list..add(_memberUseCase);
   }
 
   @override
-  void onClose() {
-    keyboardSubscription.cancel();
-    super.onClose();
+  void onInit() {
+    keyboardSubscription = initKeyboardVisibilityListener(isKeyboardVisible);
+    getMemberInfo();
+    super.onInit();
   }
 
   void toggleEditMode({TextEditingController? textController}) {
@@ -49,9 +44,6 @@ class MyPageController extends GetxController {
   }
 
   Future<void> getMemberInfo() async {
-    String? memberId = await _localSaveUseCase.loadUaaID();
-    _memberRepositoryImpl.getMemberInfo(memberId!).then((member) {
-      user.value = member;
-    });
+    user.value = await _memberUseCase.getMemberUserInfo();
   }
 }

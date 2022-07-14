@@ -1,28 +1,23 @@
-import 'dart:async';
-
-import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 import 'package:get/get.dart';
+import 'package:staika_app/domain/use_cases/base_usecase.dart';
+import 'package:staika_app/presentation/components/mixin/keyboard_visibility_mixin.dart';
+import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
-class FavouriteController extends GetxController {
+class FavouriteController extends BaseGetXController with KeyboardVisibilityMixin {
   final RxBool favourite = true.obs;
   final RxString nickname = ''.obs;
   final RxString walletAddress = ''.obs;
   final RxBool isKeyboardVisible = false.obs;
-  late final StreamSubscription<bool> keyboardSubscription;
 
   @override
-  void onInit() {
-    KeyboardVisibilityController keyboardController = KeyboardVisibilityController();
-    keyboardSubscription = keyboardController.onChange.listen((bool visible) {
-      isKeyboardVisible.value = visible;
-    });
-    super.onInit();
+  List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
+    return list;
   }
 
   @override
-  void onClose() {
-    keyboardSubscription.cancel();
-    super.onClose();
+  void onInit() {
+    keyboardSubscription = initKeyboardVisibilityListener(isKeyboardVisible);
+    super.onInit();
   }
 
   void toggleFavourite() {

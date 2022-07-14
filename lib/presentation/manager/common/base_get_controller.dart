@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:get/get.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/presentation/components/mixin/network_data_helper.dart';
@@ -9,6 +11,7 @@ import 'package:staika_app/core/services.dart';
 /// Time: 10:50 오전
 abstract class BaseGetXController extends GetxController with NetworkState {
   List<BaseUseCase> _useCases = [];
+  StreamSubscription? keyboardSubscription;
 
   List<BaseUseCase> creationUseCase(List<BaseUseCase> list);
 
@@ -27,6 +30,7 @@ abstract class BaseGetXController extends GetxController with NetworkState {
 
   @override
   void onClose() {
+    keyboardSubscription?.cancel();
     ControllerService.to.previousRouteCall(Get.previousRoute);
     getNetworkDataHelper().cancelAll();
     super.onClose();

@@ -38,9 +38,8 @@ extension ErrorStatusExtension on ErrorStatus {
   }
 }
 
-class CreationWalletPasswordUseCase extends BaseUseCase{
-  final RegExp regExp =
-      RegExp(r'^(?=.*[A-Za-z])(?=.*\d)(?=.*[$@$!%*#?&])[A-Za-z\d$@$!%*#?&]{8,16}$');
+class CreationWalletPasswordUseCase extends BaseUseCase {
+  final RegExp regExp = RegExp(r'^(?=.*[A-Za-z])(?=.*\d)(?=.*[$@$!%*#?&])[A-Za-z\d$@$!%*#?&]{8,16}$');
   final RxString _password = ''.obs;
   final RxString _confirmPassword = ''.obs;
   final Rx<FormStatus> _passwordFormStatus = Rx(FormStatus.empty);
@@ -48,16 +47,12 @@ class CreationWalletPasswordUseCase extends BaseUseCase{
 
   late Stream<bool> _isSamePassword;
 
-
   CreationWalletPasswordUseCase() {
-    _isSamePassword = RX.CombineLatestStream.combine2<String, String, bool>(
-        _password.stream, _confirmPassword.stream, (a, b) => a == b);
+    _isSamePassword = RX.CombineLatestStream.combine2<String, String, bool>(_password.stream, _confirmPassword.stream, (a, b) => a == b);
   }
 
-
   Stream<bool> isEnableNextStep() {
-    return RX.CombineLatestStream.combine2<FormStatus, bool, bool>(
-        _passwordFormStatus.stream, _isSamePassword, (status, isSame) {
+    return RX.CombineLatestStream.combine2<FormStatus, bool, bool>(_passwordFormStatus.stream, _isSamePassword, (status, isSame) {
       _setErrorState(isSame, status);
       return status == FormStatus.sufficient && isSame;
     });
@@ -109,6 +104,4 @@ class CreationWalletPasswordUseCase extends BaseUseCase{
     }
     return FormStatus.sufficient;
   }
-
-
 }
