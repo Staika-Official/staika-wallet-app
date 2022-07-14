@@ -6,12 +6,12 @@ import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/components/page_header_title.dart';
 import 'package:staika_app/presentation/manager/user/join/term_controller.dart';
 
-class JoinTerm extends BaseViewWidget<JoinTermController>{
-  JoinTerm({Key? key}) : super(key: key, controller: JoinTermController() );
+class JoinTerm extends BaseViewWidget<JoinTermController> {
+  JoinTerm({Key? key}) : super(key: key, controller: JoinTermController());
 
   @override
   bool setIsLeadingShow({bool isLeadingShow = true}) {
-    if(Get.previousRoute.isEmpty){
+    if (Get.previousRoute.isEmpty) {
       return false;
     }
     return Get.previousRoute != Get.currentRoute;
@@ -26,9 +26,8 @@ class JoinTerm extends BaseViewWidget<JoinTermController>{
             leading: InkWell(
               borderRadius: const BorderRadius.all(Radius.circular(26)),
               child: Container(
-                width: 26,
-                height: 26,
-                padding: const EdgeInsets.all(6),
+                width: 24,
+                height: 24,
                 child: Center(
                   child: SvgPicture.asset(
                     term.isChecked ? 'assets/images/icons/icon_check_theme.svg' : 'assets/images/icons/icon_check_grey.svg',
@@ -135,10 +134,8 @@ class JoinTerm extends BaseViewWidget<JoinTermController>{
                 ),
                 onPressed: controller!.isRequiredAgreed.value
                     ? () {
-                  controller.next();
-
-
-                }
+                        controller.next();
+                      }
                     : null,
                 child: const Text('다음'));
           }),
