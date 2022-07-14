@@ -36,16 +36,17 @@ void main() {
         eventMainBot = EventMainBot(tester);
         certifiedViewMainBot = CertifiedViewMainBot(tester);
 
-        // await loginMainViewBot.loginTest();
+        await loginMainViewBot.loginTest();
 
-        await coinMainViewBot.dragTest(isRight: true);
-        await coinMainViewBot.dragTest(isRight: false);
-        await coinMainViewBot.dragTest(isRight: true);
+        await coinMainViewBot.clickTest();
+        await coinMainViewBot.backTest();
+        // await coinMainViewBot.dragTest(isRight: true);
+        // await coinMainViewBot.dragTest(isRight: false);
+        // await coinMainViewBot.dragTest(isRight: true);
 
+        // await eventMainBot.eventTest();
 
-        await eventMainBot.eventTest();
-
-        await certifiedViewMainBot.certifiedTest();
+        // await certifiedViewMainBot.certifiedTest();
 
         await tester.pump(const Duration(seconds: 2));
       },

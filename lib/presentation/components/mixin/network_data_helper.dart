@@ -3,7 +3,9 @@ import 'dart:collection';
 import 'package:dio/dio.dart';
 import 'package:get/get.dart';
 import 'package:logger/logger.dart';
+import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
+import 'package:staika_app/core/services.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 
 /// app-flutter
@@ -54,7 +56,9 @@ class NetworkDataHelper {
 
   //
 
-  execute<T>(Future<T> Function(CancelToken ct) item, Function(T) data, {Function(String)? error}) {
+  execute<T>(Future<T> Function(CancelToken ct) item,
+      Function(T) data,
+      {Function(String err)? error}) {
     _setState(NetWorkState.Idle);
     _setState(NetWorkState.Loading);
 
@@ -95,7 +99,10 @@ class NetworkDataHelper {
   ///       log(item2.toString());
   ///     }
   ///     );
-  syncExecute2<A, B>(Future<A> Function(CancelToken ct) item, Future<B> Function(CancelToken ct, A a) item2, Function(A a, B b) data2, {Function(String)? error}) async {
+  syncExecute2<A, B>(Future<A> Function(CancelToken ct) item,
+      Future<B> Function(CancelToken ct, A a) item2,
+      Function(A a, B b) data2,
+      {Function(String err)? error}) async {
     _setState(NetWorkState.Idle);
     _setState(NetWorkState.Loading);
 
@@ -129,8 +136,12 @@ class NetworkDataHelper {
     }
   }
 
-  syncExecute3<A, B, C>(Future<A> Function(CancelToken ct) item, Future<B> Function(CancelToken ct, A a) item2, Future<C> Function(CancelToken ct, A a, B b) item3, Function(A a, B b, C c) data3,
-      {Function(String)? error}) async {
+  syncExecute3<A, B, C>(
+      Future<A> Function(CancelToken ct) item,
+      Future<B> Function(CancelToken ct, A a) item2,
+      Future<C> Function(CancelToken ct, A a, B b) item3,
+      Function(A a, B b, C c) data3,
+      {Function(String err)? error}) async {
     _setState(NetWorkState.Idle);
     _setState(NetWorkState.Loading);
 
@@ -180,7 +191,9 @@ class NetworkDataHelper {
   ///     },(p0) async{
   ///     log(p0.toString());
   ///     },);
-  multiExecute(List<Future<dynamic>> Function(CancelToken ct) item, Function(List<dynamic>) data, {Function(String)? error}) async {
+  multiExecute(List<Future<dynamic>> Function(CancelToken ct) item,
+      Function(List<dynamic>) data,
+      {Function(String err)? error}) async {
     _setState(NetWorkState.Idle);
     _setState(NetWorkState.Loading);
 
@@ -206,19 +219,22 @@ class NetworkDataHelper {
     });
   }
 
-  _errorHandler(Logger logger, Object obj, {Function(String)? error}) {
+  _errorHandler(Logger logger, Object obj, {Function(String err)? error}) {
     switch (obj.runtimeType) {
       case DioError:
         final res = (obj as DioError).response;
-        _logger.log(Level.error, 'Got error : ${res?.statusCode} -> ${res?.statusMessage}');
+        _logger.log(Level.error,
+            'Got error : ${res?.statusCode} -> ${res?.statusMessage}');
         if (res?.statusCode == 600 && res?.statusMessage == 'reLogin') {
           final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
           localSaveUseCase.removeAllData();
+          AuthService.to.signInStep.value = SignInStep.init;
           Get.offAllNamed(Routes.init);
           return;
         }
         if (error != null) {
-          error(res?.data['errorMessage'] ??= res.statusMessage ?? 'UnknownError');
+          error(res?.data['errorMessage'] ??=
+              res.statusMessage ?? 'UnknownError');
         }
         break;
       default:

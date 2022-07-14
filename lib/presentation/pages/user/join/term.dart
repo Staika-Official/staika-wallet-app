@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
+import 'package:staika_app/core/constants/test_name.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/components/page_header_title.dart';
 import 'package:staika_app/presentation/manager/user/join/term_controller.dart';
@@ -22,7 +23,8 @@ class JoinTerm extends BaseViewWidget<JoinTermController> {
         .map(
           (term) => ListTile(
             onTap: () => controller.checkTerm(term),
-            contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 0),
+            contentPadding:
+                const EdgeInsets.symmetric(horizontal: 20, vertical: 0),
             leading: InkWell(
               borderRadius: const BorderRadius.all(Radius.circular(26)),
               child: Container(
@@ -30,7 +32,9 @@ class JoinTerm extends BaseViewWidget<JoinTermController> {
                 height: 24,
                 child: Center(
                   child: SvgPicture.asset(
-                    term.isChecked ? 'assets/images/icons/icon_check_theme.svg' : 'assets/images/icons/icon_check_grey.svg',
+                    term.isChecked
+                        ? 'assets/images/icons/icon_check_theme.svg'
+                        : 'assets/images/icons/icon_check_grey.svg',
                   ),
                 ),
               ),
@@ -38,9 +42,11 @@ class JoinTerm extends BaseViewWidget<JoinTermController> {
             title: Text('[${term.isRequired ? '필수' : '선택'}] ${term.title}'),
             trailing: GestureDetector(
               onTap: () => {
-                Get.toNamed(Routes.terms, arguments: {'title': term.title, 'content': term.content})
+                Get.toNamed(Routes.terms,
+                    arguments: {'title': term.title, 'content': term.content})
               },
-              child: SvgPicture.asset('assets/images/icons/icon_chevron_right_grey.svg'),
+              child: SvgPicture.asset(
+                  'assets/images/icons/icon_chevron_right_grey.svg'),
             ),
           ),
         )
@@ -91,13 +97,16 @@ class JoinTerm extends BaseViewWidget<JoinTermController> {
                           child: ListTile(
                             key: const Key('checkAll'),
                             onTap: controller.checkAll,
-                            contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 0),
+                            contentPadding: const EdgeInsets.symmetric(
+                                horizontal: 20, vertical: 0),
                             leading: Container(
                               width: 26,
                               height: 26,
                               padding: const EdgeInsets.all(6),
                               decoration: BoxDecoration(
-                                color: controller.allAgreed.value ? const Color(0xfff97330) : const Color(0xffdadde4),
+                                color: controller.allAgreed.value
+                                    ? const Color(0xfff97330)
+                                    : const Color(0xffdadde4),
                                 borderRadius: BorderRadius.circular(100),
                               ),
                               child: Center(
@@ -124,7 +133,7 @@ class JoinTerm extends BaseViewWidget<JoinTermController> {
           height: 60,
           child: Obx(() {
             return ElevatedButton(
-                key: const Key('next'),
+                key: const Key(TestNameKey.nextButton),
                 style: ElevatedButton.styleFrom(
                   onPrimary: Colors.white,
                   primary: Colors.black,

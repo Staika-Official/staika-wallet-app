@@ -24,5 +24,19 @@ class CoinMainViewBot {
     }
     await tester.pump(const Duration(seconds: 1));
   }
-}
 
+  Future<void> clickTest() async {
+    var list = tester.widgetList(find.byType(ListTile));
+    var item = find.byWidget(list.elementAt(0));
+    await tester.tap(item);
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 1));
+  }
+
+  Future<void> backTest() async {
+    var item = find.byKey(const Key(TestNameKey.backButton));
+    await tester.tap(item);
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 1));
+  }
+}

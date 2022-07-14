@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:staika_app/core/constants/test_name.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/components/mixin/certificate_mixin.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/detail/wallet_detail_list_controller.dart';
@@ -38,6 +39,7 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                       width: 24,
                       height: 24,
                       child: InkWell(
+                        key: const Key(TestNameKey.backButton),
                         borderRadius: BorderRadius.circular(24),
                         onTap: () => Get.back(),
                         child: SvgPicture.asset(
@@ -176,101 +178,107 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
               return SliverFixedExtentList(
                   delegate: SliverChildBuilderDelegate(
                     childCount: controller!.list.length,
-                        (context, index) =>
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                    (context, index) =>
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const SizedBox(
+                          height: 20,
+                        ),
+                        Row(
                           children: [
                             const SizedBox(
-                              height: 20,
+                              width: 20,
                             ),
-                            Row(
-                              children: [
-                                const SizedBox(
-                                  width: 20,
-                                ),
-                                Image.asset(
-                                  controller.list[index].type == 'IN'
-                                      ? 'assets/images/wallet_detail_list_send.png'
-                                      : 'assets/images/wallet_detail_list_recive.png',
-                                  width: 18,
-                                  height: 18,
-                                ),
-                                const SizedBox(
-                                  width: 6,
-                                ),
-                                Text(controller.list[index].type == 'IN' ? '보내기' : '받기'),
-                                Expanded(
-                                  flex: 1,
-                                  child: Container(
-                                    margin: const EdgeInsets.only(right: 20),
-                                    child: Text(
-                                      controller.list[index].amount.uiAmountString,
-                                      textAlign: TextAlign.end,
-                                    ),
-                                  ),
-                                )
-                              ],
-                            ),
-                            Row(
-                              children: [
-                                const SizedBox(
-                                  width: 46,
-                                ),
-                                Text(
-                                  controller.list[index].timestamp,
-                                  style: const TextStyle(
-                                      color: Color.fromARGB(255, 165, 165, 165), fontSize: 12),
-                                ),
-                              ],
+                            Image.asset(
+                              controller.list[index].type == 'IN'
+                                  ? 'assets/images/wallet_detail_list_send.png'
+                                  : 'assets/images/wallet_detail_list_recive.png',
+                              width: 18,
+                              height: 18,
                             ),
                             const SizedBox(
-                              height: 10,
+                              width: 6,
                             ),
-                            Row(
-                              children: [
-                                const SizedBox(
-                                  width: 46,
+                            Text(controller.list[index].type == 'IN'
+                                ? '보내기'
+                                : '받기'),
+                            Expanded(
+                              flex: 1,
+                              child: Container(
+                                margin: const EdgeInsets.only(right: 20),
+                                child: Text(
+                                  controller.list[index].amount.uiAmountString,
+                                  textAlign: TextAlign.end,
                                 ),
-                                Text(
-                                  controller.list[index].source.owner.nickname,
-                                  style: const TextStyle(
-                                      color: Color.fromARGB(255, 165, 165, 165), fontSize: 12),
-                                ),
-                                Container(
-                                  height: 4,
-                                  width: 4,
-                                  margin: const EdgeInsets.only(left: 6, right: 6),
-                                  decoration: BoxDecoration(
-                                    color: Colors.grey[200],
-                                    borderRadius: BorderRadius.circular(25.0),
-                                  ),
-                                ),
-                                Text(
-                                  controller.list[index].source.owner.publicKey,
-                                  style: const TextStyle(
-                                      color: Color.fromARGB(255, 165, 165, 165), fontSize: 12),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(
-                              height: 10,
-                            ),
-                            Row(
-                              children: const [
-                                Expanded(
-                                    child: Text('자세히보기',
-                                        style: TextStyle(
-                                            color: Color.fromARGB(255, 207, 207, 207),
-                                            fontSize: 12),
-                                        textAlign: TextAlign.end)),
-                                SizedBox(
-                                  width: 20,
-                                )
-                              ],
-                            ),
-                            const Divider(),
+                              ),
+                            )
                           ],
                         ),
+                        Row(
+                          children: [
+                            const SizedBox(
+                              width: 46,
+                            ),
+                            Text(
+                              controller.list[index].timestamp,
+                              style: const TextStyle(
+                                  color: Color.fromARGB(255, 165, 165, 165),
+                                  fontSize: 12),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(
+                          height: 10,
+                        ),
+                        Row(
+                          children: [
+                            const SizedBox(
+                              width: 46,
+                            ),
+                            Text(
+                              controller.list[index].source.owner.nickname,
+                              style: const TextStyle(
+                                  color: Color.fromARGB(255, 165, 165, 165),
+                                  fontSize: 12),
+                            ),
+                            Container(
+                              height: 4,
+                              width: 4,
+                              margin: const EdgeInsets.only(left: 6, right: 6),
+                              decoration: BoxDecoration(
+                                color: Colors.grey[200],
+                                borderRadius: BorderRadius.circular(25.0),
+                              ),
+                            ),
+                            Text(
+                              controller.list[index].source.owner.publicKey,
+                              style: const TextStyle(
+                                  color: Color.fromARGB(255, 165, 165, 165),
+                                  fontSize: 12),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(
+                          height: 10,
+                        ),
+                        Row(
+                          children: const [
+                            Expanded(
+                                child: Text('자세히보기',
+                                    style: TextStyle(
+                                        color:
+                                            Color.fromARGB(255, 207, 207, 207),
+                                        fontSize: 12),
+                                    textAlign: TextAlign.end)),
+                            SizedBox(
+                              width: 20,
+                            )
+                          ],
+                        ),
+                        const Divider(),
+                      ],
+                    ),
                   ),
                   itemExtent: 116);
             }),
