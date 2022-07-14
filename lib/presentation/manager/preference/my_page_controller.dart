@@ -15,7 +15,6 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin {
   final int maxNickNameLength = 20;
   final RxBool isEditMode = false.obs;
   final RxBool isKeyboardVisible = false.obs;
-  late final StreamSubscription keyboardSubscription;
 
   RxList<String> get providerList {
     return user.value.provider.split(',').obs;
@@ -31,12 +30,6 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin {
     keyboardSubscription = initKeyboardVisibilityListener(isKeyboardVisible);
     getMemberInfo();
     super.onInit();
-  }
-
-  @override
-  void onClose() {
-    keyboardSubscription.cancel();
-    super.onClose();
   }
 
   void toggleEditMode({TextEditingController? textController}) {
