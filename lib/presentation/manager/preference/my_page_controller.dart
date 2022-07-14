@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/data/models/member_user_model.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
@@ -11,7 +10,7 @@ import 'package:staika_app/presentation/manager/common/base_get_controller.dart'
 
 class MyPageController extends BaseGetXController with KeyboardVisibilityMixin {
   final MemberUseCase _memberUseCase = MemberUseCase();
-  late final Rx<MemberUserModel> user = MemberUserModel(id: -1).obs;
+  final Rx<MemberUserModel> user = MemberUserModel(id: -1).obs;
   final RxString address = ''.obs;
   final int maxNickNameLength = 20;
   final RxBool isEditMode = false.obs;
