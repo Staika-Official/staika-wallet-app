@@ -48,7 +48,6 @@ class LocalSaveUseCase {
     _localRepository.hiveSave(key: HiveKey.secretKey, value: value);
   }
 
-
   Future<String?> loadId() {
     return _localRepository.sharedPrefLoad(key: PrefKey.uaaId);
   }
@@ -80,17 +79,20 @@ class LocalSaveUseCase {
   Future<String?> loadSocialType() {
     return _localRepository.sharedPrefLoad(key: PrefKey.socialType);
   }
+
   Future<String?> loadPassword() {
     return _localRepository.hiveLoad(key: HiveKey.password);
   }
+
   Future<String?> loadSecretKey() {
     return _localRepository.hiveLoad(key: HiveKey.secretKey);
   }
+
   Future<String?> loadPublicKey() {
     return _localRepository.hiveLoad(key: HiveKey.publicKey);
   }
 
-  void allRemoveData() {
+  void removeAllData() {
     _localRepository.sharedPrefRemove();
     _localRepository.hiveRemove();
   }

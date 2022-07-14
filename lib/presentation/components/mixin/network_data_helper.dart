@@ -18,7 +18,7 @@ class NetworkDataHelper {
   final Map<String, CancelToken> _cancelToken = HashMap();
 
   _setState(NetWorkState state) {
-    switch(state){
+    switch (state) {
       case NetWorkState.Idle:
         networkState.value = state;
         break;
@@ -28,15 +28,13 @@ class NetworkDataHelper {
         break;
       case NetWorkState.Completion:
       case NetWorkState.Error:
-      final int index = tempList.indexOf(NetWorkState.Loading);
-      tempList.removeAt(index);
-      if(tempList.isEmpty) {
-        networkState.value = state;
-      }
-      break;
+        final int index = tempList.indexOf(NetWorkState.Loading);
+        tempList.removeAt(index);
+        if (tempList.isEmpty) {
+          networkState.value = state;
+        }
+        break;
     }
-
-
   }
 
   cancelAll() {
@@ -56,8 +54,7 @@ class NetworkDataHelper {
 
   //
 
-  execute<T>(Future<T> Function(CancelToken ct) item, Function(T) data,
-      {Function(String)? error}) {
+  execute<T>(Future<T> Function(CancelToken ct) item, Function(T) data, {Function(String)? error}) {
     _setState(NetWorkState.Idle);
     _setState(NetWorkState.Loading);
 
@@ -81,26 +78,27 @@ class NetworkDataHelper {
       _logger.log(Level.error, obj.toString());
       _setState(NetWorkState.Error);
       _removeCancelToken(item.runtimeType.toString());
-      _errorHandler(_logger,obj,error: error);
+      _errorHandler(_logger, obj, error: error);
     });
   }
 
-/// ex) helper.syncExecute2<List<AccountInfoEntity>,List<PriceInfoEntity>,List<WalletModel>>((cancelToken) => _getInfo(), (cancelToken, item) {
-///       StringBuffer sb = StringBuffer();
-///       for (var element in item) {
-///         if (element.tokenInfo.publicKey.isNotEmpty) {
-///           sb.write('${element.tokenInfo.publicKey},');
-///         }
-///       }
-///       return _getPriceInfo(sb.toString());
-///     } , (item ,item2) {
-///       log(item.toString());
-///       log(item2.toString());
-///     }
-///     );
-  syncExecute2<A, B>(Future<A> Function(CancelToken ct) item, Future<B> Function(CancelToken ct, A a) item2, Function(A a,B b) data2 ,{Function(String)? error}) async {
+  /// ex) helper.syncExecute2<List<AccountInfoEntity>,List<PriceInfoEntity>,List<WalletModel>>((cancelToken) => _getInfo(), (cancelToken, item) {
+  ///       StringBuffer sb = StringBuffer();
+  ///       for (var element in item) {
+  ///         if (element.tokenInfo.publicKey.isNotEmpty) {
+  ///           sb.write('${element.tokenInfo.publicKey},');
+  ///         }
+  ///       }
+  ///       return _getPriceInfo(sb.toString());
+  ///     } , (item ,item2) {
+  ///       log(item.toString());
+  ///       log(item2.toString());
+  ///     }
+  ///     );
+  syncExecute2<A, B>(Future<A> Function(CancelToken ct) item, Future<B> Function(CancelToken ct, A a) item2, Function(A a, B b) data2, {Function(String)? error}) async {
     _setState(NetWorkState.Idle);
     _setState(NetWorkState.Loading);
+
     ///중복 호출 방지용
     if (_cancelToken.containsKey(item.runtimeType.toString())) {
       return;
@@ -118,22 +116,24 @@ class NetworkDataHelper {
       if (item2.runtimeType.toString().contains('CancelToken')) {
         _cancelToken[item2.runtimeType.toString()] = cancelToken;
       }
-      var temp2Item = await item2(cancelToken ,tempItem);
+      var temp2Item = await item2(cancelToken, tempItem);
       _logger.log(Level.debug, temp2Item);
-      data2(tempItem,temp2Item);
+      data2(tempItem, temp2Item);
       _setState(NetWorkState.Completion);
       _removeCancelToken(item2.runtimeType.toString());
     } catch (obj) {
       _logger.log(Level.error, obj.toString());
       _setState(NetWorkState.Error);
       _removeCancelToken(item.runtimeType.toString());
-      _errorHandler(_logger,obj,error: error);
+      _errorHandler(_logger, obj, error: error);
     }
-
   }
-  syncExecute3<A, B, C>(Future<A> Function(CancelToken ct) item, Future<B> Function(CancelToken ct, A a) item2, Future<C> Function(CancelToken ct, A a, B b) item3, Function(A a, B b, C c) data3 ,{Function(String)? error}) async {
+
+  syncExecute3<A, B, C>(Future<A> Function(CancelToken ct) item, Future<B> Function(CancelToken ct, A a) item2, Future<C> Function(CancelToken ct, A a, B b) item3, Function(A a, B b, C c) data3,
+      {Function(String)? error}) async {
     _setState(NetWorkState.Idle);
     _setState(NetWorkState.Loading);
+
     ///중복 호출 방지용
     if (_cancelToken.containsKey(item.runtimeType.toString())) {
       return;
@@ -151,16 +151,16 @@ class NetworkDataHelper {
       if (item2.runtimeType.toString().contains('CancelToken')) {
         _cancelToken[item2.runtimeType.toString()] = cancelToken;
       }
-      var temp2Item = await item2(cancelToken,tempItem);
+      var temp2Item = await item2(cancelToken, tempItem);
       _logger.log(Level.debug, temp2Item);
       _removeCancelToken(item2.runtimeType.toString());
       if (item3.runtimeType.toString().contains('CancelToken')) {
         _cancelToken[item3.runtimeType.toString()] = cancelToken;
       }
       cancelToken = CancelToken();
-      var temp3Item = await item3(cancelToken,tempItem,temp2Item);
+      var temp3Item = await item3(cancelToken, tempItem, temp2Item);
       _logger.log(Level.debug, temp3Item);
-      data3(tempItem,temp2Item,temp3Item);
+      data3(tempItem, temp2Item, temp3Item);
       _setState(NetWorkState.Completion);
       _removeCancelToken(item2.runtimeType.toString());
       _setState(NetWorkState.Completion);
@@ -168,10 +168,10 @@ class NetworkDataHelper {
       _logger.log(Level.error, obj.toString());
       _setState(NetWorkState.Error);
       _removeCancelToken(item.runtimeType.toString());
-      _errorHandler(_logger,obj,error: error);
+      _errorHandler(_logger, obj, error: error);
     }
-
   }
+
   /// ex)  helper.multiExecute((cancelToken) {
   ///     List<Future<dynamic>> temp = [];
   ///     temp.add(_getInfo());
@@ -180,7 +180,7 @@ class NetworkDataHelper {
   ///     },(p0) async{
   ///     log(p0.toString());
   ///     },);
-  multiExecute(List<Future<dynamic>> Function(CancelToken ct) item, Function(List<dynamic>) data, {Function(String)? error}) async{
+  multiExecute(List<Future<dynamic>> Function(CancelToken ct) item, Function(List<dynamic>) data, {Function(String)? error}) async {
     _setState(NetWorkState.Idle);
     _setState(NetWorkState.Loading);
 
@@ -189,6 +189,7 @@ class NetworkDataHelper {
       return;
     }
     var cancelToken = CancelToken();
+
     ///캔슬이 필요할경우 관리 등록
     if (item.runtimeType.toString().contains('CancelToken')) {
       _cancelToken[item.runtimeType.toString()] = cancelToken;
@@ -196,24 +197,23 @@ class NetworkDataHelper {
     await Future.wait(item(cancelToken)).then((value) {
       _logger.log(Level.debug, value.toString());
       _setState(NetWorkState.Completion);
-      data(value) ;
-    } ).catchError((Object obj) {
+      data(value);
+    }).catchError((Object obj) {
       _logger.log(Level.error, obj.toString());
       _setState(NetWorkState.Error);
       _removeCancelToken(item.runtimeType.toString());
-      _errorHandler(_logger,obj,error: error);
+      _errorHandler(_logger, obj, error: error);
     });
   }
 
-  _errorHandler(Logger logger ,Object obj, {Function(String)? error}){
-
+  _errorHandler(Logger logger, Object obj, {Function(String)? error}) {
     switch (obj.runtimeType) {
       case DioError:
         final res = (obj as DioError).response;
         _logger.log(Level.error, 'Got error : ${res?.statusCode} -> ${res?.statusMessage}');
         if (res?.statusCode == 600 && res?.statusMessage == 'reLogin') {
           final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
-          localSaveUseCase.allRemoveData();
+          localSaveUseCase.removeAllData();
           Get.offAllNamed(Routes.init);
           return;
         }
@@ -225,7 +225,6 @@ class NetworkDataHelper {
         break;
     }
   }
-
 }
 
 mixin NetworkState {

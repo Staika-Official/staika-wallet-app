@@ -5,9 +5,8 @@ import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/manager/user/login_controller.dart';
 
-
 class Login extends BaseViewWidget<LoginController> {
-   Login({Key? key}) : super(key: key,controller: LoginController(),useDefaultContainer: false);
+  Login({Key? key}) : super(key: key, controller: LoginController(), useDefaultContainer: false);
 
   @override
   Widget buildChildWidget(LoginController? controller) {
@@ -18,12 +17,12 @@ class Login extends BaseViewWidget<LoginController> {
             Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
-                children:  <Widget>[
+                children: <Widget>[
                   GestureDetector(
-                    onTap: (){
+                    onTap: () {
                       print('Removed All Data');
-                      LocalSaveUseCase().allRemoveData();
-                      },
+                      LocalSaveUseCase().removeAllData();
+                    },
                     child: CircleAvatar(
                       minRadius: 55.0,
                       child: Text('STIK'),
@@ -51,17 +50,26 @@ class Login extends BaseViewWidget<LoginController> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
-                    LoginButton(key: const Key(TestNameKey.kakaoLogin) ,filename: 'social_login_kakao', onTap: () {
-                      controller!.login(SocialType.KAKAO);
-                    }),
+                    LoginButton(
+                        key: const Key(TestNameKey.kakaoLogin),
+                        filename: 'social_login_kakao',
+                        onTap: () {
+                          controller!.login(SocialType.KAKAO);
+                        }),
                     const SizedBox(height: 8),
-                    LoginButton(key: const Key(TestNameKey.appleLogin), filename: 'social_login_apple', onTap: () {
-                      controller!.login(SocialType.APPLE);
-                    }),
+                    LoginButton(
+                        key: const Key(TestNameKey.appleLogin),
+                        filename: 'social_login_apple',
+                        onTap: () {
+                          controller!.login(SocialType.APPLE);
+                        }),
                     const SizedBox(height: 8),
-                    LoginButton(key: const Key(TestNameKey.googleLogin), filename: 'social_login_google', onTap: () {
-                      controller!.login(SocialType.GOOGLE);
-                    }),
+                    LoginButton(
+                        key: const Key(TestNameKey.googleLogin),
+                        filename: 'social_login_google',
+                        onTap: () {
+                          controller!.login(SocialType.GOOGLE);
+                        }),
                   ],
                 ),
               ),
