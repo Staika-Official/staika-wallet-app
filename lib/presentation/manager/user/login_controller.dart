@@ -16,11 +16,20 @@ class LoginController extends BaseGetXController {
   }
 
   void login(SocialType socialType) async {
-    final bool login = await useCase.login(socialType, localSaveUseCase);
-    if (login) {
-      localSaveUseCase.saveSocialType(type: socialType);
-      localSaveUseCase.saveSignInStep(step: SignInStep.board);
-      Get.toNamed(Routes.joinOnboard);
+    final LoginStatus loginStatus = await useCase.login(socialType, localSaveUseCase);
+    switch (loginStatus) {
+      case LoginStatus.created:
+        localSaveUseCase.saveSocialType(type: socialType);
+        localSaveUseCase.saveSignInStep(step: SignInStep.board);
+        Get.toNamed(Routes.joinOnboard);
+        break;
+      case LoginStatus.success:
+        localSaveUseCase.saveSocialType(type: socialType);
+        localSaveUseCase.saveSignInStep(step: SignInStep.complete);
+        Get.toNamed(Routes.coinList);
+        break;
+      case LoginStatus.failed:
+        break;
     }
   }
 }

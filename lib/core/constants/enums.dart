@@ -1,3 +1,5 @@
+import 'package:staika_app/core/constants/response_status.dart';
+
 import 'route_names.dart';
 
 enum SocialType { EMPTY, KAKAO, GOOGLE, APPLE, TEST }
@@ -106,3 +108,5 @@ extension HiveKeyName on HiveKey {
     }
   }
 }
+
+enum LoginStatus { created, success, failed }

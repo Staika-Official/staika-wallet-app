@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/test_name.dart';
+import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/manager/user/login_controller.dart';
 
@@ -18,9 +19,15 @@ class Login extends BaseViewWidget<LoginController> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children:  <Widget>[
-                  CircleAvatar(
-                    minRadius: 55.0,
-                    child: Text('STIK'),
+                  GestureDetector(
+                    onTap: (){
+                      print('Removed All Data');
+                      LocalSaveUseCase().allRemoveData();
+                      },
+                    child: CircleAvatar(
+                      minRadius: 55.0,
+                      child: Text('STIK'),
+                    ),
                   ),
                   SizedBox(
                     height: 10.0,

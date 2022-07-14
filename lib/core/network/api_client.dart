@@ -3,6 +3,7 @@
 import 'package:dio/dio.dart';
 import 'package:logger/logger.dart';
 import 'package:staika_app/core/constants/enums.dart';
+import 'package:staika_app/core/constants/response_status.dart';
 import 'package:staika_app/core/network/rest_client.dart';
 import 'package:staika_app/data/repositories/base_repository_impl.dart';
 import 'package:staika_app/data/repositories/shared_pref.dart';
@@ -83,7 +84,7 @@ class APIClient {
 
     switch (error.response?.statusCode) {
       // AccessToken 만료
-      case 401:
+      case ResponseStatus.unauthorized:
         final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
         final refreshToken = await localSaveUseCase.loadRefreshToken();
         // final refreshToken = SocialType.TEST.refreshToken;
@@ -119,7 +120,7 @@ class APIClient {
           ///API 복사본으로 재요청
           return handler.resolve(clonedRequest);
         } catch (e) {
-          error.response?.statusCode = 600;
+          error.response?.statusCode = ResponseStatus.reLogin;
           error.response?.statusMessage = "reLogin";
           handler.next(error);
         }

@@ -9,6 +9,7 @@ import 'package:logger/logger.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import 'package:staika_app/core/constants/enums.dart';
+import 'package:staika_app/core/constants/response_status.dart';
 import 'package:staika_app/data/models/sign_in_social_model.dart';
 import 'package:staika_app/data/repositories/login_repo_impl.dart';
 import 'package:staika_app/data/repositories/shared_pref.dart';
@@ -26,9 +27,9 @@ class LoginUseCase extends BaseUseCase{
   final UaaAccountRepoImpl _uaaAccountRepo = UaaAccountRepoImpl();
 
 
-  Future<bool> login(SocialType type ,LocalSaveUseCase localSaveUseCase) async{
+  Future<LoginStatus> login(SocialType type ,LocalSaveUseCase localSaveUseCase) async{
     final String token = await SocialLoginFactory().getSocialObject(type).getToken();
-    final Completer<bool> completer = Completer();
+    final Completer<LoginStatus> completer = Completer();
 
     if(token.isNotEmpty) {
       String? fcmToken = await localSaveUseCase.loadFcmToken();
@@ -40,7 +41,7 @@ class LoginUseCase extends BaseUseCase{
         helper.execute<UserEntity>((cancelToken) => _uaaAccountRepo.getUaaAccount(), (value) {
           localSaveUseCase.saveUaaID(id: value.id.toString());
           localSaveUseCase.saveEmail(email: value.email.toString());
-          completer.complete(true);
+          completer.complete(LoginStatus.created);
         });
 
         return completer.future;
@@ -55,14 +56,22 @@ class LoginUseCase extends BaseUseCase{
         helper.execute<UserEntity>((cancelToken) => _uaaAccountRepo.getUaaAccount(), (value) {
           localSaveUseCase.saveUaaID(id: value.id.toString());
           localSaveUseCase.saveEmail(email: value.email.toString());
-          completer.complete(true);
-        });
 
-      },error: (p0) {
-        print('error = $p0');
-      },);
+          if(data.statusCode == ResponseStatus.success){
+            completer.complete(LoginStatus.success);
+          }else if(data.statusCode == ResponseStatus.created){
+            completer.complete(LoginStatus.created);
+          }
+        }, error: (p0) {
+          print('getUaaAccount error = $p0');
+          completer.complete(LoginStatus.failed);
+        });
+      }, error: (p0) {
+        print('sendToken error = $p0');
+        completer.complete(LoginStatus.failed);
+      });
     }else{
-      completer.complete(false);
+      completer.complete(LoginStatus.failed);
     }
     return completer.future;
   }
