@@ -12,8 +12,8 @@ part 'feeInfo_entity.g.dart';
 @freezed
 class FeeInfoEntity with _$FeeInfoEntity {
   const factory FeeInfoEntity({
-    required AmountEntity transferFee,
-    required AmountEntity createAccountFee,
+    @Default(0) int amount,
+    @Default('') String uiAmountString,
   }) = _FeeInfoEntity;
 
   factory FeeInfoEntity.fromJson(Map<String, Object?> json) =>

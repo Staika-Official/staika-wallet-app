@@ -9,11 +9,6 @@ import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 /// Created by Lim JaeHyo
 /// Date: 2022/06/27
 /// Time: 5:50 오후
-class EventService extends GetxService {
-  static EventService get to => Get.find();
-
-  final SelectWalletModelEvent eventModel = SelectWalletModelEvent();
-}
 
 class AuthService extends GetxService {
   static AuthService get to => Get.find();

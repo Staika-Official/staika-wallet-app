@@ -17,12 +17,16 @@ class TransactionEntity with _$TransactionEntity {
   const factory TransactionEntity({
     @Default('') String signature,
     @Default('2022-05-25T08:31:44+09:00') String timestamp,
-    required AccountEntity source,
-    required AccountEntity destination,
+    @Default('') String confirmationStatus,
+    @Default('') dynamic err,
+    @Default('') String solscanUrl,
+    @Default('') String transactionMonitorUrl,
+    @Default(AccountEntity()) AccountEntity source,
+    @Default(AccountEntity()) AccountEntity destination,
     @Default('') String type,
-    required AmountEntity amount,
-    required AmountEntity postBalance,
-    required FeeInfoEntity fee,
+    @Default(AmountEntity()) AmountEntity amount,
+    @Default(AmountEntity()) AmountEntity postBalance,
+    @Default(FeeInfoEntity()) FeeInfoEntity fee,
   }) = _TransactionEntity;
 
   factory TransactionEntity.fromJson(Map<String, Object?> json) =>

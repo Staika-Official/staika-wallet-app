@@ -34,7 +34,7 @@ abstract class GetPriceInfoRepository {
 }
 
 abstract class GetTransactionRepository {
-  List<TransactionEntity> getTransactions();
+  Future<List<TransactionEntity>> getTransactions(String wallet, String account);
 }
 
 abstract class SendRepository {

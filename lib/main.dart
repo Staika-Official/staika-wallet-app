@@ -89,7 +89,6 @@ class MyApp extends StatelessWidget {
       ),
       initialBinding: BindingsBuilder(() {
         Get.put(AuthService());
-        Get.put(EventService());
         Get.put(ControllerService());
       }),
       localizationsDelegates: const [

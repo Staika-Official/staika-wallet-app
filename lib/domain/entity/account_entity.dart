@@ -13,8 +13,8 @@ part 'account_entity.g.dart';
 class AccountEntity with _$AccountEntity {
   const factory AccountEntity({
     @Default('') String publicKey,
-    required WalletInfoEntity owner,
-    required TokenInfoEntity tokenInfo,
+    @Default(WalletInfoEntity()) WalletInfoEntity owner,
+    @Default(TokenInfoEntity()) TokenInfoEntity tokenInfo,
   }) = _AccountEntity;
 
   factory AccountEntity.fromJson(Map<String, Object?> json) =>

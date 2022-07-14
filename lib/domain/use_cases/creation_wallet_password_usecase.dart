@@ -2,13 +2,7 @@ import 'dart:async';
 
 import 'package:get/get.dart';
 import 'package:rxdart/rxdart.dart' as RX;
-import 'package:staika_app/data/models/wallet_secretkey_moel.dart';
-import 'package:staika_app/data/repositories/wallets_repo_impl.dart';
-import 'package:staika_app/domain/entity/wallet_entitiy.dart';
-import 'package:staika_app/domain/repositories/wallets_repo.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
-import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
-import 'package:staika_app/presentation/components/mixin/network_data_helper.dart';
 
 enum FormStatus { empty, insufficient, sufficient }
 

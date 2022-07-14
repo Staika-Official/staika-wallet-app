@@ -1,7 +1,4 @@
 import 'dart:async';
-import 'dart:developer';
-
-
 import 'package:staika_app/data/models/wallet_model.dart';
 import 'package:staika_app/data/repositories/wallets_repo_impl.dart';
 import 'package:staika_app/domain/entity/account_info_entity.dart';
@@ -9,6 +6,7 @@ import 'package:staika_app/domain/entity/price_Info_entity.dart';
 import 'package:staika_app/domain/entity/transaction_entity.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
+import 'package:staika_app/presentation/common/number_format.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
@@ -29,68 +27,57 @@ class WalletsUseCase extends BaseUseCase {
     return _priceRepo.getPriceInfo(mint);
   }
 
-  Future<List<WalletModel>> getWalletModels() {
-    Completer<List<WalletModel>> completer = Completer();
+  Future<WalletModel> getWalletModels() {
+    Completer<WalletModel> completer = Completer();
 
-    helper.syncExecute2<List<AccountInfoEntity>,List<PriceInfoEntity>>((cancelToken) => _getInfo(), (cancelToken, item) {
+    helper.syncExecute2<List<AccountInfoEntity>, List<PriceInfoEntity>>((cancelToken) => _getInfo(), (cancelToken, item) {
       StringBuffer sb = StringBuffer();
       for (var element in item) {
         if (element.tokenInfo.publicKey.isNotEmpty) {
           sb.write('${element.tokenInfo.publicKey},');
         }
-
       }
       return _getPriceInfo(sb.toString());
-    } , (item ,item2) {
-      log(item.toString());
-      log(item2.toString());
-    }
-    );
+    }, (item, item2) {
+      final List<WalletItemModel> tempList = [];
+      final List<double> sumPriceList = [];
+      item.asMap().forEach((index, value) {
+        sumPriceList.add(item2[index].priceInfo.price * value.balance.amount);
+        tempList.add(WalletItemModel(
+            publicKey: value.publicKey,
+            tokenInfo: value.tokenInfo,
+            priceInfo: PriceInfoModel(
+                price: item2[index].priceInfo.price,
+                volume24h: item2[index].priceInfo.volume24h,
+                currency: item2[index].priceInfo.currency,
+                fullyDilutedMarketCap: item2[index].priceInfo.fullyDilutedMarketCap,
+                lastUpdated: item2[index].priceInfo.lastUpdated,
+                marketCap: item2[index].priceInfo.marketCap,
+                marketCapDominance: item2[index].priceInfo.marketCapDominance,
+                percentChange1h: item2[index].priceInfo.percentChange1h,
+                percentChange7d: item2[index].priceInfo.percentChange7d,
+                percentChange24h: item2[index].priceInfo.percentChange24h,
+                volumeChange24h: item2[index].priceInfo.volumeChange24h,
+                priceUI: NumberFormatUtil().getNumberToWon(item2[index].priceInfo.price, 4),
+                percentChange1hUI: item2[index].priceInfo.percentChange1h.toStringAsFixed(2)),
+            balance: value.balance,
+            isUp: item2[index].priceInfo.percentChange1h >= 0,
+            isNew: false,
+            owner: value.owner));
+      });
 
+      final double result = sumPriceList.fold(0, (previousValue, element) => previousValue + element);
+      final WalletModel walletModel = WalletModel(currentSumPrice: result, currentSumPriceUI: NumberFormatUtil().getNumberToWon(result, 4), itemList: tempList);
+      completer.complete(walletModel);
+    });
 
-   return completer.future;
-    // CombineLatestStream.combine2<List<WalletModel>,List<PriceInfoEntity>>(streamOne, streamTwo, (a, b) => null)
-    // _getInfo().asStream().flatMap((value) {
-    //   final List<WalletModel> tempModel = [];
-    //   for (var element in value) {
-    //     sb.write(element.publicKey);
-    //     sb.write(",");
-    //     final WalletModel model = WalletModel(
-    //       owner: element.owner,
-    //       tokenInfo: element.tokenInfo,
-    //       balance: element.balance,
-    //       publicKey: element.publicKey,
-    //       isNew: false,
-    //       isUp: false,
-    //     );
-    //     tempModel.add(model);
-    //   }
-    //   return Stream.value(tempModel);
-    // }).co.zipWith<List<PriceInfoEntity>, List<WalletModel>>(_getPriceInfo(sb.toString()).asStream(),
-    // (t, s) {
-    // for (var i = 0; i < t.length; ++i) {
-    // t[i].priceInfo = s[i].priceInfo;
-    // }
-    // return t;
-    // });
-    // // helper.execute<List<WalletModel>>(
-    // //     (cancelToken) => complete1.future, (p0) => complete2.complete(p0));
-    //
-    // return complete2.future;
-    // // return info
-    // //     .map<WalletModel>((e) => WalletModel(
-    // //         priceInfo: pr
-    // //             .where((element) => element.tokenInfo.symbol == e.tokenInfo.symbol)
-    // //             .first
-    // //             .priceInfo,
-    // //         tokenInfo: e.tokenInfo,
-    // //         balance: e.balance,
-    // //         owner: e.owner,
-    // //         publicKey: e.publicKey))
-    // //     .toList();
+    return completer.future;
   }
 
-  List<TransactionEntity> getTransactions() {
-    return _transaction.getTransactions();
+  Future<List<TransactionEntity>> getTransactions() {
+    final Completer<List<TransactionEntity>> completer = Completer();
+    helper.execute<List<TransactionEntity>>(
+        (cancelToken) => _transaction.getTransactions('63Dj3oMqkAxUTTQrJBobpKmA1TXYa9U4emVpzeyENRn2', '63Dj3oMqkAxUTTQrJBobpKmA1TXYa9U4emVpzeyENRn2'), (value) => completer.complete(value));
+    return completer.future;
   }
 }

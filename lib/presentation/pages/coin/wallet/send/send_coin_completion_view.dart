@@ -23,8 +23,8 @@ class SendCoinCompletionView extends BaseViewWidget {
 
   @override
   Widget buildChildWidget(GetxController? controller) {
-    EventService coinController = Get.find<EventService>();
-    final WalletModel walletModel = coinController.eventModel.event.model;
+    // EventService coinController = Get.find<EventService>();
+    final WalletItemModel walletModel = WalletItemModel(priceInfo: PriceInfoModel());
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -103,7 +103,7 @@ class SendCoinCompletionView extends BaseViewWidget {
                           style: TextStyle(fontSize: 16, color: Color.fromARGB(255, 123, 123, 123)),
                         ),
                         Text(
-                          '${walletModel.priceInfo.price} ${walletModel.tokenInfo.symbol}',
+                          '${walletModel.priceInfo!.price} ${walletModel.tokenInfo.symbol}',
                           style: const TextStyle(
                               fontSize: 16, color: Color.fromARGB(255, 123, 123, 123)),
                         ),

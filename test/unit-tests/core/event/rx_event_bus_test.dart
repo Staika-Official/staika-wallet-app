@@ -41,7 +41,7 @@ class T implements OnEventListener<WalletModelEvent> {
 
   void eventPost() async {
     final WalletModelEvent f = WalletModelEvent();
-    f.model = useCase.getWalletModels().first;
+    // f.model = useCase.getWalletModels().first;
     RxEventBus.getInstance().postOneEvent(f);
   }
 
@@ -62,7 +62,7 @@ class B implements OnEventListener<WalletModelEvent> {
 
   void eventPost() async {
     final WalletModelEvent f = WalletModelEvent();
-    f.model = useCase.getWalletModels().first;
+    // f.model = useCase.getWalletModels().first;
     RxEventBus.getInstance().postEvent(f);
   }
 
