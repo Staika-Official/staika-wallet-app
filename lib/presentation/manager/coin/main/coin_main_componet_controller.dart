@@ -1,7 +1,6 @@
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/event/event_bus.dart';
-import 'package:staika_app/core/services.dart';
 import 'package:staika_app/data/models/member_user_model.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
@@ -32,20 +31,16 @@ class CoinComponentController extends BaseGetXController {
   }
 
   @override
-  void onReady() {
+  void onReady() async {
     super.onReady();
     getMemberUser();
-    getNickname();
+    displayNickname.value = await _memberUseCase.nickname;
     getWallets();
   }
 
   void getMemberUser() async {
     final MemberUserModel model = await _memberUseCase.getMemberUserInfo();
     memberInfo.value = model;
-  }
-
-  void getNickname() async {
-    displayNickname.value = await _memberUseCase.getNickname();
   }
 
   void next(WalletItemModel item) {

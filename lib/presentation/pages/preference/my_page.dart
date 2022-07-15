@@ -1,14 +1,13 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
-import 'package:flutter_svg_provider/flutter_svg_provider.dart' as SvgProvider;
 import 'package:staika_app/presentation/manager/preference/my_page_controller.dart';
 
 class MyPage extends BaseViewWidget<MyPageController> {
-  final ImagePicker _picker = ImagePicker();
   final TextEditingController _nickname_controller = TextEditingController();
 
   MyPage({Key? key})
@@ -43,27 +42,39 @@ class MyPage extends BaseViewWidget<MyPageController> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: <Widget>[
-                Center(
-                  child: Padding(
-                    padding: const EdgeInsets.only(top: 20),
-                    child: Stack(
-                      alignment: Alignment.bottomRight,
-                      children: <Widget>[
-                        const CircleAvatar(
-                          maxRadius: 35.0,
-                          foregroundImage: NetworkImage('https://picsum.photos/80/80'),
-                        ),
-                        InkWell(
-                          onTap: () async => await _picker.pickImage(source: ImageSource.gallery),
-                          child: const CircleAvatar(
-                            maxRadius: 10.0,
-                            foregroundImage: SvgProvider.Svg('assets/images/icons/icon_camera.svg'),
+                Obx(() {
+                  return Center(
+                    child: Padding(
+                      padding: const EdgeInsets.only(top: 20),
+                      child: Stack(
+                        alignment: Alignment.bottomRight,
+                        children: <Widget>[
+                          CircleAvatar(
+                            radius: 35,
+                            backgroundImage: controller!.pickedImage.value!.path.isNotEmpty
+                                ? FileImage(
+                                    File(controller.pickedImage.value!.path),
+                                  ) as ImageProvider
+                                : controller.user.value.profileImageUrl.isNotEmpty
+                                    ? NetworkImage(
+                                        controller.user.value.profileImageUrl,
+                                      ) as ImageProvider
+                                    : AssetImage(
+                                        'assets/images/coin_main_profile.png',
+                                      ) as ImageProvider,
                           ),
-                        ),
-                      ],
+                          InkWell(
+                              onTap: () => controller.pickImage(),
+                              child: SizedBox(
+                                width: 18,
+                                height: 18,
+                                child: SvgPicture.asset('assets/images/icons/icon_camera.svg'),
+                              )),
+                        ],
+                      ),
                     ),
-                  ),
-                ),
+                  );
+                }),
                 Obx(() {
                   return Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),

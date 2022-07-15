@@ -123,12 +123,19 @@ class Preferences extends BaseViewWidget<PreferenceController> {
                 children: [
                   ClipRRect(
                     borderRadius: BorderRadius.circular(45),
-                    child: Image.network(
-                      'https://picsum.photos/80/80',
-                      width: 45,
-                      height: 45,
-                      fit: BoxFit.fitWidth,
-                    ),
+                    child: controller!.user.value.profileImageUrl.isNotEmpty
+                        ? Image.network(
+                            controller.user.value.profileImageUrl,
+                            width: 45,
+                            height: 45,
+                            fit: BoxFit.fitWidth,
+                          )
+                        : Image.asset(
+                            'assets/images/coin_main_profile.png',
+                            width: 45,
+                            height: 45,
+                            fit: BoxFit.fitWidth,
+                          ),
                   ),
                   Expanded(
                     child: Padding(
@@ -139,7 +146,7 @@ class Preferences extends BaseViewWidget<PreferenceController> {
                         children: [
                           Obx(() {
                             return Text(
-                              controller!.displayNickname.value,
+                              controller.displayNickname.value,
                               style: const TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.w500,

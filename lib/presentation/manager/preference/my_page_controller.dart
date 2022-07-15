@@ -1,7 +1,6 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:staika_app/data/models/member_user_model.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/member_usecase.dart';
@@ -9,8 +8,10 @@ import 'package:staika_app/presentation/components/mixin/keyboard_visibility_mix
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
 class MyPageController extends BaseGetXController with KeyboardVisibilityMixin {
+  final ImagePicker _picker = ImagePicker();
   final MemberUseCase _memberUseCase = MemberUseCase();
   final Rx<MemberUserModel> user = MemberUserModel(id: -1).obs;
+  final Rx<XFile?> pickedImage = Rx(XFile(''));
   final RxString displayNickname = ''.obs;
   final RxString address = ''.obs;
   final int maxNickNameLength = 20;
@@ -27,11 +28,11 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin {
   }
 
   @override
-  void onInit() {
+  void onInit() async {
+    super.onInit();
     keyboardSubscription = initKeyboardVisibilityListener(isKeyboardVisible);
     getMemberInfo();
-    getNickname();
-    super.onInit();
+    displayNickname.value = await _memberUseCase.nickname;
   }
 
   void toggleEditMode({TextEditingController? textController}) {
@@ -49,7 +50,7 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin {
     user.value = await _memberUseCase.getMemberUserInfo();
   }
 
-  void getNickname() async {
-    displayNickname.value = await _memberUseCase.getNickname();
+  void pickImage() async {
+    pickedImage.value = await _picker.pickImage(source: ImageSource.gallery);
   }
 }

@@ -18,14 +18,10 @@ class PreferenceController extends BaseGetXController {
   void onInit() async {
     super.onInit();
     getMemberInfo();
-    getNickname();
+    displayNickname.value = await _memberUseCase.nickname;
   }
 
   void getMemberInfo() async {
     user.value = await _memberUseCase.getMemberUserInfo();
-  }
-
-  void getNickname() async {
-    displayNickname.value = await _memberUseCase.getNickname();
   }
 }

@@ -68,10 +68,6 @@ class LocalSaveUseCase {
     return _localRepository.sharedPrefLoad(key: PrefKey.refreshToken);
   }
 
-  Future<String?> loadUaaID() {
-    return _localRepository.sharedPrefLoad(key: PrefKey.uaaId);
-  }
-
   Future<String?> loadNickName() {
     return _localRepository.sharedPrefLoad(key: PrefKey.nickname);
   }
