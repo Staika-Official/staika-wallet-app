@@ -33,8 +33,12 @@ abstract class RestClient {
   Future<WalletEntity> postWallet();
 
   /// Wallet 생성후 시크릿키 암호화 후 전송
-  @POST("/api/wallet/{wallet}/secretkey")
-  Future<void> postSecretKey(@Path() String wallet, @Body() WalletSecretKeyModel secretKey);
+  @POST("/api/wallet/secretkey")
+  Future<void> postSecretKey(@Body() WalletSecretKeyModel secretKey);
+
+  /// Wallet 생성후 시크릿키 암호화 후 전송
+  @GET("/api/wallet/secretkey")
+  Future<WalletSecretKeyModel> getSecretKey();
 
   ///코인(토큰) 시세 조회
   @GET("/api/coin/solana/quotes")
@@ -42,7 +46,7 @@ abstract class RestClient {
 
   ///SPL-Token account 의 거래내역 조회
   @GET("/api/wallet/{wallet}/token/{account}/transaction")
-  Future<List<TransactionEntity>> getTransaction(@Path() String wallet,@Path() String account);
+  Future<List<TransactionEntity>> getTransaction(@Path() String wallet, @Path() String account);
 
   @POST("/wallet/account/{publicKey}/transfer")
   Future<void> postTransfer(@Path() String publicKey, @Body() SendTransferModel transferModel);

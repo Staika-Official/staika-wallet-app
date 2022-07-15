@@ -30,8 +30,8 @@ class CreationWalletUseCase extends BaseUseCase {
         String encryptedKey = _verificationPrivateKeyUseCase.encrypt(itemA.secretKey, email, password);
         useCase.saveSecretKey(value: encryptedKey);
 
-        final WalletSecretKeyModel model = WalletSecretKeyModel(secretKey: encryptedKey);
-        return _postWalletSecretKeyRepository.postWalletSecretKey(itemA.publicKey, model);
+        final WalletSecretKeyModel model = WalletSecretKeyModel(publicKey: itemA.publicKey,secretKey: encryptedKey);
+        return _postWalletSecretKeyRepository.postWalletSecretKey(model);
       } else {
         completer.complete(false);
       }

@@ -9,10 +9,12 @@ part 'wallet_secretkey_model.g.dart';
 @JsonSerializable()
 class WalletSecretKeyModel {
   final String secretKey;
+  final String publicKey;
 
-  WalletSecretKeyModel({required this.secretKey});
+  WalletSecretKeyModel({required this.publicKey, required this.secretKey});
 
-  factory WalletSecretKeyModel.fromJson(Map<String, dynamic> json) => _$WalletSecretKeyModelFromJson(json);
+  factory WalletSecretKeyModel.fromJson(Map<String, dynamic> json) =>
+      _$WalletSecretKeyModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$WalletSecretKeyModelToJson(this);
 }
