@@ -1,7 +1,5 @@
+import 'package:dio/dio.dart';
 import 'package:staika_app/data/models/send_favorite_model.dart';
-import 'package:staika_app/data/models/send_friend_search_model.dart';
-import 'package:staika_app/data/models/send_recent_model.dart';
-import 'package:staika_app/data/models/wallet_model.dart';
 import 'package:staika_app/data/models/wallet_secretkey_model.dart';
 import 'package:staika_app/data/repositories/base_repository_impl.dart';
 import 'package:staika_app/domain/entity/account_info_entity.dart';
@@ -9,19 +7,21 @@ import 'package:staika_app/domain/entity/favorites_entity.dart';
 import 'package:staika_app/domain/entity/price_Info_entity.dart';
 import 'package:staika_app/domain/entity/transaction_entity.dart';
 import 'package:staika_app/domain/entity/wallet_entity.dart';
+import 'package:staika_app/domain/entity/wallet_member_search_entity.dart';
 import 'package:staika_app/domain/repositories/wallets_repo.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
 /// Date: 2022/06/07
 /// Time: 3:54 오후
-class WalletsRepositoryImpl extends BaseRepository implements GetWalletsRepository {
+
+class GetSearchMemberRepositoryImpl extends BaseRepository implements GetSearchMemberRepository{
   @override
   BaseUrl baseUrl = BaseUrl.wallet;
 
   @override
-  List<WalletModel> getWallets() {
-    return List<WalletModel>.empty();
+  Future<List<WalletMemberEntity>> searchMember(CancelToken token,Map<String, dynamic> model) {
+    return getAPIClient().searchMember(token,model);
   }
 }
 
@@ -31,8 +31,8 @@ class GetWalletSecretKeyRepositoryImpl extends BaseRepository
   BaseUrl baseUrl = BaseUrl.wallet;
 
   @override
-  Future<WalletSecretKeyModel> getWalletSecretKey() {
-    return getAPIClient().getSecretKey();
+  Future<WalletSecretKeyModel> getWalletSecretKey(CancelToken token) {
+    return getAPIClient().getSecretKey(token);
   }
 }
 
@@ -42,8 +42,8 @@ class PostWalletSecretKeyRepositoryImpl extends BaseRepository
   BaseUrl baseUrl = BaseUrl.wallet;
 
   @override
-  Future<void> postWalletSecretKey(WalletSecretKeyModel model) {
-    return getAPIClient().postSecretKey(model);
+  Future<void> postWalletSecretKey(CancelToken token,WalletSecretKeyModel model) {
+    return getAPIClient().postSecretKey(token,model);
   }
 }
 
@@ -52,8 +52,8 @@ class CreateWalletRepositoryImpl extends BaseRepository implements CreateWalletR
   BaseUrl baseUrl = BaseUrl.wallet;
 
   @override
-  Future<WalletEntity> createWallet() {
-    return getAPIClient().postWallet();
+  Future<WalletEntity> createWallet(CancelToken token) {
+    return getAPIClient().postWallet(token);
   }
 }
 
@@ -62,8 +62,8 @@ class WalletAccountInfoRepositoryImpl extends BaseRepository implements GetAccou
   BaseUrl baseUrl = BaseUrl.wallet;
 
   @override
-  Future<List<AccountInfoEntity>> getAccountInfo(String wallet) {
-    return getAPIClient().getWalletAccount(wallet);
+  Future<List<AccountInfoEntity>> getAccountInfo(CancelToken token,String wallet) {
+    return getAPIClient().getWalletAccount(token,wallet);
   }
 }
 
@@ -72,8 +72,8 @@ class WalletPriceRepositoryImpl extends BaseRepository implements GetPriceInfoRe
   BaseUrl baseUrl = BaseUrl.wallet;
 
   @override
-  Future<List<PriceInfoEntity>> getPriceInfo(String mint) {
-    return getAPIClient().getPriceInfo(mint);
+  Future<List<PriceInfoEntity>> getPriceInfo(CancelToken token,String mint) {
+    return getAPIClient().getPriceInfo(token,mint);
   }
 }
 
@@ -82,107 +82,37 @@ class WalletTransactionRepositoryImpl extends BaseRepository implements GetTrans
   BaseUrl baseUrl = BaseUrl.wallet;
 
   @override
-  Future<List<TransactionEntity>> getTransactions(String wallet, String account) {
-    return getAPIClient().getTransaction(wallet, account);
+  Future<List<TransactionEntity>> getTransactions(CancelToken token,String wallet, String account) {
+    return getAPIClient().getTransaction(token,wallet, account);
   }
 }
 
-class SendRepositoryImpl extends BaseRepository implements SendRepository {
+class RecentListImpl extends BaseRepository implements GetRecentRepository {
+  @override
+  BaseUrl baseUrl = BaseUrl.wallet;
+  ///최근 조회 UI에 사용될 모델
+  @override
+  Future<List<WalletMemberEntity>> getRecentList(CancelToken token) {
+    return getAPIClient().getRecentMember(token);
+  }
+}
+class FavoriteListRepositoryImpl extends BaseRepository implements FavoriteRepository{
   @override
   BaseUrl baseUrl = BaseUrl.wallet;
 
   @override
-  List<SendFriendSearchModel> getFriendSearchData() {
-    return [
-      SendFriendSearchModel(
-          idx: 0,
-          profileImage: 'assets/images/coin_main_profile.png',
-          memberName: '당근이 아빠님',
-          memberEmail: 'acda@aslfkjsdf.com',
-          address: ''),
-      SendFriendSearchModel(
-          idx: 1,
-          profileImage: 'assets/images/img_default_friends.png',
-          memberName: '강민주1님',
-          memberEmail: 'bcda@slfkjsdf.com',
-          address: ''),
-      SendFriendSearchModel(
-          idx: 2,
-          profileImage: 'assets/images/coin_main_profile.png',
-          memberName: '강민주2님',
-          memberEmail: 'vcda@aslfkjsdf.com',
-          address: ''),
-      SendFriendSearchModel(
-          idx: 3,
-          profileImage: 'assets/images/img_default_friends.png',
-          memberName: '강민주3님',
-          memberEmail: 'dcda@aslfkjsdf.com',
-          address: ''),
-    ];
+  Future<List<WalletMemberEntity>> getFavoriteList(CancelToken token) {
+    return getAPIClient().getFavorites(token);
   }
 
   @override
-  Future<void> postFavorites(SendFavoriteModel favorite) async {
-    ///ex
-    // getAPIClient(needToken: true).postFavorites(favorite);
+  Future<void> deleteFavorite(CancelToken token, int id) {
+    return getAPIClient().deleteFavorite(token,id);
   }
 
   @override
-  Future<void> deleteFavorites(String address) async {
-    // getAPIClient(needToken: true).deleteFavorites(address);
+  Future<WalletMemberEntity> postFavorite(CancelToken token, SendFavoriteModel favorite) {
+    return getAPIClient().postFavorite(token,favorite);
   }
 
-  ///최근 조회 UI에 사용될 모델
-  @override
-  List<SendRecentModel> getRecentList() {
-    return [
-      SendRecentModel(
-          idx: 1,
-          viewType: 1,
-          address: 'asdqlksxv0192839r502028382901...',
-          profileImage: 'assets/images/coin_main_profile.png'),
-      SendRecentModel(
-          idx: 2,
-          viewType: 2,
-          address: 'sdkjasjkfjskjalaQSXSFJAsjk1234sDEFSA...',
-          profileImage: 'assets/images/img_default_friends.png'),
-      SendRecentModel(
-          idx: 3,
-          viewType: 3,
-          memberName: '강민주2님',
-          memberEmail: 'acda@aslfkjsdf.com',
-          profileImage: 'assets/images/ether.png'),
-    ];
-  }
-
-  ///실제 즐겨찾기 및 최근조회 API Data
-  @override
-  Future<FavoritesEntity> getFavoritesEntity() {
-    return Future.value(const FavoritesEntity(
-        favorites: [const FavoriteEntity()], recentEntries: [RecentEntity()]));
-  }
-
-  ///즐겨찾기 UI에 사용될 모델
-  @override
-  List<SendRecentModel> getFavoriteList() {
-    return [
-      SendRecentModel(
-          idx: 1,
-          viewType: 1,
-          address: 'asdqlksxv0192839r502028382901...',
-          profileImage: 'assets/images/coin_main_profile.png'),
-      SendRecentModel(
-          idx: 2,
-          viewType: 3,
-          memberName: '당근이 아빠님',
-          memberEmail: 'acda@aslfkjsdf.com',
-          profileImage: 'assets/images/img_default_friends.png'),
-      SendRecentModel(
-          idx: 3,
-          viewType: 3,
-          memberName: '강민주2님',
-          memberEmail: 'acda@aslfkjsdf.com',
-          profileImage: 'assets/images/img_default_friends.png'),
-    ];
-  }
 }

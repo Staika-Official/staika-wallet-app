@@ -18,5 +18,5 @@ class SendFavoriteModel {
 
   factory SendFavoriteModel.fromJson(Map<String, dynamic> json) => _$SendFavoriteModelFromJson(json);
 
-
+  Map<String, dynamic> toJson() => _$SendFavoriteModelToJson(this);
 }

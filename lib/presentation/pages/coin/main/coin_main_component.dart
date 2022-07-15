@@ -16,8 +16,7 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
 
   @override
   Widget build(BuildContext context) {
-    setContext(context);
-    setNetworkDataHelper(logic);
+    baseViewMixinInit(context, logic);
     return Scaffold(
       body: SingleChildScrollView(
         child: Column(

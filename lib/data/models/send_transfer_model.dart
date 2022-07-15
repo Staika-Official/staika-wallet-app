@@ -16,4 +16,6 @@ class SendTransferModel {
 
   factory SendTransferModel.fromJson(Map<String, dynamic> json) =>
       _$SendTransferModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$SendTransferModelToJson(this);
 }

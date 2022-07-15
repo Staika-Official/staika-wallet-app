@@ -3,7 +3,7 @@ import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/send/send_address_view.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/send/send_favorite_component.dart';
-import 'package:staika_app/presentation/pages/coin/wallet/send/send_friend_component.dart';
+import 'package:staika_app/presentation/pages/coin/wallet/send/send_member_component.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/send/send_recent_component.dart';
 
 /// app-flutter
@@ -15,7 +15,6 @@ class SendMainView extends BaseTabViewWidget {
 
   @override
   Widget buildChildWidget(GetxController? controller) {
-
     return Column(
       children: [
         Container(
@@ -36,20 +35,17 @@ class SendMainView extends BaseTabViewWidget {
             unselectedLabelColor: Colors.grey,
             labelStyle: const TextStyle(fontSize: 12),
             tabs: const [
-              Tab(
-                text: '친구',
-
-              ),
-              Tab(text: '최근'),
-              Tab(text: '즐겨찾기'),
-              Tab(text: '주소'),
+              Tab(child:Text('회원',style: TextStyle(fontSize: 16),),),
+              Tab(child:Text('최근',style: TextStyle(fontSize: 16),),),
+              Tab(child:Text('즐겨찾기',style: TextStyle(fontSize: 16),),),
+              Tab(child:Text('주소',style: TextStyle(fontSize: 16),),),
             ],
           ),
         ),
         Expanded(
           child: TabBarView(
             children: [
-              SendFriendComponent(),
+              SendMemberComponent(),
               SendRecentComponent(),
               SendFavoriteComponent(),
               SendAddressView(),

@@ -1,33 +1,109 @@
-import 'package:staika_app/data/models/send_base_favorite_model.dart';
-import 'package:staika_app/data/models/send_favorite_model.dart';
-import 'package:staika_app/data/models/send_friend_search_model.dart';
-import 'package:staika_app/data/models/send_recent_model.dart';
-import 'package:staika_app/data/repositories/wallets_repo_impl.dart';
-import 'package:staika_app/domain/use_cases/base_usecase.dart';
+import 'dart:async';
 
+import 'package:staika_app/data/models/send_model.dart';
+import 'package:staika_app/data/models/send_favorite_model.dart';
+import 'package:staika_app/data/repositories/wallets_repo_impl.dart';
+import 'package:staika_app/domain/entity/wallet_member_search_entity.dart';
+import 'package:staika_app/domain/repositories/wallets_repo.dart';
+import 'package:staika_app/domain/use_cases/base_usecase.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
 /// Date: 2022/06/20
 /// Time: 4:38 오후
-class SendUseCase extends BaseUseCase{
-  final SendRepositoryImpl _impl = SendRepositoryImpl();
-  late List<SendFriendSearchModel> _originalFriends;
+class SendUseCase extends BaseUseCase {
+  final RecentListImpl _impl = RecentListImpl();
+  final GetSearchMemberRepositoryImpl memberRepositoryImpl = GetSearchMemberRepositoryImpl();
+  final FavoriteRepository _favoriteRepositoryImpl = FavoriteListRepositoryImpl();
 
-  List<SendFriendSearchModel> getFriendSearchList() {
-    _originalFriends = _impl.getFriendSearchData();
-    return _originalFriends;
+  Future<List<SendModel>> getFavoriteList(){
+    final Completer<List<SendModel>> completer = Completer();
+
+    helper.execute<List<WalletMemberEntity>>((ct) => _favoriteRepositoryImpl.getFavoriteList(ct), (item) {
+      final List<SendModel> tempList = [];
+      item.asMap().forEach((index, value) {
+        final SendModel model = SendModel(
+          publicKey: value.publicKey,
+          userId: value.userId,
+          favoritesName: value.favoritesName,
+          email: value.email,
+          favoritesId: value.favoritesId,
+          nickname: value.nickname,
+          profileImageUrl: value.profileImageUrl,
+          walletId: value.walletId,
+          walletName: value.walletName,
+          viewType: value.email.isEmpty ? 2 : 3 ,
+          idx: index,
+        );
+        tempList.add(model);
+      });
+      completer.complete(tempList);
+    });
+
+    return completer.future;
   }
-  List<SendRecentModel> getRecentList(){
-    return _impl.getRecentList();
-  }
-  List<SendRecentModel> getFavoriteList(){
-    return _impl.getFavoriteList();
+  Future<List<SendModel>> getRecentMember() {
+    final Completer<List<SendModel>> completer = Completer();
+
+    helper.execute<List<WalletMemberEntity>>((ct) => _impl.getRecentList(ct), (item) {
+      final List<SendModel> tempList = [];
+      item.asMap().forEach((index, value) {
+        final SendModel model = SendModel(
+          publicKey: value.publicKey,
+          userId: value.userId,
+          favoritesName: value.favoritesName,
+          email: value.email,
+          favoritesId: value.favoritesId,
+          nickname: value.nickname,
+          profileImageUrl: value.profileImageUrl,
+          walletId: value.walletId,
+          walletName: value.walletName,
+          viewType: value.email.isEmpty ? 2 : 3 ,
+          idx: index,
+        );
+        tempList.add(model);
+      });
+      completer.complete(tempList);
+    });
+
+    return completer.future;
   }
 
-  List<T> selectFavorite<T extends SendBaseFavoriteModel>(List<T>lists, T item) {
+  Future<List<SendModel>> searchMember({String lastMemberWalletPublicKey = "", String lastMemberWalletNickName = "", required String keyWord}) {
+    final Completer<List<SendModel>> completer = Completer();
+    Map<String, dynamic> tempMap = {
+      'lastMemberWalletPublicKey': lastMemberWalletPublicKey,
+      'lastMemberWalletNickName': lastMemberWalletNickName,
+      "keyWord": keyWord,
+      "size": 30
+    };
+    helper.execute<List<WalletMemberEntity>>((ct) => memberRepositoryImpl.searchMember(ct, tempMap), (item) {
+      final List<SendModel> tempList = [];
+      item.asMap().forEach((index, value) {
+        final SendModel model = SendModel(
+          publicKey: value.publicKey,
+          userId: value.userId,
+          favoritesName: value.favoritesName,
+          email: value.email,
+          favoritesId: value.favoritesId,
+          nickname: value.nickname,
+          profileImageUrl: value.profileImageUrl,
+          walletId: value.walletId,
+          walletName: value.walletName,
+          viewType: 3,
+          idx: index,
+        );
+        tempList.add(model);
+      });
+      completer.complete(tempList);
+    });
+    return completer.future;
+  }
+
+  List<SendModel> selectFavorite(List<SendModel> lists, SendModel item) {
     ///API 통신 데이터 전송
-    item.isFavorite ? _removeFavorite(item.address) : _addFavorite(item.address, item.memberName);
+    item.isFavorite ? _removeFavorite(item.favoritesId) : _addFavorite(item.publicKey, item.favoritesName.isEmpty ? item.nickname : item.favoritesName);
+
     /// UI data 갱신
     return lists.map((e) {
       if (e.idx == item.idx) {
@@ -40,14 +116,13 @@ class SendUseCase extends BaseUseCase{
   _addFavorite(String address, String favoritesName) {
     final SendFavoriteModel model =
         SendFavoriteModel(address: address, favoritesName: favoritesName);
-    _impl.postFavorites(model);
+    helper.execute<WalletMemberEntity>(
+            (ct) => _favoriteRepositoryImpl.postFavorite(ct, model),
+            (p0){});
+
   }
 
-  _removeFavorite(String address) {
-    _impl.deleteFavorites(address);
-  }
-
-  List<SendFriendSearchModel> searchKeyWord(String keyWord) {
-    return _originalFriends.where((p0) => p0.memberEmail.contains(keyWord)).toList();
+  _removeFavorite(int id) {
+    helper.execute((ct) => _favoriteRepositoryImpl.deleteFavorite(ct, id), (p0) => null);
   }
 }

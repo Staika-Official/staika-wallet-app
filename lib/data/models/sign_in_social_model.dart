@@ -18,5 +18,6 @@ class SignInSocialModel {
 
   factory SignInSocialModel.fromJson(Map<String, dynamic> json) =>
       _$SignInSocialModelFromJson(json);
+
   Map<String, dynamic> toJson() => _$SignInSocialModelToJson(this);
 }

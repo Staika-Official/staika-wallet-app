@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:staika_app/data/models/send_base_favorite_model.dart';
+import 'package:staika_app/data/models/send_model.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/select_favorite_imp.dart';
 
 /// app-flutter
@@ -8,7 +8,7 @@ import 'package:staika_app/presentation/manager/coin/wallet/send/select_favorite
 /// Time: 5:29 오후
 mixin SendListTileMixin {
   Widget getRecentWidget({
-    required SendBaseFavoriteModel item,
+    required SendModel item,
     required SelectFavoriteImp imp,
     GestureTapCallback? onClick,
   }) {
@@ -24,19 +24,19 @@ mixin SendListTileMixin {
   }
 
   Widget _emailTypeWidget(
-    SendBaseFavoriteModel item,
+    SendModel item,
     SelectFavoriteImp imp,
     GestureTapCallback? onClick,
   ) {
     return ListTile(
-      leading: _getProfileImageAsset(item.profileImage),
+      leading: _getProfileImageAsset(item.profileImageUrl),
       title: Container(
         margin: const EdgeInsets.only(left: 10),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(item.memberName),
-            Text(item.memberEmail),
+            Text(item.nickname),
+            Text(item.email),
           ],
         ),
       ),
@@ -77,11 +77,11 @@ mixin SendListTileMixin {
     );
   }
 
-  Widget _addressWidget(SendBaseFavoriteModel item, SelectFavoriteImp imp, GestureTapCallback? onClick) {
+  Widget _addressWidget(SendModel item, SelectFavoriteImp imp, GestureTapCallback? onClick) {
     return ListTile(
-      leading: _getProfileImageAsset(item.profileImage),
+      leading: _getProfileImageAsset(item.profileImageUrl),
       title: Text(
-        item.address,
+        item.publicKey,
         overflow: TextOverflow.ellipsis,
       ),
       trailing: Container(

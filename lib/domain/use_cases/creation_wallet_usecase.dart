@@ -20,18 +20,18 @@ class CreationWalletUseCase extends BaseUseCase {
   Future<bool> createWallet() {
     final LocalSaveUseCase useCase = LocalSaveUseCase();
     final Completer<bool> completer = Completer();
-    helper.syncExecute2<WalletEntity, void>((cancelToken) => _createWalletRepository.createWallet(), (cancelToken, itemA) async {
+    helper.syncExecute2<WalletEntity, void>((cancelToken) => _createWalletRepository.createWallet(cancelToken), (cancelToken, itemA) async {
       useCase.savePublicKey(value: itemA.publicKey);
 
-      String? email = await useCase.loadEmail();
-      String? password = await useCase.loadPassword();
+      final String? email = await useCase.loadEmail();
+      final String? password = await useCase.loadPassword();
 
       if (email != null && password != null) {
         String encryptedKey = _verificationPrivateKeyUseCase.encrypt(itemA.secretKey, email, password);
         useCase.saveSecretKey(value: encryptedKey);
 
         final WalletSecretKeyModel model = WalletSecretKeyModel(publicKey: itemA.publicKey,secretKey: encryptedKey);
-        return _postWalletSecretKeyRepository.postWalletSecretKey(model);
+        return _postWalletSecretKeyRepository.postWalletSecretKey(cancelToken,model);
       } else {
         completer.complete(false);
       }

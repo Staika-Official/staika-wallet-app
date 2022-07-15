@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:dio/dio.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
 import 'package:staika_app/data/repositories/wallets_repo_impl.dart';
 import 'package:staika_app/domain/entity/account_info_entity.dart';
@@ -17,27 +18,27 @@ class WalletsUseCase extends BaseUseCase {
   final WalletPriceRepositoryImpl _priceRepo = WalletPriceRepositoryImpl();
   final WalletTransactionRepositoryImpl _transaction = WalletTransactionRepositoryImpl();
 
-  Future<List<AccountInfoEntity>> _getInfo() async {
+  Future<List<AccountInfoEntity>> _getInfo(CancelToken token) async {
     final LocalSaveUseCase saveUseCase = LocalSaveUseCase();
     final String? publicKey = await saveUseCase.loadPublicKey();
-    return _infoRepo.getAccountInfo(publicKey!);
+    return _infoRepo.getAccountInfo(token,publicKey!);
   }
 
-  Future<List<PriceInfoEntity>> _getPriceInfo(String mint) {
-    return _priceRepo.getPriceInfo(mint);
+  Future<List<PriceInfoEntity>> _getPriceInfo(CancelToken token,String mint) {
+    return _priceRepo.getPriceInfo(token,mint);
   }
 
   Future<WalletModel> getWalletModels() {
     Completer<WalletModel> completer = Completer();
 
-    helper.syncExecute2<List<AccountInfoEntity>, List<PriceInfoEntity>>((cancelToken) => _getInfo(), (cancelToken, item) {
+    helper.syncExecute2<List<AccountInfoEntity>, List<PriceInfoEntity>>((cancelToken) => _getInfo(cancelToken), (cancelToken, item) {
       StringBuffer sb = StringBuffer();
       for (var element in item) {
         if (element.tokenInfo.publicKey.isNotEmpty) {
           sb.write('${element.tokenInfo.publicKey},');
         }
       }
-      return _getPriceInfo(sb.toString());
+      return _getPriceInfo(cancelToken,sb.toString());
     }, (item, item2) {
       final List<WalletItemModel> tempList = [];
       final List<double> sumPriceList = [];
@@ -77,7 +78,7 @@ class WalletsUseCase extends BaseUseCase {
   Future<List<TransactionEntity>> getTransactions() {
     final Completer<List<TransactionEntity>> completer = Completer();
     helper.execute<List<TransactionEntity>>(
-        (cancelToken) => _transaction.getTransactions('63Dj3oMqkAxUTTQrJBobpKmA1TXYa9U4emVpzeyENRn2', '63Dj3oMqkAxUTTQrJBobpKmA1TXYa9U4emVpzeyENRn2'), (value) => completer.complete(value));
+        (cancelToken) => _transaction.getTransactions(cancelToken,'63Dj3oMqkAxUTTQrJBobpKmA1TXYa9U4emVpzeyENRn2', '63Dj3oMqkAxUTTQrJBobpKmA1TXYa9U4emVpzeyENRn2'), (value) => completer.complete(value));
     return completer.future;
   }
 }

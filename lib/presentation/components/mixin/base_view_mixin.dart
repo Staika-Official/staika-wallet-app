@@ -11,9 +11,12 @@ mixin BaseViewMixin {
   final RxBool isErrorProgress = RxBool(false);
   final Rxn<BuildContext> _context = Rxn<BuildContext>();
 
+  baseViewMixinInit(BuildContext context,NetworkState state){
+    setContext(context);
+    setNetworkDataHelper(state);
+  }
   setContext(BuildContext context) {
     _context.value = context;
-
     ///프로그래스바 설정
     isProgress.listen((value) {
       value ? showProgressBarUI() : dismissProgressBarUI();

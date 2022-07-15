@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:staika_app/data/repositories/base_repository_impl.dart';
 import 'package:staika_app/domain/entity/board_posts_entity.dart';
 import 'package:staika_app/domain/repositories/terms_list_repo.dart';
@@ -7,11 +8,11 @@ class JoinTermsListRepoImpl extends BaseRepository implements TermsListRepositor
   BaseUrl baseUrl = BaseUrl.board;
 
   @override
-  Future<List<BoardPostsEntity>> getTermsList() async {
+  Future<List<BoardPostsEntity>> getTermsList({required CancelToken cancelToken}) async {
     final map = queriesMap;
     map['boardType'] = 'TERMS';
     map['status'] = 'ACTIVED';
 
-    return getAPIClient().getPosts(map);
+    return getAPIClient().getPosts(cancelToken,map);
   }
 }

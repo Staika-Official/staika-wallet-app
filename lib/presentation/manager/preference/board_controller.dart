@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/data/repositories/board_post_impl.dart';
 
@@ -31,7 +32,8 @@ class BoardController extends GetxController {
   }
 
   void getPostList() {
-    _boardPostImpl.getPosts(boardType: boardType.value).then((list) => boardList.value = list);
+    CancelToken  cancelToken = CancelToken();
+    _boardPostImpl.getPosts(token: cancelToken,boardType: boardType.value).then((list) => boardList.value = list);
   }
 
   void toggleItems(newState, index) {

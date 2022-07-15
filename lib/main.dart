@@ -45,6 +45,7 @@ import 'package:staika_app/presentation/pages/user/withdrawal/withdraw_complete.
 
 import 'flavors.dart';
 import 'presentation/components/auth_middleware.dart';
+import 'presentation/pages/coin/wallet/send/send_price_view.dart';
 import 'presentation/pages/user/join/creation_wallet.dart';
 
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
@@ -113,6 +114,7 @@ class MyApp extends StatelessWidget {
         GetPage(name: Routes.coinList, page: () => const CoinMainView()),
         GetPage(name: Routes.coinDetail, page: () => WalletDetailView()),
         GetPage(name: Routes.coinSend, page: () => SendMainView()),
+        GetPage(name: Routes.coinPrice, page: () => SendPriceView()),
         GetPage(name: Routes.coinReceive, page: () => WalletReceive()),
         GetPage(name: Routes.verificationTerm, page: () => VerificationTerms()),
         GetPage(name: Routes.verificationName, page: () => VerificationName()),

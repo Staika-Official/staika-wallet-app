@@ -38,7 +38,7 @@ class LoginUseCase extends BaseUseCase{
       if (type == SocialType.TEST) {
         localSaveUseCase.saveAccessToken(accessToken: SocialType.TEST.accessToken);
         localSaveUseCase.saveRefreshToken( refreshToken: SocialType.TEST.refreshToken);
-        helper.execute<UserEntity>((cancelToken) => _uaaAccountRepo.getUaaAccount(), (value) {
+        helper.execute<UserEntity>((cancelToken) => _uaaAccountRepo.getUaaAccount(cancelToken), (value) {
           localSaveUseCase.saveUaaID(id: value.id.toString());
           localSaveUseCase.saveEmail(email: value.email.toString());
           completer.complete(LoginStatus.created);
@@ -49,11 +49,11 @@ class LoginUseCase extends BaseUseCase{
 
       PackageInfo info = await PackageInfo.fromPlatform();
       final SignInSocialModel signInSocialModel = SignInSocialModel(fcmToken: fcmToken ??= '', provider: type.name, token: token, deviceId: 'deviceId', appVersion: info.version, platform: Platform.isAndroid ? 'Android' : 'iOS');
-      helper.execute<TokenEntity>((cancelToken) => repository.sendToken(signInSocialModel), (data){
+      helper.execute<TokenEntity>((cancelToken) => repository.sendToken(cancelToken,signInSocialModel), (data){
         localSaveUseCase.saveAccessToken( accessToken: data.accessToken);
         localSaveUseCase.saveRefreshToken( refreshToken: data.refreshToken);
 
-        helper.execute<UserEntity>((cancelToken) => _uaaAccountRepo.getUaaAccount(), (value) {
+        helper.execute<UserEntity>((cancelToken) => _uaaAccountRepo.getUaaAccount(cancelToken), (value) {
           localSaveUseCase.saveUaaID(id: value.id.toString());
           localSaveUseCase.saveEmail(email: value.email.toString());
 
