@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/data/models/send_model.dart';
@@ -30,7 +31,11 @@ class SendMemberComponentController extends BaseGetXController
     listScrollController.addListener(() {
       // 스크롤 바닥다되감?
       if (_isPaging.value == false) {
-        if (listScrollController.offset >= listScrollController.position.maxScrollExtent - 10) {
+
+        final nextPageTrigger = 0.8 * listScrollController.position.maxScrollExtent;
+        print('listScrollController.offset ${listScrollController.position.pixels }');
+        print('nextPageTrigger ${nextPageTrigger}');
+        if (listScrollController.position.pixels >= nextPageTrigger) {
           _isPaging.value = true;
           searchMember(
               lastMemberWalletNickName: friends.last.nickname,

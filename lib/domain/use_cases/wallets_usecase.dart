@@ -32,7 +32,7 @@ class WalletsUseCase extends BaseUseCase {
     Completer<WalletModel> completer = Completer();
 
     helper.syncExecute2<List<AccountInfoEntity>, List<PriceInfoEntity>>((cancelToken) => _getInfo(cancelToken), (cancelToken, item) {
-      StringBuffer sb = StringBuffer();
+      final StringBuffer sb = StringBuffer();
       for (var element in item) {
         if (element.tokenInfo.publicKey.isNotEmpty) {
           sb.write('${element.tokenInfo.publicKey},');

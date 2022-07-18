@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/constants/test_name.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/components/mixin/certificate_mixin.dart';
@@ -58,7 +59,8 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                             height: 20,
                             child: ClipRRect(
                                 borderRadius: BorderRadius.circular(20),
-                                child: Image.network(controller.walletItem.value.tokenInfo.logoUrl)),
+                                child: Image.network(
+                                    controller.walletItem.value.tokenInfo.logoUrl)),
                           ),
                           Text(
                             controller.walletItem.value.tokenInfo.name,
@@ -91,9 +93,9 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                         Text(
                           ' ${controller.walletItem.value.isUp
                               ? "+${controller.walletItem.value.priceInfo.percentChange1hUI}"
-                              : controller.walletItem.value.priceInfo.percentChange1hUI}%${controller.walletItem.value.isUp
-                              ? '▲'
-                              : '▼'}',
+                              : controller.walletItem.value.priceInfo
+                              .percentChange1hUI}%${controller.walletItem.value.isUp
+                              ? '▲' : '▼'}',
                           style: TextStyle(
                               fontSize: 14,
                               color: controller.walletItem.value.isUp
@@ -107,7 +109,8 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                     const SizedBox(
                       height: 22,
                     ),
-                    Text('${controller.walletItem.value.balance.uiAmountString} ${controller.walletItem.value.tokenInfo.symbol}',
+                    Text('${controller.walletItem.value.balance.uiAmountString} ${controller
+                        .walletItem.value.tokenInfo.symbol}',
                         style: const TextStyle(fontSize: 30, color: Colors.black)),
                     Text(
                       '≈ ₩${controller.walletItem.value.priceInfo.priceUI}',
@@ -141,24 +144,30 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                           const SizedBox(
                             width: 10,
                           ),
-                          Expanded(
-                            flex: 4,
-                            child: ElevatedButton(
-                              style: ElevatedButton.styleFrom(
-                                minimumSize: const Size(133, 55),
-                                primary: Colors.black,
-                              ),
-                              onPressed: () {
-                                showBottom(
-                                    height: getContext().size!.height * 0.5,
-                                    contentsWidget: certificateBottomWidget());
-                              },
-                              child: const Text(
-                                '보내기',
-                                style: TextStyle(color: Colors.white),
+                            Expanded(
+                              flex: 4,
+                              child: ElevatedButton(
+                                style: ElevatedButton.styleFrom(
+                                  minimumSize: const Size(133, 55),
+                                  primary: Colors.black,
+                                ),
+                                onPressed: () {
+                                  controller.isCertifiedCheck((isCertified) {
+                                    if(isCertified){
+                                      Get.toNamed(Routes.coinSend);
+                                      return;
+                                    }
+                                    showBottom(
+                                        height: getContext().size!.height * 0.5,
+                                        contentsWidget: certificateBottomWidget());
+                                  },);
+                                },
+                                child: const Text(
+                                  '보내기',
+                                  style: TextStyle(color: Colors.white),
+                                ),
                               ),
                             ),
-                          ),
                         ],
                       ),
                     ),
@@ -178,107 +187,107 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
               return SliverFixedExtentList(
                   delegate: SliverChildBuilderDelegate(
                     childCount: controller.list.length,
-                    (context, index) =>
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const SizedBox(
-                          height: 20,
-                        ),
-                        Row(
+                        (context, index) =>
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             const SizedBox(
-                              width: 20,
+                              height: 20,
                             ),
-                            Image.asset(
-                              controller.list[index].type == 'IN'
-                                  ? 'assets/images/wallet_detail_list_send.png'
-                                  : 'assets/images/wallet_detail_list_recive.png',
-                              width: 18,
-                              height: 18,
-                            ),
-                            const SizedBox(
-                              width: 6,
-                            ),
-                            Text(controller.list[index].type == 'IN'
-                                ? '보내기'
-                                : '받기'),
-                            Expanded(
-                              flex: 1,
-                              child: Container(
-                                margin: const EdgeInsets.only(right: 20),
-                                child: Text(
-                                  controller.list[index].amount.uiAmountString,
-                                  textAlign: TextAlign.end,
+                            Row(
+                              children: [
+                                const SizedBox(
+                                  width: 20,
                                 ),
-                              ),
-                            )
-                          ],
-                        ),
-                        Row(
-                          children: [
+                                Image.asset(
+                                  controller.list[index].type == 'IN'
+                                      ? 'assets/images/wallet_detail_list_send.png'
+                                      : 'assets/images/wallet_detail_list_recive.png',
+                                  width: 18,
+                                  height: 18,
+                                ),
+                                const SizedBox(
+                                  width: 6,
+                                ),
+                                Text(controller.list[index].type == 'IN'
+                                    ? '보내기'
+                                    : '받기'),
+                                Expanded(
+                                  flex: 1,
+                                  child: Container(
+                                    margin: const EdgeInsets.only(right: 20),
+                                    child: Text(
+                                      controller.list[index].amount.uiAmountString,
+                                      textAlign: TextAlign.end,
+                                    ),
+                                  ),
+                                )
+                              ],
+                            ),
+                            Row(
+                              children: [
+                                const SizedBox(
+                                  width: 46,
+                                ),
+                                Text(
+                                  controller.list[index].timestamp,
+                                  style: const TextStyle(
+                                      color: Color.fromARGB(255, 165, 165, 165),
+                                      fontSize: 12),
+                                ),
+                              ],
+                            ),
                             const SizedBox(
-                              width: 46,
+                              height: 10,
                             ),
-                            Text(
-                              controller.list[index].timestamp,
-                              style: const TextStyle(
-                                  color: Color.fromARGB(255, 165, 165, 165),
-                                  fontSize: 12),
+                            Row(
+                              children: [
+                                const SizedBox(
+                                  width: 46,
+                                ),
+                                Text(
+                                  controller.list[index].source.owner.nickname,
+                                  style: const TextStyle(
+                                      color: Color.fromARGB(255, 165, 165, 165),
+                                      fontSize: 12),
+                                ),
+                                Container(
+                                  height: 4,
+                                  width: 4,
+                                  margin: const EdgeInsets.only(left: 6, right: 6),
+                                  decoration: BoxDecoration(
+                                    color: Colors.grey[200],
+                                    borderRadius: BorderRadius.circular(25.0),
+                                  ),
+                                ),
+                                Text(
+                                  controller.list[index].source.owner.publicKey,
+                                  style: const TextStyle(
+                                      color: Color.fromARGB(255, 165, 165, 165),
+                                      fontSize: 12),
+                                ),
+                              ],
                             ),
-                          ],
-                        ),
-                        const SizedBox(
-                          height: 10,
-                        ),
-                        Row(
-                          children: [
                             const SizedBox(
-                              width: 46,
+                              height: 10,
                             ),
-                            Text(
-                              controller.list[index].source.owner.nickname,
-                              style: const TextStyle(
-                                  color: Color.fromARGB(255, 165, 165, 165),
-                                  fontSize: 12),
-                            ),
-                            Container(
-                              height: 4,
-                              width: 4,
-                              margin: const EdgeInsets.only(left: 6, right: 6),
-                              decoration: BoxDecoration(
-                                color: Colors.grey[200],
-                                borderRadius: BorderRadius.circular(25.0),
-                              ),
-                            ),
-                            Text(
-                              controller.list[index].source.owner.publicKey,
-                              style: const TextStyle(
-                                  color: Color.fromARGB(255, 165, 165, 165),
-                                  fontSize: 12),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(
-                          height: 10,
-                        ),
-                        Row(
-                          children: const [
-                            Expanded(
-                                child: Text('자세히보기',
-                                    style: TextStyle(
-                                        color:
+                            Row(
+                              children: const [
+                                Expanded(
+                                    child: Text('자세히보기',
+                                        style: TextStyle(
+                                            color:
                                             Color.fromARGB(255, 207, 207, 207),
-                                        fontSize: 12),
-                                    textAlign: TextAlign.end)),
-                            SizedBox(
-                              width: 20,
-                            )
+                                            fontSize: 12),
+                                        textAlign: TextAlign.end)),
+                                SizedBox(
+                                  width: 20,
+                                )
+                              ],
+                            ),
+                            const Divider(),
                           ],
                         ),
-                        const Divider(),
-                      ],
-                    ),
                   ),
                   itemExtent: 116);
             }),

@@ -64,13 +64,13 @@ class NetworkDataHelper {
   execute<T>(Future<T> Function(CancelToken ct) item,
       Function(T) data,
       {Function(String err)? error}) {
-    _setState(NetWorkState.Idle);
-    _setState(NetWorkState.Loading);
 
     ///중복 호출 방지용
     if (_cancelToken.containsKey(item.runtimeType.toString())) {
       return;
     }
+    _setState(NetWorkState.Idle);
+    _setState(NetWorkState.Loading);
 
     var cancelToken = CancelToken();
 
@@ -108,13 +108,13 @@ class NetworkDataHelper {
       Future<B> Function(CancelToken ct, A a) item2,
       Function(A a, B b) data2,
       {Function(String err)? error}) async {
-    _setState(NetWorkState.Idle);
-    _setState(NetWorkState.Loading);
 
     ///중복 호출 방지용
     if (_cancelToken.containsKey(item.runtimeType.toString())) {
       return;
     }
+    _setState(NetWorkState.Idle);
+    _setState(NetWorkState.Loading);
 
     try {
       var cancelToken = CancelToken();
@@ -147,14 +147,14 @@ class NetworkDataHelper {
       Future<C> Function(CancelToken ct, A a, B b) item3,
       Function(A a, B b, C c) data3,
       {Function(String err)? error}) async {
-    _setState(NetWorkState.Idle);
-    _setState(NetWorkState.Loading);
+
 
     ///중복 호출 방지용
     if (_cancelToken.containsKey(item.runtimeType.toString())) {
       return;
     }
-
+    _setState(NetWorkState.Idle);
+    _setState(NetWorkState.Loading);
     try {
       var cancelToken = CancelToken();
       if (item.runtimeType.toString().contains('CancelToken')) {
@@ -199,13 +199,14 @@ class NetworkDataHelper {
   multiExecute(List<Future<dynamic>> Function(CancelToken ct) item,
       Function(List<dynamic>) data,
       {Function(String err)? error}) async {
-    _setState(NetWorkState.Idle);
-    _setState(NetWorkState.Loading);
+
 
     ///중복 호출 방지용
     if (_cancelToken.containsKey(item.runtimeType.toString())) {
       return;
     }
+    _setState(NetWorkState.Idle);
+    _setState(NetWorkState.Loading);
     var cancelToken = CancelToken();
 
     ///캔슬이 필요할경우 관리 등록

@@ -9,7 +9,7 @@ import 'package:staika_app/presentation/pages/coin/wallet/send/send_price_view.d
 /// Created by Lim JaeHyo
 /// Date: 2022/06/09
 /// Time: 6:49 오후
-class SendMemberComponent extends StatelessWidget with SendListTileMixin , BaseViewMixin {
+class SendMemberComponent extends StatelessWidget with SendListTileMixin, BaseViewMixin {
   final controller = Get.put(SendMemberComponentController());
   final TextEditingController _textEditingController = TextEditingController();
 

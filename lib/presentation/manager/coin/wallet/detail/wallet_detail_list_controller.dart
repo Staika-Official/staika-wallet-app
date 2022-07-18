@@ -3,6 +3,7 @@ import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
 import 'package:staika_app/domain/entity/transaction_entity.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
+import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/domain/use_cases/wallets_usecase.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
@@ -14,6 +15,7 @@ class WalletDetailListController extends BaseGetXController implements OnEventLi
   final WalletsUseCase _walletsUseCase = WalletsUseCase();
   final RxList<TransactionEntity> list = RxList<TransactionEntity>();
   final Rx<WalletItemModel> walletItem = Rx(WalletItemModel(priceInfo: PriceInfoModel()));
+
 
   @override
   List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
@@ -41,5 +43,10 @@ class WalletDetailListController extends BaseGetXController implements OnEventLi
   void onEvent(WalletItemModel e) {
     walletItem.value = e;
     _getDetailList();
+  }
+  void isCertifiedCheck(Function(bool isCertified) item) async{
+    final LocalSaveUseCase useCase = LocalSaveUseCase();
+    var isCertified = await useCase.loadIsCertified();
+    item(isCertified);
   }
 }
