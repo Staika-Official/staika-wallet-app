@@ -6,11 +6,14 @@ import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/response_status.dart';
 import 'package:staika_app/core/helpers.dart';
 import 'package:staika_app/data/models/sign_in_social_model.dart';
+import 'package:staika_app/data/models/wallet_secretkey_model.dart';
 import 'package:staika_app/data/repositories/login_repo_impl.dart';
 import 'package:staika_app/data/repositories/uaa_repo_impl.dart';
+import 'package:staika_app/data/repositories/wallets_repo_impl.dart';
 import 'package:staika_app/domain/entity/token_entity.dart';
 import 'package:staika_app/domain/entity/uaa_user_entity.dart';
 import 'package:staika_app/domain/repositories/login_repo.dart';
+import 'package:staika_app/domain/repositories/wallets_repo.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/domain/use_cases/social_login.dart';
@@ -18,6 +21,7 @@ import 'package:staika_app/domain/use_cases/social_login.dart';
 class LoginUseCase extends BaseUseCase {
   final LoginRepository repository = LoginRepositoryImpl();
   final UaaAccountRepoImpl _uaaAccountRepo = UaaAccountRepoImpl();
+  final GetWalletSecretKeyRepository getWalletSecretKeyRepository = GetWalletSecretKeyRepositoryImpl();
 
 
   Future<LoginStatus> login(SocialType type,
@@ -43,6 +47,12 @@ class LoginUseCase extends BaseUseCase {
 
         return completer.future;
       }
+
+      // TEMP eskim
+      // if (type == SocialType.APPLE) {
+      //   completer.complete(LoginStatus.failed);
+      //   return completer.future;
+      // }
 
       PackageInfo info = await PackageInfo.fromPlatform();
       final SignInSocialModel signInSocialModel = SignInSocialModel(
@@ -70,9 +80,25 @@ class LoginUseCase extends BaseUseCase {
 
               // 기가입자
               if (tokenEntity.statusCode == ResponseStatus.success) {
-                isFakeEmail(userEntity.email) ?
-                completer.complete(LoginStatus.successButFakeEmail) :
-                completer.complete(LoginStatus.success);
+                // 이메일 인증이 안끝난 상태
+                if(isFakeEmail(userEntity.email)){
+                  completer.complete(LoginStatus.successButFakeEmail);
+                }
+                // 이메일 인증 완료 상태
+                else {
+                  helper.execute<WalletSecretKeyModel>(
+                      (ct) => getWalletSecretKeyRepository.getWalletSecretKey(ct),
+                      (WalletSecretKeyModel model) {
+                        localSaveUseCase.saveSecretKey(value: model.secretKey);
+                        localSaveUseCase.savePublicKey(value: model.publicKey);
+
+                        completer.complete(LoginStatus.success);
+                      },
+                      error: (err) {
+                        completer.complete(LoginStatus.failed);
+                      }
+                  );
+                }
               }
               // 최초 생성
               else if (tokenEntity.statusCode == ResponseStatus.created) {
