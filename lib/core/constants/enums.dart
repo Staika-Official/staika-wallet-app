@@ -45,7 +45,7 @@ extension SocialTypeName on SocialType {
   }
 }
 
-enum SignInStep { init, board, terms, email, emailConfirm, password, finish ,complete}
+enum SignInStep { init, board, terms, email, emailConfirm, password, finish, complete }
 
 extension SignInStepName on SignInStep {
   String get name {
@@ -66,12 +66,11 @@ extension SignInStepName on SignInStep {
         return Routes.init;
       case SignInStep.complete:
         return Routes.coinList;
-
     }
   }
 }
 
-enum PrefKey { fcmToken, accessToken, refreshToken, signInStep, socialType ,uaaId, email }
+enum PrefKey { fcmToken, accessToken, refreshToken, signInStep, socialType, uaaId, nickname, email }
 
 extension PrefKeyName on PrefKey {
   String get name {
@@ -88,6 +87,8 @@ extension PrefKeyName on PrefKey {
         return "SOCIAL_TYPE";
       case PrefKey.uaaId:
         return "UAA_ID";
+      case PrefKey.nickname:
+        return "NICKNAME";
       case PrefKey.email:
         return 'EMAIL';
     }

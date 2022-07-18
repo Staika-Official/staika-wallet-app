@@ -6,7 +6,8 @@ import 'package:staika_app/presentation/manager/common/base_get_controller.dart'
 
 class PreferenceController extends BaseGetXController {
   final MemberUseCase _memberUseCase = MemberUseCase();
-  late final Rx<MemberUserModel> user = MemberUserModel(id: -1).obs;
+  final RxString displayNickname = ''.obs;
+  final Rx<MemberUserModel> user = Rx(MemberUserModel(id: -1));
 
   @override
   List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
@@ -14,12 +15,13 @@ class PreferenceController extends BaseGetXController {
   }
 
   @override
-  void onInit() {
-    getMemberInfo();
+  void onInit() async {
     super.onInit();
+    getMemberInfo();
+    displayNickname.value = await _memberUseCase.nickname;
   }
 
-  Future<void> getMemberInfo() async {
+  void getMemberInfo() async {
     user.value = await _memberUseCase.getMemberUserInfo();
   }
 }

@@ -11,12 +11,19 @@ import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 /// Time: 6:15 오후
 class MemberUseCase extends BaseUseCase {
   final MemberRepositoryImpl _getMemberUserImpl = MemberRepositoryImpl();
+  final LocalSaveUseCase _localSaveUseCase = LocalSaveUseCase();
+
+  Future<String> get nickname async {
+    String? nickname = await _localSaveUseCase.loadNickName();
+    String? email = await _localSaveUseCase.loadEmail();
+    return (nickname == '' || nickname == null || nickname == email) ? '사용자' : nickname;
+  }
 
   Future<MemberUserModel> getMemberUserInfo() async {
     final Completer<MemberUserModel> completer = Completer();
     final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
     String? id = await localSaveUseCase.loadId();
-    helper.execute<MemberUserModel>((cancelToken) => _getMemberUserImpl.getMemberInfo(cancelToken,id ?? ""), (value) => completer.complete(value));
+    helper.execute<MemberUserModel>((cancelToken) => _getMemberUserImpl.getMemberInfo(cancelToken, id ?? ""), (value) => completer.complete(value));
     return completer.future;
   }
 }

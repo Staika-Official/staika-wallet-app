@@ -1,7 +1,6 @@
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/event/event_bus.dart';
-import 'package:staika_app/core/services.dart';
 import 'package:staika_app/data/models/member_user_model.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
@@ -17,6 +16,7 @@ class CoinComponentController extends BaseGetXController {
   final WalletsUseCase _walletsUseCase = WalletsUseCase();
   final MemberUseCase _memberUseCase = MemberUseCase();
   final Rx<MemberUserModel> memberInfo = Rx(MemberUserModel(id: 0));
+  final RxString displayNickname = ''.obs;
   final Rx<WalletModel> walletModelItems = Rx(WalletModel(itemList: []));
 
   @override
@@ -26,15 +26,15 @@ class CoinComponentController extends BaseGetXController {
       ..add(_memberUseCase);
   }
 
-  void getWallets() async{
+  void getWallets() async {
     _walletsUseCase.getWalletModels().then((value) => walletModelItems.value = value);
-
   }
 
   @override
-  void onReady() {
+  void onReady() async {
     super.onReady();
     getMemberUser();
+    displayNickname.value = await _memberUseCase.nickname;
     getWallets();
   }
 
@@ -43,9 +43,8 @@ class CoinComponentController extends BaseGetXController {
     memberInfo.value = model;
   }
 
-  void next(WalletItemModel item){
+  void next(WalletItemModel item) {
     RxEventBus.getInstance().postOneEvent(item);
     Get.toNamed(Routes.coinDetail);
-
   }
 }

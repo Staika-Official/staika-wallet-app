@@ -1,6 +1,22 @@
 #  Staika
 ![clean arch](https://github.com/MahmoudElbokl/flutter_clean_arch_sample_demo/raw/master/flutter_clean_arch.png " Call Flow")
 
+## 프로젝트 빌드 옵션
+대괄호 중 하나의 옵션을 선택 맨 마지막의 옵션은 입력하지 않으면 --release가 디폴트값이다.
+
+### Android
+
+```bash
+flutter build [apk | appbundle] --flavor [dev | prod] [--debug | --release(default) | --profile]
+```
+
+### iOS
+--export-method 옵션을 넣지 않으면 --export-method app-store가 기본값이다.
+
+```bash
+flutter build ipa --flavor [dev | prod] --export-method [ad-hoc | app-store(default) | development] [--debug | --release(default) | --profile]
+```
+
 ## 프로젝트 실행 전 세팅
 
 ### Splash
@@ -15,10 +31,12 @@ Splash 삭제
 flutter pub run flutter_native_splash:remove
 ```
 
-### Retrofit
-retrofit의 클래스를 자동생성 하려면 아래의 명령어를 터미널에서 실행한다.
+### Retrofit, JsonSerializable, freezed
+클래스를 자동생성 하려면 아래의 명령어를 터미널에서 실행한다.
 ```bash
 flutter pub run build_runner build
+또는 
+flutter pub run build_runner build --delete-conflicting-outputs
 ```
 
 ### Localizely

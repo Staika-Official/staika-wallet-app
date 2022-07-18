@@ -22,6 +22,10 @@ class LocalSaveUseCase {
     _localRepository.sharedPrefSave(key: PrefKey.uaaId, value: id);
   }
 
+  void saveNickname({required String nickname}) {
+    _localRepository.sharedPrefSave(key: PrefKey.nickname, value: nickname);
+  }
+
   void saveEmail({required String email}) {
     _localRepository.sharedPrefSave(key: PrefKey.email, value: email);
   }
@@ -64,8 +68,8 @@ class LocalSaveUseCase {
     return _localRepository.sharedPrefLoad(key: PrefKey.refreshToken);
   }
 
-  Future<String?> loadUaaID() {
-    return _localRepository.sharedPrefLoad(key: PrefKey.uaaId);
+  Future<String?> loadNickName() {
+    return _localRepository.sharedPrefLoad(key: PrefKey.nickname);
   }
 
   Future<String?> loadEmail() {
