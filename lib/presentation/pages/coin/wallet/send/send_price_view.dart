@@ -28,12 +28,11 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
               style: const TextStyle(fontSize: 14, color: Color.fromARGB(255, 142, 142, 142)),
             ),
             Text(
-              ' ≈ ₩ ${walletModel.priceInfo!.price}',
+              ' ≈ ₩ ${walletModel.priceInfo.price}',
               style: const TextStyle(fontSize: 14, color: Color.fromARGB(255, 142, 142, 142)),
             ),
             Text(
-              ' ${walletModel.isUp ? '+' : '-'}${walletModel.priceInfo!
-                  .percentChange1h}%${walletModel.isUp ? '▲' : '▼'}',
+              ' ${walletModel.isUp ? '+' : '-'}${walletModel.priceInfo.percentChange1h}%${walletModel.isUp ? '▲' : '▼'}',
               style: TextStyle(
                   fontSize: 14,
                   color:
@@ -69,7 +68,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                     ),
                   );
                 }),
-                Text('≈ ₩ ${walletModel.priceInfo!.price}',
+                Text('≈ ₩ ${walletModel.priceInfo.price}',
                   style: const TextStyle(
                     fontSize: 16,
                     color: Color.fromARGB(255, 142, 142, 142),
@@ -116,7 +115,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
                         const Text('잔액'),
-                        Text('${walletModel.priceInfo!.price}'),
+                        Text('${walletModel.priceInfo.price}'),
                       ],
                     ),
                   ),
@@ -347,7 +346,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                         style: TextStyle(fontSize: 16, color: Color.fromARGB(255, 123, 123, 123)),
                       ),
                       Text(
-                        '${walletModel.priceInfo!.price} ${walletModel.tokenInfo.symbol}',
+                        '${walletModel.priceInfo.price} ${walletModel.tokenInfo.symbol}',
                         style: const TextStyle(
                             fontSize: 16, color: Color.fromARGB(255, 123, 123, 123)),
                       ),
@@ -380,7 +379,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                     children: <Widget>[
                       const SizedBox(),
                       Text(
-                        '≈ ₩ ${walletModel.priceInfo!.price}',
+                        '≈ ₩ ${walletModel.priceInfo.price}',
                         style: const TextStyle(
                             fontSize: 14, color: Color.fromARGB(255, 123, 123, 123)),
                       ),

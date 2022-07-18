@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/components/mixin/base_view_mixin.dart';
 import 'package:staika_app/presentation/components/mixin/send_list_tile_mixin.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/send_member_component_controller.dart';
@@ -79,7 +78,7 @@ class CircleIconButton extends StatelessWidget {
   final GestureTapCallback onPressed;
   final IconData icon;
 
-  CircleIconButton({this.size = 20.0, this.icon = Icons.clear, required this.onPressed});
+   const CircleIconButton({Key? key, this.size = 20.0, this.icon = Icons.clear, required this.onPressed}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

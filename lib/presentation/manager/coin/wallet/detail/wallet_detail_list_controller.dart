@@ -10,7 +10,7 @@ import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/wallets_usecase.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
-class WalletDetailListController extends BaseGetXController implements OnEventListener {
+class WalletDetailListController extends BaseGetXController implements OnEventListener<WalletItemModel> {
   final WalletsUseCase _walletsUseCase = WalletsUseCase();
   final RxList<TransactionEntity> list = RxList<TransactionEntity>();
   final Rx<WalletItemModel> walletItem = Rx(WalletItemModel(priceInfo: PriceInfoModel()));
@@ -19,24 +19,28 @@ class WalletDetailListController extends BaseGetXController implements OnEventLi
   List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
     return list..add(_walletsUseCase);
   }
-@override
+
+  @override
   void onInit() {
     super.onInit();
     RxEventBus.getInstance().oneEventRegisterListener(this);
   }
-  @override
-  void onReady() {
-    super.onReady();
-    getDetailList();
-    print("onReady = ${Get.currentRoute}");
+
+  _getDetailList() async {
+    if(walletItem.value.publicKey.isNotEmpty){
+      // final String wallet = '63Dj3oMqkAxUTTQrJBobpKmA1TXYa9U4emVpzeyENRn2';
+      final String wallet = walletItem.value.publicKey;
+      final String account = walletItem.value.owner.publicKey;
+      // final String account = '63Dj3oMqkAxUTTQrJBobpKmA1TXYa9U4emVpzeyENRn2';
+
+      list.value = await _walletsUseCase.getTransactions(wallet: wallet, account: account);
+    }
+
   }
 
-  getDetailList() async{
-    list.value = await _walletsUseCase.getTransactions();
-  }
-
   @override
-  void onEvent(e) {
+  void onEvent(WalletItemModel e) {
     walletItem.value = e;
+    _getDetailList();
   }
 }

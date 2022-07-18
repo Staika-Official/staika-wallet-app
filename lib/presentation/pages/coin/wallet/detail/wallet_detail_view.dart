@@ -177,7 +177,7 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
             Obx(() {
               return SliverFixedExtentList(
                   delegate: SliverChildBuilderDelegate(
-                    childCount: controller!.list.length,
+                    childCount: controller.list.length,
                     (context, index) =>
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,

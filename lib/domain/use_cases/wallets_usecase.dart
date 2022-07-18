@@ -75,10 +75,10 @@ class WalletsUseCase extends BaseUseCase {
     return completer.future;
   }
 
-  Future<List<TransactionEntity>> getTransactions() {
+  Future<List<TransactionEntity>> getTransactions({required String wallet, required String account}) {
     final Completer<List<TransactionEntity>> completer = Completer();
     helper.execute<List<TransactionEntity>>(
-        (cancelToken) => _transaction.getTransactions(cancelToken,'63Dj3oMqkAxUTTQrJBobpKmA1TXYa9U4emVpzeyENRn2', '63Dj3oMqkAxUTTQrJBobpKmA1TXYa9U4emVpzeyENRn2'), (value) => completer.complete(value));
+        (cancelToken) => _transaction.getTransactions(cancelToken, wallet, account), (value) => completer.complete(value));
     return completer.future;
   }
 }

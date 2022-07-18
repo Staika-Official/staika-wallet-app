@@ -60,11 +60,13 @@ mixin BaseViewMixin {
   }
 
   void showProgressBarUI() {
+    print('showProgressBarUI');
     Get.dialog(const Center(child: CircularProgressIndicator()),
         useSafeArea: true, barrierDismissible: false);
   }
 
   void dismissProgressBarUI() {
+    print('dismissProgressBarUI');
     if (Get.isDialogOpen ?? false) {
       Get.back();
     }
@@ -107,9 +109,9 @@ mixin BaseViewMixin {
     Get.showSnackbar(
       GetSnackBar(
         borderRadius: 50,
-        backgroundColor: Color.fromRGBO(0, 0, 0, 0.6),
+        backgroundColor: const Color.fromRGBO(0, 0, 0, 0.6),
         maxWidth: 300,
-        margin: EdgeInsets.only(
+        margin: const EdgeInsets.only(
           bottom: 100,
         ),
         animationDuration: animationDuration,

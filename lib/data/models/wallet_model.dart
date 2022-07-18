@@ -16,7 +16,6 @@ class WalletModel {
   String currentSumPriceUI;
   List<WalletItemModel> itemList;
 
-
   WalletModel({this.currentSumPrice = 0, this.currentSumPriceUI ='', required this.itemList });
 
   factory WalletModel.fromJson(Map<String, dynamic> json) => _$WalletModelFromJson(json);

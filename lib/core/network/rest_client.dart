@@ -89,7 +89,7 @@ abstract class RestClient {
   @GET("/api/account")
   Future<UserEntity> getUaaAccount(@CancelRequest() CancelToken cancelToken);
 
-  /// 내정보 가저오기                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               account
+  /// 내정보 가저오기 
   @GET("/api/users/{id}")
   Future<MemberUserModel> getMemberInfo(@CancelRequest() CancelToken cancelToken, @Path() String id);
 
