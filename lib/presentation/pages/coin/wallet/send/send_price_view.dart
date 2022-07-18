@@ -32,7 +32,8 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
               style: const TextStyle(fontSize: 14, color: Color.fromARGB(255, 142, 142, 142)),
             ),
             Text(
-              ' ${walletModel.isUp ? '+' : '-'}${walletModel.priceInfo.percentChange1h}%${walletModel.isUp ? '▲' : '▼'}',
+              ' ${walletModel.isUp ? '+' : '-'}${walletModel.priceInfo
+                  .percentChange1h}%${walletModel.isUp ? '▲' : '▼'}',
               style: TextStyle(
                   fontSize: 14,
                   color:
