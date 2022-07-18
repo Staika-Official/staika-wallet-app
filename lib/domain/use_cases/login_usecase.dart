@@ -1,30 +1,27 @@
 import 'dart:async';
 import 'dart:developer';
 import 'dart:io';
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
-import 'package:google_sign_in/google_sign_in.dart';
-import 'package:kakao_flutter_sdk/kakao_flutter_sdk.dart';
-import 'package:logger/logger.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/response_status.dart';
+import 'package:staika_app/core/helpers.dart';
 import 'package:staika_app/data/models/sign_in_social_model.dart';
+import 'package:staika_app/data/models/wallet_secretkey_model.dart';
 import 'package:staika_app/data/repositories/login_repo_impl.dart';
-import 'package:staika_app/data/repositories/shared_pref.dart';
 import 'package:staika_app/data/repositories/uaa_repo_impl.dart';
+import 'package:staika_app/data/repositories/wallets_repo_impl.dart';
 import 'package:staika_app/domain/entity/token_entity.dart';
 import 'package:staika_app/domain/entity/uaa_user_entity.dart';
 import 'package:staika_app/domain/repositories/login_repo.dart';
+import 'package:staika_app/domain/repositories/wallets_repo.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/domain/use_cases/social_login.dart';
-import 'package:staika_app/presentation/components/mixin/network_data_helper.dart';
 
 class LoginUseCase extends BaseUseCase {
   final LoginRepository repository = LoginRepositoryImpl();
   final UaaAccountRepoImpl _uaaAccountRepo = UaaAccountRepoImpl();
+  final GetWalletSecretKeyRepository getWalletSecretKeyRepository = GetWalletSecretKeyRepositoryImpl();
 
   Future<LoginStatus> login(SocialType type, LocalSaveUseCase localSaveUseCase) async {
     final String token = await SocialLoginFactory().getSocialObject(type).getToken();
@@ -50,30 +47,44 @@ class LoginUseCase extends BaseUseCase {
       PackageInfo info = await PackageInfo.fromPlatform();
       final SignInSocialModel signInSocialModel =
           SignInSocialModel(fcmToken: fcmToken ??= '', provider: type.name, token: token, deviceId: 'deviceId', appVersion: info.version, platform: Platform.isAndroid ? 'Android' : 'iOS');
-      helper.execute<TokenEntity>((cancelToken) => repository.sendToken(cancelToken, signInSocialModel), (data) {
-        localSaveUseCase.saveAccessToken(accessToken: data.accessToken);
-        localSaveUseCase.saveRefreshToken(refreshToken: data.refreshToken);
 
-        helper.execute<UserEntity>((cancelToken) => _uaaAccountRepo.getUaaAccount(cancelToken), (value) {
-          localSaveUseCase.saveUaaID(id: value.id.toString());
-          localSaveUseCase.saveNickname(nickname: value.nickname.toString());
-          localSaveUseCase.saveEmail(email: value.email.toString());
+      helper.syncExecute2<TokenEntity, UserEntity>((ct) => repository.sendToken(ct, signInSocialModel), (ct, tokenEntity) {
+        localSaveUseCase.saveAccessToken(accessToken: tokenEntity.accessToken);
+        localSaveUseCase.saveRefreshToken(refreshToken: tokenEntity.refreshToken);
 
-          if (data.statusCode == ResponseStatus.success) {
-            completer.complete(LoginStatus.success);
-          } else if (data.statusCode == ResponseStatus.created) {
-            completer.complete(LoginStatus.created);
+        return _uaaAccountRepo.getUaaAccount(ct);
+      }, (tokenEntity, userEntity) async {
+        // 아이디, 이메일, 프로바이더, 인증여부 저장
+        localSaveUseCase.saveUaaID(id: userEntity.id.toString());
+        localSaveUseCase.saveEmail(email: userEntity.email);
+        localSaveUseCase.saveIsCertified(authorities: userEntity.authorities);
+        localSaveUseCase.saveProviders(providers: userEntity.provider);
+
+        // 기가입자
+        if (tokenEntity.statusCode == ResponseStatus.success) {
+          // 이메일 인증이 안끝난 상태
+          if (isFakeEmail(userEntity.email)) {
+            completer.complete(LoginStatus.successButFakeEmail);
           }
-        }, error: (p0) {
-          print('getUaaAccount error = $p0');
-          completer.complete(LoginStatus.failed);
-        });
-      }, error: (p0) {
-        print('sendToken error = $p0');
+          // 이메일 인증 완료 상태
+          else {
+            helper.execute<WalletSecretKeyModel>((ct) => getWalletSecretKeyRepository.getWalletSecretKey(ct), (WalletSecretKeyModel model) {
+              localSaveUseCase.saveSecretKey(value: model.secretKey);
+              localSaveUseCase.savePublicKey(value: model.publicKey);
+
+              completer.complete(LoginStatus.success);
+            }, error: (err) {
+              completer.complete(LoginStatus.failed);
+            });
+          }
+        }
+        // 최초 생성
+        else if (tokenEntity.statusCode == ResponseStatus.created) {
+          completer.complete(LoginStatus.created);
+        }
+      }, error: (err) {
         completer.complete(LoginStatus.failed);
       });
-    } else {
-      completer.complete(LoginStatus.failed);
     }
     return completer.future;
   }

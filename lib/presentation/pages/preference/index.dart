@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
+import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/manager/preference/preference_controller.dart';
 
@@ -49,7 +50,9 @@ class Preferences extends BaseViewWidget<PreferenceController> {
                             Radius.circular(13),
                           ),
                         ),
-                        onPressed: () => {Get.offAllNamed(Routes.login)},
+                        onPressed: (){
+                          controller!.logout();
+                        },
                         child: const Text(
                           '네',
                           style: TextStyle(

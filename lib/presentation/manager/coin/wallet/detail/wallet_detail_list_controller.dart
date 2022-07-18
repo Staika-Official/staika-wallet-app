@@ -1,7 +1,3 @@
-/// app-flutter
-/// Created by Lim JaeHyo
-/// Date: 2022/06/16
-/// Time: 11:19 오전
 import 'package:get/get.dart';
 import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
@@ -10,6 +6,10 @@ import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/wallets_usecase.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
+/// app-flutter
+/// Created by Lim JaeHyo
+/// Date: 2022/06/16
+/// Time: 11:19 오전
 class WalletDetailListController extends BaseGetXController implements OnEventListener<WalletItemModel> {
   final WalletsUseCase _walletsUseCase = WalletsUseCase();
   final RxList<TransactionEntity> list = RxList<TransactionEntity>();
@@ -27,7 +27,7 @@ class WalletDetailListController extends BaseGetXController implements OnEventLi
   }
 
   _getDetailList() async {
-    if(walletItem.value.publicKey.isNotEmpty){
+    if (walletItem.value.publicKey.isNotEmpty) {
       // final String wallet = '63Dj3oMqkAxUTTQrJBobpKmA1TXYa9U4emVpzeyENRn2';
       final String wallet = walletItem.value.publicKey;
       final String account = walletItem.value.owner.publicKey;
@@ -35,7 +35,6 @@ class WalletDetailListController extends BaseGetXController implements OnEventLi
 
       list.value = await _walletsUseCase.getTransactions(wallet: wallet, account: account);
     }
-
   }
 
   @override
