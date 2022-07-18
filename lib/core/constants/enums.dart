@@ -71,7 +71,7 @@ extension SignInStepName on SignInStep {
   }
 }
 
-enum PrefKey { fcmToken, accessToken, refreshToken, signInStep, socialType ,uaaId, email }
+enum PrefKey { fcmToken, accessToken, refreshToken, signInStep, socialType ,uaaId, email, provider, certified }
 
 extension PrefKeyName on PrefKey {
   String get name {
@@ -90,6 +90,10 @@ extension PrefKeyName on PrefKey {
         return "UAA_ID";
       case PrefKey.email:
         return 'EMAIL';
+      case PrefKey.provider:
+        return 'PROVIDER';
+      case PrefKey.certified:
+        return 'CERTIFIED';
     }
   }
 }
@@ -109,4 +113,4 @@ extension HiveKeyName on HiveKey {
   }
 }
 
-enum LoginStatus { created, success, failed }
+enum LoginStatus { created, success, successButFakeEmail, failed }

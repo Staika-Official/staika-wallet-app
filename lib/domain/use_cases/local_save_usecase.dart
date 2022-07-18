@@ -26,6 +26,16 @@ class LocalSaveUseCase {
     _localRepository.sharedPrefSave(key: PrefKey.email, value: email);
   }
 
+  void saveProviders({required String providers}){
+    _localRepository.sharedPrefSave(key: PrefKey.provider, value: providers);
+  }
+
+  void saveIsCertified({required List<String> authorities}){
+    if(authorities.contains('ROLE_CERTIFIED_USER')){
+      _localRepository.sharedPrefSave(key: PrefKey.certified, value: 'ROLE_CERTIFIED_USER');
+    }
+  }
+
   void saveSignInStep({required SignInStep step}) {
     _localRepository.sharedPrefSave(key: PrefKey.signInStep, value: step.name);
     AuthService.to.signInStep.value = step;
@@ -48,7 +58,7 @@ class LocalSaveUseCase {
     _localRepository.hiveSave(key: HiveKey.secretKey, value: value);
   }
 
-  Future<String?> loadId() {
+  Future<String?> loadUaaId() {
     return _localRepository.sharedPrefLoad(key: PrefKey.uaaId);
   }
 
@@ -64,12 +74,18 @@ class LocalSaveUseCase {
     return _localRepository.sharedPrefLoad(key: PrefKey.refreshToken);
   }
 
-  Future<String?> loadUaaID() {
-    return _localRepository.sharedPrefLoad(key: PrefKey.uaaId);
-  }
-
   Future<String?> loadEmail() {
     return _localRepository.sharedPrefLoad(key: PrefKey.email);
+  }
+
+  Future<List<String>?> loadProviders() async{
+    String? providers = await _localRepository.sharedPrefLoad(key: PrefKey.provider);
+    return providers?.split(',').map((e) => e.trim()).toList();
+  }
+
+  Future<bool> loadIsCertified() async {
+    String? certified = await _localRepository.sharedPrefLoad(key: PrefKey.certified) ;
+    return ((certified != null) && certified.contains('ROLE_CERTIFIED_USER'));
   }
 
   Future<String?> loadSignInStep() {

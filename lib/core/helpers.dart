@@ -55,3 +55,5 @@ Future<void> showForceUpdateDialog(BuildContext context) async {
     );
   }
 }
+
+bool isFakeEmail(String email) => email.contains('@privaterelay.appleid.com');
