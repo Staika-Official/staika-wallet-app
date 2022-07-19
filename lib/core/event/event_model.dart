@@ -1,4 +1,5 @@
 import 'package:staika_app/core/constants/enums.dart';
+import 'package:staika_app/data/models/send_model.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
 
 
@@ -15,3 +16,10 @@ class SocialTypeEvent{
   SocialTypeEvent(this.socialType);
 }
 
+class PriceEvent{
+  final String secretKey;
+  final SendModel  sendModel;
+  final WalletItemModel  itemModel;
+
+  PriceEvent({required this.secretKey, required this.sendModel, required this.itemModel});
+}

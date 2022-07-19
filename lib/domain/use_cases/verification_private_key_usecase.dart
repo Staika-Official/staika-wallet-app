@@ -12,7 +12,8 @@ class VerificationPrivateKeyUseCase{
     Encrypted encrypted = Encrypter(AES(key)).encrypt(secretKey, iv: iv);
     return encrypted.base64;
   }
-  String decrypt(String wrappedKey, String email, String password){
+
+  String decrypt(String wrappedKey, String email, String password) {
     String base64 = Key.fromUtf8(password + email).base64;
 
     Map<String, String> map = _getAlgorithm(base64);
@@ -23,6 +24,7 @@ class VerificationPrivateKeyUseCase{
     Encrypted encrypted = Encrypted.fromBase64(wrappedKey);
     return Encrypter(AES(key)).decrypt(encrypted, iv: iv);
   }
+
   Map<String, String> _getAlgorithm(String base64){
     late String keyStr;
     late String ivStr;

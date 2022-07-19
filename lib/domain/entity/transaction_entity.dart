@@ -16,7 +16,7 @@ part 'transaction_entity.g.dart';
 class TransactionEntity with _$TransactionEntity {
   const factory TransactionEntity({
     @Default('') String signature,
-    @Default('2022-05-25T08:31:44+09:00') String timestamp,
+    @Default('') String timestamp,
     @Default('') String confirmationStatus,
     @Default('') dynamic err,
     @Default('') String solscanUrl,

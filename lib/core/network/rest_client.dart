@@ -14,7 +14,9 @@ import 'package:staika_app/domain/entity/token_entity.dart';
 import 'package:staika_app/domain/entity/transaction_entity.dart';
 import 'package:staika_app/domain/entity/uaa_user_entity.dart';
 import 'package:staika_app/domain/entity/wallet_entity.dart';
+import 'package:staika_app/domain/entity/wallet_fee_entity.dart';
 import 'package:staika_app/domain/entity/wallet_member_search_entity.dart';
+import 'package:staika_app/domain/entity/wallet_transfer_entity.dart';
 
 part 'rest_client.g.dart';
 
@@ -61,15 +63,23 @@ abstract class RestClient {
   @GET("/api/favorites")
   Future<List<WalletMemberEntity>> getFavorites(@CancelRequest() CancelToken cancelToken);
 
-  @POST("/wallet/account/{publicKey}/transfer")
-  Future<void> postTransfer(@CancelRequest() CancelToken cancelToken,@Path() String publicKey, @Body() SendTransferModel transferModel);
+  ///송금
+  @POST("/api/wallet/{wallet}/token/{account}/transfer")
+  Future<WalletTransferEntity> postTransfer(@CancelRequest() CancelToken cancelToken, @Path() String wallet, @Path() String account, @Body() SendTransferModel transferModel);
 
+  ///수수료 조회
+  @POST("/api/wallet/{wallet}/token/{account}/transfer/estimated-fee")
+  Future<WalletFeeEntity> postFee(@CancelRequest() CancelToken cancelToken, @Path() String wallet, @Path() String account, @Body() SendTransferModel transferModel);
+
+  ///즐겨찾기 추가
   @POST("/api/favorites")
   Future<WalletMemberEntity> postFavorite(@CancelRequest() CancelToken cancelToken, @Body() SendFavoriteModel favorite);
 
+  ///즐겨찾기 삭제
   @DELETE("/api/favorites/{id}")
   Future<void> deleteFavorite(@CancelRequest() CancelToken cancelToken, @Path() int id);
 
+  ///즐겨찾기 조회
   @GET("/favorites")
   Future<FavoritesEntity> getFavoritesEntity();
 

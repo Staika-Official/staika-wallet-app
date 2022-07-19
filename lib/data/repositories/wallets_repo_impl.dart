@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:staika_app/data/models/send_favorite_model.dart';
+import 'package:staika_app/data/models/send_transfer_model.dart';
 import 'package:staika_app/data/models/wallet_secretkey_model.dart';
 import 'package:staika_app/data/repositories/base_repository_impl.dart';
 import 'package:staika_app/domain/entity/account_info_entity.dart';
@@ -7,7 +8,9 @@ import 'package:staika_app/domain/entity/favorites_entity.dart';
 import 'package:staika_app/domain/entity/price_Info_entity.dart';
 import 'package:staika_app/domain/entity/transaction_entity.dart';
 import 'package:staika_app/domain/entity/wallet_entity.dart';
+import 'package:staika_app/domain/entity/wallet_fee_entity.dart';
 import 'package:staika_app/domain/entity/wallet_member_search_entity.dart';
+import 'package:staika_app/domain/entity/wallet_transfer_entity.dart';
 import 'package:staika_app/domain/repositories/wallets_repo.dart';
 
 /// app-flutter
@@ -113,6 +116,24 @@ class FavoriteListRepositoryImpl extends BaseRepository implements FavoriteRepos
   @override
   Future<WalletMemberEntity> postFavorite(CancelToken token, SendFavoriteModel favorite) {
     return getAPIClient().postFavorite(token,favorite);
+  }
+}
+class GetFeeInfoRepositoryImpl extends BaseRepository implements GetFeeInfoRepository{
+  @override
+  BaseUrl baseUrl = BaseUrl.wallet;
+
+  @override
+  Future<WalletFeeEntity> getFee(CancelToken token, String wallet, String account, SendTransferModel model) {
+    return getAPIClient().postFee(token, wallet, account, model);
+  }
+}
+class PostTransferRepositoryImpl extends BaseRepository implements PostTransferRepository{
+  @override
+  BaseUrl baseUrl = BaseUrl.wallet;
+
+  @override
+  Future<WalletTransferEntity> postTransfer(CancelToken token, String wallet, String account, SendTransferModel model) {
+    return getAPIClient().postTransfer(token, wallet, account, model);
   }
 
 }

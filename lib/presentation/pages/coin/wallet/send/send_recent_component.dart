@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/presentation/components/mixin/base_view_mixin.dart';
 import 'package:staika_app/presentation/components/mixin/send_list_tile_mixin.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/send_recent_component_controller.dart';
-import 'package:staika_app/presentation/pages/coin/wallet/send/send_price_view.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
@@ -27,7 +27,7 @@ class SendRecentComponent extends StatelessWidget with SendListTileMixin, BaseVi
               itemBuilder: (context, index) => getRecentWidget(
                   item: controller.recentList[index],
                   imp: controller,
-                  onClick: controller.selectFavorite(controller.recentList[index])),
+                  onClick: () => controller.selectMember(controller.recentList[index])),
             ),
             Visibility(
               visible: controller.recentList.isEmpty,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/presentation/components/mixin/send_list_tile_mixin.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/send_favorite_componet_controller.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/send/send_price_view.dart';
@@ -25,7 +26,7 @@ class SendFavoriteComponent extends StatelessWidget with SendListTileMixin {
               itemBuilder: (context, index) => getRecentWidget(
                   item: controller.favoriteList[index],
                   imp: controller,
-                  onClick: () => Get.to(() => SendPriceView())),
+                  onClick: () => controller.selectMember(controller.favoriteList[index])),
             ),
             Visibility(
               visible: controller.favoriteList.isEmpty,

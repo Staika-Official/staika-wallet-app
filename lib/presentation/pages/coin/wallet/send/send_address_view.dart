@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/send_address_component_controller.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/send/send_price_view.dart';
 
@@ -45,7 +46,7 @@ class SendAddressView extends StatelessWidget {
             alignment: Alignment.center,
             child: ElevatedButton(
               onPressed: () => {
-                Get.to(() =>  SendPriceView())
+                logic.selectMember('member')
               },
               child: const Text('주소 붙여넣기'),
             ),

@@ -8,8 +8,8 @@ import 'package:rxdart/rxdart.dart';
 /// Date: 2022/06/27
 /// Time: 1:32 오후
 class RxEventBus {
-  final BehaviorSubject<dynamic> mBehaviorSubject = BehaviorSubject(sync: true);
-  final PublishSubject<dynamic> mPublishSubject = PublishSubject(sync: true);
+  final ReplaySubject<dynamic> _replaySubject = ReplaySubject(sync: true);
+  final PublishSubject<dynamic> _publishSubject = PublishSubject(sync: true);
   static RxEventBus? _instance;
   final Map<String, StreamSubscription> _map = HashMap();
 
@@ -20,7 +20,7 @@ class RxEventBus {
   }
 
   void registerListener<E>(OnEventListener<E> listener) {
-    StreamSubscription listen = mPublishSubject.whereType<E>().listen((event) {
+    StreamSubscription listen = _publishSubject.whereType<E>().listen((event) {
       listener.onEvent(event);
     });
     _map[listener.runtimeType.toString()] = listen;
@@ -32,7 +32,7 @@ class RxEventBus {
       _map.remove(listener.runtimeType.toString());
     }
 
-    StreamSubscription listen = mBehaviorSubject.whereType<E>().listen((event) {
+    StreamSubscription listen = _replaySubject.whereType<E>().listen((event) {
       listener.onEvent(event);
       unRegisterListener(listener.runtimeType);
     });
@@ -47,14 +47,14 @@ class RxEventBus {
   }
 
   void postEvent(dynamic event, {Function(void)? callback}) {
-    mPublishSubject.sink.add(event);
+    _publishSubject.sink.add(event);
     if (callback != null) {
       callback;
     }
   }
 
   void postOneEvent(dynamic event, {Function(void)? callback}) {
-    mBehaviorSubject.sink.add(event);
+    _replaySubject.sink.add(event);
     if (callback != null) {
       callback;
     }

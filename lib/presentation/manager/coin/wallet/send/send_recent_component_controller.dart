@@ -40,4 +40,10 @@ class SendRecentComponentController extends BaseGetXController implements Select
     Get.toNamed(Routes.coinPrice);
   }
 
+  @override
+  selectMember(SendModel member) {
+    RxEventBus.getInstance().postOneEvent(member);
+    Get.toNamed(Routes.coinPassword);
+  }
+
 }

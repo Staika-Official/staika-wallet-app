@@ -1,6 +1,8 @@
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:staika_app/core/constants/route_names.dart';
+import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/data/models/send_model.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/send_usecase.dart';
@@ -71,5 +73,9 @@ class SendMemberComponentController extends BaseGetXController
   @override
   selectFavorite(SendModel item) {
     friends.value = _sendUseCase.selectFavorite(friends, item);
+  }
+  selectMember(SendModel model){
+    RxEventBus.getInstance().postOneEvent(model);
+    Get.toNamed(Routes.coinPassword);
   }
 }

@@ -25,20 +25,15 @@ class NetworkDataHelper {
         networkState.value = state;
         break;
       case NetWorkState.Loading:
-        print('Loading state = ${state.name}');
         tempList.add(state);
-        print('Loading tempList = ${tempList.length}');
         networkState.value = state;
         break;
       case NetWorkState.Completion:
       case NetWorkState.Error:
-        print('state = ${state.name}');
         final int index = tempList.indexOf(NetWorkState.Loading);
         tempList.removeAt(index);
-        print('tempList = ${tempList.length}');
         if (tempList.isEmpty) {
           networkState.value = state;
-          print('tempList.isEmpty = ${tempList.isEmpty}');
         }
         break;
     }
