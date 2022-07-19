@@ -10,7 +10,7 @@ import 'package:staika_app/presentation/manager/common/base_get_controller.dart'
 class MyPageController extends BaseGetXController with KeyboardVisibilityMixin {
   final ImagePicker _picker = ImagePicker();
   final MemberUseCase _memberUseCase = MemberUseCase();
-  final Rx<MemberUserModel> user = MemberUserModel(id: -1).obs;
+  final Rx<MemberUserModel> user = Rx(MemberUserModel(id: -1));
   final Rx<XFile?> pickedImage = Rx(XFile(''));
   final RxString displayNickname = ''.obs;
   final RxString address = ''.obs;

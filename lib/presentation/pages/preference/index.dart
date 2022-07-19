@@ -50,7 +50,7 @@ class Preferences extends BaseViewWidget<PreferenceController> {
                             Radius.circular(13),
                           ),
                         ),
-                        onPressed: (){
+                        onPressed: () {
                           controller!.logout();
                         },
                         child: const Text(
@@ -222,15 +222,15 @@ class Preferences extends BaseViewWidget<PreferenceController> {
                 ),
                 PreferenceItem(
                   title: '이용약관',
-                  onTap: () => Get.toNamed(Routes.terms, arguments: {'termCode': '01'}),
+                  onTap: () => Get.toNamed(Routes.terms, arguments: {'termCode': 'SERVICE'}),
                 ),
                 PreferenceItem(
                   title: '개인정보 처리방침',
-                  onTap: () => Get.toNamed(Routes.terms, arguments: {'termCode': '02'}),
+                  onTap: () => Get.toNamed(Routes.terms, arguments: {'termCode': 'PRIVACY'}),
                 ),
                 PreferenceItem(
                   title: '마케팅 동의',
-                  onTap: () => Get.toNamed(Routes.terms, arguments: {'termCode': '03'}),
+                  onTap: () => Get.toNamed(Routes.terms, arguments: {'termCode': 'MARKETING'}),
                 ),
               ],
             ),

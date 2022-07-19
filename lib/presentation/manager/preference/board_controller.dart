@@ -3,8 +3,10 @@ import 'package:get/get.dart';
 import 'package:staika_app/data/repositories/board_post_impl.dart';
 
 import 'package:staika_app/domain/entity/board_posts_entity.dart';
+import 'package:staika_app/domain/use_cases/base_usecase.dart';
+import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
-class BoardController extends GetxController {
+class BoardController extends BaseGetXController {
   final BoardPostRepositoryImpl _boardPostImpl = BoardPostRepositoryImpl();
   final RxString boardType = ''.obs;
   final RxInt selectedItem = 0.obs;
@@ -17,6 +19,11 @@ class BoardController extends GetxController {
   }
 
   RxList<BoardPostsEntity> boardList = List<BoardPostsEntity>.empty().obs;
+
+  @override
+  List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
+    return list;
+  }
 
   @override
   void onInit() {
@@ -32,8 +39,8 @@ class BoardController extends GetxController {
   }
 
   void getPostList() {
-    CancelToken  cancelToken = CancelToken();
-    _boardPostImpl.getPosts(token: cancelToken,boardType: boardType.value).then((list) => boardList.value = list);
+    CancelToken cancelToken = CancelToken();
+    _boardPostImpl.getPosts(token: cancelToken, boardType: boardType.value).then((list) => boardList.value = list);
   }
 
   void toggleItems(newState, index) {
