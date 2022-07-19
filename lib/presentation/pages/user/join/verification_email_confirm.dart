@@ -10,11 +10,9 @@ import 'package:staika_app/presentation/components/page_header_title.dart';
 class VerificationEmailConfirm extends BaseViewWidget<VerificationEmailConfirmController> {
   VerificationEmailConfirm({Key? key}) : super(key: key, controller: VerificationEmailConfirmController());
 
-  final String _email = Get.arguments['email'];
-
   @override
   bool setIsLeadingShow({bool isLeadingShow = true}) {
-    if(Get.previousRoute.isEmpty){
+    if (Get.previousRoute.isEmpty) {
       return false;
     }
     return Get.previousRoute != Get.currentRoute;
@@ -22,6 +20,7 @@ class VerificationEmailConfirm extends BaseViewWidget<VerificationEmailConfirmCo
 
   @override
   Widget buildChildWidget(VerificationEmailConfirmController? controller) {
+    controller!;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
@@ -33,9 +32,13 @@ class VerificationEmailConfirm extends BaseViewWidget<VerificationEmailConfirmCo
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
-                  PageHeaderTitle('$_email\n입력하신 메일 주소로\n인증코드가 발송 되었습니다.'),
+                  Obx(() {
+                    return PageHeaderTitle(
+                        '${controller.email}\n입력하신 메일 주소로\n인증코드가 발송 되었습니다.');
+                  }),
                   const Padding(
-                    padding: EdgeInsets.only(left: 32.0, right: 16.0, top: 24.0),
+                    padding: EdgeInsets.only(
+                        left: 32.0, right: 16.0, top: 24.0),
                     child: Text(
                       '인증코드',
                       style: TextStyle(
@@ -60,7 +63,7 @@ class VerificationEmailConfirm extends BaseViewWidget<VerificationEmailConfirmCo
                               fontWeight: FontWeight.w500,
                               height: 1,
                             ),
-                            onChanged: (code) => controller!.setCode(code),
+                            onChanged: (code) => controller.setCode(code),
                             decoration: InputDecoration(
                               focusedBorder: OutlineInputBorder(
                                 borderSide: const BorderSide(
@@ -87,18 +90,21 @@ class VerificationEmailConfirm extends BaseViewWidget<VerificationEmailConfirmCo
                             padding: const EdgeInsets.only(right: 8.0),
                             child: Obx(() {
                               return Text(
-                                controller!.time.value,
-                                style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: Color.fromARGB(255, 222, 0, 0)),
+                                controller.time.value,
+                                style: const TextStyle(fontSize: 14,
+                                    fontWeight: FontWeight.w500,
+                                    color: Color.fromARGB(255, 222, 0, 0)),
                               );
                             }),
                           ),
                         ],
                       )),
                   Padding(
-                    padding: const EdgeInsets.only(left: 16.0, right: 16.0, top: 16.0),
+                    padding: const EdgeInsets.only(
+                        left: 16.0, right: 16.0, top: 16.0),
                     child: Obx(() {
                       return Text(
-                        controller!.errorMsg.value,
+                        controller.errorMsg.value,
                         style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w400,
@@ -120,7 +126,9 @@ class VerificationEmailConfirm extends BaseViewWidget<VerificationEmailConfirmCo
               child: const Text(
                 '이메일 다시 입력하기',
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 16, decoration: TextDecoration.underline, color: Color.fromARGB(255, 165, 165, 165)),
+                style: TextStyle(fontSize: 16,
+                    decoration: TextDecoration.underline,
+                    color: Color.fromARGB(255, 165, 165, 165)),
               ),
               onTap: () {
                 Get.back();
@@ -145,11 +153,11 @@ class VerificationEmailConfirm extends BaseViewWidget<VerificationEmailConfirmCo
                     borderRadius: BorderRadius.circular(10),
                   ),
                 ),
-                onPressed: controller!.validConfirm.value
-                    ? () {
-                  if (controller.confirmCode()) {
-                    Get.offAndToNamed(Routes.joinCreationWalletPassword);
-                  }
+                onPressed: controller.validConfirm.value ? () {
+                  FocusScope.of(getContext()).requestFocus(FocusNode());
+                  controller.confirmCode((errMsg){
+                    showSnackbar(contentText: Text(errMsg, textAlign : TextAlign.center, style: TextStyle(color: Colors.white),));
+                  });
                 }
                     : null,
                 child: const Text('확인'));

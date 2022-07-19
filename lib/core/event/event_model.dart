@@ -15,3 +15,8 @@ class SocialTypeEvent{
   SocialTypeEvent(this.socialType);
 }
 
+class VerificationEmailEvent {
+  final String email;
+  final int waitTime;
+  VerificationEmailEvent({required this.email, required this.waitTime});
+}
