@@ -65,11 +65,6 @@ class SendPriceController extends BaseGetXController {
         password: secretKey,
         func: (error) => {sendErrorMessage(error)});
   }
-  void sendTransfer({required String account, required String destination, required String secretKey}) async{
-    final WalletTransferEntity entity = await _walletsUseCase.postTransfer(account: account, destination: destination, password: secretKey, amount:  double.parse(resultRx.value));
-    // final WalletTransferEvent event = WalletTransferEvent(entity);
-    // RxEventBus.getInstance().postOneEvent(event);
-  }
 
   void percentCalculator(String percent) {
     resultRx.value =
@@ -95,7 +90,7 @@ class SendPriceController extends BaseGetXController {
 
   void next(){
     if (priceEvent.value != null) {
-      final PriceEvent event = PriceEvent(itemModel: priceEvent.value!.itemModel,sendModel: priceEvent.value!.sendModel,secretKey: priceEvent.value!.secretKey);
+      final PriceEvent event = PriceEvent(itemModel: priceEvent.value!.itemModel, amount: double.parse(resultRx.value), sendModel: priceEvent.value!.sendModel,secretKey: priceEvent.value!.secretKey);
       RxEventBus.getInstance().postOneEvent(event);
       Get.back();
       Get.toNamed(Routes.coinCompletion);
