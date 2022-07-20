@@ -39,7 +39,7 @@ class SendMemberComponentController extends BaseGetXController
         }
         else{
           _offset = 10;
-          searchMember(lastMemberWalletNickName: friends.last.nickname, lastMemberWalletPublicKey: friends.last.publicKey);
+          searchMember(cursorAddress: friends.last.publicKey, cursorNickname: friends.last.nickname);
         }
       }
     });
@@ -51,19 +51,19 @@ class SendMemberComponentController extends BaseGetXController
     searchKeyword.value = text;
   }
 
-  searchMember({String lastMemberWalletPublicKey = "", String lastMemberWalletNickName = ""}) async {
+  searchMember({String cursorAddress = "", String cursorNickname = ""}) async {
     if (searchKeyword.value.isEmpty) {
       return;
     }
     if (friends.isEmpty) {
       friends.value = await _sendUseCase.searchMember(
-          lastMemberWalletPublicKey: lastMemberWalletPublicKey,
-          lastMemberWalletNickName: lastMemberWalletNickName,
+          cursorAddress: cursorAddress,
+          cursorNickname: cursorNickname,
           keyWord: searchKeyword.value);
     } else {
       List<SendModel> list = await _sendUseCase.searchMember(
-          lastMemberWalletPublicKey: lastMemberWalletPublicKey,
-          lastMemberWalletNickName: lastMemberWalletNickName,
+          cursorAddress: cursorAddress,
+          cursorNickname: cursorNickname,
           keyWord: searchKeyword.value);
       friends.addAll(list);
     }
