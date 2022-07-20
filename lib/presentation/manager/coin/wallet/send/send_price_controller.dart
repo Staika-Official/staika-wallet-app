@@ -35,7 +35,7 @@ class SendPriceController extends BaseGetXController {
   List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
     return list..add(_walletsUseCase);
   }
-  
+
   @override
   void onInit() {
     super.onInit();

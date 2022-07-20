@@ -20,14 +20,13 @@ class SendPasswordConfirmController extends GetxController {
     final String? secretKey = await local.loadSecretKey();
     final String? email = await local.loadEmail();
 
-    try {
-      String resultSecretKey = useCase.decrypt(secretKey!, email!, password.value);
+
+      String? resultSecretKey = useCase.decrypt(secretKey!, email!, password.value);
+    if (resultSecretKey == null) {
+      f('비밀번호가 일치하지 않습니다.');
+      return;
+    }
       RxEventBus.getInstance().postOneEvent(resultSecretKey);
       Get.toNamed (Routes.coinPrice);
-    } catch (e) {
-      f('비밀번호가 일치하지 않습니다.');
-      print('error${e.toString()}');
-    }
-
   }
 }
