@@ -31,7 +31,7 @@ class GetWalletSecretKeyRepositoryImpl extends BaseRepository
   BaseUrl baseUrl = BaseUrl.wallet;
 
   @override
-  Future<WalletSecretKeyModel> getWalletSecretKey(CancelToken token) {
+  Future<WalletEntity> getWalletSecretKey(CancelToken token) {
     return getAPIClient().getSecretKey(token);
   }
 }
