@@ -27,7 +27,7 @@ abstract class CreateWalletRepository {
 }
 
 abstract class GetWalletSecretKeyRepository {
-  Future<WalletSecretKeyModel> getWalletSecretKey(CancelToken token);
+  Future<WalletEntity> getWalletSecretKey(CancelToken token);
 }
 
 abstract class PostWalletSecretKeyRepository {

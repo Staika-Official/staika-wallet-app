@@ -23,3 +23,8 @@ class PriceEvent{
 
   PriceEvent({required this.secretKey, required this.sendModel, required this.itemModel});
 }
+class VerificationEmailEvent {
+  final String email;
+  final int waitTime;
+  VerificationEmailEvent({required this.email, required this.waitTime});
+}

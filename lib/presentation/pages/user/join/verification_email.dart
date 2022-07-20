@@ -97,11 +97,12 @@ class VerificationEmail extends BaseViewWidget<VerificationEmailController> {
                     borderRadius: BorderRadius.circular(10),
                   ),
                 ),
-                onPressed: controller!.isValidEmail.value
-                    ? () {
-                  Get.toNamed(Routes.joinVerificationEmailConfirm, arguments: {'email' : controller.email});
-                }
-                    : null,
+                onPressed: controller!.isValidEmail.value ? () {
+                  FocusScope.of(getContext()).requestFocus(FocusNode());
+                  controller.sendEmail((errMsg){
+                    showSnackbar(contentText: Text('asdf $errMsg', textAlign : TextAlign.center, style: TextStyle(color: Colors.white),));
+                  });
+                } : null,
                 child: const Text('인증 코드 발송'));
           }),
         ),
