@@ -1,4 +1,6 @@
 
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
@@ -20,7 +22,6 @@ class SendMemberComponentController extends BaseGetXController
   final RxString searchKeyword = RxString('');
   final SendUseCase _sendUseCase = SendUseCase();
   final ScrollController listScrollController = ScrollController();
-  final RxBool _isPaging = RxBool(false);
 
   @override
   List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
@@ -31,28 +32,26 @@ class SendMemberComponentController extends BaseGetXController
   void onInit() {
     super.onInit();
     listScrollController.addListener(() {
-      // 스크롤 바닥다되감?
-      if (_isPaging.value == false) {
-
-        final nextPageTrigger = 0.8 * listScrollController.position.maxScrollExtent;
-        print('listScrollController.offset ${listScrollController.position.pixels }');
-        print('nextPageTrigger ${nextPageTrigger}');
-        if (listScrollController.position.pixels >= nextPageTrigger) {
-          _isPaging.value = true;
-          searchMember(
-              lastMemberWalletNickName: friends.last.nickname,
-              lastMemberWalletPublicKey: friends.last.publicKey);
+      double trigger = _offset * listScrollController.position.maxScrollExtent;
+      if(listScrollController.position.pixels > trigger){
+        if(!_isTriggered){
+          _isTriggered = true;
+        }
+        else{
+          _offset = 10;
+          searchMember(lastMemberWalletNickName: friends.last.nickname, lastMemberWalletPublicKey: friends.last.publicKey);
         }
       }
     });
   }
+  double _offset = 0.9;
+  bool _isTriggered = false;
 
   setEditText(String text) {
     searchKeyword.value = text;
   }
 
-  searchMember(
-      {String lastMemberWalletPublicKey = "", String lastMemberWalletNickName = ""}) async {
+  searchMember({String lastMemberWalletPublicKey = "", String lastMemberWalletNickName = ""}) async {
     if (searchKeyword.value.isEmpty) {
       return;
     }
@@ -62,12 +61,14 @@ class SendMemberComponentController extends BaseGetXController
           lastMemberWalletNickName: lastMemberWalletNickName,
           keyWord: searchKeyword.value);
     } else {
-      friends.addAll(await _sendUseCase.searchMember(
+      List<SendModel> list = await _sendUseCase.searchMember(
           lastMemberWalletPublicKey: lastMemberWalletPublicKey,
           lastMemberWalletNickName: lastMemberWalletNickName,
-          keyWord: searchKeyword.value));
-      _isPaging.value = false;
+          keyWord: searchKeyword.value);
+      friends.addAll(list);
     }
+    _offset = 0.9;
+    _isTriggered = false;
   }
 
   @override

@@ -57,14 +57,17 @@ class SendMemberComponent extends StatelessWidget with SendListTileMixin, BaseVi
           child: Obx(
             () => Container(
               margin: const EdgeInsets.symmetric(vertical: 20),
-              child: ListView.builder(
-                  controller:  controller.listScrollController,
-                  scrollDirection: Axis.vertical,
-                  itemCount: controller.friends.length,
-                  itemBuilder: (context, index) => getRecentWidget(
-                      item: controller.friends[index],
-                      imp: controller,
-                      onClick: () => controller.selectMember(controller.friends[index]))),
+              child: Scrollbar(
+                controller:  controller.listScrollController,
+                child: ListView.builder(
+                    controller:  controller.listScrollController,
+                    scrollDirection: Axis.vertical,
+                    itemCount: controller.friends.length,
+                    itemBuilder: (context, index) => getRecentWidget(
+                        item: controller.friends[index],
+                        imp: controller,
+                        onClick: () => controller.selectMember(controller.friends[index]))),
+              ),
             ),
           ),
         ),
