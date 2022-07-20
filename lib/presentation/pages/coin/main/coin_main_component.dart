@@ -179,7 +179,7 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
                       Text(item.tokenInfo.symbol, style: const TextStyle(fontSize: 14)),
                     ],
                   ),
-                  Text('₩ ${item.priceInfo.priceUI}', style: const TextStyle(fontSize: 10, color: Colors.grey)),
+                  Text('₩ ${item.priceUI}', style: const TextStyle(fontSize: 10, color: Colors.grey)),
                 ],
               ),
             ],

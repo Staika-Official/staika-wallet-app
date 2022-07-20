@@ -70,7 +70,18 @@ extension SignInStepName on SignInStep {
   }
 }
 
-enum PrefKey { fcmToken, accessToken, refreshToken, signInStep, socialType, nickname, uaaId, email, provider, certified }
+enum PrefKey {
+  fcmToken,
+  accessToken,
+  refreshToken,
+  signInStep,
+  socialType,
+  nickname,
+  uaaId,
+  email,
+  provider,
+  certified
+}
 
 extension PrefKeyName on PrefKey {
   String get name {
@@ -115,3 +126,34 @@ extension HiveKeyName on HiveKey {
 }
 
 enum LoginStatus { created, success, successButFakeEmail, failed }
+
+enum FeeState { available, notExist, notAvailable, unknown }
+
+extension FeeStateName on FeeState {
+  String get stateName {
+    switch (this) {
+      case FeeState.available:
+        return "AVAILABLE";
+      case FeeState.notExist:
+        return "NOT_EXIST";
+      case FeeState.notAvailable:
+        return "NOT_AVAILABLE";
+      case FeeState.unknown:
+        return "UNKNOWN";
+    }
+  }
+}
+extension FeeStateDescription on FeeState {
+  String get description {
+    switch (this) {
+      case FeeState.available:
+        return "유효한 계정";
+      case FeeState.notExist:
+        return "계정 없음. 송금 시 상대 계정 생성 비용 발생";
+      case FeeState.notAvailable:
+        return "수신 토큰 계정에 문제가 있어 송금할 수 없음";
+      case FeeState.unknown:
+        return "UNKNOWN";
+    }
+  }
+}

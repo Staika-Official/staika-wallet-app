@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
+import 'package:staika_app/core/event/event_model.dart';
 import 'package:staika_app/core/services.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
@@ -72,7 +73,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                     ),
                   ),
 
-                  Text('≈ ₩ ${controller.walletItem.value.priceInfo.priceUI}',
+                  Text('≈ ₩ ${controller.walletItem.value.priceUI}',
                     style: const TextStyle(
                       fontSize: 16,
                       color: Color.fromARGB(255, 142, 142, 142),
@@ -81,7 +82,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                   Container(
                     padding: const EdgeInsets.all(15),
                     decoration: BoxDecoration(
-                        color: const Color.fromARGB(255, 239, 239, 239),
+                        color: const Color.fromARGB(255, 251, 238, 218),
                         borderRadius: BorderRadius.circular(15.0)),
                     child: Text('전송 가능 수량 : ${controller.maxValue.value}'),
                   ),
@@ -122,7 +123,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                         children: [
                           const Text('잔액'),
                           Text('${controller.walletItem.value.priceInfo.price * controller.walletItem.value.balance.amount }'),
-                          Text('수수료 | ${controller.fee.value.fee.uiAmountString }'),
+                          Text('수수료 | ${controller.fee.value.feeSumUI }'),
                         ],
                       ),
                     ),
@@ -271,7 +272,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                           height: height,
                           contentsWidget:
                           _bottomSheetWidget(
-                              height: height, walletModel: controller.walletItem.value));
+                              height: height,amount: controller.resultRx.value, priceEvent: controller.priceEvent.value));
                     },
                     child: const Text(
                       '보내기',
@@ -287,7 +288,8 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
     );
   }
 
-  Widget _bottomSheetWidget({required double height, required WalletItemModel walletModel}) {
+  Widget _bottomSheetWidget({required double height, required String amount ,required PriceEvent? priceEvent}) {
+    priceEvent!;
     return Column(
       children: <Widget>[
         Expanded(
@@ -309,10 +311,10 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                       margin: const EdgeInsets.only(left: 12, right: 6),
                       width: 36,
                       height: 36,
-                      child: Image.network(walletModel.tokenInfo.logoUrl),
+                      child: Image.network(priceEvent.itemModel.tokenInfo.logoUrl),
                     ),
                     Text(
-                      '230 ${walletModel.tokenInfo.symbol}',
+                      '$amount ${priceEvent.itemModel.tokenInfo.symbol}',
                       style: const TextStyle(fontSize: 26),
                     ),
                   ],
@@ -323,9 +325,9 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                   decoration: BoxDecoration(
                       color: const Color.fromARGB(255, 239, 239, 239),
                       borderRadius: BorderRadius.circular(15.0)),
-                  child: const Text(
-                    '받는 사람 : 당근이 아빠',
-                    style: TextStyle(fontSize: 16),
+                  child:  Text(
+                    priceEvent.sendModel.favoritesName.isEmpty ? '주소 : ${priceEvent.sendModel.publicKey}' :  '받는 사람 : ${priceEvent.sendModel.favoritesName}',
+                    style: const TextStyle(fontSize: 16),
                   ),
                 ),
                 Container(
@@ -338,7 +340,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                         style: TextStyle(fontSize: 16, color: Color.fromARGB(255, 123, 123, 123)),
                       ),
                       Text(
-                        '23.1 ${walletModel.tokenInfo.symbol}',
+                        '$amount ${priceEvent.itemModel.tokenInfo.symbol}',
                         style: const TextStyle(
                             fontSize: 16, color: Color.fromARGB(255, 123, 123, 123)),
                       ),
@@ -355,7 +357,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                         style: TextStyle(fontSize: 16, color: Color.fromARGB(255, 123, 123, 123)),
                       ),
                       Text(
-                        '${walletModel.priceInfo.price} ${walletModel.tokenInfo.symbol}',
+                        '${priceEvent.itemModel.priceUI} ${priceEvent.itemModel.tokenInfo.symbol}',
                         style: const TextStyle(
                             fontSize: 16, color: Color.fromARGB(255, 123, 123, 123)),
                       ),
@@ -373,7 +375,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                         style: TextStyle(fontSize: 16),
                       ),
                       Text(
-                        '23.1 ${walletModel.tokenInfo.symbol}',
+                        '${priceEvent.itemModel.priceUI} ${priceEvent.itemModel.tokenInfo.symbol}',
                         style: const TextStyle(
                           fontSize: 20,
                         ),
@@ -388,7 +390,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                     children: <Widget>[
                       const SizedBox(),
                       Text(
-                        '≈ ₩ ${walletModel.priceInfo.price}',
+                        '≈ ₩ ${priceEvent.itemModel.priceUI}',
                         style: const TextStyle(
                             fontSize: 14, color: Color.fromARGB(255, 123, 123, 123)),
                       ),
@@ -440,8 +442,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                             primary: Colors.black,
                           ),
                           onPressed: () {
-                            Get.back();
-                            Get.toNamed(Routes.coinCompletion);
+                            controller?.next();
                           },
                           child: const Text(
                             '보내기',
@@ -456,6 +457,12 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
         )
       ],
     );
+  }
+
+  ///fixme: 오류호출?
+  void showErrorMessage(String msg){
+    showSnackbar(contentText: Text(msg, textAlign: TextAlign.center,style: const TextStyle(color: Colors.white),),);
+    Get.back();
   }
 }
 

@@ -31,9 +31,11 @@ class WalletItemModel{
   PriceInfoModel priceInfo;
   bool isUp;
   bool isNew;
+  String priceUI;
 
   WalletItemModel({
     this.publicKey = '',
+    this.priceUI = '',
     this.isUp = false,
     this.isNew = false,
     this.owner = const WalletInfoEntity(),

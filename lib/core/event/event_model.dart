@@ -1,6 +1,7 @@
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/data/models/send_model.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
+import 'package:staika_app/domain/entity/wallet_transfer_entity.dart';
 
 
 /// app-flutter
@@ -9,6 +10,11 @@ import 'package:staika_app/data/models/wallet_model.dart';
 /// Time: 1:44 오후
 class WalletModelEvent {
   late WalletItemModel model;
+}
+
+class ErrorMessageEvent{
+  final String message;
+  ErrorMessageEvent(this.message);
 }
 
 class SocialTypeEvent{
@@ -27,4 +33,10 @@ class VerificationEmailEvent {
   final String email;
   final int waitTime;
   VerificationEmailEvent({required this.email, required this.waitTime});
+}
+
+class WalletTransferEvent {
+  final WalletTransferEntity transferModel;
+
+  WalletTransferEvent(this.transferModel);
 }
