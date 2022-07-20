@@ -1,26 +1,33 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:staika_app/core/event/event_bus.dart';
+import 'package:staika_app/core/event/event_model.dart';
 import 'package:staika_app/presentation/components/mixin/network_data_helper.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
 /// Date: 2022/06/23
 /// Time: 6:58 오후
-mixin BaseViewMixin {
+mixin BaseViewMixin  implements OnEventListener<ErrorMessageEvent>{
   final RxBool isProgress = RxBool(false);
   final RxBool isErrorProgress = RxBool(false);
   final Rxn<BuildContext> _context = Rxn<BuildContext>();
+
 
   baseViewMixinInit(BuildContext context,NetworkState state){
     setContext(context);
     setNetworkDataHelper(state);
   }
+  setErrorConfirmFunc(){}
+  setErrorCancelFunc(){}
+
   setContext(BuildContext context) {
     _context.value = context;
     ///프로그래스바 설정
     isProgress.listen((value) {
       value ? showProgressBarUI() : dismissProgressBarUI();
     });
+    RxEventBus.getInstance().registerListener(this);
   }
 
   ///network progress 바인딩 메소드
@@ -60,13 +67,11 @@ mixin BaseViewMixin {
   }
 
   void showProgressBarUI() {
-    print('showProgressBarUI');
     Get.dialog(const Center(child: CircularProgressIndicator()),
         useSafeArea: true, barrierDismissible: false);
   }
 
   void dismissProgressBarUI() {
-    print('dismissProgressBarUI');
     if (Get.isDialogOpen ?? false) {
       Get.back();
     }
@@ -120,4 +125,29 @@ mixin BaseViewMixin {
       ),
     );
   }
+  @override
+  void onEvent(ErrorMessageEvent e) {
+    // isEventCall.value = e.message;
+    showErrorDialog(e.message);
+  }
+
+  void showErrorDialog(String message){
+
+    while(Get.isDialogOpen ?? false == false){
+      Get.dialog(
+        barrierDismissible: false,
+
+        AlertDialog(
+          content: Text(message),
+          actions: [
+            ElevatedButton(onPressed: setErrorCancelFunc, child: const Text('취소'),),
+            ElevatedButton(onPressed: setErrorConfirmFunc, child: const Text('확인'),),
+          ],
+        ),
+        );
+      break;
+    }
+
+  }
+
 }

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:staika_app/core/event/event_bus.dart';
+import 'package:staika_app/core/event/event_model.dart';
 import 'package:staika_app/presentation/components/default_container.dart';
 import 'package:staika_app/presentation/components/mixin/base_view_mixin.dart';
 import 'package:staika_app/presentation/components/mixin/network_data_helper.dart';
@@ -11,7 +13,7 @@ import 'package:staika_app/core/services.dart';
 /// Date: 2022/06/22
 /// Time: 3:54 오후
 
-abstract class BaseViewWidget<T extends GetxController> extends StatelessWidget with BaseViewMixin {
+abstract class BaseViewWidget<T extends GetxController> extends StatelessWidget with BaseViewMixin{
   final T? controller;
   final bool useDefaultContainer;
   final bool disableSafeArea;
@@ -43,7 +45,6 @@ abstract class BaseViewWidget<T extends GetxController> extends StatelessWidget 
   @override
   Widget build(BuildContext context) {
     _init(context);
-
     if (useDefaultContainer) {
       return DefaultContainer(
         isLeadingShow: setIsLeadingShow(),
@@ -87,6 +88,8 @@ abstract class BaseViewWidget<T extends GetxController> extends StatelessWidget 
   Widget setAppbarTrailingChildWidget(T? controller) {
     return const SizedBox();
   }
+
+
 }
 
 abstract class BaseTabViewWidget<T extends GetxController> extends BaseViewWidget<T> {

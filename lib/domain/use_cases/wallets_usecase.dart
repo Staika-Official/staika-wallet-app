@@ -1,5 +1,7 @@
 import 'dart:async';
+
 import 'package:dio/dio.dart';
+import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/data/models/send_transfer_model.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
 import 'package:staika_app/data/repositories/wallets_repo_impl.dart';
@@ -7,11 +9,10 @@ import 'package:staika_app/domain/entity/account_info_entity.dart';
 import 'package:staika_app/domain/entity/price_Info_entity.dart';
 import 'package:staika_app/domain/entity/transaction_entity.dart';
 import 'package:staika_app/domain/entity/wallet_fee_entity.dart';
+import 'package:staika_app/domain/entity/wallet_transfer_entity.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/presentation/common/number_format.dart';
-
-import 'verification_private_key_usecase.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
@@ -22,7 +23,7 @@ class WalletsUseCase extends BaseUseCase {
   final WalletPriceRepositoryImpl _priceRepo = WalletPriceRepositoryImpl();
   final WalletTransactionRepositoryImpl _transaction = WalletTransactionRepositoryImpl();
   final GetFeeInfoRepositoryImpl _fee = GetFeeInfoRepositoryImpl();
-  final PostTransferRepositoryImpl transfer = PostTransferRepositoryImpl();
+  final PostTransferRepositoryImpl _transfer = PostTransferRepositoryImpl();
 
   Future<List<AccountInfoEntity>> _getInfo(CancelToken token) async {
     final LocalSaveUseCase saveUseCase = LocalSaveUseCase();
@@ -71,6 +72,8 @@ class WalletsUseCase extends BaseUseCase {
             balance: value.balance,
             isUp: item2[index].priceInfo.percentChange1h >= 0,
             isNew: false,
+            priceUI: NumberFormatUtil()
+                .getNumberToWon(item2[index].priceInfo.price * value.balance.amount, 4),
             owner: value.owner));
       });
 
@@ -86,28 +89,79 @@ class WalletsUseCase extends BaseUseCase {
     return completer.future;
   }
 
-  Future<List<TransactionEntity>> getTransactions(
-      {required String wallet, required String account}) {
+  Future<List<TransactionEntity>> getTransactions({required String account}) async {
+    final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
+    final String? wallet = await localSaveUseCase.loadPublicKey();
     final Completer<List<TransactionEntity>> completer = Completer();
+    if (wallet == null) {
+      completer.completeError('wallet 존재안함');
+    }
     helper.execute<List<TransactionEntity>>(
-        (cancelToken) => _transaction.getTransactions(cancelToken, wallet, account),
+        (cancelToken) => _transaction.getTransactions(cancelToken, wallet!, account),
         (value) => completer.complete(value));
     return completer.future;
   }
 
-  Future<WalletFeeEntity> getFee({required String wallet, required String account, required String destination, required String password}) async{
+  Future<WalletFeeEntity> getFee(
+      {required String account,
+      required String destination,
+      required String password,
+      Function(String errormessage)? func}) async {
     final Completer<WalletFeeEntity> completer = Completer();
-    final VerificationPrivateKeyUseCase verification = VerificationPrivateKeyUseCase();
-    final LocalSaveUseCase local = LocalSaveUseCase();
-    final publicKey = await local.loadPublicKey();
-    final email = await local.loadEmail();
-
-
+    final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
+    final String? wallet = await localSaveUseCase.loadPublicKey();
+    if (wallet == null) {
+      completer.completeError('wallet 존재안함');
+    }
     final SendTransferModel model =
         SendTransferModel(amount: 0, destination: destination, secretKey: password);
     helper.execute<WalletFeeEntity>(
-        (cancelToken) => _fee.getFee(cancelToken, wallet, account, model),
-        (value) => completer.complete(value));
+        (cancelToken) => _fee.getFee(cancelToken, wallet!, account, model), (value) {
+      final FeeState state = FeeState.values
+          .where((element) => element.stateName.contains(value.destination.status))
+          .first;
+      switch (state) {
+        case FeeState.available:
+          value = value.copyWith(feeSumUI: value.fee.uiAmountString);
+          break;
+        case FeeState.notExist:
+          value = value.copyWith(
+              feeSumUI: (double.parse(value.fee.uiAmountString) +
+                      double.parse(value.destination.uiAmountString))
+                  .toString());
+          break;
+        case FeeState.notAvailable:
+          if (func != null) {
+            func(FeeState.notAvailable.description);
+          }
+          break;
+        case FeeState.unknown:
+          if (func != null) {
+            func(FeeState.unknown.description);
+          }
+          break;
+      }
+      completer.complete(value);
+    });
+    return completer.future;
+  }
+
+  Future<WalletTransferEntity> postTransfer(
+      {required String account,
+      required String destination,
+      required String password,
+      required double amount}) async {
+    final Completer<WalletTransferEntity> completer = Completer();
+    final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
+    final String? wallet = await localSaveUseCase.loadPublicKey();
+    if (wallet == null) {
+      completer.completeError('wallet 존재안함');
+    }
+    final SendTransferModel model =
+        SendTransferModel(amount: amount, secretKey: password, destination: destination);
+    helper.execute<WalletTransferEntity>(
+        (ct) => _transfer.postTransfer(ct, wallet!, account, model),
+            (value) => completer.complete(value));
     return completer.future;
   }
 }

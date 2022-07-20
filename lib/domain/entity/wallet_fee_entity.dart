@@ -13,6 +13,7 @@ class WalletFeeEntity with _$WalletFeeEntity {
   const factory WalletFeeEntity({
     @Default(DestinationEntity()) DestinationEntity destination,
     @Default(FeeInfoEntity()) FeeInfoEntity fee,
+    @Default('') String feeSumUI,
 
 }) = _WalletFeeEntity;
   

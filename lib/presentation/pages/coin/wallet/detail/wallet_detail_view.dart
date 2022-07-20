@@ -113,7 +113,7 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                         .walletItem.value.tokenInfo.symbol}',
                         style: const TextStyle(fontSize: 30, color: Colors.black)),
                     Text(
-                      '≈ ₩${controller.walletItem.value.priceInfo.priceUI}',
+                      '≈ ₩${controller.walletItem.value.priceUI}',
                       style: const TextStyle(fontSize: 16, color: Color.fromARGB(255, 123, 123,
                           123)),
                     ),

@@ -2,7 +2,6 @@ import 'dart:collection';
 
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
-import 'package:staika_app/core/event/on_event/on_event_listener_impl.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 
 /// app-flutter
