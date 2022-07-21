@@ -51,7 +51,7 @@ class MyPage extends BaseViewWidget<MyPageController> {
                         children: <Widget>[
                           CircleAvatar(
                             radius: 35,
-                            backgroundImage: controller!.pickedImage.value!.path.isNotEmpty
+                            backgroundImage: controller!.pickedImage.value != null
                                 ? FileImage(
                                     File(controller.pickedImage.value!.path),
                                   ) as ImageProvider
@@ -63,13 +63,17 @@ class MyPage extends BaseViewWidget<MyPageController> {
                                         'assets/images/coin_main_profile.png',
                                       ) as ImageProvider,
                           ),
-                          InkWell(
-                              onTap: () => controller.pickImage(),
-                              child: SizedBox(
-                                width: 18,
-                                height: 18,
-                                child: SvgPicture.asset('assets/images/icons/icon_camera.svg'),
-                              )),
+                          controller.isEditMode.value
+                              ? InkWell(
+                                  onTap: () => controller.pickImage(),
+                                  child: SizedBox(
+                                    width: 18,
+                                    height: 18,
+                                    child: SvgPicture.asset('assets/images/icons/icon_camera.svg'),
+                                  ))
+                              : Container(
+                                  width: 0,
+                                ),
                         ],
                       ),
                     ),

@@ -1,5 +1,6 @@
 import 'package:retrofit/retrofit.dart';
 import 'package:dio/dio.dart';
+import 'package:staika_app/data/models/member_update_model.dart';
 import 'package:staika_app/data/models/send_favorite_model.dart';
 import 'package:staika_app/data/models/send_transfer_model.dart';
 import 'package:staika_app/data/models/sign_in_social_model.dart';
@@ -107,6 +108,12 @@ abstract class RestClient {
   @PATCH("/api/users/{id}")
   Future<MemberUserEntity> updateMemberInfo(@CancelRequest() CancelToken cancelToken, @Path() String id, @Body() MemberUpdateModel memberUpdateModel,
       {@Header('Content-Type') String contentType = 'application/merge-patch+json'});
+
+  ///accessToken 만료
+  @POST("/api/users/{id}/upload-profile-image")
+  @MultiPart()
+  Future<MemberUserEntity> postProfileImage(@CancelRequest() CancelToken cancelToken, @Path() String id, @Body() FormData profileImageForm,
+      {@Header('Content-Type') String contentType = 'multipart/form-data'});
 
   ///보드 로드
   @GET("/api/posts/list")

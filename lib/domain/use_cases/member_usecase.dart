@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:dio/dio.dart';
 import 'package:staika_app/data/models/member_update_model.dart';
 import 'package:staika_app/data/models/member_user_model.dart';
 import 'package:staika_app/data/repositories/member_repo_impl.dart';
@@ -37,6 +38,14 @@ class MemberUseCase extends BaseUseCase {
     MemberUpdateModel userInfo = MemberUpdateModel.fromJson(user.toJson());
     helper.execute<MemberUserEntity>((cancelToken) => _accountRepoImpl.updateMemberInfo(cancelToken, userInfo.id.toString(), userInfo), (user) {
       _localSaveUseCase.saveNickname(nickname: user.nickname);
+      completer.complete(user);
+    });
+    return completer.future;
+  }
+
+  Future<MemberUserEntity> postProfileImage(MemberUserModel user, FormData profileImageForm) async {
+    final Completer<MemberUserEntity> completer = Completer();
+    helper.execute<MemberUserEntity>((cancelToken) => _accountRepoImpl.postProfileImage(cancelToken, user.id.toString(), profileImageForm), (user) {
       completer.complete(user);
     });
     return completer.future;

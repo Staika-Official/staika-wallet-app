@@ -11,4 +11,6 @@ abstract class UaaAccountRepository {
   Future<UserEntity> getUaaAccount(CancelToken token);
 
   Future<MemberUserEntity> updateMemberInfo(CancelToken token, String id, MemberUpdateModel memberUpdateModel);
+
+  Future<MemberUserEntity> postProfileImage(CancelToken token, String id, FormData profileImageForm);
 }
