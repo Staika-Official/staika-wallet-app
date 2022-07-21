@@ -1,18 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/core/event/event_model.dart';
+import 'package:staika_app/presentation/components/error_view_mixin.dart';
 import 'package:staika_app/presentation/components/mixin/network_data_helper.dart';
+import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
 /// Date: 2022/06/23
 /// Time: 6:58 오후
-mixin BaseViewMixin  implements OnEventListener<ErrorMessageEvent>{
+mixin BaseViewMixin {
   final RxBool isProgress = RxBool(false);
   final RxBool isErrorProgress = RxBool(false);
   final Rxn<BuildContext> _context = Rxn<BuildContext>();
-
+  final ErrorView _errorView = ErrorView();
 
   baseViewMixinInit(BuildContext context,NetworkState state){
     setContext(context);
@@ -27,7 +28,14 @@ mixin BaseViewMixin  implements OnEventListener<ErrorMessageEvent>{
     isProgress.listen((value) {
       value ? showProgressBarUI() : dismissProgressBarUI();
     });
-    RxEventBus.getInstance().registerListener(this);
+  }
+  setEventMessage(BaseGetXController controller){
+    controller.errorEvent.listen((event) {
+      if (event.message.isNotEmpty) {
+        print('asdfsadf');
+        showErrorMessage(event ,_errorView);
+      }
+    });
   }
 
   ///network progress 바인딩 메소드
@@ -125,29 +133,12 @@ mixin BaseViewMixin  implements OnEventListener<ErrorMessageEvent>{
       ),
     );
   }
-  @override
-  void onEvent(ErrorMessageEvent e) {
-    // isEventCall.value = e.message;
-    showErrorDialog(e.message);
-  }
 
-  void showErrorDialog(String message){
+  void showErrorMessage(ErrorMessageEvent event ,ErrorView view){
 
-    while(Get.isDialogOpen ?? false == false){
-      Get.dialog(
-        barrierDismissible: false,
+    showBottom(height: _context.value!.size!.height * 0.3,
+        contentsWidget: view.defaultErrorBottomWidget(event.message, () => null, () => null));
 
-        AlertDialog(
-          content: Text(message),
-          actions: [
-            ElevatedButton(onPressed: setErrorCancelFunc, child: const Text('취소'),),
-            ElevatedButton(onPressed: setErrorConfirmFunc, child: const Text('확인'),),
-          ],
-        ),
-        );
-      break;
-    }
-
-  }
+  }1 
 
 }

@@ -272,7 +272,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                           height: height,
                           contentsWidget:
                           _bottomSheetWidget(
-                              height: height,amount: controller.resultRx.value, priceEvent: controller.priceEvent.value));
+                              height: height,amount: controller.resultRx.value,feeUI: controller.fee.value.feeSumUI, priceEvent: controller.priceEvent.value));
                     },
                     child: const Text(
                       '보내기',
@@ -288,7 +288,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
     );
   }
 
-  Widget _bottomSheetWidget({required double height, required String amount ,required PriceEvent? priceEvent}) {
+  Widget _bottomSheetWidget({required double height, required String amount ,required String feeUI,required PriceEvent? priceEvent}) {
     priceEvent!;
     return Column(
       children: <Widget>[
@@ -357,7 +357,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                         style: TextStyle(fontSize: 16, color: Color.fromARGB(255, 123, 123, 123)),
                       ),
                       Text(
-                        '${priceEvent.itemModel.priceUI} ${priceEvent.itemModel.tokenInfo.symbol}',
+                        feeUI,
                         style: const TextStyle(
                             fontSize: 16, color: Color.fromARGB(255, 123, 123, 123)),
                       ),
@@ -375,7 +375,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                         style: TextStyle(fontSize: 16),
                       ),
                       Text(
-                        '${priceEvent.itemModel.priceUI} ${priceEvent.itemModel.tokenInfo.symbol}',
+                        '${double.parse(priceEvent.itemModel.priceUI) + double.parse(feeUI) } ${priceEvent.itemModel.tokenInfo.symbol}',
                         style: const TextStyle(
                           fontSize: 20,
                         ),
@@ -459,11 +459,6 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
     );
   }
 
-  ///fixme: 오류호출?
-  void showErrorMessage(String msg){
-    showSnackbar(contentText: Text(msg, textAlign: TextAlign.center,style: const TextStyle(color: Colors.white),),);
-    Get.back();
-  }
 }
 
 class NumberButton extends StatelessWidget {

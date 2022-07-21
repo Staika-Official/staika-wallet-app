@@ -1,11 +1,10 @@
 import 'dart:async';
 
 import 'package:get/get.dart';
-import 'package:staika_app/core/event/event_bus.dart';
+import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/event/event_model.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/presentation/components/mixin/network_data_helper.dart';
-import 'package:staika_app/core/services.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
@@ -14,7 +13,7 @@ import 'package:staika_app/core/services.dart';
 abstract class BaseGetXController extends GetxController with NetworkState  {
   List<BaseUseCase> _useCases = [];
   StreamSubscription? keyboardSubscription;
-
+  Rx<ErrorMessageEvent> errorEvent = Rx(ErrorMessageEvent(''));
 
   List<BaseUseCase> creationUseCase(List<BaseUseCase> list);
 
@@ -22,9 +21,9 @@ abstract class BaseGetXController extends GetxController with NetworkState  {
     return _useCases.elementAt(_useCases.indexOf(useCase));
   }
 
-  sendErrorMessage(String message){
-    final ErrorMessageEvent event = ErrorMessageEvent(message);
-    RxEventBus.getInstance().postEvent(event);
+  sendErrorMessage(String message , {ErrorViewType type = ErrorViewType.normal}){
+    final ErrorMessageEvent event = ErrorMessageEvent(message ,type: type);
+    errorEvent.value = event;
   }
 
   @override
@@ -39,7 +38,6 @@ abstract class BaseGetXController extends GetxController with NetworkState  {
   @override
   void onClose() {
     keyboardSubscription?.cancel();
-    ControllerService.to.previousRouteCall(Get.previousRoute);
     getNetworkDataHelper().cancelAll();
     super.onClose();
   }

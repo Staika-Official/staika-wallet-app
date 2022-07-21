@@ -46,29 +46,3 @@ class AuthService extends GetxService {
   }
 }
 
-class ControllerService extends GetxService {
-  static ControllerService get to => Get.find();
-  GetxController? _currentCallController;
-  final Map<String, GetxController> _controllerStack = HashMap();
-
-  void addController(String key, GetxController controller) {
-    _controllerStack[key] = controller;
-  }
-
-  GetxController? getController(String key) {
-    return _controllerStack[key];
-  }
-
-  void previousRouteCall(String key) {
-    if (_controllerStack.containsKey(key)) {
-      final GetxController getXController = _controllerStack[key]!;
-      if (_currentCallController != null) {
-        if (_currentCallController == getXController) {
-          return;
-        }
-      }
-      _currentCallController = _controllerStack[key]!;
-      _currentCallController!.onReady();
-    }
-  }
-}

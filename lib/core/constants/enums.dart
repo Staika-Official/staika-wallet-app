@@ -128,6 +128,7 @@ extension HiveKeyName on HiveKey {
 enum LoginStatus { created, success, successButFakeEmail, failed }
 
 enum FeeState { available, notExist, notAvailable, unknown }
+enum ErrorViewType {normal ,confirm }
 
 extension FeeStateName on FeeState {
   String get stateName {

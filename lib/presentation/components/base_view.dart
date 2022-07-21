@@ -69,10 +69,7 @@ abstract class BaseViewWidget<T extends GetxController> extends StatelessWidget 
         setNetworkDataHelper(controller as NetworkState);
       }
       if (controller is BaseGetXController) {
-        ControllerService.to.addController(
-          Get.currentRoute,
-          controller as BaseGetXController,
-        );
+        setEventMessage(controller as BaseGetXController);
       }
     }
   }
@@ -83,13 +80,10 @@ abstract class BaseViewWidget<T extends GetxController> extends StatelessWidget 
       height: 50,
     );
   }
-
   @protected
   Widget setAppbarTrailingChildWidget(T? controller) {
     return const SizedBox();
   }
-
-
 }
 
 abstract class BaseTabViewWidget<T extends GetxController> extends BaseViewWidget<T> {

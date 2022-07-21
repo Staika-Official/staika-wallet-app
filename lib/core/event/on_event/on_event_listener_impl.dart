@@ -13,7 +13,6 @@ class OnEventSelectWalletItemModel implements OnEventListener<WalletItemModel> {
   @override
   void onEvent(WalletItemModel e) {
     item.value = e;
-    print('OnEventSelectWalletItemModel');
   }
 
   OnEventSelectWalletItemModel(this.item){
@@ -31,7 +30,6 @@ class OnEventSelectSendModel implements OnEventListener<SendModel>{
   @override
   void onEvent(SendModel e) {
     item.value = e;
-    print('OnEventSelectSendModel');
   }
 }
 class OnEventSecretKey implements OnEventListener<String>{
@@ -44,6 +42,5 @@ class OnEventSecretKey implements OnEventListener<String>{
   @override
   void onEvent(String e) {
     secretKey.value = e;
-    print('OnEventSecretKey');
   }
 }
