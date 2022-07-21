@@ -1,5 +1,7 @@
 import 'package:dio/dio.dart';
+import 'package:staika_app/data/models/member_update_model.dart';
 import 'package:staika_app/data/repositories/base_repository_impl.dart';
+import 'package:staika_app/domain/entity/member_user_entity.dart';
 import 'package:staika_app/domain/entity/uaa_user_entity.dart';
 import 'package:staika_app/domain/repositories/uaa_repo.dart';
 
@@ -14,5 +16,10 @@ class UaaAccountRepoImpl extends BaseRepository implements UaaAccountRepository 
   @override
   Future<UserEntity> getUaaAccount(CancelToken token) {
     return getAPIClient().getUaaAccount(token);
+  }
+
+  @override
+  Future<MemberUserEntity> updateMemberInfo(CancelToken token, String id, MemberUpdateModel memberUpdateModel) {
+    return getAPIClient().updateMemberInfo(token, id, memberUpdateModel);
   }
 }

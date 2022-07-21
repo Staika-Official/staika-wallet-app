@@ -179,7 +179,7 @@ class MyPage extends BaseViewWidget<MyPageController> {
                                         Radius.circular(13),
                                       ),
                               ),
-                              onPressed: () => controller.toggleEditMode(),
+                              onPressed: () => controller.updateMemberInfo(),
                               child: const Text(
                                 '확인',
                                 style: TextStyle(
@@ -208,10 +208,14 @@ class MyPage extends BaseViewWidget<MyPageController> {
                                     children: [
                                       const Text(
                                         '지갑주소',
-                                        style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: Color.fromARGB(255, 58, 58, 58)),
+                                        style: TextStyle(
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w500,
+                                          color: Color.fromARGB(255, 58, 58, 58),
+                                        ),
                                       ),
                                       TextButton.icon(
-                                        onPressed: () {},
+                                        onPressed: () => controller.copyWalletAddress(),
                                         icon: SvgPicture.asset('assets/images/icons/icon_copy.svg'),
                                         label: const Text(
                                           '주소복사',
@@ -220,11 +224,15 @@ class MyPage extends BaseViewWidget<MyPageController> {
                                       ),
                                     ],
                                   ),
-                                  const Text(
-                                    'SKQJSJFJSKALJVJAJDKGJAJDGKSGJDJ',
+                                  Text(
+                                    controller.address.value,
                                     overflow: TextOverflow.ellipsis,
                                     textAlign: TextAlign.end,
-                                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: Color.fromARGB(255, 168, 168, 168)),
+                                    style: const TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w500,
+                                      color: Color.fromARGB(255, 168, 168, 168),
+                                    ),
                                   ),
                                 ],
                               ),

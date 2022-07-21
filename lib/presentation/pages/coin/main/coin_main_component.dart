@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:staika_app/core/services.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
 import 'package:staika_app/presentation/components/mixin/base_view_mixin.dart';
-import 'package:staika_app/presentation/manager/coin/main/coin_main_componet_controller.dart';
+import 'package:staika_app/presentation/manager/coin/main/coin_main_component_controller.dart';
+import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
@@ -16,6 +18,11 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
   @override
   Widget build(BuildContext context) {
     baseViewMixinInit(context, logic);
+    ControllerService.to.addController(
+      Get.currentRoute,
+      logic,
+    );
+
     return Scaffold(
       body: SingleChildScrollView(
         child: Column(

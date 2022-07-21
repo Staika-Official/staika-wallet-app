@@ -31,16 +31,15 @@ class CoinComponentController extends BaseGetXController {
   }
 
   @override
-  void onReady() async {
-    super.onReady();
-    getMemberUser();
-    displayNickname.value = await _memberUseCase.nickname;
+  void onInit() {
+    super.onInit();
     getWallets();
   }
 
-  void getMemberUser() async {
-    final MemberUserModel model = await _memberUseCase.getMemberUserInfo();
-    memberInfo.value = model;
+  @override
+  void onReady() async {
+    super.onReady();
+    displayNickname.value = await _memberUseCase.nickname;
   }
 
   void next(WalletItemModel item) {

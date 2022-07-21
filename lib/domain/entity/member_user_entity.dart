@@ -3,9 +3,8 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'member_user_entity.freezed.dart';
 part 'member_user_entity.g.dart';
 
-
 /// app-flutter
-/// Created by Lim JaeHyo 
+/// Created by Lim JaeHyo
 /// Date: 2022/07/11
 /// Time: 5:46 오후
 @freezed
@@ -18,7 +17,9 @@ class MemberUserEntity with _$MemberUserEntity {
     @Default('') String phone,
     @Default('') String userCode,
     @Default('') String provider,
-}) = _MemberUserEntity;
+    @Default(true) bool alarmEvent,
+    @Default(true) bool alarmTransaction,
+  }) = _MemberUserEntity;
 
   factory MemberUserEntity.fromJson(Map<String, dynamic> json) => _$MemberUserEntityFromJson(json);
 }

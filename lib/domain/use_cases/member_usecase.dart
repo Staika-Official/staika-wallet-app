@@ -1,7 +1,10 @@
 import 'dart:async';
 
+import 'package:staika_app/data/models/member_update_model.dart';
 import 'package:staika_app/data/models/member_user_model.dart';
 import 'package:staika_app/data/repositories/member_repo_impl.dart';
+import 'package:staika_app/data/repositories/uaa_repo_impl.dart';
+import 'package:staika_app/domain/entity/member_user_entity.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 
@@ -10,7 +13,8 @@ import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 /// Date: 2022/07/11
 /// Time: 6:15 오후
 class MemberUseCase extends BaseUseCase {
-  final MemberRepositoryImpl _getMemberUserImpl = MemberRepositoryImpl();
+  final MemberRepositoryImpl _memberUserImpl = MemberRepositoryImpl();
+  final UaaAccountRepoImpl _accountRepoImpl = UaaAccountRepoImpl();
   final LocalSaveUseCase _localSaveUseCase = LocalSaveUseCase();
 
   Future<String> get nickname async {
@@ -21,9 +25,20 @@ class MemberUseCase extends BaseUseCase {
 
   Future<MemberUserModel> getMemberUserInfo() async {
     final Completer<MemberUserModel> completer = Completer();
-    final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
-    String? id = await localSaveUseCase.loadUaaId();
-    helper.execute<MemberUserModel>((cancelToken) => _getMemberUserImpl.getMemberInfo(cancelToken, id ?? ""), (value) => completer.complete(value));
+    String? id = await _localSaveUseCase.loadUaaId();
+    helper.execute<MemberUserEntity>((cancelToken) => _memberUserImpl.getMemberInfo(cancelToken, id ?? ""), (user) {
+      return completer.complete(MemberUserModel.fromJson(user.toJson()));
+    });
+    return completer.future;
+  }
+
+  Future<MemberUserEntity> updateMemberInfo(MemberUserModel user) async {
+    final Completer<MemberUserEntity> completer = Completer();
+    MemberUpdateModel userInfo = MemberUpdateModel.fromJson(user.toJson());
+    helper.execute<MemberUserEntity>((cancelToken) => _accountRepoImpl.updateMemberInfo(cancelToken, userInfo.id.toString(), userInfo), (user) {
+      _localSaveUseCase.saveNickname(nickname: user.nickname);
+      completer.complete(user);
+    });
     return completer.future;
   }
 }

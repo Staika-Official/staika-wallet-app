@@ -56,6 +56,7 @@ class LoginUseCase extends BaseUseCase {
       }, (tokenEntity, userEntity) async {
         // 아이디, 이메일, 프로바이더, 인증여부 저장
         localSaveUseCase.saveUaaID(id: userEntity.id.toString());
+        localSaveUseCase.saveNickname(nickname: userEntity.nickname);
         localSaveUseCase.saveEmail(email: userEntity.email);
         localSaveUseCase.saveIsCertified(authorities: userEntity.authorities);
         localSaveUseCase.saveProviders(providers: userEntity.provider);

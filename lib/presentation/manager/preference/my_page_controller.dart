@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:staika_app/data/models/member_user_model.dart';
+import 'package:staika_app/domain/entity/member_user_entity.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
+import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/domain/use_cases/member_usecase.dart';
 import 'package:staika_app/presentation/components/mixin/keyboard_visibility_mixin.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
@@ -10,6 +13,7 @@ import 'package:staika_app/presentation/manager/common/base_get_controller.dart'
 class MyPageController extends BaseGetXController with KeyboardVisibilityMixin {
   final ImagePicker _picker = ImagePicker();
   final MemberUseCase _memberUseCase = MemberUseCase();
+  final LocalSaveUseCase _localSaveUseCase = LocalSaveUseCase();
   final Rx<MemberUserModel> user = Rx(MemberUserModel(id: -1));
   final Rx<XFile?> pickedImage = Rx(XFile(''));
   final RxString displayNickname = ''.obs;
@@ -32,6 +36,12 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin {
     super.onInit();
     keyboardSubscription = initKeyboardVisibilityListener(isKeyboardVisible);
     getMemberInfo();
+    address.value = (await _localSaveUseCase.loadPublicKey())!;
+  }
+
+  @override
+  void onReady() async {
+    super.onReady();
     displayNickname.value = await _memberUseCase.nickname;
   }
 
@@ -52,5 +62,18 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin {
 
   void pickImage() async {
     pickedImage.value = await _picker.pickImage(source: ImageSource.gallery);
+  }
+
+  void copyWalletAddress() {
+    Clipboard.setData(ClipboardData(text: address.value));
+  }
+
+  void updateMemberInfo() async {
+    toggleEditMode();
+    if (displayNickname.value != user.value.nickname) {
+      final MemberUserEntity updatedUser = await _memberUseCase.updateMemberInfo(user.value);
+      user.value = MemberUserModel.fromJson(updatedUser.toJson());
+      displayNickname.value = user.value.nickname;
+    }
   }
 }

@@ -1,5 +1,3 @@
-
-
 import 'package:dio/dio.dart';
 import 'package:logger/logger.dart';
 import 'package:staika_app/core/constants/enums.dart';
@@ -19,17 +17,14 @@ class APIClient {
   final Dio _dio = Dio();
 
   APIClient({this.needToken = true, this.baseUrl, this.restClient}) {
-    restClient ??= baseUrl == null
-        ? RestClient(_dio)
-        : RestClient(_dio, baseUrl: baseUrl!);
+    restClient ??= baseUrl == null ? RestClient(_dio) : RestClient(_dio, baseUrl: baseUrl!);
   }
 
   RestClient getApiClient() {
     _dio.interceptors.clear();
     _dio.interceptors.add(InterceptorsWrapper(
       onResponse: (e, handler) => response(e, handler),
-      onRequest: (options, handler) =>
-          requestInterceptor(options, handler, needToken),
+      onRequest: (options, handler) => requestInterceptor(options, handler, needToken),
       onError: (error, handler) => onErrorInterceptor(error, handler, _dio),
     ));
     return restClient!;
@@ -56,16 +51,14 @@ class APIClient {
     handler.next(e);
   }
 
-  requestInterceptor(RequestOptions options, RequestInterceptorHandler handler,
-      bool needToken) async {
+  requestInterceptor(RequestOptions options, RequestInterceptorHandler handler, bool needToken) async {
     var logger = Logger();
     final StringBuffer buffer = StringBuffer();
     buffer.write("--> ${options.method.toUpperCase()}");
     buffer.write(" ${options.baseUrl}${options.path}");
 
     if (needToken) {
-      final accessToken =
-          await SharedPref.getInstance().loadData(PrefKey.accessToken);
+      final accessToken = await SharedPref.getInstance().loadData(PrefKey.accessToken);
       options.headers['Authorization'] = 'Bearer $accessToken';
       buffer.write("\n headers -> ${options.headers}");
     }
@@ -75,12 +68,10 @@ class APIClient {
     handler.next(options);
   }
 
-  onErrorInterceptor(
-      DioError error, ErrorInterceptorHandler handler, Dio dio) async {
+  onErrorInterceptor(DioError error, ErrorInterceptorHandler handler, Dio dio) async {
     var logger = Logger();
 
-    logger.d(
-        "--> ${error.response?.statusCode} ${"${error.response?.statusMessage} }"}");
+    logger.d("--> ${error.response?.statusCode} ${"${error.response?.statusMessage}"}");
 
     switch (error.response?.statusCode) {
       // AccessToken 만료
@@ -96,8 +87,7 @@ class APIClient {
 
         /// 토큰 갱신 API 요청
         try {
-          final refreshResponse =
-              await refreshDio.post('${BaseUrl.uaa.value}/api/sign-in/token');
+          final refreshResponse = await refreshDio.post('${BaseUrl.uaa.value}/api/sign-in/token');
           final Map<String, dynamic> map = refreshResponse.data;
           final newAccessToken = map['accessToken'];
           final newRefreshToken = map['refreshToken'];
@@ -105,17 +95,11 @@ class APIClient {
           localSaveUseCase.saveRefreshToken(refreshToken: newRefreshToken);
 
           /// AccessToken의 만료로 수행하지 못했던 API 요청에 담겼던 AccessToken 갱신
-          error.requestOptions.headers['Authorization'] =
-              'Bearer $newAccessToken';
+          error.requestOptions.headers['Authorization'] = 'Bearer $newAccessToken';
 
           /// 수행하지 못했던 API 요청 복사본 생성
-          final clonedRequest = await dio.request(
-              error.requestOptions.baseUrl + error.requestOptions.path,
-              options: Options(
-                  method: error.requestOptions.method,
-                  headers: error.requestOptions.headers),
-              data: error.requestOptions.data,
-              queryParameters: error.requestOptions.queryParameters);
+          final clonedRequest = await dio.request(error.requestOptions.baseUrl + error.requestOptions.path,
+              options: Options(method: error.requestOptions.method, headers: error.requestOptions.headers), data: error.requestOptions.data, queryParameters: error.requestOptions.queryParameters);
 
           ///API 복사본으로 재요청
           return handler.resolve(clonedRequest);

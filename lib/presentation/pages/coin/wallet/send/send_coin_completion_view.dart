@@ -5,7 +5,7 @@ import 'package:lottie/lottie.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
-import 'package:staika_app/presentation/manager/coin/main/coin_main_componet_controller.dart';
+import 'package:staika_app/presentation/manager/coin/main/coin_main_component_controller.dart';
 import 'package:staika_app/core/services.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/detail/wallet_detail_view.dart';
 
@@ -68,9 +68,7 @@ class SendCoinCompletionView extends BaseViewWidget {
                   Container(
                     margin: const EdgeInsets.symmetric(vertical: 20),
                     padding: const EdgeInsets.all(15),
-                    decoration: BoxDecoration(
-                        color: const Color.fromARGB(255, 239, 239, 239),
-                        borderRadius: BorderRadius.circular(15.0)),
+                    decoration: BoxDecoration(color: const Color.fromARGB(255, 239, 239, 239), borderRadius: BorderRadius.circular(15.0)),
                     child: const Text(
                       '받는 사람 : 당근이 아빠',
                       style: TextStyle(fontSize: 16),
@@ -87,8 +85,7 @@ class SendCoinCompletionView extends BaseViewWidget {
                         ),
                         Text(
                           '23.1 ${walletModel.tokenInfo.symbol}',
-                          style: const TextStyle(
-                              fontSize: 16, color: Color.fromARGB(255, 123, 123, 123)),
+                          style: const TextStyle(fontSize: 16, color: Color.fromARGB(255, 123, 123, 123)),
                         ),
                       ],
                     ),
@@ -104,8 +101,7 @@ class SendCoinCompletionView extends BaseViewWidget {
                         ),
                         Text(
                           '${walletModel.priceInfo.price} ${walletModel.tokenInfo.symbol}',
-                          style: const TextStyle(
-                              fontSize: 16, color: Color.fromARGB(255, 123, 123, 123)),
+                          style: const TextStyle(fontSize: 16, color: Color.fromARGB(255, 123, 123, 123)),
                         ),
                       ],
                     ),
@@ -121,8 +117,7 @@ class SendCoinCompletionView extends BaseViewWidget {
                         ),
                         Text(
                           '${walletModel.priceInfo.price} ${walletModel.tokenInfo.symbol}',
-                          style: const TextStyle(
-                              fontSize: 16, color: Color.fromARGB(255, 123, 123, 123)),
+                          style: const TextStyle(fontSize: 16, color: Color.fromARGB(255, 123, 123, 123)),
                         ),
                       ],
                     ),
@@ -135,8 +130,7 @@ class SendCoinCompletionView extends BaseViewWidget {
                         const SizedBox(),
                         Text(
                           '≈ ₩ ${walletModel.priceInfo.price}',
-                          style: const TextStyle(
-                              fontSize: 14, color: Color.fromARGB(255, 123, 123, 123)),
+                          style: const TextStyle(fontSize: 14, color: Color.fromARGB(255, 123, 123, 123)),
                         ),
                       ],
                     ),
@@ -168,8 +162,7 @@ class SendCoinCompletionView extends BaseViewWidget {
                         const SizedBox(),
                         Text(
                           '≈ ₩ ${walletModel.priceInfo.price}',
-                          style: const TextStyle(
-                              fontSize: 14, color: Color.fromARGB(255, 123, 123, 123)),
+                          style: const TextStyle(fontSize: 14, color: Color.fromARGB(255, 123, 123, 123)),
                         ),
                       ],
                     ),
@@ -193,8 +186,7 @@ class SendCoinCompletionView extends BaseViewWidget {
               ),
             ),
             onPressed: () {
-              Get.offUntil(GetPageRoute(page: () => WalletDetailView()),
-                  ModalRoute.withName(Routes.coinList));
+              Get.offUntil(GetPageRoute(page: () => WalletDetailView()), ModalRoute.withName(Routes.coinList));
             },
             child: const Text('확인'),
           ),

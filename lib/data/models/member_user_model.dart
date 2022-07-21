@@ -10,6 +10,8 @@ class MemberUserModel {
   String profileImageUrl;
   String provider;
   String userCode;
+  bool alarmEvent;
+  bool alarmTransaction;
 
   MemberUserModel({
     required this.id,
@@ -19,6 +21,8 @@ class MemberUserModel {
     this.profileImageUrl = '',
     this.provider = '',
     this.userCode = '',
+    this.alarmEvent = true,
+    this.alarmTransaction = true,
   });
 
   factory MemberUserModel.fromJson(Map<String, dynamic> json) => _$MemberUserModelFromJson(json);

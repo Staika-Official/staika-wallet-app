@@ -1,14 +1,15 @@
 import 'package:retrofit/retrofit.dart';
 import 'package:dio/dio.dart';
 import 'package:staika_app/data/models/event_list_model.dart';
+import 'package:staika_app/data/models/member_update_model.dart';
 import 'package:staika_app/data/models/send_favorite_model.dart';
 import 'package:staika_app/data/models/send_transfer_model.dart';
 import 'package:staika_app/data/models/sign_in_social_model.dart';
-import 'package:staika_app/data/models/member_user_model.dart';
 import 'package:staika_app/data/models/wallet_secretkey_model.dart';
 import 'package:staika_app/domain/entity/favorites_entity.dart';
 import 'package:staika_app/domain/entity/account_info_entity.dart';
 import 'package:staika_app/domain/entity/board_posts_entity.dart';
+import 'package:staika_app/domain/entity/member_user_entity.dart';
 import 'package:staika_app/domain/entity/price_Info_entity.dart';
 import 'package:staika_app/domain/entity/token_entity.dart';
 import 'package:staika_app/domain/entity/transaction_entity.dart';
@@ -62,7 +63,7 @@ abstract class RestClient {
   Future<List<WalletMemberEntity>> getFavorites(@CancelRequest() CancelToken cancelToken);
 
   @POST("/wallet/account/{publicKey}/transfer")
-  Future<void> postTransfer(@CancelRequest() CancelToken cancelToken,@Path() String publicKey, @Body() SendTransferModel transferModel);
+  Future<void> postTransfer(@CancelRequest() CancelToken cancelToken, @Path() String publicKey, @Body() SendTransferModel transferModel);
 
   @POST("/api/favorites")
   Future<WalletMemberEntity> postFavorite(@CancelRequest() CancelToken cancelToken, @Body() SendFavoriteModel favorite);
@@ -89,9 +90,14 @@ abstract class RestClient {
   @GET("/api/account")
   Future<UserEntity> getUaaAccount(@CancelRequest() CancelToken cancelToken);
 
-  /// 내정보 가저오기 
+  /// 내정보 가저오기
   @GET("/api/users/{id}")
-  Future<MemberUserModel> getMemberInfo(@CancelRequest() CancelToken cancelToken, @Path() String id);
+  Future<MemberUserEntity> getMemberInfo(@CancelRequest() CancelToken cancelToken, @Path() String id);
+
+  /// 회원정보 부분 수정
+  @PATCH("/api/users/{id}")
+  Future<MemberUserEntity> updateMemberInfo(@CancelRequest() CancelToken cancelToken, @Path() String id, @Body() MemberUpdateModel memberUpdateModel,
+      {@Header('Content-Type') String contentType = 'application/merge-patch+json'});
 
   ///보드 로드
   @GET("/api/posts/list")

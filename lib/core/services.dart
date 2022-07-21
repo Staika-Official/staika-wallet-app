@@ -29,7 +29,6 @@ class AuthService extends GetxService {
     return (at != null && rt != null);
   }
 
-
   Future<SignInStep> _signInStep() async {
     String? step = await localSaveUseCase.loadSignInStep();
     if (step == null) {

@@ -19,17 +19,12 @@ class PreferenceController extends BaseGetXController {
   }
 
   @override
-  void onInit() async {
-    super.onInit();
-    getMemberInfo();
+  void onReady() async {
+    super.onReady();
     displayNickname.value = await _memberUseCase.nickname;
   }
 
-  void getMemberInfo() async {
-    user.value = await _memberUseCase.getMemberUserInfo();
-  }
-
-  logout(){
+  logout() {
     LocalSaveUseCase().removeAllData();
     AuthService.to.signInStep.value = SignInStep.init;
     Get.offAllNamed(Routes.init);
