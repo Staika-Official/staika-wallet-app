@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/components/page_header_title.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/send_password_confirm_controller.dart';
-import 'package:staika_app/presentation/pages/coin/wallet/send/send_coin_completion_view.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
@@ -14,6 +13,7 @@ class SendPassWordConfirmView extends BaseViewWidget<SendPasswordConfirmControll
 
   @override
   Widget buildChildWidget(SendPasswordConfirmController? controller) {
+    controller!;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
@@ -27,10 +27,12 @@ class SendPassWordConfirmView extends BaseViewWidget<SendPasswordConfirmControll
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: TextField(
+                    textInputAction: TextInputAction.done,
+                    onSubmitted: (value) =>  controller.isConfirmPassword(errorMessage),
                     obscureText: true,
                     enableSuggestions: false,
                     autocorrect: false,
-                    onChanged: (value) => controller?.setTextPassWord(value),
+                    onChanged: (value) => controller.setTextPassWord(value),
                     decoration: const InputDecoration(
                       hintText: '비밀번호를 입력해주세요',
                     ),
@@ -54,12 +56,17 @@ class SendPassWordConfirmView extends BaseViewWidget<SendPasswordConfirmControll
                   borderRadius: BorderRadius.circular(10),
                 ),
               ),
-              onPressed: controller!.password.isEmpty ? null : () => Get.to(() => SendCoinCompletionView()),
+              onPressed: controller.password.isEmpty ? null : () {
+                controller.isConfirmPassword(errorMessage);
+              },
               child: const Text('확인'),
             );
           }),
         ),
       ],
     );
+  }
+  errorMessage(String msg){
+    showSnackbar(contentText: Text(msg, textAlign: TextAlign.center,style: const TextStyle(color: Colors.white),),);
   }
 }

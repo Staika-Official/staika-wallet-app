@@ -1,5 +1,10 @@
+
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:staika_app/core/constants/route_names.dart';
+import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/data/models/send_model.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/send_usecase.dart';
@@ -17,7 +22,6 @@ class SendMemberComponentController extends BaseGetXController
   final RxString searchKeyword = RxString('');
   final SendUseCase _sendUseCase = SendUseCase();
   final ScrollController listScrollController = ScrollController();
-  final RxBool _isPaging = RxBool(false);
 
   @override
   List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
@@ -28,43 +32,51 @@ class SendMemberComponentController extends BaseGetXController
   void onInit() {
     super.onInit();
     listScrollController.addListener(() {
-      // 스크롤 바닥다되감?
-      if (_isPaging.value == false) {
-        if (listScrollController.offset >= listScrollController.position.maxScrollExtent - 10) {
-          _isPaging.value = true;
-          searchMember(
-              lastMemberWalletNickName: friends.last.nickname,
-              lastMemberWalletPublicKey: friends.last.publicKey);
+      double trigger = _offset * listScrollController.position.maxScrollExtent;
+      if(listScrollController.position.pixels > trigger){
+        if(!_isTriggered){
+          _isTriggered = true;
+        }
+        else{
+          _offset = 10;
+          searchMember(cursorAddress: friends.last.publicKey, cursorNickname: friends.last.nickname);
         }
       }
     });
   }
+  double _offset = 0.9;
+  bool _isTriggered = false;
 
   setEditText(String text) {
     searchKeyword.value = text;
   }
 
-  searchMember(
-      {String lastMemberWalletPublicKey = "", String lastMemberWalletNickName = ""}) async {
+  searchMember({String cursorAddress = "", String cursorNickname = ""}) async {
     if (searchKeyword.value.isEmpty) {
       return;
     }
     if (friends.isEmpty) {
       friends.value = await _sendUseCase.searchMember(
-          lastMemberWalletPublicKey: lastMemberWalletPublicKey,
-          lastMemberWalletNickName: lastMemberWalletNickName,
+          cursorAddress: cursorAddress,
+          cursorNickname: cursorNickname,
           keyWord: searchKeyword.value);
     } else {
-      friends.addAll(await _sendUseCase.searchMember(
-          lastMemberWalletPublicKey: lastMemberWalletPublicKey,
-          lastMemberWalletNickName: lastMemberWalletNickName,
-          keyWord: searchKeyword.value));
-      _isPaging.value = false;
+      List<SendModel> list = await _sendUseCase.searchMember(
+          cursorAddress: cursorAddress,
+          cursorNickname: cursorNickname,
+          keyWord: searchKeyword.value);
+      friends.addAll(list);
     }
+    _offset = 0.9;
+    _isTriggered = false;
   }
 
   @override
   selectFavorite(SendModel item) {
     friends.value = _sendUseCase.selectFavorite(friends, item);
+  }
+  selectMember(SendModel model){
+    RxEventBus.getInstance().postOneEvent(model);
+    Get.toNamed(Routes.coinPassword);
   }
 }

@@ -6,4 +6,5 @@ import 'package:staika_app/data/models/send_model.dart';
 /// Time: 6:32 오후
 abstract class SelectFavoriteImp<T extends SendModel>{
   selectFavorite(T item);
+  selectMember(T member);
 }

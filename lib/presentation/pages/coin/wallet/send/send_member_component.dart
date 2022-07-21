@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/presentation/components/mixin/base_view_mixin.dart';
 import 'package:staika_app/presentation/components/mixin/send_list_tile_mixin.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/send_member_component_controller.dart';
-import 'package:staika_app/presentation/pages/coin/wallet/send/send_price_view.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
 /// Date: 2022/06/09
 /// Time: 6:49 오후
-class SendMemberComponent extends StatelessWidget with SendListTileMixin , BaseViewMixin {
+class SendMemberComponent extends StatelessWidget with SendListTileMixin, BaseViewMixin {
   final controller = Get.put(SendMemberComponentController());
   final TextEditingController _textEditingController = TextEditingController();
 
@@ -57,14 +57,17 @@ class SendMemberComponent extends StatelessWidget with SendListTileMixin , BaseV
           child: Obx(
             () => Container(
               margin: const EdgeInsets.symmetric(vertical: 20),
-              child: ListView.builder(
-                  controller:  controller.listScrollController,
-                  scrollDirection: Axis.vertical,
-                  itemCount: controller.friends.length,
-                  itemBuilder: (context, index) => getRecentWidget(
-                      item: controller.friends[index],
-                      imp: controller,
-                      onClick: () => Get.to(() => SendPriceView()))),
+              child: Scrollbar(
+                controller:  controller.listScrollController,
+                child: ListView.builder(
+                    controller:  controller.listScrollController,
+                    scrollDirection: Axis.vertical,
+                    itemCount: controller.friends.length,
+                    itemBuilder: (context, index) => getRecentWidget(
+                        item: controller.friends[index],
+                        imp: controller,
+                        onClick: () => controller.selectMember(controller.friends[index]))),
+              ),
             ),
           ),
         ),

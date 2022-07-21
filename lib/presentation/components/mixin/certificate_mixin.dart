@@ -1,6 +1,7 @@
 // ignore_for_file: avoid_unnecessary_containers
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/send/send_main_view.dart';
 
 /// app-flutter
@@ -62,7 +63,7 @@ mixin CertificateMixIn {
                   ),
                   onPressed: () {
                     Get.back();
-                    Get.to(() => SendMainView());
+                    Get.toNamed(Routes.coinSend);
                   },
                   child: const Text(
                     '확인',

@@ -1,12 +1,20 @@
 import 'package:get/get.dart';
+import 'package:staika_app/core/constants/route_names.dart';
+import 'package:staika_app/core/event/event_bus.dart';
+import 'package:staika_app/core/event/event_model.dart';
+import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/domain/use_cases/verification_email_confirm_usecase.dart';
+import 'package:staika_app/presentation/components/mixin/network_data_helper.dart';
 
-class VerificationEmailConfirmController extends GetxController {
+class VerificationEmailConfirmController extends GetxController  with NetworkState implements OnEventListener<VerificationEmailEvent>{
   final VerificationEmailConfirmUseCase _useCase = VerificationEmailConfirmUseCase();
 
   final RxString _time = RxString('');
   final RxBool _validConfirm = false.obs;
   final RxString _errorMsg = RxString('');
+
+  final RxString _email = RxString('');
+  get email => _email;
 
   get time => _time;
   get validConfirm => _validConfirm;
@@ -17,16 +25,15 @@ class VerificationEmailConfirmController extends GetxController {
   late String _code;
 
   @override
-  void onReady() {
-    _useCase.setTimerCallback((time, isValid) {
-      _time.value = time;
-      _validTime = isValid;
-      _validValue();
-    });
+  onInit(){
+    super.onInit();
+    _useCase.setNetWorkDataHelper(getNetworkDataHelper());
+    RxEventBus.getInstance().oneEventRegisterListener(this);
   }
+
   setCode(String code) {
     _code = code;
-    _validCode = _code.length >= 6;
+    _validCode = _code.length >= 4;
     _validValue();
   }
 
@@ -38,12 +45,21 @@ class VerificationEmailConfirmController extends GetxController {
     }
   }
 
-  bool confirmCode(){
-    // tempdodo
-    if(_code != 'eztechfin'){
-      _errorMsg.value = '인증번호가 유효하지 않습니다. 다시 시도해 주세요.';
+  confirmCode(Function(String errMsg) errFunc) async{
+    if(await _useCase.validate(_email.value, _code, errFunc)){
+      LocalSaveUseCase().saveEmail(email: _email.value);
+      Get.offAndToNamed(Routes.joinCreationWalletPassword);
     }
-    return (_code == 'eztechfin');
-    // tododo 인증처리
+  }
+
+  @override
+  void onEvent(VerificationEmailEvent e) {
+    _email.value = e.email;
+    _useCase.setWaitTime(e.waitTime);
+    _useCase.setTimerCallback((time, isValid) {
+      _time.value = time;
+      _validTime = isValid;
+      _validValue();
+    });
   }
 }

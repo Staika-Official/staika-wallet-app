@@ -1,20 +1,18 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
-import 'package:staika_app/presentation/manager/coin/main/coin_main_component_controller.dart';
-import 'package:staika_app/core/services.dart';
+import 'package:staika_app/presentation/manager/coin/wallet/send/send_coin_completion_controller.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/detail/wallet_detail_view.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
 /// Date: 2022/06/21
 /// Time: 6:28 오후
-class SendCoinCompletionView extends BaseViewWidget {
-  SendCoinCompletionView({Key? key}) : super(key: key);
+class SendCoinCompletionView extends BaseViewWidget<SendCoinCompletionController> {
+  SendCoinCompletionView({Key? key}) : super(key: key, controller: SendCoinCompletionController());
 
   @override
   bool setIsLeadingShow({bool isLeadingShow = true}) {
@@ -22,7 +20,8 @@ class SendCoinCompletionView extends BaseViewWidget {
   }
 
   @override
-  Widget buildChildWidget(GetxController? controller) {
+  Widget buildChildWidget(SendCoinCompletionController? controller) {
+    controller!;
     // EventService coinController = Get.find<EventService>();
     final WalletItemModel walletModel = WalletItemModel(priceInfo: PriceInfoModel());
 

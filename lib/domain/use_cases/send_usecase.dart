@@ -69,11 +69,11 @@ class SendUseCase extends BaseUseCase {
     return completer.future;
   }
 
-  Future<List<SendModel>> searchMember({String lastMemberWalletPublicKey = "", String lastMemberWalletNickName = "", required String keyWord}) {
+  Future<List<SendModel>> searchMember({String cursorAddress = "", String cursorNickname = "", required String keyWord}) {
     final Completer<List<SendModel>> completer = Completer();
     Map<String, dynamic> tempMap = {
-      'lastMemberWalletPublicKey': lastMemberWalletPublicKey,
-      'lastMemberWalletNickName': lastMemberWalletNickName,
+      'cursor-address': cursorAddress,
+      'cursor-nickname': cursorNickname,
       "keyWord": keyWord,
       "size": 30
     };

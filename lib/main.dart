@@ -45,6 +45,8 @@ import 'package:staika_app/presentation/pages/user/withdrawal/withdraw_complete.
 
 import 'flavors.dart';
 import 'presentation/components/auth_middleware.dart';
+import 'presentation/pages/coin/wallet/send/send_coin_completion_view.dart';
+import 'presentation/pages/coin/wallet/send/send_password_confirm_view.dart';
 import 'presentation/pages/coin/wallet/send/send_price_view.dart';
 import 'presentation/pages/user/join/creation_wallet.dart';
 
@@ -90,7 +92,6 @@ class MyApp extends StatelessWidget {
       ),
       initialBinding: BindingsBuilder(() {
         Get.put(AuthService());
-        Get.put(ControllerService());
       }),
       localizationsDelegates: const [
         Lang.delegate,
@@ -116,6 +117,8 @@ class MyApp extends StatelessWidget {
         GetPage(name: Routes.coinSend, page: () => SendMainView()),
         GetPage(name: Routes.coinPrice, page: () => SendPriceView()),
         GetPage(name: Routes.coinReceive, page: () => WalletReceive()),
+        GetPage(name: Routes.coinPassword, page: () => SendPassWordConfirmView()),
+        GetPage(name: Routes.coinCompletion, page: () => SendCoinCompletionView()),
         GetPage(name: Routes.verificationTerm, page: () => VerificationTerms()),
         GetPage(name: Routes.verificationName, page: () => VerificationName()),
         GetPage(name: Routes.verificationDetail, page: () => VerificationDetail()),

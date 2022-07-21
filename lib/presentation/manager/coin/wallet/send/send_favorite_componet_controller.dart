@@ -3,6 +3,8 @@
 /// Date: 2022/06/21
 /// Time: 10:17 오전
 import 'package:get/get.dart';
+import 'package:staika_app/core/constants/route_names.dart';
+import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/data/models/send_model.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/send_usecase.dart';
@@ -31,6 +33,12 @@ class SendFavoriteComponentController extends BaseGetXController implements Sele
   @override
   selectFavorite(SendModel item) {
     favoriteList.value = _sendUseCase.selectFavorite(favoriteList, item);
+  }
+
+  @override
+  selectMember(SendModel model){
+    RxEventBus.getInstance().postOneEvent(model);
+    Get.toNamed(Routes.coinPassword);
   }
 
 }

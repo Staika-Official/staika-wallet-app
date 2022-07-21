@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:staika_app/core/event/event_model.dart';
+import 'package:staika_app/presentation/components/error_view_mixin.dart';
 import 'package:staika_app/presentation/components/mixin/network_data_helper.dart';
+import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
@@ -10,16 +13,28 @@ mixin BaseViewMixin {
   final RxBool isProgress = RxBool(false);
   final RxBool isErrorProgress = RxBool(false);
   final Rxn<BuildContext> _context = Rxn<BuildContext>();
+  final ErrorView _errorView = ErrorView();
 
   baseViewMixinInit(BuildContext context,NetworkState state){
     setContext(context);
     setNetworkDataHelper(state);
   }
+  setErrorConfirmFunc(){}
+  setErrorCancelFunc(){}
+
   setContext(BuildContext context) {
     _context.value = context;
     ///프로그래스바 설정
     isProgress.listen((value) {
       value ? showProgressBarUI() : dismissProgressBarUI();
+    });
+  }
+  setEventMessage(BaseGetXController controller){
+    controller.errorEvent.listen((event) {
+      if (event.message.isNotEmpty) {
+        print('asdfsadf');
+        showErrorMessage(event ,_errorView);
+      }
     });
   }
 
@@ -60,13 +75,11 @@ mixin BaseViewMixin {
   }
 
   void showProgressBarUI() {
-    print('showProgressBarUI');
     Get.dialog(const Center(child: CircularProgressIndicator()),
         useSafeArea: true, barrierDismissible: false);
   }
 
   void dismissProgressBarUI() {
-    print('dismissProgressBarUI');
     if (Get.isDialogOpen ?? false) {
       Get.back();
     }
@@ -120,4 +133,12 @@ mixin BaseViewMixin {
       ),
     );
   }
+
+  void showErrorMessage(ErrorMessageEvent event ,ErrorView view){
+
+    showBottom(height: _context.value!.size!.height * 0.3,
+        contentsWidget: view.defaultErrorBottomWidget(event.message, () => null, () => null));
+
+  }
+
 }

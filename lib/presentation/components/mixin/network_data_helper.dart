@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:get/get.dart';
 import 'package:logger/logger.dart';
 import 'package:staika_app/core/constants/enums.dart';
+import 'package:staika_app/core/constants/response_status.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/services.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
@@ -25,20 +26,15 @@ class NetworkDataHelper {
         networkState.value = state;
         break;
       case NetWorkState.Loading:
-        print('Loading state = ${state.name}');
         tempList.add(state);
-        print('Loading tempList = ${tempList.length}');
         networkState.value = state;
         break;
       case NetWorkState.Completion:
       case NetWorkState.Error:
-        print('state = ${state.name}');
         final int index = tempList.indexOf(NetWorkState.Loading);
         tempList.removeAt(index);
-        print('tempList = ${tempList.length}');
         if (tempList.isEmpty) {
           networkState.value = state;
-          print('tempList.isEmpty = ${tempList.isEmpty}');
         }
         break;
     }
@@ -64,13 +60,13 @@ class NetworkDataHelper {
   execute<T>(Future<T> Function(CancelToken ct) item,
       Function(T) data,
       {Function(String err)? error}) {
-    _setState(NetWorkState.Idle);
-    _setState(NetWorkState.Loading);
 
     ///중복 호출 방지용
     if (_cancelToken.containsKey(item.runtimeType.toString())) {
       return;
     }
+    _setState(NetWorkState.Idle);
+    _setState(NetWorkState.Loading);
 
     var cancelToken = CancelToken();
 
@@ -108,13 +104,13 @@ class NetworkDataHelper {
       Future<B> Function(CancelToken ct, A a) item2,
       Function(A a, B b) data2,
       {Function(String err)? error}) async {
-    _setState(NetWorkState.Idle);
-    _setState(NetWorkState.Loading);
 
     ///중복 호출 방지용
     if (_cancelToken.containsKey(item.runtimeType.toString())) {
       return;
     }
+    _setState(NetWorkState.Idle);
+    _setState(NetWorkState.Loading);
 
     try {
       var cancelToken = CancelToken();
@@ -147,14 +143,14 @@ class NetworkDataHelper {
       Future<C> Function(CancelToken ct, A a, B b) item3,
       Function(A a, B b, C c) data3,
       {Function(String err)? error}) async {
-    _setState(NetWorkState.Idle);
-    _setState(NetWorkState.Loading);
+
 
     ///중복 호출 방지용
     if (_cancelToken.containsKey(item.runtimeType.toString())) {
       return;
     }
-
+    _setState(NetWorkState.Idle);
+    _setState(NetWorkState.Loading);
     try {
       var cancelToken = CancelToken();
       if (item.runtimeType.toString().contains('CancelToken')) {
@@ -199,13 +195,14 @@ class NetworkDataHelper {
   multiExecute(List<Future<dynamic>> Function(CancelToken ct) item,
       Function(List<dynamic>) data,
       {Function(String err)? error}) async {
-    _setState(NetWorkState.Idle);
-    _setState(NetWorkState.Loading);
+
 
     ///중복 호출 방지용
     if (_cancelToken.containsKey(item.runtimeType.toString())) {
       return;
     }
+    _setState(NetWorkState.Idle);
+    _setState(NetWorkState.Loading);
     var cancelToken = CancelToken();
 
     ///캔슬이 필요할경우 관리 등록
@@ -230,7 +227,7 @@ class NetworkDataHelper {
         final res = (obj as DioError).response;
         _logger.log(Level.error,
             'Got error : ${res?.statusCode} -> ${res?.statusMessage}');
-        if (res?.statusCode == 600 && res?.statusMessage == 'reLogin') {
+        if (res?.statusCode == ResponseStatus.reLogin && res?.statusMessage == 'reLogin') {
           final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
           localSaveUseCase.removeAllData();
           AuthService.to.signInStep.value = SignInStep.init;
@@ -238,8 +235,12 @@ class NetworkDataHelper {
           return;
         }
         if (error != null) {
-          error(res?.data['errorMessage'] ??=
-              res.statusMessage ?? 'UnknownError');
+          if (res?.data is Map<String, dynamic>) {
+            error(res?.data['errorMessage'] ??=
+                res.statusMessage ?? 'UnknownError');
+          }else{
+            error( res?.statusMessage ?? 'UnknownError' );
+          }
         }
         break;
       default:

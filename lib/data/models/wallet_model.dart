@@ -31,9 +31,11 @@ class WalletItemModel{
   PriceInfoModel priceInfo;
   bool isUp;
   bool isNew;
+  String priceUI;
 
   WalletItemModel({
     this.publicKey = '',
+    this.priceUI = '',
     this.isUp = false,
     this.isNew = false,
     this.owner = const WalletInfoEntity(),
@@ -61,6 +63,7 @@ class PriceInfoModel {
   final String lastUpdated;
   final String priceUI;
   final String percentChange1hUI;
+  final String marketCapDateTimeUI;
 
   PriceInfoModel(
       {this.currency = '',
@@ -75,7 +78,9 @@ class PriceInfoModel {
       this.fullyDilutedMarketCap = 0,
       this.lastUpdated = '',
       this.priceUI = '',
-      this.percentChange1hUI = ''});
+      this.percentChange1hUI = '',
+      this.marketCapDateTimeUI = '',});
+
 
   factory PriceInfoModel.fromJson(Map<String, Object?> json) => _$PriceInfoModelFromJson(json);
 

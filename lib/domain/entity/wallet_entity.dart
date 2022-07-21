@@ -11,8 +11,8 @@ part 'wallet_entity.g.dart';
 class WalletEntity with _$WalletEntity {
   const factory WalletEntity({
     @Default('') String name,
-    required String publicKey,
-    required String secretKey,
+    @Default('') String publicKey,
+    @Default('') String secretKey,
   }) = _WalletEntity;
 
   factory WalletEntity.fromJson(Map<String, Object?> json) => _$WalletEntityFromJson(json);

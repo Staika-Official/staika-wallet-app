@@ -2,7 +2,6 @@ import 'dart:collection';
 
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
-import 'package:staika_app/core/event/on_event/on_event_listener_impl.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 
 /// app-flutter
@@ -46,29 +45,3 @@ class AuthService extends GetxService {
   }
 }
 
-class ControllerService extends GetxService {
-  static ControllerService get to => Get.find();
-  GetxController? _currentCallController;
-  final Map<String, GetxController> _controllerStack = HashMap();
-
-  void addController(String key, GetxController controller) {
-    _controllerStack[key] = controller;
-  }
-
-  GetxController? getController(String key) {
-    return _controllerStack[key];
-  }
-
-  void previousRouteCall(String key) {
-    if (_controllerStack.containsKey(key)) {
-      final GetxController getXController = _controllerStack[key]!;
-      if (_currentCallController != null) {
-        if (_currentCallController == getXController) {
-          return;
-        }
-      }
-      _currentCallController = _controllerStack[key]!;
-      _currentCallController!.onReady();
-    }
-  }
-}

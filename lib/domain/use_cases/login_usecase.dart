@@ -12,6 +12,7 @@ import 'package:staika_app/data/repositories/uaa_repo_impl.dart';
 import 'package:staika_app/data/repositories/wallets_repo_impl.dart';
 import 'package:staika_app/domain/entity/token_entity.dart';
 import 'package:staika_app/domain/entity/uaa_user_entity.dart';
+import 'package:staika_app/domain/entity/wallet_entity.dart';
 import 'package:staika_app/domain/repositories/login_repo.dart';
 import 'package:staika_app/domain/repositories/wallets_repo.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
@@ -69,7 +70,7 @@ class LoginUseCase extends BaseUseCase {
           }
           // 이메일 인증 완료 상태
           else {
-            helper.execute<WalletSecretKeyModel>((ct) => getWalletSecretKeyRepository.getWalletSecretKey(ct), (WalletSecretKeyModel model) {
+            helper.execute<WalletEntity>((ct) => getWalletSecretKeyRepository.getWalletSecretKey(ct), (WalletEntity model) {
               localSaveUseCase.saveSecretKey(value: model.secretKey);
               localSaveUseCase.savePublicKey(value: model.publicKey);
 
