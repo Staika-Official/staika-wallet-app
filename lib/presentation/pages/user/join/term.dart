@@ -143,7 +143,7 @@ class JoinTerm extends BaseViewWidget<JoinTermController> {
                 ),
                 onPressed: controller!.isRequiredAgreed.value
                     ? () {
-                        controller.next();
+                        controller.agreeJoinTerms();
                       }
                     : null,
                 child: const Text('다음'));
