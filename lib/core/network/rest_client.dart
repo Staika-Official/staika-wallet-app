@@ -5,12 +5,14 @@ import 'package:staika_app/data/models/send_transfer_model.dart';
 import 'package:staika_app/data/models/sign_in_social_model.dart';
 import 'package:staika_app/data/models/member_user_model.dart';
 import 'package:staika_app/data/models/sign_up_verify_email_model.dart';
+import 'package:staika_app/data/models/terms_history_model.dart';
 import 'package:staika_app/data/models/wallet_secretkey_model.dart';
 import 'package:staika_app/domain/entity/favorites_entity.dart';
 import 'package:staika_app/domain/entity/account_info_entity.dart';
 import 'package:staika_app/domain/entity/board_posts_entity.dart';
 import 'package:staika_app/domain/entity/price_Info_entity.dart';
 import 'package:staika_app/domain/entity/sign_up_verify_email_entity.dart';
+import 'package:staika_app/domain/entity/terms_history_entity.dart';
 import 'package:staika_app/domain/entity/token_entity.dart';
 import 'package:staika_app/domain/entity/transaction_entity.dart';
 import 'package:staika_app/domain/entity/uaa_user_entity.dart';
@@ -104,6 +106,10 @@ abstract class RestClient {
   ///보드 로드
   @GET("/api/posts/list")
   Future<List<BoardPostsEntity>> getPosts(@CancelRequest() CancelToken cancelToken, @Queries() Map<String, dynamic> model);
+
+  /// 1.2 이용약관 히스토리 등록
+  @POST("/api/terms-histories/users/{userId}")
+  Future<TermsHistoryEntity> postTerms(@CancelRequest() CancelToken cancelToken, @Path() String userId, @Body() List<TermsHistoryModel> termsHistoryList);
 
   /// 1.2.4 인증코드 메일 발송
   @POST("/api/sign-up/post-email")

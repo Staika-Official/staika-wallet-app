@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:get/get.dart';
 import 'package:logger/logger.dart';
 import 'package:staika_app/core/constants/enums.dart';
+import 'package:staika_app/core/constants/response_status.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/services.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
@@ -226,7 +227,7 @@ class NetworkDataHelper {
         final res = (obj as DioError).response;
         _logger.log(Level.error,
             'Got error : ${res?.statusCode} -> ${res?.statusMessage}');
-        if (res?.statusCode == 600 && res?.statusMessage == 'reLogin') {
+        if (res?.statusCode == ResponseStatus.reLogin && res?.statusMessage == 'reLogin') {
           final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
           localSaveUseCase.removeAllData();
           AuthService.to.signInStep.value = SignInStep.init;

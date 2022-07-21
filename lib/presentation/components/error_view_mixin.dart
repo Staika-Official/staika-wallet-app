@@ -7,68 +7,77 @@ import 'package:flutter/material.dart';
 class ErrorView {
   Widget defaultErrorBottomWidget(String message ,Function() confirm , Function() cancel){
     return Column(
-      children: [
+      children: <Widget>[
         Expanded(
-          child: Container(
-            color: Colors.white,
-            width: double.infinity,
-            height: double.infinity,
-            child: Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Container(
-                    margin: const EdgeInsets.only(top: 35),
-                    child:  Text(
-                      message,
-                      style: const TextStyle(color: Colors.black, fontSize: 26),
-                    ),
-                  ),
-                ],
-              ),
+          child: Center(
+            child: Text(
+              message,
+              style: const TextStyle(color: Colors.black, fontSize: 26),
             ),
           ),
         ),
-        Container(
-          color: Colors.white,
-          height: 60,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(left: 15, right: 15),
-                child: Row(
-                  children: [
-                    ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        minimumSize: const Size(0, 55),
-                        primary: Colors.black,
-                      ),
-                      onPressed: cancel,
-                      child: const Text(
-                        '취소',
-                        style: TextStyle(color: Colors.white),
-                      ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Row(
+            children: <Widget>[
+              Expanded(
+                flex: 133,
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    minimumSize: const Size(0, 55),
+                    primary: Colors.black,
+                  ),
+                  onPressed: confirm,
+                  child: const Text('확인')
+                ),
+              ),
+              const Spacer(
+                flex: 10,
+              ),
+              Expanded(
+                flex: 202,
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    minimumSize: const Size(0, 55),
+                    primary: const Color.fromARGB(255, 232, 232, 232),
+                  ),
+                  onPressed: cancel,
+                  child: const Text('취소',
+                    style: TextStyle(
+                      color: Color.fromARGB(255, 115, 115, 115),
                     ),
-                    const SizedBox(width: 20,),
-                    ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        minimumSize: const Size(0, 55),
-                        primary: Colors.black,
-                      ),
-                      onPressed: confirm,
-                      child: const Text(
-                        '확인',
-                        style: TextStyle(color: Colors.white),
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ],
           ),
+        )
+      ],
+    );
+  }
+  Widget singleErrorBottomWidget(String message ,Function() confirm){
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        Expanded(
+          child: Center(
+            child: Text(
+              message,
+              style: const TextStyle(color: Colors.black, fontSize: 26),
+            ),
+          ),
         ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                minimumSize: const Size(0, 55),
+                primary: Colors.black,
+              ),
+              onPressed: confirm,
+              child: const Text('확인')
+          ),
+        )
       ],
     );
   }
