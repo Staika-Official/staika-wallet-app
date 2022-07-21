@@ -35,7 +35,6 @@ class WalletDetailListController extends BaseGetXController implements OnEventLi
       final String account = walletItem.value.publicKey;
       // final String account = '63Dj3oMqkAxUTTQrJBobpKmA1TXYa9U4emVpzeyENRn2';
       list.value = await _walletsUseCase.getTransactions(account: account);
-      sendErrorMessage("test");
     }
 
   }

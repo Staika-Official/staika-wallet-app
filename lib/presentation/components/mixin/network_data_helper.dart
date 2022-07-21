@@ -234,8 +234,12 @@ class NetworkDataHelper {
           return;
         }
         if (error != null) {
-          error(res?.data['errorMessage'] ??=
-              res.statusMessage ?? 'UnknownError');
+          if (res?.data is Map<String, dynamic>) {
+            error(res?.data['errorMessage'] ??=
+                res.statusMessage ?? 'UnknownError');
+          }else{
+            error( res?.statusMessage ?? 'UnknownError' );
+          }
         }
         break;
       default:

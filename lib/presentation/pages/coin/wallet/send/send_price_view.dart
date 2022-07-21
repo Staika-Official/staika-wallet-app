@@ -19,10 +19,10 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
   @override
   Widget setAppbarTitleChildWidget(SendPriceController? controller) {
     controller!;
-    return Column(
-      children: [
-        Obx(() {
-          return Row(
+    return Obx(() {
+      return Column(
+        children: [
+          Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
@@ -44,11 +44,12 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                         .blueAccent),
               )
             ],
-          );
-        }),
-        const Text('5/20 15:40(CoinMarketCap)', style: TextStyle(fontSize: 10, color: Colors.grey)),
-      ],
-    );
+          ),
+          Text('${controller.walletItem.value.priceInfo.marketCapDateTimeUI} (CoinMarketCap)',
+              style: const TextStyle(fontSize: 10, color: Colors.grey)),
+        ],
+      );
+    });
   }
 
 
@@ -122,7 +123,8 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
                           const Text('잔액'),
-                          Text('${controller.walletItem.value.priceInfo.price * controller.walletItem.value.balance.amount }'),
+                          Text('${controller.walletItem.value.priceInfo.price *
+                              controller.walletItem.value.balance.amount }'),
                           Text('수수료 | ${controller.fee.value.feeSumUI }'),
                         ],
                       ),
@@ -272,7 +274,8 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                           height: height,
                           contentsWidget:
                           _bottomSheetWidget(
-                              height: height,amount: controller.resultRx.value,feeUI: controller.fee.value.feeSumUI, priceEvent: controller.priceEvent.value));
+                              height: height, amount: controller.resultRx.value, feeUI: controller
+                              .fee.value.feeSumUI, priceEvent: controller.priceEvent.value));
                     },
                     child: const Text(
                       '보내기',
@@ -288,7 +291,8 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
     );
   }
 
-  Widget _bottomSheetWidget({required double height, required String amount ,required String feeUI,required PriceEvent? priceEvent}) {
+  Widget _bottomSheetWidget(
+      {required double height, required String amount, required String feeUI, required PriceEvent? priceEvent}) {
     priceEvent!;
     return Column(
       children: <Widget>[
@@ -325,8 +329,9 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                   decoration: BoxDecoration(
                       color: const Color.fromARGB(255, 239, 239, 239),
                       borderRadius: BorderRadius.circular(15.0)),
-                  child:  Text(
-                    priceEvent.sendModel.favoritesName.isEmpty ? '주소 : ${priceEvent.sendModel.publicKey}' :  '받는 사람 : ${priceEvent.sendModel.favoritesName}',
+                  child: Text(
+                    priceEvent.sendModel.favoritesName.isEmpty ? '주소 : ${priceEvent.sendModel
+                        .publicKey}' : '받는 사람 : ${priceEvent.sendModel.favoritesName}',
                     style: const TextStyle(fontSize: 16),
                   ),
                 ),
@@ -375,7 +380,8 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                         style: TextStyle(fontSize: 16),
                       ),
                       Text(
-                        '${double.parse(priceEvent.itemModel.priceUI) + double.parse(feeUI) } ${priceEvent.itemModel.tokenInfo.symbol}',
+                        '${double.parse(priceEvent.itemModel.priceUI) +
+                            double.parse(feeUI) } ${priceEvent.itemModel.tokenInfo.symbol}',
                         style: const TextStyle(
                           fontSize: 20,
                         ),

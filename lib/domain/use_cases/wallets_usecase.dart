@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:dio/dio.dart';
+import 'package:intl/intl.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/data/models/send_transfer_model.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
@@ -52,6 +53,8 @@ class WalletsUseCase extends BaseUseCase {
       final List<double> sumPriceList = [];
       item.asMap().forEach((index, value) {
         sumPriceList.add(item2[index].priceInfo.price * value.balance.amount);
+
+        final localFormat = DateFormat("MM.dd HH:mm");
         tempList.add(WalletItemModel(
             publicKey: value.publicKey,
             tokenInfo: value.tokenInfo,
@@ -68,7 +71,10 @@ class WalletsUseCase extends BaseUseCase {
                 percentChange24h: item2[index].priceInfo.percentChange24h,
                 volumeChange24h: item2[index].priceInfo.volumeChange24h,
                 priceUI: NumberFormatUtil().getNumberToWon(item2[index].priceInfo.price, 4),
-                percentChange1hUI: item2[index].priceInfo.percentChange1h.toStringAsFixed(2)),
+                percentChange1hUI: item2[index].priceInfo.percentChange1h.toStringAsFixed(2),
+                marketCapDateTimeUI: item2[index].priceInfo.lastUpdated == '' ? '' :
+                localFormat.format(DateTime.parse(item2[index].priceInfo.lastUpdated).toLocal()).toString(),
+          ),
             balance: value.balance,
             isUp: item2[index].priceInfo.percentChange1h >= 0,
             isNew: false,

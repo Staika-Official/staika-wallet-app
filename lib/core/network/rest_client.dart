@@ -1,6 +1,5 @@
 import 'package:retrofit/retrofit.dart';
 import 'package:dio/dio.dart';
-import 'package:staika_app/data/models/event_list_model.dart';
 import 'package:staika_app/data/models/send_favorite_model.dart';
 import 'package:staika_app/data/models/send_transfer_model.dart';
 import 'package:staika_app/data/models/sign_in_social_model.dart';
@@ -25,9 +24,6 @@ part 'rest_client.g.dart';
 @RestApi(baseUrl: "https://picsum.photos/")
 abstract class RestClient {
   factory RestClient(Dio dio, {String baseUrl}) = _RestClient;
-
-  @GET("/v2/list")
-  Future<List<EventListModel>> getEventList(@CancelRequest() CancelToken cancelToken);
 
   ///회원의 Sol 와 SPL-Token 목록 조회
   @GET("/api/wallet/{wallet}/token")

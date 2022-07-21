@@ -139,6 +139,6 @@ mixin BaseViewMixin {
     showBottom(height: _context.value!.size!.height * 0.3,
         contentsWidget: view.defaultErrorBottomWidget(event.message, () => null, () => null));
 
-  }1 
+  }
 
 }

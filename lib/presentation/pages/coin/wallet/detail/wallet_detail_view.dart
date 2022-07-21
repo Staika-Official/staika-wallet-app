@@ -104,8 +104,8 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                         )
                       ],
                     ),
-                    const Text('5/20 15:40(CoinMarketCap)',
-                        style: TextStyle(fontSize: 10, color: Colors.grey)),
+                     Text('${controller.walletItem.value.priceInfo.marketCapDateTimeUI} (CoinMarketCap)',
+                        style: const TextStyle(fontSize: 10, color: Colors.grey)),
                     const SizedBox(
                       height: 22,
                     ),
