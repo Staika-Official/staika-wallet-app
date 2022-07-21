@@ -1,7 +1,8 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:dio/dio.dart' as dio;
 import 'package:image_picker/image_picker.dart';
 import 'package:staika_app/data/models/member_user_model.dart';
 import 'package:staika_app/domain/entity/member_user_entity.dart';
@@ -62,10 +63,16 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin {
   }
 
   void pickImage() async {
-    pickedImage.value = await _picker.pickImage(source: ImageSource.gallery);
-    if (pickedImage.value != null) {
+    _picker.pickImage(source: ImageSource.gallery).then((value) {
+      pickedImage.value = value;
       postProfileImage();
-    }
+    },onError: (error) {
+      print(error.toString());
+    });
+    // pickedImage.value = await _picker.pickImage(source: ImageSource.gallery);
+    // if (pickedImage.value != null) {
+    //   postProfileImage();
+    // }
   }
 
   void copyWalletAddress() {
@@ -85,11 +92,13 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin {
   }
 
   Future<void> postProfileImage() async {
-    dio.MultipartFile profileImage = await dio.MultipartFile.fromFile(pickedImage.value!.path);
-    dio.FormData formData = dio.FormData.fromMap({
-      'profileImage': profileImage,
-    });
-    final MemberUserEntity profileImageEntity = await _memberUseCase.postProfileImage(user.value, formData);
+
+    // dio.MultipartFile profileImage = await dio.MultipartFile.fromFile(pickedImage.value!.path);
+    // dio.FormData formData = dio.FormData.fromMap({
+    //   'profileImage': profileImage,
+    // });
+
+    final MemberUserEntity profileImageEntity = await _memberUseCase.postProfileImage(user.value, File(pickedImage.value!.path));
     user.update((user) {
       user!.profileImageUrl = profileImageEntity.profileImageUrl;
     });
