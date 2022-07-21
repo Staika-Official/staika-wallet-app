@@ -13,7 +13,7 @@ final RxString address = RxString('');
   selectMember(String address) {
     final SendModel model = SendModel(publicKey: address);
     RxEventBus.getInstance().postOneEvent(model);
-    Get.toNamed(Routes.coinPassword);
+    Get.toNamed(Routes.coinPrice);
   }
 
 }

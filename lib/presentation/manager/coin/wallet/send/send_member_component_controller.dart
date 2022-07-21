@@ -77,6 +77,6 @@ class SendMemberComponentController extends BaseGetXController
   }
   selectMember(SendModel model){
     RxEventBus.getInstance().postOneEvent(model);
-    Get.toNamed(Routes.coinPassword);
+    Get.toNamed(Routes.coinPrice);
   }
 }

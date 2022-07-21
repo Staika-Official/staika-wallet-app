@@ -7,6 +7,7 @@ import 'package:staika_app/data/models/send_transfer_model.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
 import 'package:staika_app/data/repositories/wallets_repo_impl.dart';
 import 'package:staika_app/domain/entity/account_info_entity.dart';
+import 'package:staika_app/domain/entity/amount_entity.dart';
 import 'package:staika_app/domain/entity/price_Info_entity.dart';
 import 'package:staika_app/domain/entity/transaction_entity.dart';
 import 'package:staika_app/domain/entity/wallet_fee_entity.dart';
@@ -75,6 +76,7 @@ class WalletsUseCase extends BaseUseCase {
                 marketCapDateTimeUI: item2[index].priceInfo.lastUpdated == '' ? '' :
                 localFormat.format(DateTime.parse(item2[index].priceInfo.lastUpdated).toLocal()).toString(),
           ),
+            solBalance: value.balance ,
             balance: value.balance,
             isUp: item2[index].priceInfo.percentChange1h >= 0,
             isNew: false,
@@ -82,13 +84,19 @@ class WalletsUseCase extends BaseUseCase {
                 .getNumberToWon(item2[index].priceInfo.price * value.balance.amount, 4),
             owner: value.owner));
       });
+      final AmountEntity solItem = tempList.where((element) => element.tokenInfo.symbol == 'SOL').last.balance;
 
       final double result =
           sumPriceList.fold(0, (previousValue, element) => previousValue + element);
       final WalletModel walletModel = WalletModel(
           currentSumPrice: result,
           currentSumPriceUI: NumberFormatUtil().getNumberToWon(result, 4),
-          itemList: tempList);
+          itemList: tempList.map((e) {
+            if( e.tokenInfo.symbol == TokenType.ezt.name){
+              e.solBalance = solItem;
+            }
+            return e;
+          }).toList());
       completer.complete(walletModel);
     });
 

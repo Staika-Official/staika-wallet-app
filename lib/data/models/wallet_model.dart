@@ -29,6 +29,7 @@ class WalletItemModel{
   TokenInfoEntity tokenInfo;
   AmountEntity balance;
   PriceInfoModel priceInfo;
+  AmountEntity solBalance;
   bool isUp;
   bool isNew;
   String priceUI;
@@ -41,6 +42,7 @@ class WalletItemModel{
     this.owner = const WalletInfoEntity(),
     this.tokenInfo = const TokenInfoEntity(),
     this.balance = const AmountEntity(),
+    this.solBalance = const AmountEntity(),
     required this.priceInfo,
   }) ;
 

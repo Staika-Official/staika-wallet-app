@@ -24,12 +24,12 @@ class SocialTypeEvent{
 }
 
 class PriceEvent{
-  final String secretKey;
+       String secretKey;
   final double amount;
   final SendModel  sendModel;
   final WalletItemModel  itemModel;
 
-  PriceEvent({required this.secretKey, this.amount = 0, required this.sendModel, required this.itemModel});
+  PriceEvent({ this.secretKey = '', this.amount = 0, required this.sendModel, required this.itemModel});
 }
 class VerificationEmailEvent {
   final String email;

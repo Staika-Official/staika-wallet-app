@@ -19,6 +19,14 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
   @override
   Widget setAppbarTitleChildWidget(SendPriceController? controller) {
     controller!;
+    controller.secretKey.listen((key) {
+      if(key.isNotEmpty){
+        var height = getContext().size!.height * 0.6;
+        showBottom(
+            height: height,
+            contentsWidget: _bottomSheetWidget(height: height, amount: controller.resultRx.value, feeUI: controller.fee.value.feeSumUI, priceEvent: controller.priceEvent.value));
+      }
+    });
     return Obx(() {
       return Column(
         children: [
@@ -78,11 +86,11 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                     decoration: BoxDecoration(color: const Color.fromARGB(255, 251, 238, 218), borderRadius: BorderRadius.circular(15.0)),
                     child: Text('전송 가능 수량 : ${controller.maxValue.value}'),
                   ),
-                  const Padding(
-                    padding: EdgeInsets.only(top: 5.0, bottom: 5.0),
+                   Padding(
+                    padding: const EdgeInsets.only(top: 5.0, bottom: 5.0),
                     child: Text(
-                      '잔액이 부족합니다.',
-                      style: TextStyle(
+                     controller.priceMessage.value,
+                      style: const TextStyle(
                         color: Colors.red,
                         fontSize: 12,
                       ),
@@ -115,7 +123,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                         children: [
                           const Text('잔액'),
                           Text('${controller.walletItem.value.priceInfo.price * controller.walletItem.value.balance.amount}'),
-                          Text('수수료 | ${controller.fee.value.feeSumUI}'),
+                          const Text('수수료 | 0.00005 SOL'),
                         ],
                       ),
                     ),
@@ -256,10 +264,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                       primary: Colors.black,
                     ),
                     onPressed: () {
-                      var height = getContext().size!.height * 0.6;
-                      showBottom(
-                          height: height,
-                          contentsWidget: _bottomSheetWidget(height: height, amount: controller.resultRx.value, feeUI: controller.fee.value.feeSumUI, priceEvent: controller.priceEvent.value));
+                      controller.inputPassword();
                     },
                     child: const Text(
                       '보내기',

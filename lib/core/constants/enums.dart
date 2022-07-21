@@ -128,7 +128,21 @@ extension HiveKeyName on HiveKey {
 enum LoginStatus { created, success, successButFakeEmail, failed }
 
 enum FeeState { available, notExist, notAvailable, unknown }
-enum ErrorViewType {normal ,confirm }
+
+enum ErrorViewType { normal, confirm }
+
+enum TokenType { sol, ezt }
+
+extension TokenName on TokenType {
+  String get tokenName {
+    switch (this) {
+      case TokenType.sol:
+        return "SOL";
+      case TokenType.ezt:
+        return "EZT";
+    }
+  }
+}
 
 extension FeeStateName on FeeState {
   String get stateName {
@@ -144,6 +158,7 @@ extension FeeStateName on FeeState {
     }
   }
 }
+
 extension FeeStateDescription on FeeState {
   String get description {
     switch (this) {

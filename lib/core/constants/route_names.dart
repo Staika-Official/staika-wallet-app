@@ -2,9 +2,9 @@ class Routes {
   static const String coinList = '/coin-list';
   static const String coinDetail = '/coin/:coinName';
   static const String coinSend = '/coin/:coinName/send';
-  static const String coinPrice = '/coin/:coinName/send/password/price';
-  static const String coinPassword = '/coin/:coinName/send/password';
-  static const String coinCompletion = '/coin/:coinName/send/password/price/coinCompletionView';
+  static const String coinPrice = '/coin/:coinName/send/price';
+  static const String coinPassword = '/coin/:coinName/send/price/password';
+  static const String coinCompletion = '/coin/:coinName/send/price/password/coinCompletionView';
   static const String coinReceive = '/coin/:coinName/receive';
   static const String coinTransactions = '/coin/:coinName/transactions';
   static const String verificationTerm = '/verification/term';
