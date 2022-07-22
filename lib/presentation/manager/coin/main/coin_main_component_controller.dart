@@ -29,16 +29,10 @@ class CoinComponentController extends BaseGetXController {
   void getWallets() async {
     _walletsUseCase.getWalletModels().then((value) => walletModelItems.value = value);
   }
-
-  @override
-  void onInit() {
-    super.onInit();
-    getWallets();
-  }
-
   @override
   void onReady() async {
     super.onReady();
+    getWallets();
     displayNickname.value = await _memberUseCase.nickname;
   }
 

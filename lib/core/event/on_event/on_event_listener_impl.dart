@@ -36,7 +36,7 @@ class OnEventSecretKey implements OnEventListener<String>{
   final RxString secretKey;
 
   OnEventSecretKey(this.secretKey){
-    RxEventBus.getInstance().oneEventRegisterListener<String>(this);
+    RxEventBus.getInstance().registerListener<String>(this);
   }
 
   @override

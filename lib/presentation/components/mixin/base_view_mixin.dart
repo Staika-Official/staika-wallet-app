@@ -19,8 +19,6 @@ mixin BaseViewMixin {
     setContext(context);
     setNetworkDataHelper(state);
   }
-  setErrorConfirmFunc(){}
-  setErrorCancelFunc(){}
 
   setContext(BuildContext context) {
     _context.value = context;
@@ -32,7 +30,6 @@ mixin BaseViewMixin {
   setEventMessage(BaseGetXController controller){
     controller.errorEvent.listen((event) {
       if (event.message.isNotEmpty) {
-        print('asdfsadf');
         showErrorMessage(event ,_errorView);
       }
     });

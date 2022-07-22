@@ -1,3 +1,4 @@
+import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/presentation/components/mixin/network_data_helper.dart';
 
 /// app-flutter
@@ -6,8 +7,12 @@ import 'package:staika_app/presentation/components/mixin/network_data_helper.dar
 /// Time: 1:42 오후
 abstract class BaseUseCase {
   late NetworkDataHelper helper;
+  late Function(String message , {ErrorViewType type}) errorMessage;
 
   setNetWorkDataHelper(NetworkDataHelper helper){
     this.helper = helper;
+  }
+  setErrorMessage(Function(String message , {ErrorViewType type}) f ){
+    errorMessage = f;
   }
 }

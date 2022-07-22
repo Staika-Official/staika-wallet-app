@@ -1,15 +1,12 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:rxdart/rxdart.dart' as RxDart;
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/core/event/event_model.dart';
-import 'package:staika_app/core/event/on_event/on_event_listener_impl.dart';
-import 'package:staika_app/data/models/send_model.dart';
-import 'package:staika_app/data/models/wallet_model.dart';
-import 'package:staika_app/domain/entity/wallet_fee_entity.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/price_calculator_usecase.dart';
+import 'package:staika_app/domain/use_cases/price_event_usecase.dart';
 import 'package:staika_app/domain/use_cases/wallets_usecase.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
@@ -17,115 +14,128 @@ import 'package:staika_app/presentation/manager/common/base_get_controller.dart'
 /// Created by Lim JaeHyo
 /// Date: 2022/06/16
 /// Time: 11:16 오전
-class SendPriceController extends BaseGetXController implements OnEventListener<String> {
-
+class SendPriceController extends BaseGetXController {
   final PriceCalculatorUseCase _useCase = PriceCalculatorUseCase();
   final WalletsUseCase _walletsUseCase = WalletsUseCase();
+  final PriceEventUseCase _priceEventUseCase = PriceEventUseCase();
 
-  final Rx<WalletItemModel> walletItem = Rx(WalletItemModel(priceInfo: PriceInfoModel()));
-  final Rx<SendModel> sendItem = Rx(SendModel());
   final RxString secretKey = RxString('');
-  final Rx<WalletFeeEntity> fee = Rx(const WalletFeeEntity());
-  final Rxn<PriceEvent> priceEvent = Rxn();
+
+  final RxString symbol = RxString('');
+  final RxString priceUI = RxString('');
+  final RxString amountUI = RxString('');
+  final RxString increaseValue = RxString('');
+  final Rx<Color> increaseColor = Rx(Colors.blueAccent);
+  final RxString marketCapDateTimeUI = RxString('');
+  final RxString logoUrl = RxString('');
 
   ///에러 메세지용
-  final Rx<String> priceMessage = RxString('');
+  final RxString priceMessage = RxString('');
+
   /// 최대 가진 코인수
   final RxDouble maxValue = 0.0.obs;
+
   ///현재 계산된 가격
   final RxString resultRx = RxString('0');
 
+  ///bottom view
+  final RxString bottomFeeValue = ''.obs;
+  final RxString recipient = RxString('');
+  final RxString recipientType = RxString('');
+  final RxString fee = RxString('');
+  final RxString notExistMessage = RxString('');
+  final RxString shortageMessage = RxString('');
+  final RxString totalWithdrawal = RxString('');
+  final RxBool isNext = RxBool(true);
+  final RxBool isAgreement = RxBool(false);
+  final RxBool _isNotExist = RxBool(false);
+  final RxBool isShortage = RxBool(false);
+
   @override
   List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
-    return list..add(_walletsUseCase);
+    return list..add(_walletsUseCase)..add(_priceEventUseCase);
   }
 
   @override
   void onInit() {
     super.onInit();
-    OnEventSelectWalletItemModel(walletItem);
-    OnEventSelectSendModel(sendItem);
-    RxEventBus.getInstance().registerListener(this);
-    // OnEventSecretKey(secretKey);
-    //
-    RxDart.ZipStream.zip2<WalletItemModel, SendModel, PriceEvent>(
-        walletItem.stream,
-        sendItem.stream,
-        (wallet, send) =>
-            PriceEvent(itemModel: wallet, sendModel: send)).listen((value) {
-      priceEvent.value = value;
-      maxValue.value = double.parse(value.itemModel.balance.uiAmountString);
-      priceMessage.value = _isSolAmount(value.itemModel.tokenInfo.symbol,value.itemModel.solBalance.uiAmountString);
+    _priceEventUseCase.secretKeyEventListen(secretKey);
+    _priceEventUseCase.priceEvent.listen((value) {
+      symbol.value = value.itemModel.tokenInfo.symbol;
+      priceUI.value = value.itemModel.priceInfo.priceUI;
+      increaseValue.value =
+      '${value.itemModel.isUp ? '+' : ''}${value.itemModel.priceInfo.percentChange1hUI}%${value
+          .itemModel.isUp ? '▲' : '▼'}';
+      increaseColor.value =
+      value.itemModel.isUp ? const Color.fromARGB(255, 232, 0, 0) : Colors.blueAccent;
+      marketCapDateTimeUI.value =
+      '${value.itemModel.priceInfo.marketCapDateTimeUI} (CoinMarketCap)';
+      logoUrl.value = value.itemModel.tokenInfo.logoUrl;
+      amountUI.value = value.itemModel.balance.uiAmountString;
+      recipient.value = value.sendModel.favoritesName.isEmpty
+          ?value.sendModel.publicKey
+          :value.sendModel.favoritesName;
+      recipientType.value = value.sendModel.favoritesName.isEmpty ? '주소 :  ' : '받는 사람 :  ';
+    });
 
-      // _getFeeInfo(
-      //     account: value.itemModel.publicKey,
-      //     destination: value.sendModel.publicKey,
-      //     secretKey: value.secretKey);
+    _priceEventUseCase.feeEntity.listen((value) {
+      fee.value =
+      '${value.fee.uiAmountString} ${_priceEventUseCase.isSol() ? TokenType.sol.tokenName : symbol
+          .value}';
+      totalWithdrawal.value =
+      '${symbol.value == TokenType.sol.tokenName ? double.parse(resultRx.value) +
+          double.parse(value.fee.uiAmountString) : double.parse(resultRx.value)} ${symbol.value}';
+      _isNotExist.value = value.destination.status == FeeState.notExist.stateName;
+      notExistMessage.value = _isNotExist.value
+          ? '받는 분께서 토큰 계정을 가지고 있지 않아 계정 생성 비용이 발생하며, 이를 이해하고 진행을 원합니다.'
+          : '';
+      isShortage.value = _priceEventUseCase.isShortage();
+      shortageMessage.value = isShortage.value ? _priceEventUseCase.getAmount() : "";
+      agreementCheck(false);
     });
   }
-  String _isSolAmount(String type,String amountString){
-    if(double.parse(amountString) < 0.00005){
-      final TokenType tokenType = TokenType.values.where((element) => element.tokenName == type).last;
-      return tokenType == TokenType.ezt ? '수수료로 지급할 SOL 잔액이 부족합니다.' : '수수료가 부족합니다.';
+
+  void agreementCheck(bool agreement) {
+    isAgreement.value = agreement;
+    if (_isNotExist.value) {
+      isNext.value = agreement;
     }
-    return '';
   }
 
-  void _getFeeInfo({required String account, required String destination, required String secretKey}) async {
 
-    fee.value = await _walletsUseCase.getFee(
-        account: account,
-        destination: destination,
-        password: secretKey,
-        func: (error) => {sendErrorMessage(error)});
-  }
-
-  void percentCalculator(String percent) {
-    resultRx.value =
-        _useCase.percentageCalculator(maxPrice: maxValue.toString(), percent: percent).toString();
-  }
-
-  void dotCalculator() {
-    resultRx.value = _useCase.dotCalculator(currentValue: resultRx.value);
-  }
-
-  void lastStringRemove() {
-    resultRx.value = _useCase.lastStringRemove(currentValue: resultRx.value);
-  }
-
-  void addStringNumber(String input) {
-    resultRx.value = _useCase.addStringNumber(
-        maxValue: maxValue.toString(), currentValue: resultRx.value, inputValue: input);
-  }
-
-  void initResultString() {
-    resultRx.value = '0';
-  }
-
-  void inputPassword(){
-    Get.toNamed(Routes.coinPassword);
-  }
-  void next(){
-    if (priceEvent.value != null) {
-      final PriceEvent event = PriceEvent(itemModel: priceEvent.value!.itemModel,
-          amount: double.parse(resultRx.value),
-          sendModel: priceEvent.value!.sendModel,
-          secretKey: priceEvent.value!.secretKey);
-      RxEventBus.getInstance().postOneEvent(event);
-      Get.toNamed(Routes.coinCompletion);
-    }
-
-  }
-
-  @override
-  void onEvent(String e) async{
-    priceEvent.value?.secretKey = e;
-    fee.value = await _walletsUseCase.getFee(
-        account: priceEvent.value!.itemModel.publicKey,
-        destination: priceEvent.value!.sendModel.publicKey,
-        password: e,
-        func: (error) => {sendErrorMessage(error)});
-    secretKey.value = e;
-  }
-
+void percentCalculator(String percent) {
+  resultRx.value =
+      _useCase.percentageCalculator(maxPrice: maxValue.toString(), percent: percent).toString();
 }
+
+void dotCalculator() {
+  resultRx.value = _useCase.dotCalculator(currentValue: resultRx.value);
+}
+
+void lastStringRemove() {
+  resultRx.value = _useCase.lastStringRemove(currentValue: resultRx.value);
+}
+
+void addStringNumber(String input) {
+  resultRx.value = _useCase.addStringNumber(
+      maxValue: maxValue.toString(), currentValue: resultRx.value, inputValue: input);
+}
+
+void initResultString() {
+  resultRx.value = '0';
+}
+
+void inputPassword() {
+  Get.toNamed(Routes.coinPassword);
+}
+
+void next() {
+  final PriceEvent event = PriceEvent(
+      itemModel: _priceEventUseCase.priceEvent.value.itemModel,
+      sendModel: _priceEventUseCase.priceEvent.value.sendModel,
+      secretKey: secretKey.value,
+      amount: double.parse(resultRx.value));
+
+  RxEventBus.getInstance().postOneEvent(event);
+  Get.toNamed(Routes.coinCompletion);
+}}

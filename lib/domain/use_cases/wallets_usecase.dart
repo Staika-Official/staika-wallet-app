@@ -126,6 +126,9 @@ class WalletsUseCase extends BaseUseCase {
     final String? wallet = await localSaveUseCase.loadPublicKey();
     if (wallet == null) {
       completer.completeError('wallet 존재안함');
+      if(func != null){
+        func('wallet 존재안함');
+      }
     }
     final SendTransferModel model =
         SendTransferModel(amount: 0, destination: destination, secretKey: password);
@@ -135,14 +138,9 @@ class WalletsUseCase extends BaseUseCase {
           .where((element) => element.stateName.contains(value.destination.status))
           .first;
       switch (state) {
+        case FeeState.notExist:
         case FeeState.available:
           value = value.copyWith(feeSumUI: value.fee.uiAmountString);
-          break;
-        case FeeState.notExist:
-          value = value.copyWith(
-              feeSumUI: (double.parse(value.fee.uiAmountString) +
-                      double.parse(value.destination.uiAmountString))
-                  .toString());
           break;
         case FeeState.notAvailable:
           if (func != null) {

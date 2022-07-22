@@ -165,9 +165,9 @@ extension FeeStateDescription on FeeState {
       case FeeState.available:
         return "유효한 계정";
       case FeeState.notExist:
-        return "계정 없음. 송금 시 상대 계정 생성 비용 발생";
+        return "받는 분께서 토큰 계정을 가지고 있지 않아 계정 생성 비용이 발생하며, 이를 이해하고 진행을 원합니다.";
       case FeeState.notAvailable:
-        return "수신 토큰 계정에 문제가 있어 송금할 수 없음";
+        return "받는 분 주소에 오류가 있어 진행할 수 없습니다.";
       case FeeState.unknown:
         return "UNKNOWN";
     }
