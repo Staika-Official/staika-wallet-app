@@ -9,6 +9,7 @@ class TermsController extends BaseGetXController {
   final TermRepositoryImpl _termRepositoryImpl = TermRepositoryImpl();
   final RxString termType = ''.obs;
   final Rx<BoardPostsEntity> term = Rx(BoardPostsEntity(id: -1, title: '', content: ''));
+  final RxBool agreeMarketing = false.obs;
 
   @override
   List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
@@ -27,5 +28,9 @@ class TermsController extends BaseGetXController {
     _termRepositoryImpl.getTerm(token: cancelToken, boardType: termType.value).then((term) => this.term.update((termContents) {
           this.term.value = term;
         }));
+  }
+
+  void toggleSwitch(val) {
+    agreeMarketing.value = val;
   }
 }

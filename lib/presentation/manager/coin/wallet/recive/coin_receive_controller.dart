@@ -1,16 +1,17 @@
 import 'package:get/get.dart';
-import 'package:staika_app/data/repositories/qr_code_repo_impl.dart';
+import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 
 /// app-flutter
-/// Created by Lim JaeHyo 
+/// Created by Lim JaeHyo
 /// Date: 2022/06/08
 /// Time: 6:30 오후
 class CoinReceiveController extends GetxController {
-  final QRCodeDataRepositoryImpl _impl = QRCodeDataRepositoryImpl();
-  final RxString rxQRCodeData = ''.obs;
+  final LocalSaveUseCase _localSaveUseCase = LocalSaveUseCase();
+  final RxString publicKey = ''.obs;
 
-  void getQRData() {
-    rxQRCodeData.value = _impl.getQRCodeData().qrCodeData;
-
+  @override
+  void onInit() async {
+    publicKey.value = (await _localSaveUseCase.loadPublicKey())!;
+    super.onInit();
   }
 }

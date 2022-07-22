@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:share_plus/share_plus.dart';
@@ -12,39 +13,61 @@ import 'package:staika_app/presentation/manager/coin/wallet/recive/coin_receive_
 /// Time: 6:04 오후
 
 class WalletReceive extends BaseViewWidget<CoinReceiveController> {
-  final logic = Get.put(CoinReceiveController());
-
   WalletReceive({Key? key}) : super(key: key, controller: CoinReceiveController());
 
   Widget setQRContents(CoinReceiveController controller) {
-    logic.getQRData();
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         QrImage(
-          data: logic.rxQRCodeData.value,
+          data: controller.publicKey.value,
           version: QrVersions.auto,
           size: 165,
         ),
-        const SizedBox(height: 21),
-        Text(logic.rxQRCodeData.value),
-        const SizedBox(height: 26),
-        ElevatedButton(
-          style: ElevatedButton.styleFrom(
-            minimumSize: const Size(133, 55),
-            primary: Colors.white10,
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 20),
+          child: Text(
+            controller.publicKey.value,
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w500,
+              height: 20 / 14,
+              color: Color(0xffa5a5a5),
+            ),
+            textAlign: TextAlign.center,
+          ),
+        ),
+        MaterialButton(
+          height: 48,
+          elevation: 0,
+          color: Color(0xfff4f4f4),
+          shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.all(
+              Radius.circular(10),
+            ),
           ),
           onPressed: () {
-            Clipboard.setData(ClipboardData(text: logic.rxQRCodeData.value));
-            Get.rawSnackbar(
-                message: "Message",
-                snackPosition: SnackPosition.BOTTOM,
-                margin: const EdgeInsets.only(bottom: 100));
+            Clipboard.setData(ClipboardData(text: controller.publicKey.value));
+            showSnackbar(
+              contentText: const Text(
+                '주소가 복사 되었습니다.',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: Colors.white,
+                ),
+              ),
+            );
             // Get.snackbar('', '주소가 복사 되었습니다.',snackPosition: SnackPosition.BOTTOM);
           },
-          child: const Text(
-            '주소 복사',
-            style: TextStyle(color: Colors.white),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SvgPicture.asset('assets/images/icons/icon_copy.svg'),
+              const Text(
+                '주소 복사',
+                style: TextStyle(color: Color(0xff7b7b7b), fontSize: 16, fontWeight: FontWeight.w500),
+              ),
+            ],
           ),
         ),
       ],
@@ -56,38 +79,40 @@ class WalletReceive extends BaseViewWidget<CoinReceiveController> {
     return Column(
       children: [
         Expanded(
-          flex: 7,
           child: Obx(
-            () => setQRContents(logic),
+            () => setQRContents(controller!),
           ),
         ),
-        Expanded(
-          flex: 2,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.end,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(left: 15, right: 15),
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    minimumSize: const Size(133, 55),
-                    primary: Colors.black,
+        Column(
+          mainAxisAlignment: MainAxisAlignment.end,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(left: 15, right: 15, bottom: 20),
+              child: MaterialButton(
+                height: 60,
+                elevation: 0,
+                color: Colors.black,
+                disabledColor: const Color(0xffe8e8e8),
+                shape: const RoundedRectangleBorder(
+                  borderRadius: BorderRadius.all(
+                    Radius.circular(13),
                   ),
-                  onPressed: () async {
-                    await Share.share(logic.rxQRCodeData.value);
-                  },
-                  child: const Text(
-                    '주소 공유',
-                    style: TextStyle(color: Colors.white),
+                ),
+                onPressed: () async {
+                  await Share.share(controller!.publicKey.value);
+                },
+                child: const Text(
+                  '주소 공유',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w500,
+                    fontSize: 16,
                   ),
                 ),
               ),
-              const SizedBox(
-                height: 45,
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ],
     );

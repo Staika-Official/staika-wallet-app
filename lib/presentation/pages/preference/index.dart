@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
-import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/manager/preference/preference_controller.dart';
 
@@ -200,7 +199,9 @@ class Preferences extends BaseViewWidget<PreferenceController> {
                 ),
                 PreferenceItem(
                   title: '본인인증',
+                  type: controller.isCertified.value ? ItemType.descriptive : ItemType.functional,
                   onTap: () => Get.toNamed(Routes.verificationTerm),
+                  description: "인증 완료",
                 ),
                 PreferenceItem(
                   title: '알림',
@@ -222,7 +223,7 @@ class Preferences extends BaseViewWidget<PreferenceController> {
                 ),
                 PreferenceItem(
                   title: '이용약관',
-                  onTap: () => Get.toNamed(Routes.terms, arguments: {'termCode': 'SERVICE'}),
+                  onTap: () => Get.toNamed(Routes.terms, arguments: {'termCode': 'TERMS'}),
                 ),
                 PreferenceItem(
                   title: '개인정보 처리방침',
@@ -289,7 +290,7 @@ class PreferenceItem extends StatelessWidget {
     return Material(
       color: Colors.white,
       child: InkWell(
-        onTap: onTap,
+        onTap: type == ItemType.functional ? onTap : () => {},
         child: Container(
           height: 55,
           padding: const EdgeInsets.only(left: 20, right: 15),
@@ -305,15 +306,18 @@ class PreferenceItem extends StatelessWidget {
                   height: 14 / 16,
                 ),
               ),
-              description == null
+              type == ItemType.functional
                   ? SvgPicture.asset('assets/images/icons/icon_chevron_right_grey.svg')
-                  : Text(
-                      description!,
-                      style: const TextStyle(
-                        color: Color(0xff878787),
-                        fontSize: 12,
-                        fontWeight: FontWeight.w500,
-                        height: 10 / 12,
+                  : Padding(
+                      padding: const EdgeInsets.only(right: 5),
+                      child: Text(
+                        description!,
+                        style: const TextStyle(
+                          color: Color(0xff878787),
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                          height: 10 / 12,
+                        ),
                       ),
                     ),
             ],

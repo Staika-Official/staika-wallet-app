@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:dio/dio.dart';
 import 'package:staika_app/data/models/member_update_model.dart';
 import 'package:staika_app/domain/entity/member_user_entity.dart';
@@ -14,5 +12,7 @@ abstract class UaaAccountRepository {
 
   Future<MemberUserEntity> updateMemberInfo(CancelToken token, String id, MemberUpdateModel memberUpdateModel);
 
-  Future<MemberUserEntity> postProfileImage(CancelToken token, String id, File profileImage);
+  Future<MemberUserEntity> postProfileImage(CancelToken token, String id, FormData profileImageForm);
+
+  Future<void> signOut(CancelToken token);
 }

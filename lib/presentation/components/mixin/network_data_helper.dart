@@ -57,10 +57,7 @@ class NetworkDataHelper {
 
   //
 
-  execute<T>(Future<T> Function(CancelToken ct) item,
-      Function(T) data,
-      {Function(String err)? error}) {
-
+  execute<T>(Future<T> Function(CancelToken ct) item, Function(T) data, {Function(String err)? error}) {
     ///중복 호출 방지용
     if (_cancelToken.containsKey(item.runtimeType.toString())) {
       return;
@@ -100,11 +97,7 @@ class NetworkDataHelper {
   ///       log(item2.toString());
   ///     }
   ///     );
-  syncExecute2<A, B>(Future<A> Function(CancelToken ct) item,
-      Future<B> Function(CancelToken ct, A a) item2,
-      Function(A a, B b) data2,
-      {Function(String err)? error}) async {
-
+  syncExecute2<A, B>(Future<A> Function(CancelToken ct) item, Future<B> Function(CancelToken ct, A a) item2, Function(A a, B b) data2, {Function(String err)? error}) async {
     ///중복 호출 방지용
     if (_cancelToken.containsKey(item.runtimeType.toString())) {
       return;
@@ -137,14 +130,8 @@ class NetworkDataHelper {
     }
   }
 
-  syncExecute3<A, B, C>(
-      Future<A> Function(CancelToken ct) item,
-      Future<B> Function(CancelToken ct, A a) item2,
-      Future<C> Function(CancelToken ct, A a, B b) item3,
-      Function(A a, B b, C c) data3,
+  syncExecute3<A, B, C>(Future<A> Function(CancelToken ct) item, Future<B> Function(CancelToken ct, A a) item2, Future<C> Function(CancelToken ct, A a, B b) item3, Function(A a, B b, C c) data3,
       {Function(String err)? error}) async {
-
-
     ///중복 호출 방지용
     if (_cancelToken.containsKey(item.runtimeType.toString())) {
       return;
@@ -192,11 +179,7 @@ class NetworkDataHelper {
   ///     },(p0) async{
   ///     log(p0.toString());
   ///     },);
-  multiExecute(List<Future<dynamic>> Function(CancelToken ct) item,
-      Function(List<dynamic>) data,
-      {Function(String err)? error}) async {
-
-
+  multiExecute(List<Future<dynamic>> Function(CancelToken ct) item, Function(List<dynamic>) data, {Function(String err)? error}) async {
     ///중복 호출 방지용
     if (_cancelToken.containsKey(item.runtimeType.toString())) {
       return;
@@ -225,8 +208,7 @@ class NetworkDataHelper {
     switch (obj.runtimeType) {
       case DioError:
         final res = (obj as DioError).response;
-        _logger.log(Level.error,
-            'Got error : ${res?.statusCode} -> ${res?.statusMessage}');
+        _logger.log(Level.error, 'Got error : ${res?.statusCode} -> ${res?.statusMessage}');
         if (res?.statusCode == ResponseStatus.reLogin && res?.statusMessage == 'reLogin') {
           final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
           localSaveUseCase.removeAllData();
@@ -236,10 +218,9 @@ class NetworkDataHelper {
         }
         if (error != null) {
           if (res?.data is Map<String, dynamic>) {
-            error(res?.data['errorMessage'] ??=
-                res.statusMessage ?? 'UnknownError');
-          }else{
-            error( res?.statusMessage ?? 'UnknownError' );
+            error(res?.data['errorMessage'] ??= res.statusMessage ?? 'UnknownError');
+          } else {
+            error(res?.statusMessage ?? 'UnknownError');
           }
         }
         break;
