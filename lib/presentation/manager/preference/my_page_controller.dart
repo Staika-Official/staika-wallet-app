@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:dio/dio.dart' as dio;
 import 'package:image_picker/image_picker.dart';
+import 'package:staika_app/data/models/member_update_model.dart';
 import 'package:staika_app/data/models/member_user_model.dart';
 import 'package:staika_app/domain/entity/member_user_entity.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
@@ -16,7 +17,7 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin {
   final MemberUseCase _memberUseCase = MemberUseCase();
   final LocalSaveUseCase _localSaveUseCase = LocalSaveUseCase();
   final Rx<MemberUserModel> user = Rx(MemberUserModel(id: -1));
-  final Rx<XFile?> pickedImage = Rx(XFile(''));
+  final Rx<XFile?> pickedImage = Rx(null);
   final RxString displayNickname = ''.obs;
   final RxString address = ''.obs;
   final int maxNickNameLength = 20;
@@ -62,10 +63,10 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin {
   }
 
   void pickImage() async {
-    pickedImage.value = await _picker.pickImage(source: ImageSource.gallery);
-    if (pickedImage.value != null) {
-      postProfileImage();
-    }
+    pickedImage.value = await _picker.pickImage(
+      source: ImageSource.gallery,
+      imageQuality: 50,
+    );
   }
 
   void copyWalletAddress() {
@@ -73,15 +74,23 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin {
   }
 
   void updateMemberInfo() async {
-    toggleEditMode();
-    // if (pickedImage.value!.path.isNotEmpty) {
-    //   await postProfileImage();
-    // }
-    if (displayNickname.value != user.value.nickname || pickedImage.value!.path.isNotEmpty) {
-      final MemberUserEntity updatedUser = await _memberUseCase.updateMemberInfo(user.value);
+    MemberUpdateModel updateUserModel = MemberUpdateModel(id: user.value.id);
+
+    if (pickedImage.value != null) {
+      await postProfileImage();
+      updateUserModel.profileImageUrl = user.value.profileImageUrl;
+      await Future.delayed(const Duration(seconds: 1));
+    }
+
+    if ((displayNickname.value != user.value.nickname && user.value.email != user.value.nickname) || pickedImage.value != null) {
+      if (displayNickname.value != user.value.nickname && user.value.email != user.value.nickname) {
+        updateUserModel.nickname = user.value.nickname;
+      }
+      final MemberUserEntity updatedUser = await _memberUseCase.updateMemberInfo(updateUserModel);
       user.value = MemberUserModel.fromJson(updatedUser.toJson());
       displayNickname.value = user.value.nickname;
     }
+    toggleEditMode();
   }
 
   Future<void> postProfileImage() async {

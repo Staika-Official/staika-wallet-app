@@ -288,7 +288,7 @@ class MyPage extends BaseViewWidget<MyPageController> {
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                 children: <Widget>[
-                                  Text(
+                                  const Text(
                                     '이메일 주소',
                                     style: TextStyle(
                                       fontSize: 14,
@@ -299,7 +299,7 @@ class MyPage extends BaseViewWidget<MyPageController> {
                                   Obx(() {
                                     return Text(
                                       controller.user.value.email,
-                                      style: TextStyle(
+                                      style: const TextStyle(
                                         fontSize: 14,
                                         fontWeight: FontWeight.w500,
                                         color: Color.fromARGB(255, 168, 168, 168),

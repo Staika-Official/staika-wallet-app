@@ -3,20 +3,20 @@ part 'member_update_model.g.dart';
 
 @JsonSerializable()
 class MemberUpdateModel {
-  bool alarmEvent;
-  bool alarmTransaction;
-  String email;
   int id;
-  String nickname;
-  String profileImageUrl;
+  bool? alarmEvent;
+  bool? alarmTransaction;
+  String? email;
+  String? nickname;
+  String? profileImageUrl;
 
   MemberUpdateModel({
     required this.id,
-    this.alarmEvent = false,
-    this.alarmTransaction = false,
-    this.email = '',
-    this.nickname = '',
-    this.profileImageUrl = '',
+    this.alarmEvent,
+    this.alarmTransaction,
+    this.email,
+    this.nickname,
+    this.profileImageUrl,
   });
 
   factory MemberUpdateModel.fromJson(Map<String, dynamic> json) => _$MemberUpdateModelFromJson(json);

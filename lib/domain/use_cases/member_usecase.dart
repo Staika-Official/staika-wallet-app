@@ -33,10 +33,9 @@ class MemberUseCase extends BaseUseCase {
     return completer.future;
   }
 
-  Future<MemberUserEntity> updateMemberInfo(MemberUserModel user) async {
+  Future<MemberUserEntity> updateMemberInfo(MemberUpdateModel user) async {
     final Completer<MemberUserEntity> completer = Completer();
-    MemberUpdateModel userInfo = MemberUpdateModel.fromJson(user.toJson());
-    helper.execute<MemberUserEntity>((cancelToken) => _accountRepoImpl.updateMemberInfo(cancelToken, userInfo.id.toString(), userInfo), (user) {
+    helper.execute<MemberUserEntity>((cancelToken) => _accountRepoImpl.updateMemberInfo(cancelToken, user.id.toString(), user), (user) {
       _localSaveUseCase.saveNickname(nickname: user.nickname);
       completer.complete(user);
     });
