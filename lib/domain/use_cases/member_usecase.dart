@@ -49,4 +49,10 @@ class MemberUseCase extends BaseUseCase {
     });
     return completer.future;
   }
+
+  Future<void> signOut() {
+    final Completer<void> completer = Completer();
+    helper.execute<void>((cancelToken) => _accountRepoImpl.signOut(cancelToken), (isSuccess) => completer.complete());
+    return completer.future;
+  }
 }

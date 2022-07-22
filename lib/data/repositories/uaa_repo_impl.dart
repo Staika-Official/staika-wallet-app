@@ -27,4 +27,9 @@ class UaaAccountRepoImpl extends BaseRepository implements UaaAccountRepository 
   Future<MemberUserEntity> postProfileImage(CancelToken token, String id, FormData profileImageForm) {
     return getAPIClient().postProfileImage(token, id, profileImageForm);
   }
+
+  @override
+  Future<void> signOut(CancelToken token) {
+    return getAPIClient().deleteSignOut(token);
+  }
 }

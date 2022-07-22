@@ -13,4 +13,6 @@ abstract class UaaAccountRepository {
   Future<MemberUserEntity> updateMemberInfo(CancelToken token, String id, MemberUpdateModel memberUpdateModel);
 
   Future<MemberUserEntity> postProfileImage(CancelToken token, String id, FormData profileImageForm);
+
+  Future<void> signOut(CancelToken token);
 }

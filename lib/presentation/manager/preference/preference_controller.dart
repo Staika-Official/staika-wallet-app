@@ -27,7 +27,8 @@ class PreferenceController extends BaseGetXController {
     isCertified.value = await _localSaveUseCase.loadIsCertified();
   }
 
-  logout() {
+  logout() async {
+    await _memberUseCase.signOut();
     LocalSaveUseCase().removeAllData();
     AuthService.to.signInStep.value = SignInStep.init;
     Get.offAllNamed(Routes.init);
