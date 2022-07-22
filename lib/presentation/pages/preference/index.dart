@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
-import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/manager/preference/preference_controller.dart';
 
@@ -224,7 +223,7 @@ class Preferences extends BaseViewWidget<PreferenceController> {
                 ),
                 PreferenceItem(
                   title: '이용약관',
-                  onTap: () => Get.toNamed(Routes.terms, arguments: {'termCode': 'SERVICE'}),
+                  onTap: () => Get.toNamed(Routes.terms, arguments: {'termCode': 'TERMS'}),
                 ),
                 PreferenceItem(
                   title: '개인정보 처리방침',

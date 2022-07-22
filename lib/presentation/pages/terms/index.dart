@@ -24,7 +24,37 @@ class Terms extends BaseViewWidget<TermsController> {
   @override
   Widget buildChildWidget(TermsController? controller) {
     return Obx(() {
-      return SingleChildScrollView(child: Text(controller!.term.value.content));
+      return Column(
+        mainAxisSize: MainAxisSize.max,
+        children: [
+          controller!.termType.value == 'MARKETING'
+              ? Container(
+                  padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text('마케팅 정보 수신 동의'),
+                      Switch.adaptive(
+                        activeColor: const Color(0xffF97330),
+                        inactiveTrackColor: const Color.fromRGBO(120, 120, 128, 0.16),
+                        thumbColor: MaterialStateProperty.all(Colors.white),
+                        overlayColor: MaterialStateProperty.all(Colors.transparent),
+                        trackColor: MaterialStateProperty.all(const Color(0xffF97330)),
+                        value: controller.agreeMarketing.value,
+                        onChanged: (val) => controller.toggleSwitch(val),
+                      )
+                    ],
+                  ),
+                )
+              : Container(),
+          SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.all(20.0),
+              child: Text(controller.term.value.content),
+            ),
+          )
+        ],
+      );
     });
   }
 }
