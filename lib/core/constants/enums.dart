@@ -133,6 +133,19 @@ enum ErrorViewType { normal, confirm }
 
 enum TokenType { sol, ezt }
 
+enum CurrencyType { kor, usa }
+
+extension CurrencyIndex on CurrencyType {
+  int get index {
+    switch (this) {
+      case CurrencyType.kor:
+        return 0;
+      case CurrencyType.usa:
+        return 1;
+    }
+  }
+}
+
 extension TokenName on TokenType {
   String get tokenName {
     switch (this) {

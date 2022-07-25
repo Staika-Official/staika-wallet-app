@@ -13,7 +13,7 @@ part 'amount_entity.g.dart';
 class AmountEntity with _$AmountEntity {
   const factory AmountEntity({
     @Default(0) int amount,
-    @Default('') String uiAmountString,
+    @Default('0') String uiAmountString,
   }) = _AmountEntity;
 
   factory AmountEntity.fromJson(Map<String, Object?> json) =>

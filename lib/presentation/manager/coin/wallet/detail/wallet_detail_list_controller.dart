@@ -5,16 +5,16 @@ import 'package:staika_app/domain/entity/transaction_entity.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/domain/use_cases/wallets_usecase.dart';
+import 'package:staika_app/presentation/manager/coin/wallet/base_coin_controller.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
 /// Date: 2022/06/16
 /// Time: 11:19 오전
-class WalletDetailListController extends BaseGetXController implements OnEventListener<WalletItemModel> {
+class WalletDetailListController extends BaseCoinGetXController implements OnEventListener<WalletItemModel> {
   final WalletsUseCase _walletsUseCase = WalletsUseCase();
   final RxList<TransactionEntity> list = RxList<TransactionEntity>();
-  final Rx<WalletItemModel> walletItem = Rx(WalletItemModel(priceInfo: PriceInfoModel()));
 
 
   @override
@@ -42,8 +42,11 @@ class WalletDetailListController extends BaseGetXController implements OnEventLi
   @override
   void onEvent(WalletItemModel e) {
     walletItem.value = e;
+    setCurrencyString(walletItem.value.currencyType);
+    setWalletItemModel(walletItem.value);
     _getDetailList();
   }
+
   void isCertifiedCheck(Function(bool isCertified) item) async{
     final LocalSaveUseCase useCase = LocalSaveUseCase();
     var isCertified = await useCase.loadIsCertified();

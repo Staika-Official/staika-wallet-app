@@ -26,13 +26,14 @@ class RxEventBus {
     _map[listener.runtimeType.toString()] = listen;
   }
 
-  void oneEventRegisterListener<E>(OnEventListener<E> listener) {
+  void oneEventRegisterListener<E>(OnEventListener<E> listener) async{
     if (_map.containsKey(listener.runtimeType.toString())) {
       _map[listener.runtimeType.toString()]?.cancel();
       _map.remove(listener.runtimeType.toString());
     }
 
-    StreamSubscription listen = _replaySubject.whereType<E>().listen((event) {
+    final lastCount = _replaySubject.values.whereType<E>().length -1;
+    final StreamSubscription listen =  _replaySubject.whereType<E>().elementAt(lastCount).asStream().listen((event) {
       listener.onEvent(event);
       unRegisterListener(listener.runtimeType);
     });

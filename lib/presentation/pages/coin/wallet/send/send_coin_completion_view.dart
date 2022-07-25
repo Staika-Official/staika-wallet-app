@@ -23,7 +23,7 @@ class SendCoinCompletionView extends BaseViewWidget<SendCoinCompletionController
   Widget buildChildWidget(SendCoinCompletionController? controller) {
     controller!;
     // EventService coinController = Get.find<EventService>();
-    final WalletItemModel walletModel = WalletItemModel(priceInfo: PriceInfoModel());
+    final WalletItemModel walletModel = WalletItemModel(priceInfo: <PriceInfoModel>[]);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -99,7 +99,7 @@ class SendCoinCompletionView extends BaseViewWidget<SendCoinCompletionController
                           style: TextStyle(fontSize: 16, color: Color.fromARGB(255, 123, 123, 123)),
                         ),
                         Text(
-                          '${walletModel.priceInfo.price} ${walletModel.tokenInfo.symbol}',
+                          '${walletModel.priceInfo[0].price} ${walletModel.tokenInfo.symbol}',
                           style: const TextStyle(fontSize: 16, color: Color.fromARGB(255, 123, 123, 123)),
                         ),
                       ],
@@ -115,7 +115,7 @@ class SendCoinCompletionView extends BaseViewWidget<SendCoinCompletionController
                           style: TextStyle(fontSize: 16, color: Color.fromARGB(255, 123, 123, 123)),
                         ),
                         Text(
-                          '${walletModel.priceInfo.price} ${walletModel.tokenInfo.symbol}',
+                          '${walletModel.priceInfo[0].price} ${walletModel.tokenInfo.symbol}',
                           style: const TextStyle(fontSize: 16, color: Color.fromARGB(255, 123, 123, 123)),
                         ),
                       ],
@@ -128,7 +128,7 @@ class SendCoinCompletionView extends BaseViewWidget<SendCoinCompletionController
                       children: <Widget>[
                         const SizedBox(),
                         Text(
-                          '≈ ₩ ${walletModel.priceInfo.price}',
+                          '≈ ₩ ${walletModel.priceInfo[0].price}',
                           style: const TextStyle(fontSize: 14, color: Color.fromARGB(255, 123, 123, 123)),
                         ),
                       ],
@@ -160,7 +160,7 @@ class SendCoinCompletionView extends BaseViewWidget<SendCoinCompletionController
                       children: <Widget>[
                         const SizedBox(),
                         Text(
-                          '≈ ₩ ${walletModel.priceInfo.price}',
+                          '≈ ₩ ${walletModel.priceInfo[0].price}',
                           style: const TextStyle(fontSize: 14, color: Color.fromARGB(255, 123, 123, 123)),
                         ),
                       ],

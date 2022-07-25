@@ -1,4 +1,5 @@
 import 'package:json_annotation/json_annotation.dart';
+import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/domain/entity/amount_entity.dart';
 import 'package:staika_app/domain/entity/token_info_entity.dart';
 import 'package:staika_app/domain/entity/wallet_info_entity.dart';
@@ -12,11 +13,9 @@ part 'wallet_model.g.dart';
 ///
 @JsonSerializable()
 class WalletModel {
-  double currentSumPrice;
-  String currentSumPriceUI;
   List<WalletItemModel> itemList;
 
-  WalletModel({this.currentSumPrice = 0, this.currentSumPriceUI ='', required this.itemList });
+  WalletModel({ required this.itemList });
 
   factory WalletModel.fromJson(Map<String, dynamic> json) => _$WalletModelFromJson(json);
 
@@ -28,23 +27,20 @@ class WalletItemModel{
   WalletInfoEntity owner;
   TokenInfoEntity tokenInfo;
   AmountEntity balance;
-  PriceInfoModel priceInfo;
+  List<PriceInfoModel> priceInfo;
   AmountEntity solBalance;
-  bool isUp;
   bool isNew;
-  String priceUI;
+  CurrencyType currencyType = CurrencyType.kor;
 
   WalletItemModel({
     this.publicKey = '',
-    this.priceUI = '',
-    this.isUp = false,
     this.isNew = false,
     this.owner = const WalletInfoEntity(),
     this.tokenInfo = const TokenInfoEntity(),
     this.balance = const AmountEntity(),
     this.solBalance = const AmountEntity(),
     required this.priceInfo,
-  }) ;
+  });
 
   factory WalletItemModel.fromJson(Map<String, dynamic> json) => _$WalletItemModelFromJson(json);
 
@@ -66,7 +62,7 @@ class PriceInfoModel {
   final String priceUI;
   final String percentChange1hUI;
   final String marketCapDateTimeUI;
-
+  final bool isUp;
   PriceInfoModel(
       {this.currency = '',
       this.price = 0,
@@ -81,7 +77,8 @@ class PriceInfoModel {
       this.lastUpdated = '',
       this.priceUI = '',
       this.percentChange1hUI = '',
-      this.marketCapDateTimeUI = '',});
+      this.marketCapDateTimeUI = '',
+      this.isUp = false});
 
 
   factory PriceInfoModel.fromJson(Map<String, Object?> json) => _$PriceInfoModelFromJson(json);

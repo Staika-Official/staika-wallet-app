@@ -37,7 +37,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                 style: const TextStyle(fontSize: 14, color: Color.fromARGB(255, 142, 142, 142)),
               ),
               Text(
-                ' ≈ ₩ ${controller.priceUI.value}',
+                ' ≈ ${controller.priceUI.value}',
                 style: const TextStyle(fontSize: 14, color: Color.fromARGB(255, 142, 142, 142)),
               ),
               Text(
@@ -118,7 +118,9 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                     margin: const EdgeInsets.only(left: 12),
                     width: 36,
                     height: 36,
-                    child: Image.network(controller.logoUrl.value),
+                    child: ClipRRect(
+                        borderRadius: BorderRadius.circular(36/2),
+                        child: Image.network(controller.logoUrl.value)),
                   ),
                   Expanded(
                     flex: 1,
