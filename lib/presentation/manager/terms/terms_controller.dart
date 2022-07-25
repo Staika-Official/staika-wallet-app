@@ -25,7 +25,7 @@ class TermsController extends BaseGetXController {
 
   void getTerm() {
     CancelToken cancelToken = CancelToken();
-    _termRepositoryImpl.getTerm(token: cancelToken, boardType: termType.value).then((term) => this.term.update((termContents) {
+    _termRepositoryImpl.getTerm(token: cancelToken, boardTypes: [termType.value]).then((term) => this.term.update((termContents) {
           this.term.value = term;
         }));
   }

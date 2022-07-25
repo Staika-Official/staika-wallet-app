@@ -12,14 +12,13 @@ class GetTermsListRepoImpl extends BaseRepository implements GetTermsRepository 
   @override
   Future<List<BoardPostsEntity>> getTermsList({required CancelToken cancelToken}) async {
     final map = queriesMap;
-    map['boardType'] = 'TERMS';
     map['status'] = 'ACTIVED';
 
-    return getAPIClient().getPosts(cancelToken,map);
+    return getAPIClient().getPosts(cancelToken, ['TERMS'], map);
   }
 }
 
-class PostTermsRepoImpl extends BaseRepository implements PostTermsRepository{
+class PostTermsRepoImpl extends BaseRepository implements PostTermsRepository {
   @override
   BaseUrl baseUrl = BaseUrl.member;
 
@@ -27,5 +26,4 @@ class PostTermsRepoImpl extends BaseRepository implements PostTermsRepository{
   Future<TermsHistoryEntity> postTerms({required CancelToken cancelToken, required String userId, required List<TermsHistoryModel> termsHistoryList}) {
     return getAPIClient().postTerms(cancelToken, userId, termsHistoryList);
   }
-
 }

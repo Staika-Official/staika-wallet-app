@@ -8,11 +8,10 @@ class TermRepositoryImpl extends BaseRepository implements TermRepository {
   BaseUrl baseUrl = BaseUrl.board;
 
   @override
-  Future<BoardPostsEntity> getTerm({required CancelToken token, required String boardType, String status = 'ACTIVED'}) async {
+  Future<BoardPostsEntity> getTerm({required CancelToken token, required List<String> boardTypes, String status = 'ACTIVED'}) async {
     final map = queriesMap;
-    map['boardType'] = boardType;
     map['status'] = status;
-    List<BoardPostsEntity> terms = await getAPIClient().getPosts(token, map);
+    List<BoardPostsEntity> terms = await getAPIClient().getPosts(token, boardTypes, map);
     return terms.first;
   }
 }
