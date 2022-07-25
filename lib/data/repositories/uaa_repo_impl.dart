@@ -32,4 +32,11 @@ class UaaAccountRepoImpl extends BaseRepository implements UaaAccountRepository 
   Future<void> signOut(CancelToken token) {
     return getAPIClient().deleteSignOut(token);
   }
+
+  @override
+  Future<void> withdrawAccount(CancelToken token) {
+    final map = queriesMap;
+    map['reason'] = 'APP_WITHDRAW';
+    return getAPIClient().withdrawAccount(token, map);
+  }
 }

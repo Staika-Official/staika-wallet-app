@@ -21,6 +21,6 @@ class WithdrawAccount extends BaseViewWidget<WithdrawAccountController> {
 
   @override
   Widget buildChildWidget(WithdrawAccountController? controller) {
-    return controller!.isWithdrawable.value ? WithdrawConfirm(controller: controller) : const WithdrawInfo();
+    return controller!.isWithdrawable.value ? WithdrawConfirm(controller: controller) : WithdrawInfo(controller: controller);
   }
 }

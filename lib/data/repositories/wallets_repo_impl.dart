@@ -18,18 +18,17 @@ import 'package:staika_app/domain/repositories/wallets_repo.dart';
 /// Date: 2022/06/07
 /// Time: 3:54 오후
 
-class GetSearchMemberRepositoryImpl extends BaseRepository implements GetSearchMemberRepository{
+class GetSearchMemberRepositoryImpl extends BaseRepository implements GetSearchMemberRepository {
   @override
   BaseUrl baseUrl = BaseUrl.wallet;
 
   @override
-  Future<List<WalletMemberEntity>> searchMember(CancelToken token,Map<String, dynamic> model) {
-    return getAPIClient().searchMember(token,model);
+  Future<List<WalletMemberEntity>> searchMember(CancelToken token, Map<String, dynamic> model) {
+    return getAPIClient().searchMember(token, model);
   }
 }
 
-class GetWalletSecretKeyRepositoryImpl extends BaseRepository
-    implements GetWalletSecretKeyRepository {
+class GetWalletSecretKeyRepositoryImpl extends BaseRepository implements GetWalletSecretKeyRepository {
   @override
   BaseUrl baseUrl = BaseUrl.wallet;
 
@@ -39,14 +38,13 @@ class GetWalletSecretKeyRepositoryImpl extends BaseRepository
   }
 }
 
-class PostWalletSecretKeyRepositoryImpl extends BaseRepository
-    implements PostWalletSecretKeyRepository {
+class PostWalletSecretKeyRepositoryImpl extends BaseRepository implements PostWalletSecretKeyRepository {
   @override
   BaseUrl baseUrl = BaseUrl.wallet;
 
   @override
-  Future<void> postWalletSecretKey(CancelToken token,WalletSecretKeyModel model) {
-    return getAPIClient().postSecretKey(token,model);
+  Future<void> postWalletSecretKey(CancelToken token, WalletSecretKeyModel model) {
+    return getAPIClient().postSecretKey(token, model);
   }
 }
 
@@ -65,8 +63,8 @@ class WalletAccountInfoRepositoryImpl extends BaseRepository implements GetAccou
   BaseUrl baseUrl = BaseUrl.wallet;
 
   @override
-  Future<List<AccountInfoEntity>> getAccountInfo(CancelToken token,String wallet) {
-    return getAPIClient().getWalletAccount(token,wallet);
+  Future<List<AccountInfoEntity>> getAccountInfo(CancelToken token, String wallet) {
+    return getAPIClient().getWalletAccount(token, wallet);
   }
 }
 
@@ -75,8 +73,8 @@ class WalletPriceRepositoryImpl extends BaseRepository implements GetPriceInfoRe
   BaseUrl baseUrl = BaseUrl.wallet;
 
   @override
-  Future<List<PriceInfoEntity>> getPriceInfo(CancelToken token,String mint) {
-    return getAPIClient().getPriceInfo(token,mint);
+  Future<List<PriceInfoEntity>> getPriceInfo(CancelToken token, String mint) {
+    return getAPIClient().getPriceInfo(token, mint);
   }
 }
 
@@ -85,21 +83,23 @@ class WalletTransactionRepositoryImpl extends BaseRepository implements GetTrans
   BaseUrl baseUrl = BaseUrl.wallet;
 
   @override
-  Future<List<TransactionEntity>> getTransactions(CancelToken token,String wallet, String account) {
-    return getAPIClient().getTransaction(token,wallet, account);
+  Future<List<TransactionEntity>> getTransactions(CancelToken token, String wallet, String account) {
+    return getAPIClient().getTransaction(token, wallet, account);
   }
 }
 
 class RecentListImpl extends BaseRepository implements GetRecentRepository {
   @override
   BaseUrl baseUrl = BaseUrl.wallet;
+
   ///최근 조회 UI에 사용될 모델
   @override
   Future<List<WalletMemberEntity>> getRecentList(CancelToken token) {
     return getAPIClient().getRecentMember(token);
   }
 }
-class FavoriteListRepositoryImpl extends BaseRepository implements FavoriteRepository{
+
+class FavoriteListRepositoryImpl extends BaseRepository implements FavoriteRepository {
   @override
   BaseUrl baseUrl = BaseUrl.wallet;
 
@@ -110,15 +110,16 @@ class FavoriteListRepositoryImpl extends BaseRepository implements FavoriteRepos
 
   @override
   Future<void> deleteFavorite(CancelToken token, int id) {
-    return getAPIClient().deleteFavorite(token,id);
+    return getAPIClient().deleteFavorite(token, id);
   }
 
   @override
   Future<WalletMemberEntity> postFavorite(CancelToken token, SendFavoriteModel favorite) {
-    return getAPIClient().postFavorite(token,favorite);
+    return getAPIClient().postFavorite(token, favorite);
   }
 }
-class GetFeeInfoRepositoryImpl extends BaseRepository implements GetFeeInfoRepository{
+
+class GetFeeInfoRepositoryImpl extends BaseRepository implements GetFeeInfoRepository {
   @override
   BaseUrl baseUrl = BaseUrl.wallet;
 
@@ -127,7 +128,8 @@ class GetFeeInfoRepositoryImpl extends BaseRepository implements GetFeeInfoRepos
     return getAPIClient().postFee(token, wallet, account, model);
   }
 }
-class PostTransferRepositoryImpl extends BaseRepository implements PostTransferRepository{
+
+class PostTransferRepositoryImpl extends BaseRepository implements PostTransferRepository {
   @override
   BaseUrl baseUrl = BaseUrl.wallet;
 
@@ -135,5 +137,4 @@ class PostTransferRepositoryImpl extends BaseRepository implements PostTransferR
   Future<WalletTransferEntity> postTransfer(CancelToken token, String wallet, String account, SendTransferModel model) {
     return getAPIClient().postTransfer(token, wallet, account, model);
   }
-
 }
