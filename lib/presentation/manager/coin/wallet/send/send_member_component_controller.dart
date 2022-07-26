@@ -75,6 +75,8 @@ class SendMemberComponentController extends BaseGetXController
   selectFavorite(SendModel item) {
     friends.value = _sendUseCase.selectFavorite(friends, item);
   }
+
+  @override
   selectMember(SendModel model){
     RxEventBus.getInstance().postOneEvent(model);
     Get.toNamed(Routes.coinPrice);

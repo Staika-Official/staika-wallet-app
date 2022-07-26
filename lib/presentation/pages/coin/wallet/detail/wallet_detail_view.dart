@@ -61,10 +61,10 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                             child: ClipRRect(
                                 borderRadius: BorderRadius.circular(20),
                                 child: Image.network(
-                                    controller.walletItem.value.tokenInfo.logoUrl)),
+                                    controller.logoUrl.value)),
                           ),
                           Text(
-                            controller.walletItem.value.tokenInfo.name,
+                            controller.tokenName.value,
                             style: const TextStyle(fontSize: 18, color: Colors.black),
                           ),
                         ],
@@ -82,39 +82,28 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          '1 ${controller.walletItem.value.tokenInfo.symbol}',
+                          controller.onePriceUI.value,
                           style: const TextStyle(
                               fontSize: 14, color: Color.fromARGB(255, 142, 142, 142)),
                         ),
                         Text(
-                          '≈ ₩${controller.walletItem.value.priceInfo.priceUI}',
-                          style: const TextStyle(
-                              fontSize: 14, color: Color.fromARGB(255, 142, 142, 142)),
-                        ),
-                        Text(
-                          ' ${controller.walletItem.value.isUp
-                              ? "+${controller.walletItem.value.priceInfo.percentChange1hUI}"
-                              : controller.walletItem.value.priceInfo
-                              .percentChange1hUI}%${controller.walletItem.value.isUp
-                              ? '▲' : '▼'}',
+                          ' ${controller.increaseValue.value}',
                           style: TextStyle(
                               fontSize: 14,
-                              color: controller.walletItem.value.isUp
-                                  ? const Color.fromARGB(255, 232, 0, 0)
-                                  : Colors.blueAccent),
+                              color: controller.increaseColor.value),
                         )
                       ],
                     ),
-                     Text('${controller.walletItem.value.priceInfo.marketCapDateTimeUI} (CoinMarketCap)',
+                     Text(controller.marketCapDateTimeUI.value,
                         style: const TextStyle(fontSize: 10, color: Colors.grey)),
                     const SizedBox(
                       height: 22,
                     ),
-                    Text('${controller.walletItem.value.balance.uiAmountString} ${controller
-                        .walletItem.value.tokenInfo.symbol}',
+                    Text('${controller.amountUI.value} ${controller
+                        .symbol.value}',
                         style: const TextStyle(fontSize: 30, color: Colors.black)),
                     Text(
-                      '≈ ₩${controller.walletItem.value.priceUI}',
+                      '≈ ${controller.priceUI.value}',
                       style: const TextStyle(fontSize: 16, color: Color.fromARGB(255, 123, 123,
                           123)),
                     ),

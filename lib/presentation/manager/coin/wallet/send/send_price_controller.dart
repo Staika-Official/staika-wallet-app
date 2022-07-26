@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
@@ -8,32 +7,23 @@ import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/price_calculator_usecase.dart';
 import 'package:staika_app/domain/use_cases/price_event_usecase.dart';
 import 'package:staika_app/domain/use_cases/wallets_usecase.dart';
-import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
+import 'package:staika_app/presentation/manager/coin/wallet/base_coin_controller.dart';
+
 
 /// app-flutter
 /// Created by Lim JaeHyo
 /// Date: 2022/06/16
 /// Time: 11:16 오전
-class SendPriceController extends BaseGetXController {
+class SendPriceController extends BaseCoinGetXController {
   final PriceCalculatorUseCase _useCase = PriceCalculatorUseCase();
   final WalletsUseCase _walletsUseCase = WalletsUseCase();
   final PriceEventUseCase _priceEventUseCase = PriceEventUseCase();
 
   final RxString secretKey = RxString('');
 
-  final RxString symbol = RxString('');
-  final RxString priceUI = RxString('');
-  final RxString amountUI = RxString('');
-  final RxString increaseValue = RxString('');
-  final Rx<Color> increaseColor = Rx(Colors.blueAccent);
-  final RxString marketCapDateTimeUI = RxString('');
-  final RxString logoUrl = RxString('');
-
   ///에러 메세지용
   final RxString priceMessage = RxString('');
 
-  /// 최대 가진 코인수
-  final RxDouble maxValue = 0.0.obs;
 
   ///현재 계산된 가격
   final RxString resultRx = RxString('0');
@@ -61,17 +51,8 @@ class SendPriceController extends BaseGetXController {
     super.onInit();
     _priceEventUseCase.secretKeyEventListen(secretKey);
     _priceEventUseCase.priceEvent.listen((value) {
-      symbol.value = value.itemModel.tokenInfo.symbol;
-      priceUI.value = value.itemModel.priceInfo.priceUI;
-      increaseValue.value =
-      '${value.itemModel.isUp ? '+' : ''}${value.itemModel.priceInfo.percentChange1hUI}%${value
-          .itemModel.isUp ? '▲' : '▼'}';
-      increaseColor.value =
-      value.itemModel.isUp ? const Color.fromARGB(255, 232, 0, 0) : Colors.blueAccent;
-      marketCapDateTimeUI.value =
-      '${value.itemModel.priceInfo.marketCapDateTimeUI} (CoinMarketCap)';
-      logoUrl.value = value.itemModel.tokenInfo.logoUrl;
-      amountUI.value = value.itemModel.balance.uiAmountString;
+      setCurrencyString(value.itemModel.currencyType);
+      setWalletItemModel(value.itemModel);
       recipient.value = value.sendModel.favoritesName.isEmpty
           ?value.sendModel.publicKey
           :value.sendModel.favoritesName;
@@ -80,8 +61,7 @@ class SendPriceController extends BaseGetXController {
 
     _priceEventUseCase.feeEntity.listen((value) {
       fee.value =
-      '${value.fee.uiAmountString} ${_priceEventUseCase.isSol() ? TokenType.sol.tokenName : symbol
-          .value}';
+      '${value.fee.uiAmountString} ${_priceEventUseCase.isSol() ? TokenType.sol.tokenName : symbol.value}';
       totalWithdrawal.value =
       '${symbol.value == TokenType.sol.tokenName ? double.parse(resultRx.value) +
           double.parse(value.fee.uiAmountString) : double.parse(resultRx.value)} ${symbol.value}';
@@ -105,7 +85,7 @@ class SendPriceController extends BaseGetXController {
 
 void percentCalculator(String percent) {
   resultRx.value =
-      _useCase.percentageCalculator(maxPrice: maxValue.toString(), percent: percent).toString();
+      _useCase.percentageCalculator(maxPrice: amountUI.value, percent: percent).toString();
 }
 
 void dotCalculator() {
@@ -118,7 +98,7 @@ void lastStringRemove() {
 
 void addStringNumber(String input) {
   resultRx.value = _useCase.addStringNumber(
-      maxValue: maxValue.toString(), currentValue: resultRx.value, inputValue: input);
+      maxValue: amountUI.value, currentValue: resultRx.value, inputValue: input);
 }
 
 void initResultString() {

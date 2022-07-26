@@ -11,7 +11,7 @@ part 'price_Info_entity.g.dart';
 @freezed
 class PriceInfoEntity with _$PriceInfoEntity {
   const factory PriceInfoEntity({
-    @Default(PriceInfo()) PriceInfo priceInfo,
+    @Default(<PriceInfo>[]) List<PriceInfo> priceInfo,
     @Default(TokenInfoEntity()) TokenInfoEntity tokenInfo,
 
 }) = _PriceInfoEntity;

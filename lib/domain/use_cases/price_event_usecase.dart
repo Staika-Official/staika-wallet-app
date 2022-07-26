@@ -14,10 +14,10 @@ import 'package:staika_app/domain/use_cases/wallets_usecase.dart';
 /// Time: 2:12 오후
 class PriceEventUseCase extends BaseUseCase{
   final WalletsUseCase _walletsUseCase = WalletsUseCase();
-  final Rx<WalletItemModel> _walletItem = Rx(WalletItemModel(priceInfo: PriceInfoModel()));
+  final Rx<WalletItemModel> _walletItem = Rx(WalletItemModel(priceInfo: <PriceInfoModel>[]));
   final Rx<SendModel> _sendItem = Rx(SendModel());
   final Rx<PriceEvent> priceEvent = Rx(PriceEvent(
-      itemModel: WalletItemModel(priceInfo: PriceInfoModel()),
+      itemModel: WalletItemModel(priceInfo: <PriceInfoModel>[]),
       sendModel: SendModel()));
   final Rx<WalletFeeEntity> feeEntity = Rx(const WalletFeeEntity());
   final RxString _secretKeyEvent = RxString('');
@@ -31,17 +31,18 @@ class PriceEventUseCase extends BaseUseCase{
         _walletItem.stream,
         _sendItem.stream,
             (wallet, send) => PriceEvent(itemModel: wallet, sendModel: send)).listen((value) {
+
       priceEvent.value = value;
       maxCoin = double.parse(value.itemModel.balance.uiAmountString);
     });
     ///시크릿 키 입력후 입력받는 이벤트
     OnEventSecretKey(_secretKeyEvent);
-
-
   }
+
 
   void secretKeyEventListen(RxString secretKeyRx){
     _walletsUseCase.setNetWorkDataHelper(helper);
+
     _secretKeyEvent.listen((secretKey) async {
       priceEvent.update((val) {
         val!.secretKey = secretKey;

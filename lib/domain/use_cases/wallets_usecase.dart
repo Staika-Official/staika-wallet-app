@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:dio/dio.dart';
+import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/data/models/send_transfer_model.dart';
@@ -43,54 +44,50 @@ class WalletsUseCase extends BaseUseCase {
     helper.syncExecute2<List<AccountInfoEntity>, List<PriceInfoEntity>>(
         (cancelToken) => _getInfo(cancelToken), (cancelToken, item) {
       final StringBuffer sb = StringBuffer();
-      for (var element in item) {
-        if (element.tokenInfo.publicKey.isNotEmpty) {
-          sb.write('${element.tokenInfo.publicKey},');
+      item.asMap().forEach((index, value) {
+        sb.write(value.tokenInfo.publicKey.isEmpty ? '':value.tokenInfo.publicKey);
+        if(index < item.length-1){
+          sb.write(',');
         }
-      }
+      });
       return _getPriceInfo(cancelToken, sb.toString());
     }, (item, item2) {
       final List<WalletItemModel> tempList = [];
-      final List<double> sumPriceList = [];
       item.asMap().forEach((index, value) {
-        sumPriceList.add(item2[index].priceInfo.price * value.balance.amount);
-
+        final List<PriceInfoModel> priceInfo = [];
         final localFormat = DateFormat("MM.dd HH:mm");
-        tempList.add(WalletItemModel(
-            publicKey: value.publicKey,
-            tokenInfo: value.tokenInfo,
-            priceInfo: PriceInfoModel(
-                price: item2[index].priceInfo.price,
-                volume24h: item2[index].priceInfo.volume24h,
-                currency: item2[index].priceInfo.currency,
-                fullyDilutedMarketCap: item2[index].priceInfo.fullyDilutedMarketCap,
-                lastUpdated: item2[index].priceInfo.lastUpdated,
-                marketCap: item2[index].priceInfo.marketCap,
-                marketCapDominance: item2[index].priceInfo.marketCapDominance,
-                percentChange1h: item2[index].priceInfo.percentChange1h,
-                percentChange7d: item2[index].priceInfo.percentChange7d,
-                percentChange24h: item2[index].priceInfo.percentChange24h,
-                volumeChange24h: item2[index].priceInfo.volumeChange24h,
-                priceUI: NumberFormatUtil().getNumberToWon(item2[index].priceInfo.price, 4),
-                percentChange1hUI: item2[index].priceInfo.percentChange1h.toStringAsFixed(2),
-                marketCapDateTimeUI: item2[index].priceInfo.lastUpdated == '' ? '' :
-                localFormat.format(DateTime.parse(item2[index].priceInfo.lastUpdated).toLocal()).toString(),
-          ),
-            solBalance: value.balance ,
-            balance: value.balance,
-            isUp: item2[index].priceInfo.percentChange1h >= 0,
-            isNew: false,
-            priceUI: NumberFormatUtil()
-                .getNumberToWon(item2[index].priceInfo.price * value.balance.amount, 4),
-            owner: value.owner));
+        item2[index].priceInfo.asMap().forEach((priceIndex, priceValue) {
+          final PriceInfoModel priceInfoModel = PriceInfoModel(
+          price: item2[index].priceInfo[priceIndex].price,
+          volume24h: item2[index].priceInfo[priceIndex].volume24h,
+          currency: item2[index].priceInfo[priceIndex].currency,
+          fullyDilutedMarketCap: item2[index].priceInfo[priceIndex].fullyDilutedMarketCap,
+          lastUpdated: item2[index].priceInfo[priceIndex].lastUpdated,
+          marketCap: item2[index].priceInfo[priceIndex].marketCap,
+          marketCapDominance: item2[index].priceInfo[priceIndex].marketCapDominance,
+          percentChange1h: item2[index].priceInfo[priceIndex].percentChange1h,
+          percentChange7d: item2[index].priceInfo[priceIndex].percentChange7d,
+          percentChange24h: item2[index].priceInfo[priceIndex].percentChange24h,
+          volumeChange24h: item2[index].priceInfo[priceIndex].volumeChange24h,
+          isUp: item2[index].priceInfo.isEmpty ? false: item2[index].priceInfo[priceIndex].percentChange1h >= 0,
+          priceUI: NumberFormatUtil().getNumberToWon(item2[index].priceInfo[priceIndex].price, 4),
+          percentChange1hUI: item2[index].priceInfo[priceIndex].percentChange1h.toStringAsFixed(2),
+          marketCapDateTimeUI: item2[index].priceInfo[priceIndex].lastUpdated == '' ? '' :
+          localFormat.format(DateTime.parse(item2[index].priceInfo[priceIndex].lastUpdated).toLocal()).toString());
+          priceInfo.add(priceInfoModel);
+        });
+          tempList.add(WalletItemModel(
+              publicKey: value.publicKey,
+              tokenInfo: value.tokenInfo,
+              priceInfo: priceInfo,
+              solBalance: value.balance ,
+              balance: value.balance,
+              isNew: false,
+              owner: value.owner));
       });
       final AmountEntity solItem = tempList.where((element) => element.tokenInfo.symbol == 'SOL').last.balance;
 
-      final double result =
-          sumPriceList.fold(0, (previousValue, element) => previousValue + element);
       final WalletModel walletModel = WalletModel(
-          currentSumPrice: result,
-          currentSumPriceUI: NumberFormatUtil().getNumberToWon(result, 4),
           itemList: tempList.map((e) {
             if( e.tokenInfo.symbol == TokenType.ezt.name){
               e.solBalance = solItem;
