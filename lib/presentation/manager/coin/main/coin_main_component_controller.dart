@@ -39,6 +39,7 @@ class CoinComponentController extends BaseGetXController {
   @override
   void onReady() async {
     super.onReady();
+    memberInfo.value = await _memberUseCase.getMemberUserInfo();
     displayNickname.value = await _memberUseCase.nickname;
   }
 

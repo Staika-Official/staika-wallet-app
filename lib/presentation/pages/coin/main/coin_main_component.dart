@@ -42,15 +42,16 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
                     height: 60,
                     width: 60,
                     alignment: Alignment.topCenter,
-                    child: logic.memberInfo.value.profileImageUrl.toString().isNotEmpty
-                        ? ClipRRect(borderRadius: BorderRadius.circular(60 / 2), child: Image.network(logic.memberInfo.value.profileImageUrl, height: 60, fit: BoxFit.cover))
-                        : ClipRRect(
-                            borderRadius: BorderRadius.circular(60 / 2),
-                            child: const Image(
-                              image: AssetImage('assets/images/coin_main_profile.png'),
-                              fit: BoxFit.fill,
-                            ),
-                          ),
+                    child: CircleAvatar(
+                      radius: 35,
+                      backgroundImage: logic.memberInfo.value.profileImageUrl.isNotEmpty
+                          ? NetworkImage(
+                              logic.memberInfo.value.profileImageUrl,
+                            ) as ImageProvider
+                          : AssetImage(
+                              'assets/images/coin_main_profile.png',
+                            ) as ImageProvider,
+                    ),
                   );
                 }),
               ],

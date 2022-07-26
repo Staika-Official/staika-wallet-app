@@ -123,21 +123,15 @@ class Preferences extends BaseViewWidget<PreferenceController> {
               padding: const EdgeInsets.symmetric(horizontal: 15),
               child: Row(
                 children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(45),
-                    child: controller!.user.value.profileImageUrl.isNotEmpty
-                        ? Image.network(
+                  CircleAvatar(
+                    radius: 22.5,
+                    backgroundImage: controller!.user.value.profileImageUrl.isNotEmpty
+                        ? NetworkImage(
                             controller.user.value.profileImageUrl,
-                            width: 45,
-                            height: 45,
-                            fit: BoxFit.fitWidth,
-                          )
-                        : Image.asset(
+                          ) as ImageProvider
+                        : AssetImage(
                             'assets/images/coin_main_profile.png',
-                            width: 45,
-                            height: 45,
-                            fit: BoxFit.fitWidth,
-                          ),
+                          ) as ImageProvider,
                   ),
                   Expanded(
                     child: Padding(
