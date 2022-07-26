@@ -27,7 +27,7 @@ class WithdrawUseCase extends BaseUseCase {
 
   Future<List<BoardPostsModel>> getWithdrawInfo() async {
     final Completer<List<BoardPostsModel>> completer = Completer();
-    helper.execute<List<BoardPostsEntity>>((cancelToken) => _boardPostRepositoryImpl.getPosts(token: cancelToken, boardTypes: ["WITHDRAW"]), (terms) {
+    helper.execute<List<BoardPostsEntity>>((cancelToken) => _boardPostRepositoryImpl.getPosts(token: cancelToken, boardTypes: "WITHDRAW"), (terms) {
       List<BoardPostsModel> withdrawInfoList = terms.map((term) {
         BoardPostsModel model = BoardPostsModel.fromJson(term.toJson());
         model.isRequired = term.meta != 'selection';

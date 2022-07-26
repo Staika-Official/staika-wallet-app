@@ -223,15 +223,15 @@ class Preferences extends BaseViewWidget<PreferenceController> {
                 ),
                 PreferenceItem(
                   title: '이용약관',
-                  onTap: () => Get.toNamed(Routes.terms, arguments: {'termCode': 'TERMS'}),
+                  onTap: () => Get.toNamed(Routes.terms, arguments: {'termType': 'TERMS'}),
                 ),
                 PreferenceItem(
                   title: '개인정보 처리방침',
-                  onTap: () => Get.toNamed(Routes.terms, arguments: {'termCode': 'PRIVACY'}),
+                  onTap: () => Get.toNamed(Routes.terms, arguments: {'termType': 'PRIVACY'}),
                 ),
                 PreferenceItem(
                   title: '마케팅 동의',
-                  onTap: () => Get.toNamed(Routes.terms, arguments: {'termCode': 'MARKETING'}),
+                  onTap: () => Get.toNamed(Routes.terms, arguments: {'termType': 'MARKETING'}),
                 ),
               ],
             ),

@@ -121,7 +121,11 @@ abstract class RestClient {
 
   ///보드 로드
   @GET("/api/posts/list")
-  Future<List<BoardPostsEntity>> getPosts(@CancelRequest() CancelToken cancelToken, @Query('boardTypes') List<String> boardTypes, @Queries() Map<String, dynamic> model);
+  Future<List<BoardPostsEntity>> getPosts(@CancelRequest() CancelToken cancelToken, @Queries() Map<String, dynamic> model);
+
+  ///보드 로드
+  @GET("/api/posts/listOne")
+  Future<List<BoardPostsEntity>> getFirstPosts(@CancelRequest() CancelToken cancelToken, @Queries() Map<String, dynamic> model);
 
   /// 1.2 이용약관 히스토리 등록
   @POST("/api/terms-histories/users/{userId}")

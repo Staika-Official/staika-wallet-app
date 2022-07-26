@@ -9,7 +9,6 @@ import 'package:staika_app/domain/entity/terms_history_entity.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/terms_usecase.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
-import 'package:staika_app/presentation/components/mixin/network_data_helper.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
 class JoinTermController extends BaseGetXController {
@@ -21,7 +20,7 @@ class JoinTermController extends BaseGetXController {
 
   @override
   void onReady() async {
-    terms.value = await _joinTermsUseCase.getTermsList();
+    terms.value = await _joinTermsUseCase.getTermsList(boardTypes: 'TERMS,PRIVACY,MARKETING');
   }
 
   void checkTerm(BoardPostsModel term) {
@@ -36,13 +35,13 @@ class JoinTermController extends BaseGetXController {
     isRequiredAgreed.value = allAgreed.value;
   }
 
-  void agreeJoinTerms({Function(String)? error}) async{
-    if(await _joinTermsUseCase.agreeJoinTerms(terms.map((model) => TermsHistoryModel(terms: model.title, postId: model.id, activated: model.isChecked)).toList(), error: error)) {
+  void agreeJoinTerms({Function(String)? error}) async {
+    if (await _joinTermsUseCase.agreeJoinTerms(terms.map((model) => TermsHistoryModel(terms: model.title, postId: model.id, activated: model.isChecked)).toList(), error: error)) {
       next();
     }
   }
 
-  void next() async{
+  void next() async {
     SignInStep step = SignInStep.email;
     String routeName = Routes.joinVerificationEmail;
     switch (AuthService.to.socialType.value) {
@@ -53,15 +52,15 @@ class JoinTermController extends BaseGetXController {
         break;
       case SocialType.APPLE:
         String? email = await localSaveUseCase.loadEmail();
-        if(email != null){
-          if(isFakeEmail(email)){
+        if (email != null) {
+          if (isFakeEmail(email)) {
             step = SignInStep.email;
             routeName = Routes.joinVerificationEmail;
-          }else {
+          } else {
             step = SignInStep.password;
             routeName = Routes.joinCreationWalletPassword;
           }
-        }else{
+        } else {
           sendErrorMessage('Email must be not null!', type: ErrorViewType.confirm);
         }
         break;
