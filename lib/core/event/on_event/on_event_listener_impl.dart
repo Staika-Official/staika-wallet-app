@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:staika_app/core/event/event_bus.dart';
+import 'package:staika_app/core/event/event_model.dart';
 import 'package:staika_app/data/models/send_model.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
 
@@ -32,15 +33,15 @@ class OnEventSelectSendModel implements OnEventListener<SendModel>{
     item.value = e;
   }
 }
-class OnEventSecretKey implements OnEventListener<String>{
-  final RxString secretKey;
+class OnEventSecretKey implements OnEventListener<SecretKeyEvent>{
+  final Rx<SecretKeyEvent> secretKey;
 
   OnEventSecretKey(this.secretKey){
-    RxEventBus.getInstance().registerListener<String>(this);
+    RxEventBus.getInstance().registerListener<SecretKeyEvent>(this);
   }
 
   @override
-  void onEvent(String e) {
+  void onEvent(SecretKeyEvent e) {
     secretKey.value = e;
   }
 }

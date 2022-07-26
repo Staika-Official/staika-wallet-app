@@ -5,6 +5,7 @@
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/event/event_bus.dart';
+import 'package:staika_app/core/event/event_model.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/domain/use_cases/verification_private_key_usecase.dart';
 
@@ -26,7 +27,8 @@ class SendPasswordConfirmController extends GetxController {
       f('비밀번호가 일치하지 않습니다.');
       return;
     }
-      RxEventBus.getInstance().postEvent(resultSecretKey);
+
+      RxEventBus.getInstance().postEvent(SecretKeyEvent(resultSecretKey));
       Get.back();
       // Get.toNamed (Routes.coinPrice);
   }

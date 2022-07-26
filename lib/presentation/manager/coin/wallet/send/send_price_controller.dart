@@ -19,7 +19,7 @@ class SendPriceController extends BaseCoinGetXController {
   final WalletsUseCase _walletsUseCase = WalletsUseCase();
   final PriceEventUseCase _priceEventUseCase = PriceEventUseCase();
 
-  final RxString secretKey = RxString('');
+  final RxBool isTrigger = RxBool(false);
   final RxString priceTransaction = RxString('');
 
   ///에러 메세지용
@@ -41,6 +41,8 @@ class SendPriceController extends BaseCoinGetXController {
   final RxBool _isNotExist = RxBool(false);
   final RxBool isShortage = RxBool(false);
 
+  final RxString resultMsg = RxString('');
+
   @override
   List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
     return list..add(_walletsUseCase)..add(_priceEventUseCase);
@@ -49,7 +51,7 @@ class SendPriceController extends BaseCoinGetXController {
   @override
   void onInit() {
     super.onInit();
-    _priceEventUseCase.secretKeyEventListen(secretKey);
+    _priceEventUseCase.secretKeyEventListen(isTrigger);
     _priceEventUseCase.priceEvent.listen((value) {
       setCurrencyString(value.itemModel.currencyType);
       setWalletItemModel(value.itemModel);
@@ -59,7 +61,7 @@ class SendPriceController extends BaseCoinGetXController {
       recipientType.value = value.sendModel.favoritesName.isEmpty ? '주소 :  ' : '받는 사람 :  ';
     });
 
-    _priceEventUseCase.feeEntity.listen((value) {
+    _priceEventUseCase.feeSubject.listen((value) {
       fee.value =
       '${value.fee.uiAmountString} ${_priceEventUseCase.isSol() ? TokenType.sol.tokenName : symbol.value}';
       totalWithdrawal.value =
@@ -73,8 +75,15 @@ class SendPriceController extends BaseCoinGetXController {
       shortageMessage.value = isShortage.value ? _priceEventUseCase.getAmount() : "";
       agreementCheck(false);
     });
+
     resultRx.listen((value) {
       priceTransaction.value = _useCase.priceTransaction(currentValue: value,onePrice: price.value);
+    });
+    isShortage.listen((isShortage) {
+      isNext.value = !isShortage;
+    });
+    isNext.listen((isNext) {
+      resultMsg.value = isNext ? '코인을 송금하시겠습니까?' : '송금할수 없습니다';
     });
   }
 
@@ -86,39 +95,41 @@ class SendPriceController extends BaseCoinGetXController {
   }
 
 
-void percentCalculator(String percent) {
-  resultRx.value =
-      _useCase.percentageCalculator(maxPrice: amountUI.value, percent: percent).toString();
+  void percentCalculator(String percent) {
+    resultRx.value =
+        _useCase.percentageCalculator(maxPrice: amountUI.value, percent: percent).toString();
+  }
+
+  void dotCalculator() {
+    resultRx.value = _useCase.dotCalculator(currentValue: resultRx.value);
+  }
+
+  void lastStringRemove() {
+    resultRx.value = _useCase.lastStringRemove(currentValue: resultRx.value);
+  }
+
+  void addStringNumber(String input) {
+    resultRx.value = _useCase.addStringNumber(
+        maxValue: amountUI.value, currentValue: resultRx.value, inputValue: input);
+  }
+
+  void initResultString() {
+    resultRx.value = '0';
+  }
+
+  void inputPassword() {
+    _priceEventUseCase.priceEvent.update((val) {val!.amount = double.parse(resultRx.value);});
+    Get.toNamed(Routes.coinPassword);
+  }
+
+  void next() {
+    final PriceEvent event = PriceEvent(
+        itemModel: _priceEventUseCase.priceEvent.value.itemModel,
+        sendModel: _priceEventUseCase.priceEvent.value.sendModel,
+        secretKey: _priceEventUseCase.priceEvent.value.secretKey,
+        amount: double.parse(resultRx.value));
+
+    RxEventBus.getInstance().postOneEvent(event);
+    Get.toNamed(Routes.coinCompletion);
+  }
 }
-
-void dotCalculator() {
-  resultRx.value = _useCase.dotCalculator(currentValue: resultRx.value);
-}
-
-void lastStringRemove() {
-  resultRx.value = _useCase.lastStringRemove(currentValue: resultRx.value);
-}
-
-void addStringNumber(String input) {
-  resultRx.value = _useCase.addStringNumber(
-      maxValue: amountUI.value, currentValue: resultRx.value, inputValue: input);
-}
-
-void initResultString() {
-  resultRx.value = '0';
-}
-
-void inputPassword() {
-  Get.toNamed(Routes.coinPassword);
-}
-
-void next() {
-  final PriceEvent event = PriceEvent(
-      itemModel: _priceEventUseCase.priceEvent.value.itemModel,
-      sendModel: _priceEventUseCase.priceEvent.value.sendModel,
-      secretKey: secretKey.value,
-      amount: double.parse(resultRx.value));
-
-  RxEventBus.getInstance().postOneEvent(event);
-  Get.toNamed(Routes.coinCompletion);
-}}

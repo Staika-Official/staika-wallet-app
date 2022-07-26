@@ -20,11 +20,12 @@ class PriceEventUseCase extends BaseUseCase{
       itemModel: WalletItemModel(priceInfo: <PriceInfoModel>[]),
       sendModel: SendModel()));
   final Rx<WalletFeeEntity> feeEntity = Rx(const WalletFeeEntity());
-  final RxString _secretKeyEvent = RxString('');
-   double maxCoin =0.0;
+  final RxDart.PublishSubject<WalletFeeEntity> feeSubject = RxDart.PublishSubject();
+  final Rx<SecretKeyEvent> _secretKeyEvent = Rx(SecretKeyEvent(''));
+  double maxCoin = 0.0;
+  late ShortageType _shortageType;
 
   PriceEventUseCase(){
-
     OnEventSelectWalletItemModel(_walletItem);
     OnEventSelectSendModel(_sendItem);
     RxDart.ZipStream.zip2<WalletItemModel, SendModel, PriceEvent>(
@@ -37,15 +38,20 @@ class PriceEventUseCase extends BaseUseCase{
     });
     ///시크릿 키 입력후 입력받는 이벤트
     OnEventSecretKey(_secretKeyEvent);
+
+    setShortageType(SolShortage(feeEntity, priceEvent));
   }
 
+  setShortageType(ShortageType shortageType){
+    _shortageType = shortageType;
+  }
 
-  void secretKeyEventListen(RxString secretKeyRx){
+  void secretKeyEventListen(RxBool secretKeyRx){
     _walletsUseCase.setNetWorkDataHelper(helper);
 
-    _secretKeyEvent.listen((secretKey) async {
+    _secretKeyEvent.listen((secretKeyEvent) async {
       priceEvent.update((val) {
-        val!.secretKey = secretKey;
+        val!.secretKey = secretKeyEvent.secretKey;
       });
       ///예상 수수료 조회 api
       feeEntity.value = await _walletsUseCase.getFee(
@@ -53,22 +59,30 @@ class PriceEventUseCase extends BaseUseCase{
           destination: priceEvent.value.sendModel.publicKey,
           password: priceEvent.value.secretKey,
           func: (error) => {errorMessage(error)});
-
+      feeSubject.add(feeEntity.value);
       ///View -> bottom 호출 트리커
-      secretKeyRx.value = secretKey;
+      secretKeyRx.value = !secretKeyRx.value;
     });
-
   }
 
+  bool isShortage(){
+    return _shortageType.isShortage();
+  }
 
   String getAmount() {
-    if(isSol()){
-      if (isShortage()) {
-        return '수수료로 지급할 SOL 잔액이 부족합니다.';
-      }
+    final String symbol = priceEvent.value.itemModel.tokenInfo.symbol;
+
+    if(symbol == TokenType.sol.tokenName){
+      setShortageType(SolShortage(feeEntity, priceEvent));
     }
-    if (isShortage()) {
-    return  '수수료가 부족합니다.';
+    else if(symbol == TokenType.ezt.tokenName){
+      setShortageType(EZTShortage(feeEntity, priceEvent));
+    }
+
+    return _shortageType.isShortage() ? '수수료 부족으로 진행할 수 없습니다.' : '';
+
+    if (_shortageType.isShortage()) {
+      return isSol() ? '수수료 부족으로 진행할 수 없습니다.' : '수수료가 부족합니다.';
     }
     return '';
   }
@@ -76,10 +90,48 @@ class PriceEventUseCase extends BaseUseCase{
     final String symbol = priceEvent.value.itemModel.tokenInfo.symbol;
     return symbol == TokenType.sol.tokenName || symbol == TokenType.ezt.tokenName;
   }
+}
 
+abstract class ShortageType{
+  final Rx<WalletFeeEntity> feeEntity;
+  final Rx<PriceEvent> priceEvent;
+
+  ShortageType({required this.feeEntity, required this.priceEvent});
+
+  bool isShortage();
+}
+
+class SolShortage extends ShortageType{
+  SolShortage(Rx<WalletFeeEntity> feeEntity, Rx<PriceEvent> priceEvent) : super(feeEntity : feeEntity, priceEvent : priceEvent);
+
+  @override
   bool isShortage() {
+    bool isNotExist = feeEntity.value.destination.status == FeeState.notExist.stateName;
     final String amountString = priceEvent.value.itemModel.solBalance.uiAmountString;
-   return double.parse(amountString) < 0.00005;
+    double sum = 0;
+    if(isNotExist){
+      sum = double.parse(feeEntity.value.fee.uiAmountString) + double.parse(feeEntity.value.destination.uiAmountString) + priceEvent.value.amount;
+    }else{
+      sum = double.parse(feeEntity.value.fee.uiAmountString) + priceEvent.value.amount;
+    }
+    return double.parse(amountString) < sum;
   }
 
+}
+
+class EZTShortage extends ShortageType {
+  EZTShortage(Rx<WalletFeeEntity> feeEntity, Rx<PriceEvent> priceEvent) : super(feeEntity : feeEntity, priceEvent : priceEvent);
+
+  @override
+  bool isShortage() {
+    bool isNotExist = feeEntity.value.destination.status == FeeState.notExist.stateName;
+    final String amountString = priceEvent.value.itemModel.solBalance.uiAmountString;
+    double sum = 0;
+    if(isNotExist){
+      sum = double.parse(feeEntity.value.fee.uiAmountString) + double.parse(feeEntity.value.destination.uiAmountString);
+    }else{
+      sum = double.parse(feeEntity.value.fee.uiAmountString);
+    }
+    return double.parse(amountString) < sum;
+  }
 }

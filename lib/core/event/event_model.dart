@@ -45,3 +45,9 @@ class WalletTransferEvent {
 
   WalletTransferEvent(this.transferModel);
 }
+
+class SecretKeyEvent {
+  final String secretKey;
+
+  SecretKeyEvent(this.secretKey);
+}
