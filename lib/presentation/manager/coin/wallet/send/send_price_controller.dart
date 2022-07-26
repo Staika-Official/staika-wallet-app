@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
@@ -25,8 +24,6 @@ class SendPriceController extends BaseCoinGetXController {
   ///에러 메세지용
   final RxString priceMessage = RxString('');
 
-  /// 최대 가진 코인수
-  final RxDouble maxValue = 0.0.obs;
 
   ///현재 계산된 가격
   final RxString resultRx = RxString('0');
@@ -64,8 +61,7 @@ class SendPriceController extends BaseCoinGetXController {
 
     _priceEventUseCase.feeEntity.listen((value) {
       fee.value =
-      '${value.fee.uiAmountString} ${_priceEventUseCase.isSol() ? TokenType.sol.tokenName : symbol
-          .value}';
+      '${value.fee.uiAmountString} ${_priceEventUseCase.isSol() ? TokenType.sol.tokenName : symbol.value}';
       totalWithdrawal.value =
       '${symbol.value == TokenType.sol.tokenName ? double.parse(resultRx.value) +
           double.parse(value.fee.uiAmountString) : double.parse(resultRx.value)} ${symbol.value}';
@@ -89,7 +85,7 @@ class SendPriceController extends BaseCoinGetXController {
 
 void percentCalculator(String percent) {
   resultRx.value =
-      _useCase.percentageCalculator(maxPrice: maxValue.toString(), percent: percent).toString();
+      _useCase.percentageCalculator(maxPrice: amountUI.value, percent: percent).toString();
 }
 
 void dotCalculator() {
@@ -102,7 +98,7 @@ void lastStringRemove() {
 
 void addStringNumber(String input) {
   resultRx.value = _useCase.addStringNumber(
-      maxValue: maxValue.toString(), currentValue: resultRx.value, inputValue: input);
+      maxValue: amountUI.value, currentValue: resultRx.value, inputValue: input);
 }
 
 void initResultString() {

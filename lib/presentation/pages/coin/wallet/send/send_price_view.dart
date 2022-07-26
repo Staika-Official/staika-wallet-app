@@ -89,7 +89,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                     decoration: BoxDecoration(
                         color: const Color.fromARGB(255, 251, 238, 218),
                         borderRadius: BorderRadius.circular(15.0)),
-                    child: Text('전송 가능 수량 : ${controller.maxValue.value}'),
+                    child: Text('전송 가능 수량 : ${controller.amountUI.value}'),
                   ),
                   Padding(
                     padding: const EdgeInsets.only(top: 5.0, bottom: 5.0),
