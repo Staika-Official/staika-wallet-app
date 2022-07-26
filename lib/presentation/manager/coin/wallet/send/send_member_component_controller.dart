@@ -44,7 +44,7 @@ class SendMemberComponentController extends BaseGetXController
       }
     });
   }
-  double _offset = 0.9;
+  double _offset = 0.8;
   bool _isTriggered = false;
 
   setEditText(String text) {
@@ -67,7 +67,7 @@ class SendMemberComponentController extends BaseGetXController
           keyWord: searchKeyword.value);
       friends.addAll(list);
     }
-    _offset = 0.9;
+    _offset = 0.8;
     _isTriggered = false;
   }
 
