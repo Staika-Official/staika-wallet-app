@@ -78,7 +78,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                     ),
                   ),
                   Text(
-                    '≈ ₩ ${controller.priceUI.value}',
+                    '≈ ${controller.priceTransaction.value}',
                     style: const TextStyle(
                       fontSize: 16,
                       color: Color.fromARGB(255, 142, 142, 142),

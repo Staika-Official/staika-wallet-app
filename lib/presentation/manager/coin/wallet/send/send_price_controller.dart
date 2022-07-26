@@ -20,10 +20,10 @@ class SendPriceController extends BaseCoinGetXController {
   final PriceEventUseCase _priceEventUseCase = PriceEventUseCase();
 
   final RxString secretKey = RxString('');
+  final RxString priceTransaction = RxString('');
 
   ///에러 메세지용
   final RxString priceMessage = RxString('');
-
 
   ///현재 계산된 가격
   final RxString resultRx = RxString('0');
@@ -72,6 +72,9 @@ class SendPriceController extends BaseCoinGetXController {
       isShortage.value = _priceEventUseCase.isShortage();
       shortageMessage.value = isShortage.value ? _priceEventUseCase.getAmount() : "";
       agreementCheck(false);
+    });
+    resultRx.listen((value) {
+      priceTransaction.value = _useCase.priceTransaction(currentValue: value,onePrice: price.value);
     });
   }
 
