@@ -23,15 +23,15 @@ class VerificationTerms extends BaseViewWidget<VerificationTermsController> {
                 height: 26,
                 child: Center(
                   child: SvgPicture.asset(
-                    true ? 'assets/images/icons/icon_check_theme.svg' : 'assets/images/icons/icon_check_grey.svg',
+                    term.isChecked ? 'assets/images/icons/icon_check_theme.svg' : 'assets/images/icons/icon_check_grey.svg',
                   ),
                 ),
               ),
-              title: Text('[${true ? '필수' : '선택'}] ${term.title}'),
+              title: Text('[${term.isRequired ? '필수' : '선택'}] ${term.title}'),
               trailing: InkWell(
                 borderRadius: BorderRadius.circular(25),
                 onTap: () => {
-                  Get.toNamed(Routes.terms, arguments: {'termCode': true})
+                  Get.toNamed(Routes.terms, arguments: {'term': term})
                 },
                 child: SvgPicture.asset('assets/images/icons/icon_chevron_right_grey.svg'),
               ),
@@ -95,7 +95,7 @@ class VerificationTerms extends BaseViewWidget<VerificationTermsController> {
                   Radius.circular(13),
                 ),
               ),
-              onPressed: controller.allAgreed.value ? () => {Get.toNamed(Routes.verificationName)} : null,
+              onPressed: controller.allAgreed.value ? () => {controller.next()} : null,
               child: Text(
                 '다음',
                 style: TextStyle(

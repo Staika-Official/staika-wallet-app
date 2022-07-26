@@ -47,10 +47,12 @@ class Terms extends BaseViewWidget<TermsController> {
                   ),
                 )
               : Container(),
-          SingleChildScrollView(
-            child: Padding(
-              padding: const EdgeInsets.all(20.0),
-              child: Text(controller.term.value.content),
+          Expanded(
+            child: SingleChildScrollView(
+              child: Padding(
+                padding: const EdgeInsets.all(20.0),
+                child: Text(controller.term.value.content),
+              ),
             ),
           )
         ],

@@ -1,20 +1,23 @@
 import 'package:dio/dio.dart';
 import 'package:get/get.dart';
+import 'package:staika_app/data/models/terms_history_model.dart';
 import 'package:staika_app/data/repositories/board_post_impl.dart';
 import 'package:staika_app/data/repositories/term_repo_impl.dart';
 import 'package:staika_app/domain/entity/board_posts_entity.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
+import 'package:staika_app/domain/use_cases/terms_usecase.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
 class TermsController extends BaseGetXController {
   final BoardPostRepositoryImpl _boardPostRepositoryImpl = BoardPostRepositoryImpl();
+  final TermsUseCase _termsUseCase = TermsUseCase();
   final RxString termType = ''.obs;
   final Rx<BoardPostsEntity> term = Rx(BoardPostsEntity(id: -1, title: '', content: ''));
   final RxBool agreeMarketing = false.obs;
 
   @override
   List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
-    return list;
+    return list..add(_termsUseCase);
   }
 
   @override
@@ -36,7 +39,10 @@ class TermsController extends BaseGetXController {
     }
   }
 
-  void toggleSwitch(val) {
+  void initMarketingAgreeStatus() async {}
+
+  void toggleSwitch(val, {Function(String)? error}) async {
     agreeMarketing.value = val;
+    await _termsUseCase.agreeJoinTerms([TermsHistoryModel(terms: term.value.title, postId: term.value.id, activated: val)], error: error);
   }
 }

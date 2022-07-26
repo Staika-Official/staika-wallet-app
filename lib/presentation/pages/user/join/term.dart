@@ -5,7 +5,7 @@ import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/constants/test_name.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/components/page_header_title.dart';
-import 'package:staika_app/presentation/manager/user/join/term_controller.dart';
+import 'package:staika_app/presentation/manager/user/join/join_term_controller.dart';
 
 class JoinTerm extends BaseViewWidget<JoinTermController> {
   JoinTerm({Key? key}) : super(key: key, controller: JoinTermController());

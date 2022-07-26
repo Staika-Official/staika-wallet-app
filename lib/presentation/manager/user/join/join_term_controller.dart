@@ -5,14 +5,13 @@ import 'package:staika_app/core/helpers.dart';
 import 'package:staika_app/core/services.dart';
 import 'package:staika_app/data/models/board_post_model.dart';
 import 'package:staika_app/data/models/terms_history_model.dart';
-import 'package:staika_app/domain/entity/terms_history_entity.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/terms_usecase.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
 class JoinTermController extends BaseGetXController {
-  final TermsUseCase _joinTermsUseCase = TermsUseCase();
+  final TermsUseCase _termsUseCase = TermsUseCase();
   final RxBool allAgreed = false.obs;
   final RxBool isRequiredAgreed = false.obs;
   final RxList<BoardPostsModel> terms = List<BoardPostsModel>.empty().obs;
@@ -20,23 +19,23 @@ class JoinTermController extends BaseGetXController {
 
   @override
   void onReady() async {
-    terms.value = await _joinTermsUseCase.getTermsList(boardTypes: 'TERMS,PRIVACY,MARKETING');
+    terms.value = await _termsUseCase.getTermsList(boardTypes: 'TERMS,PRIVACY,MARKETING');
   }
 
   void checkTerm(BoardPostsModel term) {
-    terms.value = _joinTermsUseCase.checkTerm(list: terms, selectTerm: term);
+    terms.value = _termsUseCase.checkTerm(list: terms, selectTerm: term);
     allAgreed.value = terms.every((term) => term.isChecked);
     isRequiredAgreed.value = terms.every((element) => !element.isRequired || (element.isRequired && element.isChecked));
   }
 
   void checkAll() {
-    terms.value = _joinTermsUseCase.checkAll(list: terms, allAgreed: allAgreed.value);
+    terms.value = _termsUseCase.checkAll(list: terms, allAgreed: allAgreed.value);
     allAgreed.value = !allAgreed.value;
     isRequiredAgreed.value = allAgreed.value;
   }
 
   void agreeJoinTerms({Function(String)? error}) async {
-    if (await _joinTermsUseCase.agreeJoinTerms(terms.map((model) => TermsHistoryModel(terms: model.title, postId: model.id, activated: model.isChecked)).toList(), error: error)) {
+    if (await _termsUseCase.agreeJoinTerms(terms.map((model) => TermsHistoryModel(terms: model.title, postId: model.id, activated: model.isChecked)).toList(), error: error)) {
       next();
     }
   }
@@ -76,6 +75,6 @@ class JoinTermController extends BaseGetXController {
 
   @override
   List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
-    return list..add(_joinTermsUseCase);
+    return list..add(_termsUseCase);
   }
 }
