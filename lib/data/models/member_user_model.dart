@@ -10,6 +10,7 @@ class MemberUserModel {
   String profileImageUrl;
   String provider;
   String userCode;
+  bool marketingChecked;
   bool alarmEvent;
   bool alarmTransaction;
 
@@ -21,6 +22,7 @@ class MemberUserModel {
     this.profileImageUrl = '',
     this.provider = '',
     this.userCode = '',
+    this.marketingChecked = true,
     this.alarmEvent = true,
     this.alarmTransaction = true,
   });
