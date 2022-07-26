@@ -32,6 +32,7 @@ abstract class BaseCoinGetXController extends BaseGetXController {
     isPriceInfo.value = _isPriceInfo(walletItem.value);
     onePriceUI.value = _getOnePriceUI(walletItem.value);
     increaseValue.value = _getIncrease(walletItem.value);
+    amountUI.value =  _getAmount(walletItem.value);
     increaseColor.value = _getIncreaseColor(walletItem.value);
     priceUI.value = _getPriceUI(walletItem.value);
     marketCapDateTimeUI.value = _getMarketCapDateTime(walletItem.value);
@@ -41,9 +42,8 @@ abstract class BaseCoinGetXController extends BaseGetXController {
   setCurrencyString(CurrencyType type) {
     final int index =
         CurrencyType.values.where((element) => element.index == type.index).first.index;
-    currencyIndex.value = index;
-    currencyString.value = currencyIndex.value == 1 ? '\$' : '₩';
-    currencyStringUI.value = currencyIndex.value == 1 ? '달러' : '원';
+
+    setCurrencyIndex(index);
   }
 
   void setCurrencyIndex(int index) {
@@ -57,7 +57,9 @@ abstract class BaseCoinGetXController extends BaseGetXController {
         ? '${item.priceInfo[currencyIndex.value].marketCapDateTimeUI} (CoinMarketCap)'
         : '';
   }
-
+  String _getAmount(WalletItemModel item) {
+    return item.balance.uiAmountString;
+  }
   String _getLogoUrl(WalletItemModel item) {
     return item.tokenInfo.logoUrl;
   }
