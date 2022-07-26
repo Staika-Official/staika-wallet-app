@@ -18,6 +18,7 @@ abstract class BaseCoinGetXController extends BaseGetXController {
   final RxString tokenName = RxString('');
   final RxString symbol = RxString('');
   final RxString priceUI = RxString('');
+  final RxString price = RxString('');
   final RxString amountUI = RxString('');
   final RxBool isPriceInfo = RxBool(false);
   final RxString onePriceUI = RxString('');
@@ -35,6 +36,7 @@ abstract class BaseCoinGetXController extends BaseGetXController {
     amountUI.value =  _getAmount(walletItem.value);
     increaseColor.value = _getIncreaseColor(walletItem.value);
     priceUI.value = _getPriceUI(walletItem.value);
+    price.value = _getPrice(walletItem.value);
     marketCapDateTimeUI.value = _getMarketCapDateTime(walletItem.value);
     symbol.value = _getSymbol(walletItem.value);
   }
@@ -101,4 +103,10 @@ abstract class BaseCoinGetXController extends BaseGetXController {
         ? '${currencyString.value} ${item.priceInfo[currencyIndex.value].priceUI}'
         : '${currencyString.value} 0';
   }
+  String _getPrice(WalletItemModel item) {
+    return _isPriceInfo(item)
+        ?'${item.priceInfo[currencyIndex.value].price}'
+        :'0';
+  }
+
 }
