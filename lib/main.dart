@@ -16,6 +16,7 @@ import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/core/services.dart';
 import 'package:staika_app/presentation/pages/coin/main/coin_main_view.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/detail/wallet_detail_view.dart';
+import 'package:staika_app/presentation/components/basic_webview.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/recive/wallet_receive_view.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/send/send_main_view.dart';
 import 'package:staika_app/presentation/pages/event/event_detail.dart';
@@ -136,6 +137,7 @@ class MyApp extends StatelessWidget {
         GetPage(name: Routes.withdrawComplete, page: () => WithdrawComplete()),
         GetPage(name: Routes.terms, page: () => Terms()),
         GetPage(name: Routes.walletPassword, page: () => WalletPassword()),
+        GetPage(name: Routes.webView, page: () => BasicWebView()),
       ],
     );
   }
