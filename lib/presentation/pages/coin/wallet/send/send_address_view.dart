@@ -33,7 +33,9 @@ class SendAddressView extends StatelessWidget {
                   height: 24,
                   padding: const EdgeInsets.only(left: 20),
                   child: InkWell(
-                    onTap: () {},
+                    onTap: () {
+                      Get.toNamed(Routes.coinQRScan);
+                    },
                     child: Image.asset('assets/images/ic_qrcode.png')
                   ),
                 ),
