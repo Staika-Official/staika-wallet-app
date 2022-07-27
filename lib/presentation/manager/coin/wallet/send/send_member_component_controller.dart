@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/data/models/send_model.dart';
@@ -68,6 +69,7 @@ class SendMemberComponentController extends BaseGetXController implements Select
 
   @override
   selectMember(SendModel model) {
+    model.whereType = WhereFromSelectMemberType.memberSearch;
     RxEventBus.getInstance().postOneEvent(model);
     Get.toNamed(Routes.coinPrice);
   }

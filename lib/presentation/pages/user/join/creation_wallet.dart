@@ -72,7 +72,7 @@ class CreationWallet extends BaseViewWidget<CreationWalletController> {
                         child: Image.asset("assets/images/ic_alet.png"),
                       ),
                       Container(
-                        margin: EdgeInsets.only(top: 18),
+                        margin: const EdgeInsets.only(top: 18),
                         child: const Text(
                           '잠시 후 다시 시도해 주세요.',
                           style: TextStyle(fontSize: 22, color: Colors.black),
@@ -102,33 +102,68 @@ class CreationWallet extends BaseViewWidget<CreationWalletController> {
             height: 60,
             child: Obx(() {
               return Visibility(
-                visible: isErrorProgress.value,
-                child: MaterialButton(
-                  key: const Key('next'),
-                  height: 60,
-                  elevation: 0,
-                  color: Colors.black,
-                  disabledColor: const Color(0xffe8e8e8),
-                  shape: const RoundedRectangleBorder(
-                    borderRadius: BorderRadius.all(
-                      Radius.circular(13),
+                  visible: isErrorProgress.value,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    child: Row(
+                      children: <Widget>[
+                        Expanded(
+                          flex: 133,
+                          child: MaterialButton(
+                            height: 60,
+                            elevation: 0,
+                            color: Colors.black,
+                            disabledColor: const Color(0xffe8e8e8),
+                            shape: const RoundedRectangleBorder(
+                              borderRadius: BorderRadius.all(
+                                Radius.circular(13),
+                              ),
+                            ),
+                            onPressed: () {
+                               controller!.createWallet();
+                            },
+                            child: const Text(
+                              '재시도',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w500,
+                                fontSize: 16,
+                              ),
+                            ),
+                          ),
+                        ),
+                        const Spacer(
+                          flex: 10,
+                        ),
+                        Expanded(
+                          flex: 202,
+                          child: MaterialButton(
+                            height: 60,
+                            elevation: 0,
+                            color: const Color.fromARGB(255, 232, 232, 232),
+                            disabledColor: const Color(0xffe8e8e8),
+                            shape: const RoundedRectangleBorder(
+                              borderRadius: BorderRadius.all(
+                                Radius.circular(13),
+                              ),
+                            ),
+                            onPressed: () {
+                              controller!.laterReTry();
+                            },
+                            child: const Text(
+                              '나중에 다시하기',
+                              style: TextStyle(
+                                color: Color.fromARGB(255, 115, 115, 115),
+                                fontWeight: FontWeight.w500,
+                                fontSize: 16,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
-                  ),
-                  onPressed: () {
-
-                  },
-                  child: const Text(
-                    '확인',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w500,
-                      fontSize: 16,
-                    ),
-                  ),
-                ),
-              );
-            })
-        ),
+                  ));
+            })),
       ],
     );
   }

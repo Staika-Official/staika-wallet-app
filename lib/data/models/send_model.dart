@@ -1,4 +1,5 @@
 import 'package:json_annotation/json_annotation.dart';
+import 'package:staika_app/core/constants/enums.dart';
 part 'send_model.g.dart';
 
 /// app-flutter
@@ -20,6 +21,7 @@ class SendModel {
   int userId;
   int walletId;
   String walletName;
+  WhereFromSelectMemberType whereType;
 
   SendModel(
       {this.idx = -1,
@@ -33,6 +35,7 @@ class SendModel {
       this.publicKey = '',
       this.userId = -1,
       this.walletId = -1,
+      this.whereType = WhereFromSelectMemberType.none,
       this.walletName = ''});
 
   factory SendModel.fromJson(Map<String, dynamic> json) => _$SendModelFromJson(json);
