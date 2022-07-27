@@ -79,7 +79,7 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
                   Switch(
                     value: logic.isKRW.value,
                     onChanged: (value) {
-                      logic.setWitchValue(value);
+                      logic.setSwitchValue(value);
                     },
                   ),
                 ],

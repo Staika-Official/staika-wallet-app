@@ -56,7 +56,7 @@ class CoinComponentController extends BaseCoinGetXController {
     }
   }
 
-  void setWitchValue(bool value) {
+  void setSwitchValue(bool value) {
     isKRW.value = value;
     setCurrencyIndex(value ? 1 : 0);
     setCurrentSumPriceUI(walletModelItems.value.itemList);
