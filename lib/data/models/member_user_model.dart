@@ -6,23 +6,23 @@ class MemberUserModel {
   int id;
   String email;
   String nickname;
-  String phone;
   String profileImageUrl;
-  String provider;
   String userCode;
-  bool alarmEvent;
+  bool marketingChecked;
   bool alarmTransaction;
+  bool alarmEvent;
+  String provider;
 
   MemberUserModel({
     required this.id,
     this.email = '',
     this.nickname = '',
-    this.phone = '',
     this.profileImageUrl = '',
-    this.provider = '',
     this.userCode = '',
-    this.alarmEvent = true,
-    this.alarmTransaction = true,
+    this.marketingChecked = false,
+    this.alarmTransaction = false,
+    this.alarmEvent = false,
+    this.provider = '',
   });
 
   factory MemberUserModel.fromJson(Map<String, dynamic> json) => _$MemberUserModelFromJson(json);

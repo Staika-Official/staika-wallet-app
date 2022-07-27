@@ -7,11 +7,13 @@ class TermsHistoryModel {
   String terms;
   int postId;
   bool activated;
+  String boardType;
 
   TermsHistoryModel({
     required this.terms,
     required this.postId,
-    required this.activated
+    required this.activated,
+    required this.boardType
   });
 
   Map<String, dynamic> toJson() => _$TermsHistoryModelToJson(this);
