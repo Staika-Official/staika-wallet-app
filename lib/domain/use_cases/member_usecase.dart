@@ -24,6 +24,11 @@ class MemberUseCase extends BaseUseCase {
     return (nickname == '' || nickname == null || nickname == email) ? '사용자' : nickname;
   }
 
+  Future<String> get profileImageUrl async {
+    String? profileImage = await _localSaveUseCase.loadProfileImage();
+    return profileImage ?? '';
+  }
+
   Future<MemberUserModel> getMemberUserInfo() async {
     final Completer<MemberUserModel> completer = Completer();
     String? id = await _localSaveUseCase.loadUaaId();

@@ -1,6 +1,3 @@
-
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
@@ -16,8 +13,7 @@ import 'package:staika_app/presentation/manager/common/base_get_controller.dart'
 /// Date: 2022/06/10
 /// Time: 11:16 오전
 ///
-class SendMemberComponentController extends BaseGetXController
-    implements SelectFavoriteImp<SendModel> {
+class SendMemberComponentController extends BaseGetXController implements SelectFavoriteImp<SendModel> {
   final RxList<SendModel> friends = List<SendModel>.empty().obs;
   final RxString searchKeyword = RxString('');
   final SendUseCase _sendUseCase = SendUseCase();
@@ -33,17 +29,17 @@ class SendMemberComponentController extends BaseGetXController
     super.onInit();
     listScrollController.addListener(() {
       double trigger = _offset * listScrollController.position.maxScrollExtent;
-      if(listScrollController.position.pixels > trigger){
-        if(!_isTriggered){
+      if (listScrollController.position.pixels > trigger) {
+        if (!_isTriggered) {
           _isTriggered = true;
-        }
-        else{
+        } else {
           _offset = 10;
           searchMember(cursorAddress: friends.last.publicKey, cursorNickname: friends.last.nickname);
         }
       }
     });
   }
+
   double _offset = 0.9;
   bool _isTriggered = false;
 
@@ -56,15 +52,9 @@ class SendMemberComponentController extends BaseGetXController
       return;
     }
     if (friends.isEmpty) {
-      friends.value = await _sendUseCase.searchMember(
-          cursorAddress: cursorAddress,
-          cursorNickname: cursorNickname,
-          keyWord: searchKeyword.value);
+      friends.value = await _sendUseCase.searchMember(cursorAddress: cursorAddress, cursorNickname: cursorNickname, keyWord: searchKeyword.value);
     } else {
-      List<SendModel> list = await _sendUseCase.searchMember(
-          cursorAddress: cursorAddress,
-          cursorNickname: cursorNickname,
-          keyWord: searchKeyword.value);
+      List<SendModel> list = await _sendUseCase.searchMember(cursorAddress: cursorAddress, cursorNickname: cursorNickname, keyWord: searchKeyword.value);
       friends.addAll(list);
     }
     _offset = 0.9;
@@ -75,7 +65,8 @@ class SendMemberComponentController extends BaseGetXController
   selectFavorite(SendModel item) {
     friends.value = _sendUseCase.selectFavorite(friends, item);
   }
-  selectMember(SendModel model){
+
+  selectMember(SendModel model) {
     RxEventBus.getInstance().postOneEvent(model);
     Get.toNamed(Routes.coinPassword);
   }

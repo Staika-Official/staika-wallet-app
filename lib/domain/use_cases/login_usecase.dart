@@ -6,7 +6,6 @@ import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/response_status.dart';
 import 'package:staika_app/core/helpers.dart';
 import 'package:staika_app/data/models/sign_in_social_model.dart';
-import 'package:staika_app/data/models/wallet_secretkey_model.dart';
 import 'package:staika_app/data/repositories/login_repo_impl.dart';
 import 'package:staika_app/data/repositories/uaa_repo_impl.dart';
 import 'package:staika_app/data/repositories/wallets_repo_impl.dart';
@@ -38,6 +37,7 @@ class LoginUseCase extends BaseUseCase {
         helper.execute<UserEntity>((cancelToken) => _uaaAccountRepo.getUaaAccount(cancelToken), (value) {
           localSaveUseCase.saveUaaID(id: value.id.toString());
           localSaveUseCase.saveNickname(nickname: value.nickname.toString());
+          localSaveUseCase.saveProfileImage(profileImageUrl: value.profileImageUrl);
           localSaveUseCase.saveEmail(email: value.email.toString());
           completer.complete(LoginStatus.created);
         });
@@ -58,6 +58,7 @@ class LoginUseCase extends BaseUseCase {
         // 아이디, 이메일, 프로바이더, 인증여부 저장
         localSaveUseCase.saveUaaID(id: userEntity.id.toString());
         localSaveUseCase.saveNickname(nickname: userEntity.nickname);
+        localSaveUseCase.saveProfileImage(profileImageUrl: userEntity.profileImageUrl);
         localSaveUseCase.saveEmail(email: userEntity.email);
         localSaveUseCase.saveIsCertified(authorities: userEntity.authorities);
         localSaveUseCase.saveProviders(providers: userEntity.provider);

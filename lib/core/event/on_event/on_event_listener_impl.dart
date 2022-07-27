@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:staika_app/core/event/event_bus.dart';
+import 'package:staika_app/data/models/member_user_model.dart';
 import 'package:staika_app/data/models/send_model.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
 
@@ -15,15 +16,15 @@ class OnEventSelectWalletItemModel implements OnEventListener<WalletItemModel> {
     item.value = e;
   }
 
-  OnEventSelectWalletItemModel(this.item){
+  OnEventSelectWalletItemModel(this.item) {
     RxEventBus.getInstance().oneEventRegisterListener<WalletItemModel>(this);
   }
 }
 
-class OnEventSelectSendModel implements OnEventListener<SendModel>{
+class OnEventSelectSendModel implements OnEventListener<SendModel> {
   final Rx<SendModel> item;
 
-  OnEventSelectSendModel(this.item){
+  OnEventSelectSendModel(this.item) {
     RxEventBus.getInstance().oneEventRegisterListener<SendModel>(this);
   }
 
@@ -32,15 +33,29 @@ class OnEventSelectSendModel implements OnEventListener<SendModel>{
     item.value = e;
   }
 }
-class OnEventSecretKey implements OnEventListener<String>{
+
+class OnEventSecretKey implements OnEventListener<String> {
   final RxString secretKey;
 
-  OnEventSecretKey(this.secretKey){
+  OnEventSecretKey(this.secretKey) {
     RxEventBus.getInstance().oneEventRegisterListener<String>(this);
   }
 
   @override
   void onEvent(String e) {
     secretKey.value = e;
+  }
+}
+
+class OnEventMemberUserModel implements OnEventListener<MemberUserModel> {
+  final Rx<MemberUserModel> user;
+
+  @override
+  void onEvent(MemberUserModel user) {
+    this.user.value = user;
+  }
+
+  OnEventMemberUserModel(this.user) {
+    RxEventBus.getInstance().registerListener<MemberUserModel>(this);
   }
 }

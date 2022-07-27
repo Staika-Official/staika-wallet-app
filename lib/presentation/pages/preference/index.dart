@@ -123,16 +123,18 @@ class Preferences extends BaseViewWidget<PreferenceController> {
               padding: const EdgeInsets.symmetric(horizontal: 15),
               child: Row(
                 children: [
-                  CircleAvatar(
-                    radius: 22.5,
-                    backgroundImage: controller!.user.value.profileImageUrl.isNotEmpty
-                        ? NetworkImage(
-                            controller.user.value.profileImageUrl,
-                          ) as ImageProvider
-                        : AssetImage(
-                            'assets/images/coin_main_profile.png',
-                          ) as ImageProvider,
-                  ),
+                  Obx(() {
+                    return CircleAvatar(
+                      radius: 22.5,
+                      backgroundImage: controller!.user.value.profileImageUrl.isNotEmpty
+                          ? NetworkImage(
+                              controller.user.value.profileImageUrl,
+                            ) as ImageProvider
+                          : AssetImage(
+                              'assets/images/coin_main_profile.png',
+                            ) as ImageProvider,
+                    );
+                  }),
                   Expanded(
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 10),
@@ -142,7 +144,7 @@ class Preferences extends BaseViewWidget<PreferenceController> {
                         children: [
                           Obx(() {
                             return Text(
-                              controller.displayNickname.value,
+                              controller!.user.value.nickname,
                               style: const TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.w500,
@@ -193,7 +195,7 @@ class Preferences extends BaseViewWidget<PreferenceController> {
                 ),
                 PreferenceItem(
                   title: '본인인증',
-                  type: controller.isCertified.value ? ItemType.descriptive : ItemType.functional,
+                  type: controller!.isCertified.value ? ItemType.descriptive : ItemType.functional,
                   onTap: () => Get.toNamed(Routes.verificationTerm),
                   description: "인증 완료",
                 ),

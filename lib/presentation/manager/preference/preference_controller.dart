@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
+import 'package:staika_app/core/event/on_event/on_event_listener_impl.dart';
 import 'package:staika_app/core/services.dart';
 import 'package:staika_app/data/models/member_user_model.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
@@ -21,9 +22,19 @@ class PreferenceController extends BaseGetXController {
   }
 
   @override
+  void onInit() {
+    super.onInit();
+    OnEventMemberUserModel(user);
+  }
+
+  @override
   void onReady() async {
     super.onReady();
-    displayNickname.value = await _memberUseCase.nickname;
+    // displayNickname.value = await _memberUseCase.nickname;
+    user.update((user) async {
+      user!.nickname = await _memberUseCase.nickname;
+      user.profileImageUrl = await _memberUseCase.profileImageUrl;
+    });
     isCertified.value = await _localSaveUseCase.loadIsCertified();
   }
 

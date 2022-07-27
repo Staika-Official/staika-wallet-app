@@ -44,9 +44,9 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
                     alignment: Alignment.topCenter,
                     child: CircleAvatar(
                       radius: 35,
-                      backgroundImage: logic.memberInfo.value.profileImageUrl.isNotEmpty
+                      backgroundImage: logic.user.value.profileImageUrl.isNotEmpty
                           ? NetworkImage(
-                              logic.memberInfo.value.profileImageUrl,
+                              logic.user.value.profileImageUrl,
                             ) as ImageProvider
                           : AssetImage(
                               'assets/images/coin_main_profile.png',
@@ -61,7 +61,7 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
             ),
             Obx(() {
               return Text(
-                logic.displayNickname.value,
+                logic.user.value.nickname,
                 style: const TextStyle(fontSize: 14, color: Colors.grey),
               );
             }),

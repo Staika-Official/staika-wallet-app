@@ -77,10 +77,11 @@ enum PrefKey {
   signInStep,
   socialType,
   nickname,
+  profileImage,
   uaaId,
   email,
   provider,
-  certified
+  certified,
 }
 
 extension PrefKeyName on PrefKey {
@@ -100,6 +101,8 @@ extension PrefKeyName on PrefKey {
         return "UAA_ID";
       case PrefKey.nickname:
         return "NICKNAME";
+      case PrefKey.profileImage:
+        return "PROFILE_IMAGE";
       case PrefKey.email:
         return 'EMAIL';
       case PrefKey.provider:
@@ -128,7 +131,8 @@ extension HiveKeyName on HiveKey {
 enum LoginStatus { created, success, successButFakeEmail, failed }
 
 enum FeeState { available, notExist, notAvailable, unknown }
-enum ErrorViewType {normal ,confirm }
+
+enum ErrorViewType { normal, confirm }
 
 extension FeeStateName on FeeState {
   String get stateName {
@@ -144,6 +148,7 @@ extension FeeStateName on FeeState {
     }
   }
 }
+
 extension FeeStateDescription on FeeState {
   String get description {
     switch (this) {
