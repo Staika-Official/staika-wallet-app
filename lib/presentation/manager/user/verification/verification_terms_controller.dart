@@ -40,7 +40,7 @@ class VerificationTermsController extends BaseGetXController {
   }
 
   void next({Function(String)? error}) async {
-    await _termsUseCase.agreeJoinTerms(terms.map((term) => TermsHistoryModel(terms: term.title, postId: term.id, activated: term.isChecked)).toList(), error: error);
+    await _termsUseCase.agreeJoinTerms(terms.map((term) => TermsHistoryModel(terms: term.title, postId: term.id, activated: term.isChecked, boardType: term.boardType)).toList(), error: error);
     Get.toNamed(Routes.verificationName);
   }
 }
