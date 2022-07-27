@@ -2,6 +2,7 @@ class Routes {
   static const String coinList = '/coin-list';
   static const String coinDetail = '/coin/:coinName';
   static const String coinSend = '/coin/:coinName/send';
+  static const String coinQRScan = '/coin/:coinName/send/qrScan';
   static const String coinPrice = '/coin/:coinName/send/price';
   static const String coinPassword = '/coin/:coinName/send/price/password';
   static const String coinCompletion = '/coin/:coinName/send/price/password/coinCompletionView';

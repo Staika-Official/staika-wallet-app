@@ -1,6 +1,8 @@
 import 'package:json_annotation/json_annotation.dart';
 import 'package:staika_app/core/constants/enums.dart';
+import 'package:staika_app/domain/entity/account_entity.dart';
 import 'package:staika_app/domain/entity/amount_entity.dart';
+import 'package:staika_app/domain/entity/feeInfo_entity.dart';
 import 'package:staika_app/domain/entity/token_info_entity.dart';
 import 'package:staika_app/domain/entity/wallet_info_entity.dart';
 
@@ -63,6 +65,7 @@ class PriceInfoModel {
   final String percentChange1hUI;
   final String marketCapDateTimeUI;
   final bool isUp;
+
   PriceInfoModel(
       {this.currency = '',
       this.price = 0,
@@ -84,4 +87,40 @@ class PriceInfoModel {
   factory PriceInfoModel.fromJson(Map<String, Object?> json) => _$PriceInfoModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$PriceInfoModelToJson(this);
+}
+
+@JsonSerializable()
+class TransactionModel {
+   String signature;
+   String timestamp;
+   String confirmationStatus;
+   dynamic err;
+   String solscanUrl;
+   String transactionMonitorUrl;
+   AccountEntity source;
+   AccountEntity destination;
+   List<String> type;
+  AmountEntity amount;
+  AmountEntity postBalance;
+  FeeInfoEntity fee;
+  TransactionType transactionType;
+
+
+   TransactionModel({
+      this.signature = '',
+      this.timestamp = '',
+      this.confirmationStatus = '',
+      this.err = '',
+      this.solscanUrl = '',
+      this.transactionMonitorUrl = '',
+      this.source = const AccountEntity(),
+      this.destination = const AccountEntity(),
+      this.type = const [],
+      this.amount = const AmountEntity(),
+       this.postBalance = const AmountEntity(),
+      this.fee = const FeeInfoEntity(),
+      this.transactionType = TransactionType.UNKNOWN});
+
+  factory TransactionModel.fromJson(Map<String, dynamic> json) => _$TransactionModelFromJson(json);
+  Map<String, dynamic> toJson() => _$TransactionModelToJson(this);
 }
