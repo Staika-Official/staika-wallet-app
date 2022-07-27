@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:dio/dio.dart';
+import 'package:email_validator/email_validator.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:staika_app/core/constants/enums.dart';
@@ -45,8 +46,8 @@ class WalletsUseCase extends BaseUseCase {
         (cancelToken) => _getInfo(cancelToken), (cancelToken, item) {
       final StringBuffer sb = StringBuffer();
       item.asMap().forEach((index, value) {
-        sb.write(value.tokenInfo.publicKey.isEmpty ? '':value.tokenInfo.publicKey);
-        if(index < item.length-1){
+        sb.write(value.tokenInfo.publicKey.isEmpty ? '' : value.tokenInfo.publicKey);
+        if (index < item.length - 1) {
           sb.write(',');
         }
       });
@@ -58,58 +59,87 @@ class WalletsUseCase extends BaseUseCase {
         final localFormat = DateFormat("MM.dd HH:mm");
         item2[index].priceInfo.asMap().forEach((priceIndex, priceValue) {
           final PriceInfoModel priceInfoModel = PriceInfoModel(
-          price: item2[index].priceInfo[priceIndex].price,
-          volume24h: item2[index].priceInfo[priceIndex].volume24h,
-          currency: item2[index].priceInfo[priceIndex].currency,
-          fullyDilutedMarketCap: item2[index].priceInfo[priceIndex].fullyDilutedMarketCap,
-          lastUpdated: item2[index].priceInfo[priceIndex].lastUpdated,
-          marketCap: item2[index].priceInfo[priceIndex].marketCap,
-          marketCapDominance: item2[index].priceInfo[priceIndex].marketCapDominance,
-          percentChange1h: item2[index].priceInfo[priceIndex].percentChange1h,
-          percentChange7d: item2[index].priceInfo[priceIndex].percentChange7d,
-          percentChange24h: item2[index].priceInfo[priceIndex].percentChange24h,
-          volumeChange24h: item2[index].priceInfo[priceIndex].volumeChange24h,
-          isUp: item2[index].priceInfo.isEmpty ? false: item2[index].priceInfo[priceIndex].percentChange1h >= 0,
-          priceUI: NumberFormatUtil().getNumberToWon(item2[index].priceInfo[priceIndex].price, 4),
-          percentChange1hUI: item2[index].priceInfo[priceIndex].percentChange1h.toStringAsFixed(2),
-          marketCapDateTimeUI: item2[index].priceInfo[priceIndex].lastUpdated == '' ? '' :
-          localFormat.format(DateTime.parse(item2[index].priceInfo[priceIndex].lastUpdated).toLocal()).toString());
+              price: item2[index].priceInfo[priceIndex].price,
+              volume24h: item2[index].priceInfo[priceIndex].volume24h,
+              currency: item2[index].priceInfo[priceIndex].currency,
+              fullyDilutedMarketCap: item2[index].priceInfo[priceIndex].fullyDilutedMarketCap,
+              lastUpdated: item2[index].priceInfo[priceIndex].lastUpdated,
+              marketCap: item2[index].priceInfo[priceIndex].marketCap,
+              marketCapDominance: item2[index].priceInfo[priceIndex].marketCapDominance,
+              percentChange1h: item2[index].priceInfo[priceIndex].percentChange1h,
+              percentChange7d: item2[index].priceInfo[priceIndex].percentChange7d,
+              percentChange24h: item2[index].priceInfo[priceIndex].percentChange24h,
+              volumeChange24h: item2[index].priceInfo[priceIndex].volumeChange24h,
+              isUp: item2[index].priceInfo.isEmpty
+                  ? false
+                  : item2[index].priceInfo[priceIndex].percentChange1h >= 0,
+              priceUI:
+                  NumberFormatUtil().getNumberToWon(item2[index].priceInfo[priceIndex].price, 4),
+              percentChange1hUI:
+                  item2[index].priceInfo[priceIndex].percentChange1h.toStringAsFixed(2),
+              marketCapDateTimeUI: item2[index].priceInfo[priceIndex].lastUpdated == ''
+                  ? ''
+                  : localFormat
+                      .format(
+                          DateTime.parse(item2[index].priceInfo[priceIndex].lastUpdated).toLocal())
+                      .toString());
           priceInfo.add(priceInfoModel);
         });
-          tempList.add(WalletItemModel(
-              publicKey: value.publicKey,
-              tokenInfo: value.tokenInfo,
-              priceInfo: priceInfo,
-              solBalance: value.balance ,
-              balance: value.balance,
-              isNew: false,
-              owner: value.owner));
+        tempList.add(WalletItemModel(
+            publicKey: value.publicKey,
+            tokenInfo: value.tokenInfo,
+            priceInfo: priceInfo,
+            solBalance: value.balance,
+            balance: value.balance,
+            isNew: false,
+            owner: value.owner));
       });
-      final AmountEntity solItem = tempList.where((element) => element.tokenInfo.symbol == 'SOL').last.balance;
+      final AmountEntity solItem =
+          tempList.where((element) => element.tokenInfo.symbol == 'SOL').last.balance;
 
       final WalletModel walletModel = WalletModel(
           itemList: tempList.map((e) {
-            if( e.tokenInfo.symbol == TokenType.ezt.name){
-              e.solBalance = solItem;
-            }
-            return e;
-          }).toList());
+        if (e.tokenInfo.symbol == TokenType.ezt.name) {
+          e.solBalance = solItem;
+        }
+        return e;
+      }).toList());
       completer.complete(walletModel);
     });
 
     return completer.future;
   }
 
-  Future<List<TransactionEntity>> getTransactions({required String account}) async {
+  Future<List<TransactionModel>> getTransactions({required String account}) async {
     final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
     final String? wallet = await localSaveUseCase.loadPublicKey();
-    final Completer<List<TransactionEntity>> completer = Completer();
+    final Completer<List<TransactionModel>> completer = Completer();
     if (wallet == null) {
       completer.completeError('wallet 존재안함');
     }
     helper.execute<List<TransactionEntity>>(
-        (cancelToken) => _transaction.getTransactions(cancelToken, wallet!, account),
-        (value) => completer.complete(value));
+        (cancelToken) => _transaction.getTransactions(cancelToken, wallet!, account), (value) {
+      final localFormat = DateFormat("yyyy.MM.dd HH:mm:ss");
+
+      completer.complete(value.map((e){
+        final TransactionModel model =  TransactionModel(
+          type: e.type,
+           amount: e.amount,
+          destination: e.destination,
+          fee: e.fee,
+          source: e.source,
+          postBalance: e.postBalance,
+          signature: e.signature,
+          confirmationStatus: e.confirmationStatus,
+          err: e.err,
+          solscanUrl: e.solscanUrl,
+          timestamp: localFormat.format(DateTime.parse(e.timestamp)),
+            transactionType: TransactionType.values.where((item) => item.name == e.type.first).first,
+          transactionMonitorUrl: e.transactionMonitorUrl,
+        );
+        return model;
+      }).toList());
+    });
     return completer.future;
   }
 
@@ -123,7 +153,7 @@ class WalletsUseCase extends BaseUseCase {
     final String? wallet = await localSaveUseCase.loadPublicKey();
     if (wallet == null) {
       completer.completeError('wallet 존재안함');
-      if(func != null){
+      if (func != null) {
         func('wallet 존재안함');
       }
     }
@@ -170,7 +200,7 @@ class WalletsUseCase extends BaseUseCase {
         SendTransferModel(amount: amount, secretKey: password, destination: destination);
     helper.execute<WalletTransferEntity>(
         (ct) => _transfer.postTransfer(ct, wallet!, account, model),
-            (value) => completer.complete(value));
+        (value) => completer.complete(value));
     return completer.future;
   }
 }

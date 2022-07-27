@@ -135,6 +135,37 @@ enum TokenType { sol, ezt }
 
 enum CurrencyType { kor, usa }
 
+enum TransactionType {IN, OUT,FEE, UNKNOWN}
+
+extension TransactionName on TransactionType {
+  String get text {
+    switch(this){
+      case TransactionType.IN:
+       return "받기";
+      case TransactionType.OUT:
+        return "보내기";
+      case TransactionType.FEE:
+        return "수수료 지불";
+      case TransactionType.UNKNOWN:
+        return "UNKNOWN";
+    }
+  }
+}
+extension TransactionImageName on TransactionType {
+  String get imagePath {
+    switch(this){
+      case TransactionType.IN:
+        return "assets/images/wallet_detail_list_recive.png";
+      case TransactionType.OUT:
+        return "assets/images/wallet_detail_list_send.png";
+      case TransactionType.FEE:
+        return "assets/images/ic_commission.png";
+      case TransactionType.UNKNOWN:
+        return "assets/images/ic_commission.png";
+    }
+  }
+}
+
 extension CurrencyIndex on CurrencyType {
   int get index {
     switch (this) {
