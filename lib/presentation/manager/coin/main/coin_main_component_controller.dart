@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/event/event_bus.dart';
+import 'package:staika_app/core/event/on_event/on_event_listener_impl.dart';
 import 'package:staika_app/data/models/member_user_model.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
@@ -17,8 +18,7 @@ import 'package:staika_app/presentation/manager/coin/wallet/base_coin_controller
 class CoinComponentController extends BaseCoinGetXController {
   final WalletsUseCase _walletsUseCase = WalletsUseCase();
   final MemberUseCase _memberUseCase = MemberUseCase();
-  final Rx<MemberUserModel> memberInfo = Rx(MemberUserModel(id: 0));
-  final RxString displayNickname = ''.obs;
+  final Rx<MemberUserModel> user = Rx(MemberUserModel(id: 0));
   final Rx<WalletModel> walletModelItems = Rx(WalletModel(itemList: []));
   final RxBool isKRW = RxBool(false);
   final RxString currentSumPriceUI = RxString('0');
@@ -42,6 +42,7 @@ class CoinComponentController extends BaseCoinGetXController {
     walletModelItems.listen((item) {
       setCurrentSumPriceUI(item.itemList);
     });
+    OnEventMemberUserModel(user);
   }
 
   void setCurrentSumPriceUI(List<WalletItemModel> item) {
@@ -49,11 +50,7 @@ class CoinComponentController extends BaseCoinGetXController {
     for (var element in item) {
       if (double.parse(element.balance.uiAmountString) != 0) {
         if (element.priceInfo.isNotEmpty) {
-          currentSumPriceUI.value = NumberFormatUtil()
-              .getNumberToWon(
-                  (double.parse(currentSumPriceUI.value) +
-                      element.priceInfo[currencyIndex.value].price),
-                  4).toString();
+          currentSumPriceUI.value = NumberFormatUtil().getNumberToWon((double.parse(currentSumPriceUI.value) + element.priceInfo[currencyIndex.value].price), 4).toString();
         }
       }
     }
@@ -69,14 +66,18 @@ class CoinComponentController extends BaseCoinGetXController {
   void onReady() async {
     super.onReady();
     getWallets();
-    displayNickname.value = await _memberUseCase.nickname;
+    user.value = await initMemberInfo();
   }
 
   void next(WalletItemModel item) {
-    final CurrencyType type =
-        CurrencyType.values.where((element) => element.index == currencyIndex.value).first;
+    final CurrencyType type = CurrencyType.values.where((element) => element.index == currencyIndex.value).first;
     item.currencyType = type;
     RxEventBus.getInstance().postOneEvent(item);
     Get.toNamed(Routes.coinDetail);
+  }
+
+  Future<MemberUserModel> initMemberInfo() async {
+    MemberUserModel user = await _memberUseCase.getMemberUserInfo();
+    return user;
   }
 }

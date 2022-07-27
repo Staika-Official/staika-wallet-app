@@ -17,6 +17,7 @@ class MemberUserEntity with _$MemberUserEntity {
     @Default('') String phone,
     @Default('') String userCode,
     @Default('') String provider,
+    @Default(true) bool marketingChecked,
     @Default(true) bool alarmEvent,
     @Default(true) bool alarmTransaction,
   }) = _MemberUserEntity;

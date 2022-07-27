@@ -1,8 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:staika_app/presentation/components/page_header_title.dart';
+import 'package:staika_app/presentation/manager/user/withdraw_account_controller.dart';
 
 class WithdrawInfo extends StatelessWidget {
-  const WithdrawInfo({Key? key}) : super(key: key);
+  final WithdrawAccountController controller;
+
+  WithdrawInfo({Key? key, required this.controller}) : super(key: key);
+
+  List<Widget> renderAccountInfoList() {
+    return controller.accounts.value
+        .map((account) => AccountInfoComponent(
+              coinImage: account.tokenInfo.logoUrl,
+              coinName: account.tokenInfo.name,
+              amount: account.balance.amount.toString(),
+              symbol: account.tokenInfo.symbol,
+            ))
+        .toList();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -36,51 +51,77 @@ class WithdrawInfo extends StatelessWidget {
                 padding: const EdgeInsets.only(top: 5),
                 child: SingleChildScrollView(
                   physics: const ClampingScrollPhysics(),
-                  child: Column(
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              ClipRRect(
-                                borderRadius: BorderRadius.circular(18),
-                                child: Image.network("https://picsum.photos/18/18"),
-                              ),
-                              const Padding(
-                                padding: EdgeInsets.symmetric(horizontal: 6),
-                                child: Text(
-                                  '비트코인',
-                                  style: TextStyle(
-                                    color: Colors.black,
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w500,
-                                    height: 1,
-                                  ),
-                                ),
-                              )
-                            ],
-                          ),
-                          const Text(
-                            '0.00001 BTC',
-                            style: TextStyle(
-                              color: Colors.black,
-                              fontSize: 16,
-                              fontWeight: FontWeight.w500,
-                              height: 1,
-                            ),
-                          ),
-                        ],
-                      )
-                    ],
-                  ),
+                  child: Obx(() {
+                    return Column(
+                      children: [
+                        ...renderAccountInfoList(),
+                      ],
+                    );
+                  }),
                 ),
               )
             ],
           ),
         ),
       ],
+    );
+  }
+}
+
+class AccountInfoComponent extends StatelessWidget {
+  final String coinName;
+  final String coinImage;
+  final String amount;
+  final String symbol;
+
+  const AccountInfoComponent({Key? key, required this.coinName, required this.coinImage, required this.amount, required this.symbol}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 20),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox(
+                width: 18,
+                height: 18,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(18),
+                  child: Image.network(
+                    coinImage,
+                    fit: BoxFit.fitWidth,
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 6),
+                child: Text(
+                  coinName,
+                  style: const TextStyle(
+                    color: Colors.black,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
+                    height: 1,
+                  ),
+                ),
+              )
+            ],
+          ),
+          Text(
+            '$amount $symbol',
+            style: const TextStyle(
+              color: Colors.black,
+              fontSize: 16,
+              fontWeight: FontWeight.w500,
+              height: 1,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

@@ -115,9 +115,17 @@ abstract class RestClient {
   Future<MemberUserEntity> postProfileImage(@CancelRequest() CancelToken cancelToken, @Path() String id, @Body() FormData profileImageForm,
       {@Header('Content-Type') String contentType = 'multipart/form-data'});
 
+  ///회원 탈퇴
+  @PUT("/api/account/termination")
+  Future<void> withdrawAccount(@CancelRequest() CancelToken cancelToken, @Body() Map<String, dynamic> model);
+
   ///보드 로드
   @GET("/api/posts/list")
   Future<List<BoardPostsEntity>> getPosts(@CancelRequest() CancelToken cancelToken, @Queries() Map<String, dynamic> model);
+
+  ///보드 로드
+  @GET("/api/posts/listOne")
+  Future<List<BoardPostsEntity>> getFirstPosts(@CancelRequest() CancelToken cancelToken, @Queries() Map<String, dynamic> model);
 
   /// 1.2 이용약관 히스토리 등록
   @POST("/api/terms-histories/users/{userId}")

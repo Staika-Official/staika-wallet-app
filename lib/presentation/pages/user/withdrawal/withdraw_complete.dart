@@ -62,7 +62,7 @@ class WithdrawComplete extends StatelessWidget {
                       Radius.circular(13),
                     ),
                   ),
-                  onPressed: () => {Get.offAll(Routes.login)},
+                  onPressed: () => {Get.offAllNamed(Routes.login)},
                   child: const Text(
                     '다음',
                     style: TextStyle(

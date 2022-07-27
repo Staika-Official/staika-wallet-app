@@ -40,7 +40,7 @@ class BoardController extends BaseGetXController {
 
   void getPostList() {
     CancelToken cancelToken = CancelToken();
-    _boardPostImpl.getPosts(token: cancelToken, boardType: boardType.value).then((list) => boardList.value = list);
+    _boardPostImpl.getPosts(token: cancelToken, boardTypes: boardType.value).then((list) => boardList.value = list);
   }
 
   void toggleItems(newState, index) {

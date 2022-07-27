@@ -1,0 +1,46 @@
+import 'dart:async';
+import 'package:staika_app/data/models/board_post_model.dart';
+import 'package:staika_app/data/repositories/board_post_impl.dart';
+import 'package:staika_app/data/repositories/uaa_repo_impl.dart';
+import 'package:staika_app/data/repositories/wallets_repo_impl.dart';
+import 'package:staika_app/domain/entity/account_info_entity.dart';
+import 'package:staika_app/domain/entity/board_posts_entity.dart';
+import 'package:staika_app/domain/use_cases/base_usecase.dart';
+import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
+
+class WithdrawUseCase extends BaseUseCase {
+  final WalletAccountInfoRepositoryImpl _accountInfoRepositoryImpl = WalletAccountInfoRepositoryImpl();
+  final BoardPostRepositoryImpl _boardPostRepositoryImpl = BoardPostRepositoryImpl();
+  final UaaAccountRepoImpl _accountRepoImpl = UaaAccountRepoImpl();
+  final LocalSaveUseCase _localSaveUseCase = LocalSaveUseCase();
+
+  Future<List<AccountInfoEntity>> getAccountInfo() async {
+    final Completer<List<AccountInfoEntity>> completer = Completer();
+    final String? publicKey = await _localSaveUseCase.loadPublicKey();
+
+    helper.execute<List<AccountInfoEntity>>(
+      (cancelToken) => _accountInfoRepositoryImpl.getAccountInfo(cancelToken, publicKey!),
+      (value) => completer.complete(value),
+    );
+    return completer.future;
+  }
+
+  Future<List<BoardPostsModel>> getWithdrawInfo() async {
+    final Completer<List<BoardPostsModel>> completer = Completer();
+    helper.execute<List<BoardPostsEntity>>((cancelToken) => _boardPostRepositoryImpl.getPosts(token: cancelToken, boardTypes: "WITHDRAW"), (terms) {
+      List<BoardPostsModel> withdrawInfoList = terms.map((term) {
+        BoardPostsModel model = BoardPostsModel.fromJson(term.toJson());
+        model.isRequired = term.meta != 'selection';
+        return model;
+      }).toList();
+      return completer.complete(withdrawInfoList);
+    });
+    return completer.future;
+  }
+
+  Future<void> withdrawAccount() async {
+    final Completer<void> completer = Completer();
+    helper.execute((cancelToken) => _accountRepoImpl.withdrawAccount(cancelToken), (result) => completer.complete());
+    return completer.future;
+  }
+}

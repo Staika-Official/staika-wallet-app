@@ -1,16 +1,57 @@
 import 'package:get/get.dart';
+import 'package:staika_app/core/constants/route_names.dart';
+import 'package:staika_app/data/models/board_post_model.dart';
+import 'package:staika_app/domain/entity/account_info_entity.dart';
+import 'package:staika_app/domain/use_cases/base_usecase.dart';
+import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
+import 'package:staika_app/domain/use_cases/withdraw_usecase.dart';
+import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
-class WithdrawAccountController extends GetxController {
-  final RxBool isWithdrawable = false.obs;
-  final RxBool checkAll = false.obs;
-  final RxBool check1 = false.obs;
-  final RxBool check2 = false.obs;
+class WithdrawAccountController extends BaseGetXController {
+  final WithdrawUseCase _withdrawUseCase = WithdrawUseCase();
+  final LocalSaveUseCase _localSaveUseCase = LocalSaveUseCase();
+  final Rx<List<AccountInfoEntity>> accounts = Rx([]);
+  final Rx<List<BoardPostsModel>> withdrawInfoList = Rx([]);
 
-  void checkAllSteps() {
-    checkAll.value = !checkAll.value;
+  RxBool get isWithdrawable {
+    return accounts.value.every((account) => account.balance.amount == 0).obs;
   }
 
-  void checkStep() {
-    check1.value = !check1.value;
+  RxBool get checkAll {
+    return withdrawInfoList.value.every((term) => term.isChecked == true).obs;
+  }
+
+  @override
+  List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
+    return list..add(_withdrawUseCase);
+  }
+
+  @override
+  void onInit() async {
+    super.onInit();
+    accounts.value = await _withdrawUseCase.getAccountInfo();
+    withdrawInfoList.value = await _withdrawUseCase.getWithdrawInfo();
+  }
+
+  void checkAllSteps() {
+    withdrawInfoList.update((infoList) {
+      bool initialCheckAll = !checkAll.value;
+      for (var item in infoList!) {
+        item.isChecked = initialCheckAll;
+      }
+    });
+  }
+
+  void checkStep(BoardPostsModel term) {
+    int index = withdrawInfoList.value.indexOf(term);
+    withdrawInfoList.update((infoList) {
+      infoList![index].isChecked = !(infoList[index].isChecked);
+    });
+  }
+
+  void withdrawAccount() async {
+    await _withdrawUseCase.withdrawAccount();
+    _localSaveUseCase.removeAllData();
+    Get.offAll(Routes.withdrawComplete);
   }
 }

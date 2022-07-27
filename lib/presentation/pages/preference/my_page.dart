@@ -145,7 +145,7 @@ class MyPage extends BaseViewWidget<MyPageController> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: <Widget>[
                               Text(
-                                controller.displayNickname.value,
+                                controller.user.value.nickname,
                                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
                               ),
                               InkWell(

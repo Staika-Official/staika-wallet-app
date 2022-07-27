@@ -77,10 +77,11 @@ enum PrefKey {
   signInStep,
   socialType,
   nickname,
+  profileImage,
   uaaId,
   email,
   provider,
-  certified
+  certified,
 }
 
 extension PrefKeyName on PrefKey {
@@ -100,6 +101,8 @@ extension PrefKeyName on PrefKey {
         return "UAA_ID";
       case PrefKey.nickname:
         return "NICKNAME";
+      case PrefKey.profileImage:
+        return "PROFILE_IMAGE";
       case PrefKey.email:
         return 'EMAIL';
       case PrefKey.provider:
@@ -135,13 +138,13 @@ enum TokenType { sol, ezt }
 
 enum CurrencyType { kor, usa }
 
-enum TransactionType {IN, OUT,FEE, UNKNOWN}
+enum TransactionType { IN, OUT, FEE, UNKNOWN }
 
 extension TransactionName on TransactionType {
   String get text {
-    switch(this){
+    switch (this) {
       case TransactionType.IN:
-       return "받기";
+        return "받기";
       case TransactionType.OUT:
         return "보내기";
       case TransactionType.FEE:
@@ -151,9 +154,10 @@ extension TransactionName on TransactionType {
     }
   }
 }
+
 extension TransactionImageName on TransactionType {
   String get imagePath {
-    switch(this){
+    switch (this) {
       case TransactionType.IN:
         return "assets/images/wallet_detail_list_recive.png";
       case TransactionType.OUT:

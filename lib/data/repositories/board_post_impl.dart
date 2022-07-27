@@ -8,10 +8,10 @@ class BoardPostRepositoryImpl extends BaseRepository implements BoardPostReposit
   BaseUrl baseUrl = BaseUrl.board;
 
   @override
-  Future<List<BoardPostsEntity>> getPosts({required CancelToken token,required String boardType, String status = 'ACTIVED'}) async {
+  Future<List<BoardPostsEntity>> getPosts({required CancelToken token, required String boardTypes, String status = 'ACTIVED'}) async {
     final map = queriesMap;
-    map['boardType'] = boardType;
+    map['boardTypes'] = boardTypes;
     map['status'] = status;
-    return await getAPIClient().getPosts(token,map);
+    return await getAPIClient().getPosts(token, map);
   }
 }

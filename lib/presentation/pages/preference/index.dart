@@ -123,22 +123,18 @@ class Preferences extends BaseViewWidget<PreferenceController> {
               padding: const EdgeInsets.symmetric(horizontal: 15),
               child: Row(
                 children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(45),
-                    child: controller!.user.value.profileImageUrl.isNotEmpty
-                        ? Image.network(
-                            controller.user.value.profileImageUrl,
-                            width: 45,
-                            height: 45,
-                            fit: BoxFit.fitWidth,
-                          )
-                        : Image.asset(
-                            'assets/images/coin_main_profile.png',
-                            width: 45,
-                            height: 45,
-                            fit: BoxFit.fitWidth,
-                          ),
-                  ),
+                  Obx(() {
+                    return CircleAvatar(
+                      radius: 22.5,
+                      backgroundImage: controller!.user.value.profileImageUrl.isNotEmpty
+                          ? NetworkImage(
+                              controller.user.value.profileImageUrl,
+                            ) as ImageProvider
+                          : AssetImage(
+                              'assets/images/coin_main_profile.png',
+                            ) as ImageProvider,
+                    );
+                  }),
                   Expanded(
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 10),
@@ -148,7 +144,7 @@ class Preferences extends BaseViewWidget<PreferenceController> {
                         children: [
                           Obx(() {
                             return Text(
-                              controller.displayNickname.value,
+                              controller!.user.value.nickname,
                               style: const TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.w500,
@@ -199,7 +195,7 @@ class Preferences extends BaseViewWidget<PreferenceController> {
                 ),
                 PreferenceItem(
                   title: '본인인증',
-                  type: controller.isCertified.value ? ItemType.descriptive : ItemType.functional,
+                  type: controller!.isCertified.value ? ItemType.descriptive : ItemType.functional,
                   onTap: () => Get.toNamed(Routes.verificationTerm),
                   description: "인증 완료",
                 ),
@@ -223,15 +219,15 @@ class Preferences extends BaseViewWidget<PreferenceController> {
                 ),
                 PreferenceItem(
                   title: '이용약관',
-                  onTap: () => Get.toNamed(Routes.terms, arguments: {'termCode': 'TERMS'}),
+                  onTap: () => Get.toNamed(Routes.terms, arguments: {'termType': 'TERMS'}),
                 ),
                 PreferenceItem(
                   title: '개인정보 처리방침',
-                  onTap: () => Get.toNamed(Routes.terms, arguments: {'termCode': 'PRIVACY'}),
+                  onTap: () => Get.toNamed(Routes.terms, arguments: {'termType': 'PRIVACY'}),
                 ),
                 PreferenceItem(
                   title: '마케팅 동의',
-                  onTap: () => Get.toNamed(Routes.terms, arguments: {'termCode': 'MARKETING'}),
+                  onTap: () => Get.toNamed(Routes.terms, arguments: {'termType': 'MARKETING'}),
                 ),
               ],
             ),

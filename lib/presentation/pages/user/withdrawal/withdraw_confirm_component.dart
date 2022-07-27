@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
+import 'package:staika_app/data/models/board_post_model.dart';
 import 'package:staika_app/presentation/components/page_header_title.dart';
 import 'package:staika_app/presentation/manager/user/withdraw_account_controller.dart';
 
@@ -10,6 +11,17 @@ class WithdrawConfirm extends StatelessWidget {
 
   WithdrawConfirm({Key? key, required this.controller}) : super(key: key);
 
+  List<Widget> renderWithdrawInfoList() {
+    return controller.withdrawInfoList.value
+        .map((withdrawInfo) => WithdrawInfoListItem(
+              term: withdrawInfo,
+              controller: controller,
+              isChecked: withdrawInfo.isChecked,
+              withdrawText: withdrawInfo.content,
+            ))
+        .toList();
+  }
+
   void showConfirmation() {
     Get.bottomSheet(
       isDismissible: false,
@@ -17,7 +29,7 @@ class WithdrawConfirm extends StatelessWidget {
         width: double.infinity,
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.only(topLeft: Radius.circular(20), topRight: Radius.circular(20)),
         ),
         child: SafeArea(
           child: Column(
@@ -36,7 +48,7 @@ class WithdrawConfirm extends StatelessWidget {
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 15),
+                padding: const EdgeInsets.only(left: 15, right: 15, bottom: 20),
                 child: Row(
                   mainAxisSize: MainAxisSize.max,
                   children: [
@@ -51,7 +63,7 @@ class WithdrawConfirm extends StatelessWidget {
                             Radius.circular(13),
                           ),
                         ),
-                        onPressed: () => {Get.toNamed(Routes.withdrawComplete)},
+                        onPressed: () => controller.withdrawAccount(),
                         child: const Text(
                           '네',
                           style: TextStyle(
@@ -145,64 +157,13 @@ class WithdrawConfirm extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(top: 5),
                   child: Obx(() {
-                    return InkWell(
-                      onTap: () => controller.checkStep(),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            SvgPicture.asset(
-                              controller.check1.value ? 'assets/images/icons/icon_check_theme.svg' : 'assets/images/icons/icon_check_grey.svg',
-                            ),
-                            const Padding(
-                              padding: EdgeInsets.only(left: 6, top: 5, bottom: 5),
-                              child: Text(
-                                '코인, 지갑, 거래내역 등을 복구하실 수 없습니다.',
-                                style: TextStyle(
-                                  color: Colors.black,
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w500,
-                                  height: 1,
-                                ),
-                              ),
-                            )
-                          ],
-                        ),
-                      ),
+                    return Column(
+                      children: [
+                        ...renderWithdrawInfoList(),
+                      ],
                     );
                   }),
                 ),
-                Obx(() {
-                  return InkWell(
-                    onTap: () => controller.checkStep(),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          SvgPicture.asset(
-                            controller.check2.value ? 'assets/images/icons/icon_check_theme.svg' : 'assets/images/icons/icon_check_grey.svg',
-                          ),
-                          const Expanded(
-                            child: Padding(
-                              padding: EdgeInsets.only(left: 6, top: 5, bottom: 5),
-                              child: Text(
-                                '스타이카와 연동된 P2E 게임 등 연관된 서비스를 원활하게 이용할 수 없습니다.',
-                                style: TextStyle(
-                                  color: Colors.black,
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w500,
-                                  height: 1,
-                                ),
-                              ),
-                            ),
-                          )
-                        ],
-                      ),
-                    ),
-                  );
-                }),
               ],
             ),
           ),
@@ -237,6 +198,53 @@ class WithdrawConfirm extends StatelessWidget {
           );
         })
       ],
+    );
+  }
+}
+
+class WithdrawInfoListItem extends StatelessWidget {
+  final WithdrawAccountController controller;
+  final bool isChecked;
+  final String withdrawText;
+  final BoardPostsModel term;
+
+  WithdrawInfoListItem({
+    Key? key,
+    required this.term,
+    required this.controller,
+    required this.isChecked,
+    required this.withdrawText,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: () => controller.checkStep(term),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SvgPicture.asset(
+              isChecked ? 'assets/images/icons/icon_check_theme.svg' : 'assets/images/icons/icon_check_grey.svg',
+            ),
+            Flexible(
+              child: Padding(
+                padding: const EdgeInsets.only(left: 6, top: 5, bottom: 5),
+                child: Text(
+                  withdrawText,
+                  style: const TextStyle(
+                    color: Colors.black,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                    height: 1,
+                  ),
+                ),
+              ),
+            )
+          ],
+        ),
+      ),
     );
   }
 }

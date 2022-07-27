@@ -3,6 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:dio/dio.dart' as dio;
 import 'package:image_picker/image_picker.dart';
+import 'package:staika_app/core/event/event_bus.dart';
+import 'package:staika_app/core/event/on_event/on_event_listener_impl.dart';
 import 'package:staika_app/data/models/member_update_model.dart';
 import 'package:staika_app/data/models/member_user_model.dart';
 import 'package:staika_app/domain/entity/member_user_entity.dart';
@@ -18,7 +20,6 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin {
   final LocalSaveUseCase _localSaveUseCase = LocalSaveUseCase();
   final Rx<MemberUserModel> user = Rx(MemberUserModel(id: -1));
   final Rx<XFile?> pickedImage = Rx(null);
-  final RxString displayNickname = ''.obs;
   final RxString address = ''.obs;
   final int maxNickNameLength = 20;
   final RxBool isEditMode = false.obs;
@@ -37,14 +38,9 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin {
   void onInit() async {
     super.onInit();
     keyboardSubscription = initKeyboardVisibilityListener(isKeyboardVisible);
+    OnEventMemberUserModel(user);
     getMemberInfo();
     address.value = (await _localSaveUseCase.loadPublicKey())!;
-  }
-
-  @override
-  void onReady() async {
-    super.onReady();
-    displayNickname.value = await _memberUseCase.nickname;
   }
 
   void toggleEditMode({TextEditingController? textController}) {
@@ -82,13 +78,12 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin {
       await Future.delayed(const Duration(seconds: 1));
     }
 
-    if ((displayNickname.value != user.value.nickname && user.value.email != user.value.nickname) || pickedImage.value != null) {
-      if (displayNickname.value != user.value.nickname && user.value.email != user.value.nickname) {
+    if ((user.value.email != user.value.nickname) || pickedImage.value != null) {
+      if (user.value.email != user.value.nickname) {
         updateUserModel.nickname = user.value.nickname;
       }
       final MemberUserEntity updatedUser = await _memberUseCase.updateMemberInfo(updateUserModel);
-      user.value = MemberUserModel.fromJson(updatedUser.toJson());
-      displayNickname.value = user.value.nickname;
+      RxEventBus.getInstance().postEvent(MemberUserModel.fromJson(updatedUser.toJson()));
     }
     toggleEditMode();
   }

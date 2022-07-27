@@ -9,8 +9,8 @@ class MemberUserModel {
   String profileImageUrl;
   String userCode;
   bool marketingChecked;
-  bool alarmTransaction;
   bool alarmEvent;
+  bool alarmTransaction;
   String provider;
 
   MemberUserModel({
