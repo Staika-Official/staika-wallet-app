@@ -61,7 +61,7 @@ class SendPriceController extends BaseCoinGetXController {
       recipientType.value = value.sendModel.favoritesName.isEmpty ? '주소 :  ' : '받는 사람 :  ';
     });
 
-    _priceEventUseCase.feeSubject.listen((value) {
+    _priceEventUseCase.feeEntity.listen((value) {
       fee.value =
       '${value.fee.uiAmountString} ${_priceEventUseCase.isSol() ? TokenType.sol.tokenName : symbol.value}';
       totalWithdrawal.value =

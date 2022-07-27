@@ -20,7 +20,6 @@ class PriceEventUseCase extends BaseUseCase{
       itemModel: WalletItemModel(priceInfo: <PriceInfoModel>[]),
       sendModel: SendModel()));
   final Rx<WalletFeeEntity> feeEntity = Rx(const WalletFeeEntity());
-  final RxDart.PublishSubject<WalletFeeEntity> feeSubject = RxDart.PublishSubject();
   final Rx<SecretKeyEvent> _secretKeyEvent = Rx(SecretKeyEvent(''));
   double maxCoin = 0.0;
   late ShortageType _shortageType;
@@ -59,7 +58,7 @@ class PriceEventUseCase extends BaseUseCase{
           destination: priceEvent.value.sendModel.publicKey,
           password: priceEvent.value.secretKey,
           func: (error) => {errorMessage(error)});
-      feeSubject.add(feeEntity.value);
+      // feeSubject.add(feeEntity.value);
       ///View -> bottom 호출 트리커
       secretKeyRx.value = !secretKeyRx.value;
     });

@@ -8,7 +8,9 @@ part 'wallet_fee_entity.g.dart';
 /// Created by Lim JaeHyo 
 /// Date: 2022/07/19
 /// Time: 10:30 오전 
-@freezed
+@Freezed(
+  equal: false
+)
 class WalletFeeEntity with _$WalletFeeEntity {
   const factory WalletFeeEntity({
     @Default(DestinationEntity()) DestinationEntity destination,
