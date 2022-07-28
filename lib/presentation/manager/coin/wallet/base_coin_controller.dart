@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
+import 'package:staika_app/presentation/common/number_format.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
 /// app-flutter
@@ -11,7 +12,7 @@ import 'package:staika_app/presentation/manager/common/base_get_controller.dart'
 abstract class BaseCoinGetXController extends BaseGetXController {
   final RxInt currencyIndex = RxInt(0);
   final RxString currencyString = RxString('₩');
-  final RxString currencyStringUI = RxString('원');
+  final RxString currencyStringUI = RxString(' 원');
   final RxString increaseValue = RxString('');
   final RxString marketCapDateTimeUI = RxString('');
   final RxString logoUrl = RxString('');
@@ -51,7 +52,7 @@ abstract class BaseCoinGetXController extends BaseGetXController {
   void setCurrencyIndex(int index) {
     currencyIndex.value = index;
     currencyString.value = currencyIndex.value == 1 ? '\$' : '₩';
-    currencyStringUI.value = currencyIndex.value == 1 ? '달러' : '원';
+    currencyStringUI.value = currencyIndex.value == 1 ? '달러' : ' 원';
   }
 
   String _getMarketCapDateTime(WalletItemModel item) {
@@ -99,8 +100,9 @@ abstract class BaseCoinGetXController extends BaseGetXController {
   }
 
   String _getPriceUI(WalletItemModel item) {
+
     return _isPriceInfo(item)
-        ? '${currencyString.value} ${item.priceInfo[currencyIndex.value].priceUI}'
+        ? '${currencyString.value} ${NumberFormatUtil().getNumberToWon(item.priceInfo[currencyIndex.value].price * double.parse(amountUI.value),4)}'
         : '${currencyString.value} 0';
   }
   String _getPrice(WalletItemModel item) {

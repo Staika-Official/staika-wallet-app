@@ -115,7 +115,7 @@ class SendCoinCompletionView extends BaseViewWidget<SendCoinCompletionController
                           style: TextStyle(fontSize: 16, color: Color.fromARGB(255, 123, 123, 123)),
                         ),
                         Text(
-                          '${walletModel.priceInfo[0].price} ${walletModel.tokenInfo.symbol}',
+                          ' ${walletModel.tokenInfo.symbol}',
                           style: const TextStyle(fontSize: 16, color: Color.fromARGB(255, 123, 123, 123)),
                         ),
                       ],

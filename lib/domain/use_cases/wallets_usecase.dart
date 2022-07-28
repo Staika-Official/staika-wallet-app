@@ -189,7 +189,8 @@ class WalletsUseCase extends BaseUseCase {
       {required String account,
       required String destination,
       required String password,
-      required double amount}) async {
+      required double amount,
+      Function(String err)? error}) async {
     final Completer<WalletTransferEntity> completer = Completer();
     final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
     final String? wallet = await localSaveUseCase.loadPublicKey();
@@ -200,7 +201,7 @@ class WalletsUseCase extends BaseUseCase {
         SendTransferModel(amount: amount, secretKey: password, destination: destination);
     helper.execute<WalletTransferEntity>(
         (ct) => _transfer.postTransfer(ct, wallet!, account, model),
-        (value) => completer.complete(value));
+        (value) => completer.complete(value),error: error);
     return completer.future;
   }
 }
