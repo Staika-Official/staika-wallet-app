@@ -17,32 +17,16 @@ class WalletDetailListController extends BaseCoinGetXController
     implements OnEventListener<WalletItemModel> {
   final WalletsUseCase _walletsUseCase = WalletsUseCase();
   final RxList<TransactionModel> list = RxList<TransactionModel>();
-  final RxString transactionTypeImageName = RxString('assets/images/wallet_detail_list_send.png');
-  final RxString transactionTypeName = RxString(TransactionType.UNKNOWN.name);
   final RxString solScanUrl = RxString('');
   final RxString timeStamp = RxString('');
   final RxString nickName = RxString('');
   final RxString publicKey = RxString('');
 
+
   @override
   List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
     return list..add(_walletsUseCase);
   }
-
-  // setTransactionEntity(TransactionEntity entity) {
-  //   entity.
-  //
-  //   solScanUrl.value = entity.solscanUrl;
-  //   amountUI.value = '${entity.amount.uiAmountString} ${entity.source.tokenInfo.symbol}';
-  //   nickName.value = entity.source.owner.nickname.isEmpty ? entity.source.publicKey : '${entity.source.owner.nickname} * ${entity.source.publicKey}';
-  //   publicKey.value = entity.source.owner.publicKey;
-  //   for (var element in entity.type) {
-  //     final TransactionType type =
-  //         TransactionType.values.where((item) => item.name == element).last;
-  //     transactionTypeName.value = type.text;
-  //     transactionTypeImageName.value = type.imagePath;
-  //   }
-  // }
 
   @override
   void onInit() {
@@ -52,11 +36,9 @@ class WalletDetailListController extends BaseCoinGetXController
 
   _getDetailList() async {
     if (walletItem.value.publicKey.isNotEmpty) {
-      // final String wallet = '63Dj3oMqkAxUTTQrJBobpKmA1TXYa9U4emVpzeyENRn2';
-      final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
       final String account = walletItem.value.publicKey;
-      // final String account = '63Dj3oMqkAxUTTQrJBobpKmA1TXYa9U4emVpzeyENRn2';
       list.value = await _walletsUseCase.getTransactions(account: account);
+
     }
   }
 

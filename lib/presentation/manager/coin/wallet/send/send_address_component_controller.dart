@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/data/models/send_model.dart';
@@ -13,8 +14,11 @@ class SendAddressComponentController extends GetxController{
   final RxString address = RxString('');
   final TextEditingController textEditingController = TextEditingController();
 
+
+
   next() {
     final SendModel model = SendModel(publicKey: address.value);
+    model.whereType = WhereFromSelectMemberType.address;
     RxEventBus.getInstance().postOneEvent(model);
     Get.toNamed(Routes.coinPrice);
   }

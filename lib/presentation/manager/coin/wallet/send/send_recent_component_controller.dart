@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/data/models/send_model.dart';
@@ -42,6 +43,7 @@ class SendRecentComponentController extends BaseGetXController implements Select
 
   @override
   selectMember(SendModel member) {
+    member.whereType = WhereFromSelectMemberType.recent;
     RxEventBus.getInstance().postOneEvent(member);
     Get.toNamed(Routes.coinPrice);
   }

@@ -17,14 +17,15 @@ part 'wallet_model.g.dart';
 class WalletModel {
   List<WalletItemModel> itemList;
 
-  WalletModel({ required this.itemList });
+  WalletModel({required this.itemList});
 
   factory WalletModel.fromJson(Map<String, dynamic> json) => _$WalletModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$WalletModelToJson(this);
 }
+
 @JsonSerializable()
-class WalletItemModel{
+class WalletItemModel {
   String publicKey;
   WalletInfoEntity owner;
   TokenInfoEntity tokenInfo;
@@ -48,6 +49,7 @@ class WalletItemModel{
 
   Map<String, dynamic> toJson() => _$WalletItemModelToJson(this);
 }
+
 @JsonSerializable()
 class PriceInfoModel {
   final String currency;
@@ -83,7 +85,6 @@ class PriceInfoModel {
       this.marketCapDateTimeUI = '',
       this.isUp = false});
 
-
   factory PriceInfoModel.fromJson(Map<String, Object?> json) => _$PriceInfoModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$PriceInfoModelToJson(this);
@@ -91,36 +92,39 @@ class PriceInfoModel {
 
 @JsonSerializable()
 class TransactionModel {
-   String signature;
-   String timestamp;
-   String confirmationStatus;
-   dynamic err;
-   String solscanUrl;
-   String transactionMonitorUrl;
-   AccountEntity source;
-   AccountEntity destination;
-   List<String> type;
+  String signature;
+  String timestamp;
+  String confirmationStatus;
+  dynamic err;
+  String solScanUrl;
+  String transactionMonitorUrl;
+  AccountEntity source;
+  AccountEntity destination;
+  List<String> type;
   AmountEntity amount;
   AmountEntity postBalance;
   FeeInfoEntity fee;
   TransactionType transactionType;
+  String transactionAmountUI;
 
 
-   TransactionModel({
-      this.signature = '',
+  TransactionModel(
+      {this.signature = '',
       this.timestamp = '',
       this.confirmationStatus = '',
       this.err = '',
-      this.solscanUrl = '',
+      this.solScanUrl = '',
       this.transactionMonitorUrl = '',
+      this.transactionAmountUI = '',
       this.source = const AccountEntity(),
       this.destination = const AccountEntity(),
       this.type = const [],
       this.amount = const AmountEntity(),
-       this.postBalance = const AmountEntity(),
+      this.postBalance = const AmountEntity(),
       this.fee = const FeeInfoEntity(),
       this.transactionType = TransactionType.UNKNOWN});
 
   factory TransactionModel.fromJson(Map<String, dynamic> json) => _$TransactionModelFromJson(json);
+
   Map<String, dynamic> toJson() => _$TransactionModelToJson(this);
 }

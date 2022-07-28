@@ -3,6 +3,7 @@
 /// Date: 2022/06/21
 /// Time: 10:17 오전
 import 'package:get/get.dart';
+import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/data/models/send_model.dart';
@@ -37,8 +38,11 @@ class SendFavoriteComponentController extends BaseGetXController implements Sele
 
   @override
   selectMember(SendModel model){
+    model.whereType = WhereFromSelectMemberType.favorite;
     RxEventBus.getInstance().postOneEvent(model);
     Get.toNamed(Routes.coinPrice);
   }
+
+
 
 }

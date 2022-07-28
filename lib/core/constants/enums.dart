@@ -140,6 +140,8 @@ enum CurrencyType { kor, usa }
 
 enum TransactionType { IN, OUT, FEE, UNKNOWN }
 
+enum WhereFromSelectMemberType {none,memberSearch, recent, favorite, address}
+
 extension TransactionName on TransactionType {
   String get text {
     switch (this) {

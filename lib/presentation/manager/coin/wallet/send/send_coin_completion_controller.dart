@@ -1,18 +1,16 @@
 import 'package:get/get.dart';
-import 'package:intl/intl.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/core/event/event_model.dart';
 import 'package:staika_app/data/models/send_model.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
 import 'package:staika_app/domain/entity/wallet_fee_entity.dart';
-import 'package:staika_app/domain/entity/wallet_transfer_entity.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/wallets_usecase.dart';
 import 'package:staika_app/presentation/common/number_format.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/base_coin_controller.dart';
 
-class SendCoinCompletionController extends BaseCoinGetXController implements OnEventListener<PriceEvent>{
+class SendCoinCompletionController extends BaseCoinGetXController implements OnEventListener<PriceEvent> {
   final WalletsUseCase _walletsUseCase = WalletsUseCase();
   Rx<PriceEvent> priceEvent = Rx(PriceEvent(secretKey: '', sendModel: SendModel(), itemModel: WalletItemModel(priceInfo: <PriceInfoModel>[]), feeEntity: const WalletFeeEntity()));
   RxBool finishNetwork = RxBool(false);
@@ -91,6 +89,10 @@ class SendCoinCompletionController extends BaseCoinGetXController implements OnE
 
     _setUIData();
 
-    sendTransfer(account: priceEvent.value.itemModel.publicKey, destination: priceEvent.value.sendModel.publicKey, secretKey: priceEvent.value.secretKey, amount : priceEvent.value.amount);
+    sendTransfer(account: priceEvent.value.itemModel.publicKey,
+        destination: priceEvent.value.sendModel.publicKey,
+        secretKey: priceEvent.value.secretKey,
+        amount: priceEvent.value.amount);
   }
+
 }
