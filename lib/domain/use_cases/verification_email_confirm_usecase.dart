@@ -1,8 +1,11 @@
 import 'dart:async';
+import 'package:staika_app/core/constants/response_status.dart';
 import 'package:staika_app/data/models/sign_up_verify_email_model.dart';
 import 'package:staika_app/data/repositories/sign_up_verify_email_confirm_repo_impl.dart';
+import 'package:staika_app/domain/entity/token_entity.dart';
 import 'package:staika_app/domain/repositories/sign_up_verify_email_repo.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
+import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 
 typedef TimerCallback = void Function(String time, bool isValid);
 
@@ -55,8 +58,14 @@ class VerificationEmailConfirmUseCase extends BaseUseCase{
   Future<bool> validate(String email, String code, Function(String errMsg) errFunc) async{
     Completer<bool> completer = Completer();
     SignUpVerifyEmailModel signUpVerifyEmailModel = SignUpVerifyEmailModel(email: email, code: code);
-    helper.execute<void>((ct) => signUpVerifyEmailConfirmRepository.verifyEmail(ct, signUpVerifyEmailModel),
-        (result){
+    helper.execute<TokenEntity>((ct) => signUpVerifyEmailConfirmRepository.verifyEmail(ct, signUpVerifyEmailModel),
+        (tokenEntity){
+          if (tokenEntity.statusCode == ResponseStatus.success) {
+            final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
+            localSaveUseCase.saveEmail(email: email);
+            localSaveUseCase.saveAccessToken(accessToken: tokenEntity.accessToken);
+            localSaveUseCase.saveRefreshToken(refreshToken: tokenEntity.refreshToken);
+          }
           completer.complete(true);
         },
         error: (err){

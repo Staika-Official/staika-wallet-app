@@ -33,7 +33,7 @@ class VerificationEmailConfirmController extends GetxController  with NetworkSta
 
   setCode(String code) {
     _code = code;
-    _validCode = _code.length >= 4;
+    _validCode = _code.length >= 6;
     _validValue();
   }
 
@@ -47,7 +47,6 @@ class VerificationEmailConfirmController extends GetxController  with NetworkSta
 
   confirmCode(Function(String errMsg) errFunc) async{
     if(await _useCase.validate(_email.value, _code, errFunc)){
-      LocalSaveUseCase().saveEmail(email: _email.value);
       Get.offAndToNamed(Routes.joinCreationWalletPassword);
     }
   }
