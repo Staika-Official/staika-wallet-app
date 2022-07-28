@@ -15,10 +15,10 @@ import 'package:staika_app/domain/use_cases/wallets_usecase.dart';
 /// Time: 2:12 오후
 class PriceEventUseCase extends BaseUseCase{
   final WalletsUseCase _walletsUseCase = WalletsUseCase();
-  final Rx<WalletItemModel> _walletItem = Rx(WalletItemModel(priceInfo: <PriceInfoModel>[]));
+  final Rx<WalletItemModel> _walletItem = Rx(WalletItemModel(priceInfo: <PriceInfoModel>[], solPriceInfo: []));
   final Rx<SendModel> _sendItem = Rx(SendModel());
   final Rx<PriceModel> priceEvent = Rx(PriceModel(
-      itemModel: WalletItemModel(priceInfo: <PriceInfoModel>[]),
+      itemModel: WalletItemModel(priceInfo: <PriceInfoModel>[], solPriceInfo: []),
       sendModel: SendModel()));
   final Rx<WalletFeeEntity> feeEntity = Rx(const WalletFeeEntity());
   final Rx<SecretKeyEvent> _secretKeyEvent = Rx(SecretKeyEvent(''));

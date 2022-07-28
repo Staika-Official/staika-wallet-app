@@ -25,7 +25,7 @@ abstract class BaseCoinGetXController extends BaseGetXController {
   final RxString onePriceUI = RxString('');
   final Rx<Color> increaseColor = Rx(Colors.blueAccent);
   final Rx<CurrencyType> currencyType = Rx(CurrencyType.kor);
-  final Rx<WalletItemModel> walletItem = Rx(WalletItemModel(priceInfo: []));
+  final Rx<WalletItemModel> walletItem = Rx(WalletItemModel(priceInfo: [], solPriceInfo: []));
 
   setWalletItemModel(WalletItemModel model) {
     walletItem.value = model;

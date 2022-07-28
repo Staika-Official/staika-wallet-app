@@ -12,7 +12,7 @@ import 'package:staika_app/presentation/manager/coin/wallet/base_coin_controller
 
 class SendCoinCompletionController extends BaseCoinGetXController implements OnEventListener<PriceEvent> {
   final WalletsUseCase _walletsUseCase = WalletsUseCase();
-  Rx<PriceEvent> priceEvent = Rx(PriceEvent(secretKey: '', sendModel: SendModel(), itemModel: WalletItemModel(priceInfo: <PriceInfoModel>[]), feeEntity: const WalletFeeEntity()));
+  Rx<PriceEvent> priceEvent = Rx(PriceEvent(secretKey: '', sendModel: SendModel(), itemModel: WalletItemModel(priceInfo: <PriceInfoModel>[], solPriceInfo: <PriceInfoModel>[]), feeEntity: const WalletFeeEntity()));
   RxBool finishNetwork = RxBool(false);
   RxString resultMessage = RxString('전송중');
   RxString animationSrc = RxString('assets/images/coin_success.json');
@@ -45,15 +45,19 @@ class SendCoinCompletionController extends BaseCoinGetXController implements OnE
       resultMessage.value = '보내기 신청 실패';
     });
   }
-
+  String _isSol(){
+    final String symbol = priceEvent.value.itemModel.tokenInfo.symbol;
+    return symbol == TokenType.sol.tokenName || symbol == TokenType.ezt.tokenName ?  TokenType.sol.tokenName  : symbol;
+  }
   _setUIData(){
     String nickName = priceEvent.value.sendModel.nickname;
     address.value = nickName.isEmpty ?
       '주소 : ${priceEvent.value.sendModel.publicKey}' :
       '받는 사람 : $nickName';
 
-    sendFee.value = priceEvent.value.feeEntity.fee.uiAmountString;
-    makeFee.value = priceEvent.value.feeEntity.destination.uiAmountString;
+    sendFee.value =  "${priceEvent.value.feeEntity.fee.uiAmountString} ${_isSol()}";
+    var uiAmountString = priceEvent.value.feeEntity.destination.uiAmountString;
+    makeFee.value = uiAmountString.isEmpty ? '' : '$uiAmountString ${_isSol()}';
 
     TokenType tokenType = TokenType.values.where((element) => element.tokenName == priceEvent.value.itemModel.tokenInfo.symbol).last;
     double remainBalD = 0.0;
@@ -70,15 +74,18 @@ class SendCoinCompletionController extends BaseCoinGetXController implements OnE
         double remainSolBalanceD =
         (double.parse(priceEvent.value.itemModel.solBalance.uiAmountString)
         - double.parse(priceEvent.value.feeEntity.feeSumUI));
+          final double tempPrice =  priceEvent.value.itemModel.solPriceInfo.isNotEmpty ? priceEvent.value.itemModel.solPriceInfo[currencyIndex.value].price : 0;
 
         remainSolBalanceCurrency.value = '≈ ${currencyString.value} '
-            '${NumberFormatUtil.getNumberToWon(remainSolBalanceD * priceEvent.value.itemModel.priceInfo[currencyIndex.value].price, 4)}';
+            '${NumberFormatUtil.getNumberToWon(remainSolBalanceD * tempPrice, 4) }';
 
         remainSolBalance.value = '$remainSolBalanceD ${TokenType.sol.tokenName}';
         break;
     }
+     final double tempPrice =  priceEvent.value.itemModel.priceInfo.isNotEmpty ? priceEvent.value.itemModel.priceInfo[currencyIndex.value].price : 0;
+
     remainBalanceCurrency.value = '≈ ${currencyString.value} '
-        '${NumberFormatUtil.getNumberToWon(remainBalD * priceEvent.value.itemModel.priceInfo[currencyIndex.value].price, 4)}';
+        '${NumberFormatUtil.getNumberToWon(remainBalD * tempPrice, 4)}';
   }
 
   @override
