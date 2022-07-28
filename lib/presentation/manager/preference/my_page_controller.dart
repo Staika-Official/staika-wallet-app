@@ -24,6 +24,7 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin {
   final int maxNickNameLength = 20;
   final RxBool isEditMode = false.obs;
   final RxBool isKeyboardVisible = false.obs;
+  late OnEventMemberUserModel _eventMemberUserModel;
 
   RxList<String> get providerList {
     return user.value.provider.split(',').obs;
@@ -38,9 +39,16 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin {
   void onInit() async {
     super.onInit();
     keyboardSubscription = initKeyboardVisibilityListener(isKeyboardVisible);
-    OnEventMemberUserModel(user);
+    _eventMemberUserModel = OnEventMemberUserModel(user);
     getMemberInfo();
     address.value = (await _localSaveUseCase.loadPublicKey())!;
+  }
+
+  @override
+  void onClose() {
+    // TODO: implement onClose
+    super.onClose();
+    _eventMemberUserModel.unregister();
   }
 
   void toggleEditMode({TextEditingController? textController}) {

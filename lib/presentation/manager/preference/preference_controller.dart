@@ -15,6 +15,7 @@ class PreferenceController extends BaseGetXController {
   final RxString displayNickname = ''.obs;
   final RxBool isCertified = false.obs;
   final Rx<MemberUserModel> user = Rx(MemberUserModel(id: -1));
+  late OnEventMemberUserModel _eventMemberUserModel;
 
   @override
   List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
@@ -24,7 +25,13 @@ class PreferenceController extends BaseGetXController {
   @override
   void onInit() {
     super.onInit();
-    OnEventMemberUserModel(user);
+    _eventMemberUserModel = OnEventMemberUserModel(user);
+  }
+
+  @override
+  void onClose() {
+    super.onClose();
+    _eventMemberUserModel.unregister();
   }
 
   @override

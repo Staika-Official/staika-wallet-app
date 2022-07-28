@@ -24,6 +24,8 @@ class CoinComponentController extends BaseCoinGetXController {
   final RxBool isKRW = RxBool(false);
   final RxString currentSumPriceUI = RxString('0');
   final RefreshController refreshController = RefreshController(initialRefresh: false);
+  late OnEventMemberUserModel _eventMemberUserModel;
+
   @override
   List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
     return list
@@ -44,7 +46,13 @@ class CoinComponentController extends BaseCoinGetXController {
     walletModelItems.listen((item) {
       setCurrentSumPriceUI(item.itemList);
     });
-    OnEventMemberUserModel(user);
+    _eventMemberUserModel = OnEventMemberUserModel(user);
+  }
+
+  @override
+  void onClose() {
+    super.onClose();
+    _eventMemberUserModel.unregister();
   }
 
   void setCurrentSumPriceUI(List<WalletItemModel> item) {
