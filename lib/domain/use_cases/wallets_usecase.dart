@@ -120,27 +120,52 @@ class WalletsUseCase extends BaseUseCase {
     helper.execute<List<TransactionEntity>>(
         (cancelToken) => _transaction.getTransactions(cancelToken, wallet!, account), (value) {
       final localFormat = DateFormat("yyyy.MM.dd HH:mm:ss");
-
-      completer.complete(value.map((e){
-        final TransactionModel model =  TransactionModel(
-          type: e.type,
-           amount: e.amount,
-          destination: e.destination,
-          fee: e.fee,
-          source: e.source,
-          postBalance: e.postBalance,
-          signature: e.signature,
-          confirmationStatus: e.confirmationStatus,
-          err: e.err,
-          solscanUrl: e.solscanUrl,
-          timestamp: localFormat.format(DateTime.parse(e.timestamp)),
-            transactionType: TransactionType.values.where((item) => item.name == e.type.first).first,
-          transactionMonitorUrl: e.transactionMonitorUrl,
-        );
-        return model;
-      }).toList());
+      final List<TransactionModel> tempList = [];
+      for (var e in value) {
+        for (var e2 in e.type) {
+          final TransactionType tempType = TransactionType.values.where((item) => item.name == e2).first;
+          final String transactionAmount = _getTransactionAmount(tempType, e);
+          final TransactionModel model =  TransactionModel(
+            type: e.type,
+            amount: e.amount,
+            destination: e.destination,
+            fee: e.fee,
+            source: e.source,
+            postBalance: e.postBalance,
+            signature: e.signature,
+            confirmationStatus: e.confirmationStatus,
+            err: e.err,
+            solScanUrl: e.solscanUrl,
+            timestamp: localFormat.format(DateTime.parse(e.timestamp)),
+            transactionType: tempType,
+            transactionAmountUI: transactionAmount,
+            transactionMonitorUrl: e.transactionMonitorUrl,
+          );
+          tempList.add(model);
+        }
+      }
+      completer.complete(tempList);
     });
     return completer.future;
+  }
+
+  String _getTransactionAmount(TransactionType tempType, TransactionEntity e) {
+    String transactionAmount = '';
+    switch (tempType) {
+      case TransactionType.IN:
+        transactionAmount = '+ ${e.amount.uiAmountString}';
+        break;
+      case TransactionType.OUT:
+        transactionAmount = '- ${e.amount.uiAmountString}';
+        break;
+      case TransactionType.FEE:
+        transactionAmount = '- ${e.fee.uiAmountString}';
+        break;
+      case TransactionType.UNKNOWN:
+        transactionAmount = TransactionType.UNKNOWN.text;
+        break;
+    }
+    return transactionAmount;
   }
 
   Future<WalletFeeEntity> getFee(

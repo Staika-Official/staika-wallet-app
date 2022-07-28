@@ -177,7 +177,7 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                   return InkWell(
                     onTap: () {
                       Get.toNamed(Routes.webView,
-                          arguments: {'url': controller.list[index].solscanUrl});
+                          arguments: {'url': controller.list[index].solScanUrl});
                     },
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -204,7 +204,7 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                               child: Container(
                                 margin: const EdgeInsets.only(right: 20),
                                 child: Text(
-                                  '${double.parse(controller.list[index].amount.uiAmountString) > 0 ? "+" : "-"} ${controller.list[index].amount.uiAmountString} ${controller.list[index].source.tokenInfo.symbol}',
+                                  '${controller.list[index].transactionAmountUI} ${controller.list[index].source.tokenInfo.symbol}',
                                   textAlign: TextAlign.end,
                                 ),
                               ),
