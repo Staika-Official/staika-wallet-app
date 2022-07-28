@@ -63,4 +63,8 @@ class OnEventMemberUserModel implements OnEventListener<MemberUserModel> {
   OnEventMemberUserModel(this.user) {
     RxEventBus.getInstance().registerListener<MemberUserModel>(this);
   }
+
+  unregister() {
+    RxEventBus.getInstance().unRegisterListener(runtimeType);
+  }
 }
