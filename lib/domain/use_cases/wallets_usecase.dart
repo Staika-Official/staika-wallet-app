@@ -74,7 +74,7 @@ class WalletsUseCase extends BaseUseCase {
                   ? false
                   : item2[index].priceInfo[priceIndex].percentChange1h >= 0,
               priceUI:
-                  NumberFormatUtil().getNumberToWon(item2[index].priceInfo[priceIndex].price, 4),
+                  NumberFormatUtil.getNumberToWon(item2[index].priceInfo[priceIndex].price, 4),
               percentChange1hUI:
                   item2[index].priceInfo[priceIndex].percentChange1h.toStringAsFixed(2),
               marketCapDateTimeUI: item2[index].priceInfo[priceIndex].lastUpdated == ''

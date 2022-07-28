@@ -1,6 +1,7 @@
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/data/models/send_model.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
+import 'package:staika_app/domain/entity/wallet_fee_entity.dart';
 import 'package:staika_app/domain/entity/wallet_transfer_entity.dart';
 
 /// app-flutter
@@ -29,8 +30,9 @@ class PriceEvent {
   double amount;
   SendModel sendModel;
   WalletItemModel itemModel;
+  WalletFeeEntity feeEntity;
 
-  PriceEvent({this.secretKey = '', this.amount = 0, required this.sendModel, required this.itemModel});
+  PriceEvent({this.secretKey = '', this.amount = 0, required this.sendModel, required this.itemModel, required this.feeEntity});
 }
 
 class VerificationEmailEvent {

@@ -50,7 +50,7 @@ class CoinComponentController extends BaseCoinGetXController {
     for (var element in item) {
       if (double.parse(element.balance.uiAmountString) != 0) {
         if (element.priceInfo.isNotEmpty) {
-          currentSumPriceUI.value = NumberFormatUtil().getNumberToWon((double.parse(currentSumPriceUI.value) + element.priceInfo[currencyIndex.value].price), 4).toString();
+          currentSumPriceUI.value = NumberFormatUtil.getNumberToWon((double.parse(currentSumPriceUI.value) + element.priceInfo[currencyIndex.value].price), 4).toString();
         }
       }
     }

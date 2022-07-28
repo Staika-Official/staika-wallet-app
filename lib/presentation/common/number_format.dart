@@ -4,7 +4,7 @@ import 'package:intl/intl.dart';
 /// Date: 2022/07/13
 /// Time: 3:47 오후
 class NumberFormatUtil {
-  String getNumberToWon(double value , int decimals){
+  static String getNumberToWon(double value , int decimals){
     StringBuffer sb = StringBuffer();
     for (int i = 0; i < decimals; i++) {
       if(i == decimals-1){

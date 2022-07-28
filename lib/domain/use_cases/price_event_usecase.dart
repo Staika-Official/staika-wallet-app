@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/event/event_model.dart';
 import 'package:staika_app/core/event/on_event/on_event_listener_impl.dart';
+import 'package:staika_app/data/models/price_model.dart';
 import 'package:staika_app/data/models/send_model.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
 import 'package:rxdart/rxdart.dart' as RxDart;
@@ -16,27 +17,28 @@ class PriceEventUseCase extends BaseUseCase{
   final WalletsUseCase _walletsUseCase = WalletsUseCase();
   final Rx<WalletItemModel> _walletItem = Rx(WalletItemModel(priceInfo: <PriceInfoModel>[]));
   final Rx<SendModel> _sendItem = Rx(SendModel());
-  final Rx<PriceEvent> priceEvent = Rx(PriceEvent(
+  final Rx<PriceModel> priceEvent = Rx(PriceModel(
       itemModel: WalletItemModel(priceInfo: <PriceInfoModel>[]),
       sendModel: SendModel()));
   final Rx<WalletFeeEntity> feeEntity = Rx(const WalletFeeEntity());
   final Rx<SecretKeyEvent> _secretKeyEvent = Rx(SecretKeyEvent(''));
   double maxCoin = 0.0;
   late ShortageType _shortageType;
+  late OnEventSecretKey onEventSecretKey;
 
   PriceEventUseCase(){
     OnEventSelectWalletItemModel(_walletItem);
     OnEventSelectSendModel(_sendItem);
-    RxDart.ZipStream.zip2<WalletItemModel, SendModel, PriceEvent>(
+    RxDart.ZipStream.zip2<WalletItemModel, SendModel, PriceModel>(
         _walletItem.stream,
         _sendItem.stream,
-            (wallet, send) => PriceEvent(itemModel: wallet, sendModel: send)).listen((value) {
+            (wallet, send) => PriceModel(itemModel: wallet, sendModel: send)).listen((value) {
 
       priceEvent.value = value;
       maxCoin = double.parse(value.itemModel.balance.uiAmountString);
     });
     ///시크릿 키 입력후 입력받는 이벤트
-    OnEventSecretKey(_secretKeyEvent);
+    onEventSecretKey = OnEventSecretKey(_secretKeyEvent);
 
     setShortageType(SolShortage(feeEntity, priceEvent));
   }
@@ -59,7 +61,7 @@ class PriceEventUseCase extends BaseUseCase{
           password: priceEvent.value.secretKey,
           func: (error) => {errorMessage(error)});
       // feeSubject.add(feeEntity.value);
-      ///View -> bottom 호출 트리커
+      ///View -> bottom 호출 트리거
       secretKeyRx.value = !secretKeyRx.value;
     });
   }
@@ -93,7 +95,7 @@ class PriceEventUseCase extends BaseUseCase{
 
 abstract class ShortageType{
   final Rx<WalletFeeEntity> feeEntity;
-  final Rx<PriceEvent> priceEvent;
+  final Rx<PriceModel> priceEvent;
 
   ShortageType({required this.feeEntity, required this.priceEvent});
 
@@ -101,7 +103,7 @@ abstract class ShortageType{
 }
 
 class SolShortage extends ShortageType{
-  SolShortage(Rx<WalletFeeEntity> feeEntity, Rx<PriceEvent> priceEvent) : super(feeEntity : feeEntity, priceEvent : priceEvent);
+  SolShortage(Rx<WalletFeeEntity> feeEntity, Rx<PriceModel> priceEvent) : super(feeEntity : feeEntity, priceEvent : priceEvent);
 
   @override
   bool isShortage() {
@@ -119,7 +121,7 @@ class SolShortage extends ShortageType{
 }
 
 class EZTShortage extends ShortageType {
-  EZTShortage(Rx<WalletFeeEntity> feeEntity, Rx<PriceEvent> priceEvent) : super(feeEntity : feeEntity, priceEvent : priceEvent);
+  EZTShortage(Rx<WalletFeeEntity> feeEntity, Rx<PriceModel> priceEvent) : super(feeEntity : feeEntity, priceEvent : priceEvent);
 
   @override
   bool isShortage() {

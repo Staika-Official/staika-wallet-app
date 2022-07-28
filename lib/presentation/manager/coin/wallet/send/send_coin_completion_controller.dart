@@ -1,19 +1,33 @@
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
+import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/core/event/event_model.dart';
 import 'package:staika_app/data/models/send_model.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
+import 'package:staika_app/domain/entity/wallet_fee_entity.dart';
 import 'package:staika_app/domain/entity/wallet_transfer_entity.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/wallets_usecase.dart';
+import 'package:staika_app/presentation/common/number_format.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/base_coin_controller.dart';
 
 class SendCoinCompletionController extends BaseCoinGetXController implements OnEventListener<PriceEvent>{
   final WalletsUseCase _walletsUseCase = WalletsUseCase();
-  Rx<PriceEvent> priceEvent = Rx(PriceEvent(secretKey: '', sendModel: SendModel(), itemModel: WalletItemModel(priceInfo: <PriceInfoModel>[])));
+  Rx<PriceEvent> priceEvent = Rx(PriceEvent(secretKey: '', sendModel: SendModel(), itemModel: WalletItemModel(priceInfo: <PriceInfoModel>[]), feeEntity: const WalletFeeEntity()));
+  RxBool finishNetwork = RxBool(false);
+  RxString resultMessage = RxString('전송중');
+  RxString animationSrc = RxString('assets/images/coin_success.json');
+  RxString address = RxString('');
+  RxString sendFee = RxString('');
+  RxString makeFee = RxString('');
+  RxString remainBalance = RxString('');
+  RxString remainBalanceCurrency = RxString('');
+  RxString remainSolBalance = RxString('');
+  RxString remainSolBalanceCurrency = RxString('');
 
   @override
-  void onInit() {
+  onInit() {
     super.onInit();
     RxEventBus.getInstance().oneEventRegisterListener(this);
   }
@@ -23,8 +37,50 @@ class SendCoinCompletionController extends BaseCoinGetXController implements OnE
     return list..add(_walletsUseCase);
   }
 
-  void sendTransfer({required String account, required String destination, required String secretKey, required double amount}) async{
-    final WalletTransferEntity entity = await _walletsUseCase.postTransfer(account: account, destination: destination, password: secretKey, amount:  amount);
+  sendTransfer({required String account, required String destination, required String secretKey, required double amount}) async{
+    _walletsUseCase.postTransfer(account: account, destination: destination, password: secretKey, amount:  amount).then((value){
+      finishNetwork.value = true;
+      resultMessage.value = '보내기 신청 완료';
+    }, onError: (error){
+      finishNetwork.value = true;
+      animationSrc.value = 'assets/images/coin_failed.json';
+      resultMessage.value = '보내기 신청 실패';
+    });
+  }
+
+  _setUIData(){
+    String nickName = priceEvent.value.sendModel.nickname;
+    address.value = nickName.isEmpty ?
+      '주소 : ${priceEvent.value.sendModel.publicKey}' :
+      '받는 사람 : $nickName';
+
+    sendFee.value = priceEvent.value.feeEntity.fee.uiAmountString;
+    makeFee.value = priceEvent.value.feeEntity.destination.uiAmountString;
+
+    TokenType tokenType = TokenType.values.where((element) => element.tokenName == priceEvent.value.itemModel.tokenInfo.symbol).last;
+    double remainBalD = 0.0;
+    switch (tokenType) {
+      case TokenType.sol:
+        remainBalD = (double.parse(priceEvent.value.itemModel.balance.uiAmountString)
+            - (priceEvent.value.amount + double.parse(priceEvent.value.feeEntity.feeSumUI)));
+        remainBalance.value = '${remainBalD.toStringAsFixed(4)} ${tokenType.tokenName}';
+        break;
+      case TokenType.ezt:
+        remainBalD = (double.parse(priceEvent.value.itemModel.balance.uiAmountString) - priceEvent.value.amount);
+        remainBalance.value = '${remainBalD.toStringAsFixed(4)} ${tokenType.tokenName}';
+
+        double remainSolBalanceD =
+        (double.parse(priceEvent.value.itemModel.solBalance.uiAmountString)
+        - double.parse(priceEvent.value.feeEntity.feeSumUI));
+
+        remainSolBalanceCurrency.value = '≈ ${currencyString.value} '
+            '${NumberFormatUtil.getNumberToWon(remainSolBalanceD * priceEvent.value.itemModel.priceInfo[currencyIndex.value].price, 4)}';
+
+        remainSolBalance.value = '$remainSolBalanceD ${TokenType.sol.tokenName}';
+        break;
+    }
+    remainBalanceCurrency.value = '≈ ${currencyString.value} '
+        '${NumberFormatUtil.getNumberToWon(remainBalD * priceEvent.value.itemModel.priceInfo[currencyIndex.value].price, 4)}';
   }
 
   @override
@@ -32,6 +88,9 @@ class SendCoinCompletionController extends BaseCoinGetXController implements OnE
     setCurrencyString(e.itemModel.currencyType);
     setWalletItemModel(e.itemModel);
     priceEvent.value = e;
+
+    _setUIData();
+
     sendTransfer(account: priceEvent.value.itemModel.publicKey, destination: priceEvent.value.sendModel.publicKey, secretKey: priceEvent.value.secretKey, amount : priceEvent.value.amount);
   }
 }

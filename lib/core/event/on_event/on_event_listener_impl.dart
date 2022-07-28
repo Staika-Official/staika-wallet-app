@@ -46,6 +46,10 @@ class OnEventSecretKey implements OnEventListener<SecretKeyEvent> {
   void onEvent(SecretKeyEvent e) {
     secretKey.value = e;
   }
+
+  void unregisterListener(){
+    RxEventBus.getInstance().unRegisterListener(runtimeType);
+  }
 }
 
 class OnEventMemberUserModel implements OnEventListener<MemberUserModel> {

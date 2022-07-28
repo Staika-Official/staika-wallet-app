@@ -36,6 +36,7 @@ class SendPriceController extends BaseCoinGetXController {
   final RxString notExistMessage = RxString('');
   final RxString shortageMessage = RxString('');
   final RxString totalWithdrawal = RxString('');
+  final RxString creationDestinationFee = RxString('');
   final RxBool isNext = RxBool(true);
   final RxBool isAgreement = RxBool(false);
   final RxBool _isNotExist = RxBool(false);
@@ -71,6 +72,7 @@ class SendPriceController extends BaseCoinGetXController {
       notExistMessage.value = _isNotExist.value
           ? '받는 분께서 토큰 계정을 가지고 있지 않아 계정 생성 비용이 발생하며, 이를 이해하고 진행을 원합니다.'
           : '';
+      creationDestinationFee.value = '${value.destination.uiAmountString} ${_priceEventUseCase.isSol() ? TokenType.sol.tokenName : symbol.value}';
       isShortage.value = _priceEventUseCase.isShortage();
       shortageMessage.value = isShortage.value ? _priceEventUseCase.getAmount() : "";
       agreementCheck(false);
@@ -85,6 +87,12 @@ class SendPriceController extends BaseCoinGetXController {
     isNext.listen((isNext) {
       resultMsg.value = isNext ? '코인을 송금하시겠습니까?' : '송금할수 없습니다';
     });
+  }
+
+  @override
+  onClose(){
+    super.onClose();
+    _priceEventUseCase.onEventSecretKey.unregisterListener();
   }
 
   void agreementCheck(bool agreement) {
@@ -127,6 +135,7 @@ class SendPriceController extends BaseCoinGetXController {
         itemModel: _priceEventUseCase.priceEvent.value.itemModel,
         sendModel: _priceEventUseCase.priceEvent.value.sendModel,
         secretKey: _priceEventUseCase.priceEvent.value.secretKey,
+        feeEntity: _priceEventUseCase.feeEntity.value,
         amount: double.parse(resultRx.value));
 
     RxEventBus.getInstance().postOneEvent(event);

@@ -400,8 +400,69 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                     ],
                   ),
                 ),
-                Container(margin: const EdgeInsets.symmetric(vertical: 20),
-                    child: const Divider()),
+                Obx(() {
+                  return Visibility(
+                    visible: controller!.notExistMessage.isNotEmpty &&
+                        controller!.isShortage.isFalse,
+                    child: Container(
+                      decoration: BoxDecoration(
+                        border: Border.all(
+                            width: 1,
+                            color: const Color.fromARGB(255, 239, 239, 239)
+                        ),
+                        borderRadius: const BorderRadius.all(
+                          Radius.circular(5.0)
+                        )
+                      ),
+                      margin: const EdgeInsets.all(10.0),
+                      child: Column(
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.all(10.0),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: <Widget>[
+                                const Text(
+                                  '계정 생성 수수료',
+                                  style: TextStyle(fontSize: 16,
+                                      color: Color.fromARGB(255, 231, 0, 0)),
+                                ),
+                                Text(
+                                  controller!.creationDestinationFee.value,
+                                  style: const TextStyle(
+                                      fontSize: 16,
+                                      color: Color.fromARGB(255, 231, 0, 0)),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            color: const Color.fromARGB(255, 241, 244, 245),
+                            child: Row(
+                              children: [
+                                Checkbox(value: controller!.isAgreement.value,
+                                    onChanged: (value) {
+                                      controller!.agreementCheck(value!);
+                                    }
+                                ),
+                                Expanded(
+                                  child: Container(
+                                    margin: const EdgeInsets.only(right: 10.0, top: 10.0, bottom: 10.0),
+                                    child: Text(controller!.notExistMessage.value,
+                                      style: const TextStyle(color: Color.fromARGB(255, 38, 38, 38)),
+                                    ),
+                                  ),
+                                )
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                }),
+                /*Container(margin: const EdgeInsets.symmetric(vertical: 20),
+                    child: const Divider()),*/
                 /*Container(
                   margin: const EdgeInsets.only(left: 20, right: 20),
                   child: Row(
@@ -436,31 +497,6 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                 ),*/
                 Obx(() {
                   return Visibility(
-                    visible: controller!.notExistMessage.isNotEmpty &&
-                        controller!.isShortage.isFalse,
-                    child: Row(
-                      children: [
-                        Checkbox(value: controller!.isAgreement.value,
-                            onChanged: (value) {
-                              controller!.agreementCheck(value!);
-                            }
-                        ),
-                        Expanded(
-                          child: Container(
-                            margin: const EdgeInsets.all(10),
-                            child: Text(
-                              controller!.notExistMessage.value,
-                              style: const TextStyle(color: Colors.red),
-
-                            ),
-                          ),
-                        )
-                      ],
-                    ),
-                  );
-                }),
-                Obx(() {
-                  return Visibility(
                     visible: controller!.isShortage.isTrue,
                     child: Row(
                       children: [
@@ -480,7 +516,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                   );
                 }),
                 Container(
-                    margin: const EdgeInsets.only(left: 20, right: 20),
+                    margin: const EdgeInsets.only(left: 20, right: 20, top: 20),
                     child: const Text(
                       '· 송금이 완료되면 취소할 수 없습니다.\n· 위 자산을 지원하지 않는 서비스로 보내거나, 클레이튼 외 다른 플랫폼     주소로 보낼 시 자산을 복구할 수 없습니다. (변경 필요)',
                       style: TextStyle(fontSize: 12,
