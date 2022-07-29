@@ -88,7 +88,7 @@ class CoinMainView extends StatelessWidget {
                         style: TextStyle(
                           fontWeight: FontWeight.w500,
                           fontSize: 20,
-                          height: 1.5,
+                          height: 1,
                           letterSpacing: -0.5,
                         ),
                       ),
@@ -99,7 +99,7 @@ class CoinMainView extends StatelessWidget {
                         style: TextStyle(
                           fontWeight: FontWeight.w500,
                           fontSize: 20,
-                          height: 1.5,
+                          height: 1,
                           letterSpacing: -0.5,
                         ),
                       ),

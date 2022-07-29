@@ -47,25 +47,45 @@ class SendMainView extends BaseTabViewWidget {
               Tab(
                 child: Text(
                   '회원',
-                  style: TextStyle(fontSize: 14, height: 1.5, fontWeight: FontWeight.w500, letterSpacing: -0.5),
+                  style: TextStyle(
+                    fontSize: 14,
+                    height: 1,
+                    fontWeight: FontWeight.w500,
+                    letterSpacing: -0.5,
+                  ),
                 ),
               ),
               Tab(
                 child: Text(
                   '최근',
-                  style: TextStyle(fontSize: 14, height: 1.5, fontWeight: FontWeight.w500, letterSpacing: -0.5),
+                  style: TextStyle(
+                    fontSize: 14,
+                    height: 1,
+                    fontWeight: FontWeight.w500,
+                    letterSpacing: -0.5,
+                  ),
                 ),
               ),
               Tab(
                 child: Text(
                   '즐겨찾기',
-                  style: TextStyle(fontSize: 14, height: 1.5, fontWeight: FontWeight.w500, letterSpacing: -0.5),
+                  style: TextStyle(
+                    fontSize: 14,
+                    height: 1,
+                    fontWeight: FontWeight.w500,
+                    letterSpacing: -0.5,
+                  ),
                 ),
               ),
               Tab(
                 child: Text(
                   '주소',
-                  style: TextStyle(fontSize: 14, height: 1.5, fontWeight: FontWeight.w500, letterSpacing: -0.5),
+                  style: TextStyle(
+                    fontSize: 14,
+                    height: 1,
+                    fontWeight: FontWeight.w500,
+                    letterSpacing: -0.5,
+                  ),
                 ),
               ),
             ],
