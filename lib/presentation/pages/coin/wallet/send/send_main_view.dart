@@ -11,7 +11,7 @@ import 'package:staika_app/presentation/pages/coin/wallet/send/send_recent_compo
 /// Date: 2022/06/09
 /// Time: 6:40 오후
 class SendMainView extends BaseTabViewWidget {
-   SendMainView({Key? key}) : super(key: key,tabCount: 4);
+  SendMainView({Key? key}) : super(key: key, tabCount: 4);
 
   @override
   Widget buildChildWidget(GetxController? controller) {
@@ -19,26 +19,55 @@ class SendMainView extends BaseTabViewWidget {
       children: [
         Container(
           height: 47,
-          margin: const EdgeInsets.only(left: 20,right: 20),
+          margin: const EdgeInsets.only(left: 20, right: 20),
           decoration: BoxDecoration(
-            color: Colors.grey[200],
+            color: Color(0xffF0F0F0),
             borderRadius: BorderRadius.circular(25.0),
           ),
           child: TabBar(
+            splashBorderRadius: BorderRadius.circular(25.0),
             indicatorColor: Colors.transparent,
             padding: const EdgeInsets.all(4),
             indicator: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(25.0),
+              boxShadow: const [
+                BoxShadow(
+                  offset: Offset(1, 2),
+                  blurRadius: 4,
+                  spreadRadius: 0,
+                  color: Color.fromRGBO(0, 0, 0, 0.05),
+                ),
+              ],
             ),
             labelColor: Colors.black,
-            unselectedLabelColor: Colors.grey,
+            unselectedLabelColor: Color(0xffA5A5A5),
             labelStyle: const TextStyle(fontSize: 12),
             tabs: const [
-              Tab(child:Text('회원',style: TextStyle(fontSize: 16),),),
-              Tab(child:Text('최근',style: TextStyle(fontSize: 16),),),
-              Tab(child:Text('즐겨찾기',style: TextStyle(fontSize: 16),),),
-              Tab(child:Text('주소',style: TextStyle(fontSize: 16),),),
+              Tab(
+                child: Text(
+                  '회원',
+                  style: TextStyle(fontSize: 14, height: 1.5, fontWeight: FontWeight.w500, letterSpacing: -0.5),
+                ),
+              ),
+              Tab(
+                child: Text(
+                  '최근',
+                  style: TextStyle(fontSize: 14, height: 1.5, fontWeight: FontWeight.w500, letterSpacing: -0.5),
+                ),
+              ),
+              Tab(
+                child: Text(
+                  '즐겨찾기',
+                  style: TextStyle(fontSize: 14, height: 1.5, fontWeight: FontWeight.w500, letterSpacing: -0.5),
+                ),
+              ),
+              Tab(
+                child: Text(
+                  '주소',
+                  style: TextStyle(fontSize: 14, height: 1.5, fontWeight: FontWeight.w500, letterSpacing: -0.5),
+                ),
+              ),
             ],
           ),
         ),
@@ -55,9 +84,13 @@ class SendMainView extends BaseTabViewWidget {
       ],
     );
   }
-   @override
-   Widget setAppbarTitleChildWidget(GetxController? controller) {
-     return const Text('보내기',style: TextStyle(color: Colors.black,fontSize: 16),textAlign: TextAlign.center,);
-   }
 
+  @override
+  Widget setAppbarTitleChildWidget(GetxController? controller) {
+    return const Text(
+      '보내기',
+      style: TextStyle(color: Colors.black, fontSize: 16),
+      textAlign: TextAlign.center,
+    );
+  }
 }

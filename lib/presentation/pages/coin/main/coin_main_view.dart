@@ -16,14 +16,13 @@ class CoinMainView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return DefaultTabController(
       key: const Key(TestNameKey.tapView),
       length: 2,
       child: Scaffold(
         appBar: AppBar(
           iconTheme: const IconThemeData(color: Colors.black),
-          backgroundColor:  Colors.white,
+          backgroundColor: Color(0xfff6f7f7),
           shadowColor: Colors.transparent,
           leadingWidth: 100,
           leading: Container(
@@ -53,42 +52,71 @@ class CoinMainView extends StatelessWidget {
           ],
         ),
         // endDrawer: CoinMainDrawerComponent<CoinMainController>(drawer: logic),
-        body: Column(
-          children: [
-            Container(
-              height: 47,
-              margin: const EdgeInsets.only(left: 20, right: 20),
-              decoration: BoxDecoration(
-                color: Colors.grey[200],
-                borderRadius: BorderRadius.circular(25.0),
-              ),
-              child: TabBar(
-                indicatorColor: Colors.transparent,
-                padding: const EdgeInsets.all(4),
-                indicator: BoxDecoration(
-                  color: Colors.white,
+        body: Container(
+          color: Color(0xfff6f7f7),
+          child: Column(
+            children: [
+              Container(
+                height: 47,
+                margin: const EdgeInsets.only(left: 20, right: 20),
+                decoration: BoxDecoration(
+                  color: Color(0xffF0F0F0),
                   borderRadius: BorderRadius.circular(25.0),
                 ),
-                labelColor: Colors.black,
-                unselectedLabelColor: Colors.grey,
-                labelStyle: const TextStyle(fontSize: 18),
-                tabs: const [
-                  Tab(
-                    text: '코인',
+                child: TabBar(
+                  splashBorderRadius: BorderRadius.circular(25.0),
+                  padding: const EdgeInsets.all(4),
+                  indicator: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(25.0),
+                    boxShadow: const [
+                      BoxShadow(
+                        offset: Offset(1, 2),
+                        blurRadius: 4,
+                        spreadRadius: 0,
+                        color: Color.fromRGBO(0, 0, 0, 0.05),
+                      ),
+                    ],
                   ),
-                  Tab(text: '이벤트'),
-                ],
+                  labelColor: Colors.black,
+                  unselectedLabelColor: Color(0xffA5A5A5),
+                  labelStyle: const TextStyle(fontSize: 18),
+                  tabs: const [
+                    Tab(
+                      child: Text(
+                        '코인',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w500,
+                          fontSize: 20,
+                          height: 1.5,
+                          letterSpacing: -0.5,
+                        ),
+                      ),
+                    ),
+                    Tab(
+                      child: Text(
+                        '이벤트',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w500,
+                          fontSize: 20,
+                          height: 1.5,
+                          letterSpacing: -0.5,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
-            Expanded(
-              child: TabBarView(
-                children: [
-                  CoinComponent(),
-                  EventMainView(),
-                ],
+              Expanded(
+                child: TabBarView(
+                  children: [
+                    CoinComponent(),
+                    EventMainView(),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
