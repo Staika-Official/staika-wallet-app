@@ -167,6 +167,7 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
           height: 90,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Row(
                 children: [
@@ -207,10 +208,7 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
                         visible: controller.isPriceInfo.value,
                         child: Row(
                           children: [
-                            Text(
-                              controller.onePriceUI.value,
-                              style: const TextStyle(fontSize: 12, color: Colors.grey),
-                            ),
+
                             Text(
                               controller.increaseValue.value,
                               style: TextStyle(fontSize: 12, color: controller.increaseColor.value),

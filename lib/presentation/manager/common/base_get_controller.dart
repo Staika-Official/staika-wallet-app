@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/event/event_model.dart';
@@ -13,6 +14,7 @@ import 'package:staika_app/presentation/components/mixin/network_data_helper.dar
 abstract class BaseGetXController extends GetxController with NetworkState  {
   List<BaseUseCase> _useCases = [];
   StreamSubscription? keyboardSubscription;
+  ScrollController? listScrollController;
   Rx<ErrorMessageEvent> errorEvent = Rx(ErrorMessageEvent(''));
 
   List<BaseUseCase> creationUseCase(List<BaseUseCase> list);
@@ -38,9 +40,11 @@ abstract class BaseGetXController extends GetxController with NetworkState  {
 
   @override
   void onClose() {
-    keyboardSubscription?.cancel();
-    getNetworkDataHelper().cancelAll();
     super.onClose();
+    keyboardSubscription?.cancel();
+    listScrollController?.dispose();
+    getNetworkDataHelper().cancelAll();
+
   }
 
 }

@@ -1,26 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:staika_app/core/constants/route_names.dart';
-import 'package:staika_app/presentation/components/mixin/base_view_mixin.dart';
 import 'package:staika_app/presentation/components/mixin/send_list_tile_mixin.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/send_member_component_controller.dart';
-
+import 'package:staika_app/presentation/components/base_view.dart';
 /// app-flutter
 /// Created by Lim JaeHyo
 /// Date: 2022/06/09
 /// Time: 6:49 오후
-class SendMemberComponent extends StatelessWidget with SendListTileMixin, BaseViewMixin {
-  final controller = Get.put(SendMemberComponentController());
-  final TextEditingController _textEditingController = TextEditingController();
+class SendMemberComponent extends BaseViewWidget<SendMemberComponentController> with SendListTileMixin {
 
-  SendMemberComponent({Key? key}) : super(key: key,);
+  SendMemberComponent({Key? key}) : super(key: key,controller:SendMemberComponentController(),useDefaultContainer: false);
 
   @override
-  Widget build(BuildContext context) {
-    baseViewMixinInit(context, controller);
-    _textEditingController.addListener(() {
-      controller.setEditText(_textEditingController.text);
-    });
+  Widget buildChildWidget(SendMemberComponentController? controller) {
+    controller!;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -36,14 +30,14 @@ class SendMemberComponent extends StatelessWidget with SendListTileMixin, BaseVi
               TextField(
                 textInputAction: TextInputAction.search,
                 onSubmitted: (value) => controller.searchMember(),
-                controller: _textEditingController,
+                controller: controller.textEditingController,
                 decoration: InputDecoration(
                   prefixIcon: const Icon(Icons.search, color: Color.fromARGB(255, 207, 207, 207)),
                   suffixIcon: Obx(() {
                     return Visibility(
                       visible: controller.searchKeyword.isNotEmpty,
                       child: CircleIconButton(
-                        onPressed: () => _textEditingController.clear(),
+                        onPressed: () => controller.clearText(),
                       ),
                     );
                   }),
@@ -55,7 +49,7 @@ class SendMemberComponent extends StatelessWidget with SendListTileMixin, BaseVi
         ),
         Expanded(
           child: Obx(
-            () => Container(
+                () => Container(
               margin: const EdgeInsets.symmetric(vertical: 20),
               child: Scrollbar(
                 controller:  controller.listScrollController,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
+import 'package:staika_app/data/models/send_model.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
 import 'package:staika_app/presentation/common/number_format.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
@@ -34,7 +35,7 @@ abstract class BaseCoinGetXController extends BaseGetXController {
     isPriceInfo.value = _isPriceInfo(walletItem.value);
     onePriceUI.value = _getOnePriceUI(walletItem.value);
     increaseValue.value = _getIncrease(walletItem.value);
-    amountUI.value =  _getAmount(walletItem.value);
+    amountUI.value = _getAmount(walletItem.value);
     increaseColor.value = _getIncreaseColor(walletItem.value);
     priceUI.value = _getPriceUI(walletItem.value);
     price.value = _getPrice(walletItem.value);
@@ -49,6 +50,22 @@ abstract class BaseCoinGetXController extends BaseGetXController {
     setCurrencyIndex(index);
   }
 
+  String getPriorityRecipientType(SendModel sendModel) {
+
+    switch (sendModel.whereType) {
+      case WhereFromSelectMemberType.none:
+        return '';
+      case WhereFromSelectMemberType.memberSearch:
+        return sendModel.nickname;
+      case WhereFromSelectMemberType.recent:
+        return sendModel.favoritesName.isNotEmpty ? sendModel.favoritesName : sendModel.nickname;
+      case WhereFromSelectMemberType.favorite:
+        return sendModel.favoritesName;
+      case WhereFromSelectMemberType.address:
+        return sendModel.publicKey;
+    }
+  }
+
   void setCurrencyIndex(int index) {
     currencyIndex.value = index;
     currencyString.value = currencyIndex.value == 1 ? '\$' : '₩';
@@ -60,9 +77,11 @@ abstract class BaseCoinGetXController extends BaseGetXController {
         ? '${item.priceInfo[currencyIndex.value].marketCapDateTimeUI} (CoinMarketCap)'
         : '';
   }
+
   String _getAmount(WalletItemModel item) {
     return item.balance.uiAmountString;
   }
+
   String _getLogoUrl(WalletItemModel item) {
     return item.tokenInfo.logoUrl;
   }
@@ -87,7 +106,7 @@ abstract class BaseCoinGetXController extends BaseGetXController {
 
   String _getIncrease(WalletItemModel item) {
     return _isPriceInfo(item)
-        ? ' ${item.priceInfo[currencyIndex.value].isUp ? "+${item.priceInfo[currencyIndex.value].percentChange1hUI}" : item.priceInfo[currencyIndex.value].percentChange1hUI}%${item.priceInfo[currencyIndex.value].isUp ? '▲' : '▼'}'
+        ? '${item.priceInfo[currencyIndex.value].isUp ? "+${item.priceInfo[currencyIndex.value].percentChange1hUI}" : item.priceInfo[currencyIndex.value].percentChange1hUI}%${item.priceInfo[currencyIndex.value].isUp ? '▲' : '▼'}'
         : '';
   }
 
@@ -100,15 +119,12 @@ abstract class BaseCoinGetXController extends BaseGetXController {
   }
 
   String _getPriceUI(WalletItemModel item) {
-
     return _isPriceInfo(item)
-        ? '${currencyString.value} ${NumberFormatUtil.getNumberToWon(item.priceInfo[currencyIndex.value].price * double.parse(amountUI.value),4)}'
+        ? '${currencyString.value} ${NumberFormatUtil.getNumberToWon(item.priceInfo[currencyIndex.value].price * double.parse(amountUI.value), 4)}'
         : '${currencyString.value} 0';
   }
-  String _getPrice(WalletItemModel item) {
-    return _isPriceInfo(item)
-        ?'${item.priceInfo[currencyIndex.value].price}'
-        :'0';
-  }
 
+  String _getPrice(WalletItemModel item) {
+    return _isPriceInfo(item) ? '${item.priceInfo[currencyIndex.value].price}' : '0';
+  }
 }

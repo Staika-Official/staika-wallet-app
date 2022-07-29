@@ -24,6 +24,7 @@ class CoinComponentController extends BaseCoinGetXController {
   final RxBool isKRW = RxBool(false);
   final RxString currentSumPriceUI = RxString('0');
   final RefreshController refreshController = RefreshController(initialRefresh: false);
+
   @override
   List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
     return list

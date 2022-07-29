@@ -20,7 +20,7 @@ class SendPriceController extends BaseCoinGetXController {
   final PriceEventUseCase _priceEventUseCase = PriceEventUseCase();
 
   final RxBool isTrigger = RxBool(false);
-  final RxString priceTransaction = RxString('');
+  final RxString priceTransaction = RxString('0');
 
   ///에러 메세지용
   final RxString priceMessage = RxString('');
@@ -56,9 +56,7 @@ class SendPriceController extends BaseCoinGetXController {
     _priceEventUseCase.priceEvent.listen((value) {
       setCurrencyString(value.itemModel.currencyType);
       setWalletItemModel(value.itemModel);
-      recipient.value = value.sendModel.favoritesName.isEmpty
-          ?value.sendModel.publicKey
-          :value.sendModel.favoritesName;
+      recipient.value = getPriorityRecipientType(value.sendModel);
       recipientType.value = value.sendModel.favoritesName.isEmpty ? '주소 :  ' : '받는 사람 :  ';
     });
 

@@ -50,10 +50,7 @@ class SendCoinCompletionController extends BaseCoinGetXController implements OnE
     return symbol == TokenType.sol.tokenName || symbol == TokenType.ezt.tokenName ?  TokenType.sol.tokenName  : symbol;
   }
   _setUIData(){
-    String nickName = priceEvent.value.sendModel.nickname;
-    address.value = nickName.isEmpty ?
-      '주소 : ${priceEvent.value.sendModel.publicKey}' :
-      '받는 사람 : $nickName';
+    address.value = getPriorityRecipientType(priceEvent.value.sendModel);
 
     sendFee.value =  "${priceEvent.value.feeEntity.fee.uiAmountString} ${_isSol()}";
     var uiAmountString = priceEvent.value.feeEntity.destination.uiAmountString;

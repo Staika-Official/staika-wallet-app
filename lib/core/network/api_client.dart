@@ -87,13 +87,19 @@ class APIClient {
 
         /// 토큰 갱신 API 요청
         try {
+          final StringBuffer buffer = StringBuffer();
+          buffer.write("\n dio refreshToken 요청}");
+          buffer.write("\n headers -> ${error.requestOptions.headers}");
+          buffer.write("\n queryParameters -> ${error.requestOptions.queryParameters}");
+          buffer.write("\n params -> ${error.requestOptions.data}");
+          logger.d(buffer.toString());
+
           final refreshResponse = await refreshDio.post('${BaseUrl.uaa.value}/api/sign-in/token');
           final Map<String, dynamic> map = refreshResponse.data;
           final newAccessToken = map['accessToken'];
           final newRefreshToken = map['refreshToken'];
           localSaveUseCase.saveAccessToken(accessToken: newAccessToken);
           localSaveUseCase.saveRefreshToken(refreshToken: newRefreshToken);
-
           /// AccessToken의 만료로 수행하지 못했던 API 요청에 담겼던 AccessToken 갱신
           error.requestOptions.headers['Authorization'] = 'Bearer $newAccessToken';
 
@@ -101,9 +107,22 @@ class APIClient {
           final clonedRequest = await dio.request(error.requestOptions.baseUrl + error.requestOptions.path,
               options: Options(method: error.requestOptions.method, headers: error.requestOptions.headers), data: error.requestOptions.data, queryParameters: error.requestOptions.queryParameters);
 
+          buffer.clear();
+          buffer.write("\n dio 수행하지 못했던 API 요청 복사본 여청}");
+          buffer.write("\n headers -> ${clonedRequest.requestOptions.headers}");
+          buffer.write("\n queryParameters -> ${clonedRequest.requestOptions.queryParameters}");
+          buffer.write("\n params -> ${clonedRequest.requestOptions.data}");
+          logger.d(buffer.toString());
           ///API 복사본으로 재요청
           return handler.resolve(clonedRequest);
-        } catch (e) {
+        } catch (obj ) {
+          logger.log(Level.error, obj.toString());
+          if(obj is DioError){
+            final res =(obj).response;
+            logger.log(Level.error, '원래 재요청 실패');
+            logger.log(Level.error, res!.statusMessage);
+          }
+
           error.response?.statusCode = ResponseStatus.reLogin;
           error.response?.statusMessage = "reLogin";
           handler.next(error);

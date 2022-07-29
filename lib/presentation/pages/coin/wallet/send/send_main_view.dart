@@ -1,6 +1,8 @@
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
+import 'package:staika_app/presentation/manager/coin/wallet/send/send_main_controller.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/send/send_address_view.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/send/send_favorite_component.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/send/send_member_component.dart';
@@ -10,11 +12,12 @@ import 'package:staika_app/presentation/pages/coin/wallet/send/send_recent_compo
 /// Created by Lim JaeHyo
 /// Date: 2022/06/09
 /// Time: 6:40 오후
-class SendMainView extends BaseTabViewWidget {
-   SendMainView({Key? key}) : super(key: key,tabCount: 4);
+class SendMainView extends BaseTabViewWidget<SendMainController> {
+   SendMainView({Key? key}) : super(key: key,tabCount: 4 , controller: SendMainController());
 
   @override
-  Widget buildChildWidget(GetxController? controller) {
+  Widget buildChildWidget(SendMainController? controller) {
+
     return Column(
       children: [
         Container(
@@ -25,6 +28,7 @@ class SendMainView extends BaseTabViewWidget {
             borderRadius: BorderRadius.circular(25.0),
           ),
           child: TabBar(
+            controller: controller!.tabController,
             indicatorColor: Colors.transparent,
             padding: const EdgeInsets.all(4),
             indicator: BoxDecoration(
@@ -37,13 +41,14 @@ class SendMainView extends BaseTabViewWidget {
             tabs: const [
               Tab(child:Text('회원',style: TextStyle(fontSize: 16),),),
               Tab(child:Text('최근',style: TextStyle(fontSize: 16),),),
-              Tab(child:Text('즐겨찾기',style: TextStyle(fontSize: 16),),),
+              Tab(child:AutoSizeText('즐겨찾기',style: TextStyle(fontSize: 16),maxLines: 1,),),
               Tab(child:Text('주소',style: TextStyle(fontSize: 16),),),
             ],
           ),
         ),
         Expanded(
           child: TabBarView(
+            controller: controller.tabController,
             children: [
               SendMemberComponent(),
               SendRecentComponent(),

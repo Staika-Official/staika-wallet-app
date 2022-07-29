@@ -251,11 +251,17 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                                 ),
                               ),
                             ),
-                            Text(
-                              controller.list[index].source.publicKey,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                  color: Color.fromARGB(255, 165, 165, 165), fontSize: 12),
+                            Expanded(
+                              child: Padding(
+                                padding: const EdgeInsets.only(right: 20),
+                                child: Text(
+                                  controller.list[index].source.publicKey,
+                                  overflow: TextOverflow.ellipsis,
+                                  maxLines: 1,
+                                  style: const TextStyle(
+                                      color: Color.fromARGB(255, 165, 165, 165), fontSize: 12),
+                                ),
+                              ),
                             ),
                           ],
                         ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/components/mixin/send_list_tile_mixin.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/send_favorite_componet_controller.dart';
 
@@ -7,16 +8,16 @@ import 'package:staika_app/presentation/manager/coin/wallet/send/send_favorite_c
 /// Created by Lim JaeHyo
 /// Date: 2022/06/21
 /// Time: 10:11 오전
-class SendFavoriteComponent extends StatelessWidget with SendListTileMixin {
-  SendFavoriteComponent({Key? key}) : super(key: key);
+class SendFavoriteComponent extends BaseViewWidget<SendFavoriteComponentController> with SendListTileMixin {
+  SendFavoriteComponent({Key? key}) : super(key: key,controller: SendFavoriteComponentController(),useDefaultContainer: false);
 
   @override
-  Widget build(BuildContext context) {
-    final controller = Get.put(SendFavoriteComponentController());
+  Widget buildChildWidget(SendFavoriteComponentController? controller) {
+    controller!;
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 20),
       child: Obx(
-        () => Stack(
+            () => Stack(
           children: <Widget>[
             ListView.builder(
               scrollDirection: Axis.vertical,
@@ -62,4 +63,5 @@ class SendFavoriteComponent extends StatelessWidget with SendListTileMixin {
       ),
     );
   }
+
 }

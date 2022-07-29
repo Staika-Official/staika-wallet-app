@@ -53,3 +53,9 @@ class SecretKeyEvent {
 
   SecretKeyEvent(this.secretKey);
 }
+
+class SendMainViewIndexEvent{
+  final int index;
+
+  SendMainViewIndexEvent({this.index = 0});
+}

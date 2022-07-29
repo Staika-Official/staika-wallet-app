@@ -1,4 +1,7 @@
+import 'dart:ffi';
+
 import 'package:get/get.dart';
+import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/core/event/event_model.dart';
 import 'package:staika_app/data/models/member_user_model.dart';
@@ -63,4 +66,23 @@ class OnEventMemberUserModel implements OnEventListener<MemberUserModel> {
   OnEventMemberUserModel(this.user) {
     RxEventBus.getInstance().registerListener<MemberUserModel>(this);
   }
+}
+class OnEventSendMainViewTabIndex implements OnEventListener<SendMainViewIndexEvent>{
+  final Rx<SendMainViewIndexEvent> event;
+  final WhereFromSelectMemberType type;
+
+  OnEventSendMainViewTabIndex(this.event , this.type){
+    RxEventBus.getInstance().registerListener<SendMainViewIndexEvent>(this);
+  }
+
+  @override
+  void onEvent(SendMainViewIndexEvent e) {
+    if (type.index -1 == e.index) {
+      event.value = e;
+    }
+  }
+  void unRegisterListener(){
+    RxEventBus.getInstance().unRegisterListener(runtimeType);
+  }
+
 }

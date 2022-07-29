@@ -3,9 +3,12 @@ import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/event/event_bus.dart';
+import 'package:staika_app/core/event/event_model.dart';
+import 'package:staika_app/core/event/on_event/on_event_listener_impl.dart';
 import 'package:staika_app/data/models/send_model.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/send_usecase.dart';
+import 'package:staika_app/presentation/components/mixin/scroll_controller_mixin.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/select_favorite_imp.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
@@ -14,11 +17,13 @@ import 'package:staika_app/presentation/manager/common/base_get_controller.dart'
 /// Date: 2022/06/10
 /// Time: 11:16 오전
 ///
-class SendMemberComponentController extends BaseGetXController implements SelectFavoriteImp<SendModel> {
+class SendMemberComponentController extends BaseGetXController with ScrollControllerMixIn implements SelectFavoriteImp<SendModel>{
   final RxList<SendModel> friends = List<SendModel>.empty().obs;
   final RxString searchKeyword = RxString('');
   final SendUseCase _sendUseCase = SendUseCase();
-  final ScrollController listScrollController = ScrollController();
+  final Rx<SendMainViewIndexEvent> _event = Rx(SendMainViewIndexEvent());
+  late OnEventSendMainViewTabIndex _onEventSendMainViewTabIndex;
+  final TextEditingController textEditingController = TextEditingController();
 
   @override
   List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
@@ -28,24 +33,28 @@ class SendMemberComponentController extends BaseGetXController implements Select
   @override
   void onInit() {
     super.onInit();
-    listScrollController.addListener(() {
-      double trigger = _offset * listScrollController.position.maxScrollExtent;
-      if (listScrollController.position.pixels > trigger) {
-        if (!_isTriggered) {
-          _isTriggered = true;
-        } else {
-          _offset = 10;
-          searchMember(cursorAddress: friends.last.publicKey, cursorNickname: friends.last.nickname);
-        }
-      }
+    listScrollController = ScrollController();
+    textEditingController.addListener(() {
+      setEditText(textEditingController.text);
+    });
+    setListScrollController(listScrollController!, () =>  searchMember(cursorAddress: friends.last.publicKey, cursorNickname: friends.last.nickname));
+    _onEventSendMainViewTabIndex = OnEventSendMainViewTabIndex(_event, WhereFromSelectMemberType.recent);
+    _event.stream.listen((index) {
+      friends.clear();
+      clearText();
     });
   }
-
-  double _offset = 0.8;
-  bool _isTriggered = false;
-
+  @override
+  void onClose() {
+    super.onClose();
+    _onEventSendMainViewTabIndex.unRegisterListener();
+    textEditingController.dispose();
+  }
   setEditText(String text) {
     searchKeyword.value = text;
+  }
+  void clearText(){
+    textEditingController.clear();
   }
 
   searchMember({String cursorAddress = "", String cursorNickname = ""}) async {
@@ -58,8 +67,6 @@ class SendMemberComponentController extends BaseGetXController implements Select
       List<SendModel> list = await _sendUseCase.searchMember(cursorAddress: cursorAddress, cursorNickname: cursorNickname, keyWord: searchKeyword.value);
       friends.addAll(list);
     }
-    _offset = 0.8;
-    _isTriggered = false;
   }
 
   @override
@@ -69,7 +76,6 @@ class SendMemberComponentController extends BaseGetXController implements Select
 
   @override
   selectMember(SendModel model) {
-    model.whereType = WhereFromSelectMemberType.memberSearch;
     RxEventBus.getInstance().postOneEvent(model);
     Get.toNamed(Routes.coinPrice);
   }

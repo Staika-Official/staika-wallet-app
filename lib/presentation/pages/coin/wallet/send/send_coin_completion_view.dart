@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
 import 'package:staika_app/core/constants/route_names.dart';
+
 import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/send_coin_completion_controller.dart';
-import 'package:staika_app/presentation/pages/coin/wallet/detail/wallet_detail_view.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
@@ -20,7 +20,6 @@ class SendCoinCompletionView
   bool setIsLeadingShow({bool isLeadingShow = true}) {
     return false;
   }
-
 
   @override
   Widget buildChildWidget(SendCoinCompletionController? controller) {
@@ -239,8 +238,7 @@ class SendCoinCompletionView
               ),
             ),
             onPressed: () {
-              Get.offUntil(GetPageRoute(page: () => WalletDetailView()),
-                  ModalRoute.withName(Routes.coinList));
+              Get.until((route) => Get.currentRoute == Routes.coinList);
             },
             child: const Text('확인'),
           ),
