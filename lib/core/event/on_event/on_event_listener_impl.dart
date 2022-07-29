@@ -47,7 +47,7 @@ class OnEventSecretKey implements OnEventListener<SecretKeyEvent> {
     secretKey.value = e;
   }
 
-  void unregisterListener(){
+  void unregisterListener() {
     RxEventBus.getInstance().unRegisterListener(runtimeType);
   }
 }
@@ -64,7 +64,24 @@ class OnEventMemberUserModel implements OnEventListener<MemberUserModel> {
     RxEventBus.getInstance().registerListener<MemberUserModel>(this);
   }
 
-  unregister() {
+  unregisterListener() {
+    RxEventBus.getInstance().unRegisterListener(runtimeType);
+  }
+}
+
+class OnEventQrScan implements OnEventListener<QrEvent> {
+  final Rx<QrEvent> address;
+
+  @override
+  void onEvent(QrEvent address) {
+    this.address.value = address;
+  }
+
+  OnEventQrScan(this.address) {
+    RxEventBus.getInstance().registerListener<QrEvent>(this);
+  }
+
+  unregisterListener() {
     RxEventBus.getInstance().unRegisterListener(runtimeType);
   }
 }

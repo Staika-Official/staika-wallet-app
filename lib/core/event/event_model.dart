@@ -53,3 +53,9 @@ class SecretKeyEvent {
 
   SecretKeyEvent(this.secretKey);
 }
+
+class QrEvent {
+  final String address;
+
+  QrEvent(this.address);
+}

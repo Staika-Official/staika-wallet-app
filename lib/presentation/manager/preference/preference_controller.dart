@@ -24,14 +24,14 @@ class PreferenceController extends BaseGetXController {
 
   @override
   void onInit() {
-    super.onInit();
     _eventMemberUserModel = OnEventMemberUserModel(user);
+    super.onInit();
   }
 
   @override
   void onClose() {
+    _eventMemberUserModel.unregisterListener();
     super.onClose();
-    _eventMemberUserModel.unregister();
   }
 
   @override

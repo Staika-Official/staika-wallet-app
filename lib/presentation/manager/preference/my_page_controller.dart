@@ -46,9 +46,8 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin {
 
   @override
   void onClose() {
-    // TODO: implement onClose
+    _eventMemberUserModel.unregisterListener();
     super.onClose();
-    _eventMemberUserModel.unregister();
   }
 
   void toggleEditMode({TextEditingController? textController}) {

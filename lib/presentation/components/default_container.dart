@@ -10,6 +10,7 @@ class DefaultContainer extends StatelessWidget {
   final Widget? trailingChild;
   final bool disableSafeArea;
   final Color? backgroundColor;
+
   const DefaultContainer({
     Key? key,
     required this.child,

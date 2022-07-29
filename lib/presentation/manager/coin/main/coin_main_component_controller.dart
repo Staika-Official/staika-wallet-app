@@ -51,8 +51,8 @@ class CoinComponentController extends BaseCoinGetXController {
 
   @override
   void onClose() {
+    _eventMemberUserModel.unregisterListener();
     super.onClose();
-    _eventMemberUserModel.unregister();
   }
 
   void setCurrentSumPriceUI(List<WalletItemModel> item) {
