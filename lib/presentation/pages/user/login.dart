@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/test_name.dart';
@@ -57,12 +59,15 @@ class Login extends BaseViewWidget<LoginController> {
                           controller!.login(SocialType.KAKAO);
                         }),
                     const SizedBox(height: 8),
-                    LoginButton(
-                        key: const Key(TestNameKey.appleLogin),
-                        filename: 'social_login_apple',
-                        onTap: () {
-                          controller!.login(SocialType.APPLE);
-                        }),
+                    Visibility(
+                      visible: Platform.isIOS,
+                      child: LoginButton(
+                          key: const Key(TestNameKey.appleLogin),
+                          filename: 'social_login_apple',
+                          onTap: () {
+                            controller!.login(SocialType.APPLE);
+                          }),
+                    ),
                     const SizedBox(height: 8),
                     LoginButton(
                         key: const Key(TestNameKey.googleLogin),
@@ -70,6 +75,10 @@ class Login extends BaseViewWidget<LoginController> {
                         onTap: () {
                           controller!.login(SocialType.GOOGLE);
                         }),
+                    Visibility(
+                        visible: Platform.isAndroid,
+                        child: const SizedBox(height: 16,)
+                    ),
                   ],
                 ),
               ),
