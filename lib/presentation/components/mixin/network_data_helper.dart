@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:collection';
+
 import 'package:dio/dio.dart';
 import 'package:get/get.dart';
 import 'package:logger/logger.dart';
@@ -57,7 +58,40 @@ class NetworkDataHelper {
 
   //
 
-  execute<T>(Future<T> Function(CancelToken ct) item, Function(T) data, {bool isShowProgress = true,Function(String err)? error}) {
+  executeKeyRegister<T>( {required String key , required Future<T> Function(CancelToken ct) item, required Function(T) data ,bool isShowProgress = true, Function(String err)? error}) {
+    ///중복 호출 방지용
+    if (_cancelToken.containsKey(key)) {
+      return;
+    }
+    if(isShowProgress){
+      _setState(NetWorkState.Idle);
+      _setState(NetWorkState.Loading);
+    }
+
+    var cancelToken = CancelToken();
+
+    ///캔슬이 필요할경우 관리 등록
+    if (key.contains('CancelToken')) {
+      _cancelToken[key] = cancelToken;
+    }
+    item(cancelToken).then((value) {
+      _logger.log(Level.debug, value);
+      data(value);
+      if(isShowProgress){
+        _setState(NetWorkState.Completion);
+      }
+      _removeCancelToken(key);
+    }).catchError((Object obj) {
+      _logger.log(Level.error, obj.toString());
+      if(isShowProgress){
+        _setState(NetWorkState.Error);
+      }
+      _removeCancelToken(key);
+      _errorHandler(_logger, obj, error: error);
+    });
+  }
+  
+  execute<T>(Future<T> Function(CancelToken ct) item, Function(T) data, {String key = '', bool isShowProgress = true, Function(String err)? error}) {
     ///중복 호출 방지용
     if (_cancelToken.containsKey(item.runtimeType.toString())) {
       return;
@@ -103,7 +137,7 @@ class NetworkDataHelper {
   ///       log(item2.toString());
   ///     }
   ///     );
-  syncExecute2<A, B>(Future<A> Function(CancelToken ct) item, Future<B> Function(CancelToken ct, A a) item2, Function(A a, B b) data2, {bool isShowProgress = true,Function(String err)? error}) async {
+  syncExecute2<A, B>(Future<A> Function(CancelToken ct) item, Future<B> Function(CancelToken ct, A a) item2, Function(A a, B b) data2, {bool isShowProgress = true, Function(String err)? error}) async {
     ///중복 호출 방지용
     if (_cancelToken.containsKey(item.runtimeType.toString())) {
       return;
@@ -197,7 +231,7 @@ class NetworkDataHelper {
   ///     },(p0) async{
   ///     log(p0.toString());
   ///     },);
-  multiExecute(List<Future<dynamic>> Function(CancelToken ct) item, Function(List<dynamic>) data, {bool isShowProgress = true,Function(String err)? error}) async {
+  multiExecute(List<Future<dynamic>> Function(CancelToken ct) item, Function(List<dynamic>) data, {bool isShowProgress = true, Function(String err)? error}) async {
     ///중복 호출 방지용
     if (_cancelToken.containsKey(item.runtimeType.toString())) {
       return;
