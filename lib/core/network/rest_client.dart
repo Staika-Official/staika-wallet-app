@@ -137,5 +137,5 @@ abstract class RestClient {
 
   /// 1.2.5 인증코드 검증
   @POST("/api/sign-up/verify-email")
-  Future<void> verifyEmail(@CancelRequest() CancelToken cancelToken, @Body() SignUpVerifyEmailModel signUpVerifyEmailModel);
+  Future<TokenEntity> verifyEmail(@CancelRequest() CancelToken cancelToken, @Body() SignUpVerifyEmailModel signUpVerifyEmailModel);
 }
