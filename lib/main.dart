@@ -12,6 +12,7 @@ import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/firebase/core.dart';
 import 'package:staika_app/core/firebase/crashlytics.dart';
 import 'package:staika_app/core/localizely.dart';
+import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/core/services.dart';
 import 'package:staika_app/presentation/pages/coin/main/coin_main_view.dart';
@@ -43,6 +44,7 @@ import 'package:staika_app/presentation/pages/user/verification/verification_ter
 import 'package:staika_app/presentation/pages/user/wallet_password.dart';
 import 'package:staika_app/presentation/pages/user/withdrawal/withdraw_account.dart';
 import 'package:staika_app/presentation/pages/user/withdrawal/withdraw_complete.dart';
+import 'package:uuid/uuid.dart';
 
 import 'flavors.dart';
 import 'presentation/components/auth_middleware.dart';
@@ -67,6 +69,12 @@ void main({isTest = false}) async {
     await initFirebasePackages(isTest: isTest);
     await Hive.initFlutter();
     FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+
+    final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
+    String? uuid = await localSaveUseCase.loadUuid();
+    if(uuid == null){
+      localSaveUseCase.saveUuid(uuid: const Uuid().v4());
+    }
 
     runApp(MyApp());
     // runApp(

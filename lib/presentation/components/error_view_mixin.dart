@@ -13,6 +13,7 @@ class ErrorView {
             child: Text(
               message,
               style: const TextStyle(color: Colors.black, fontSize: 26),
+              textAlign: TextAlign.center,
             ),
           ),
         ),
@@ -64,6 +65,7 @@ class ErrorView {
             child: Text(
               message,
               style: const TextStyle(color: Colors.black, fontSize: 26),
+              textAlign: TextAlign.center,
             ),
           ),
         ),

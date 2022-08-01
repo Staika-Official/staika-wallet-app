@@ -54,6 +54,10 @@ class LocalSaveUseCase {
     AuthService.to.socialType.value = type;
   }
 
+  void saveUuid({required String uuid}){
+    _localRepository.sharedPrefSave(key: PrefKey.uuid, value: uuid);
+  }
+
   void savePassword({required String value}) {
     _localRepository.hiveSave(key: HiveKey.password, value: value);
   }
@@ -110,6 +114,10 @@ class LocalSaveUseCase {
 
   Future<String?> loadSocialType() {
     return _localRepository.sharedPrefLoad(key: PrefKey.socialType);
+  }
+
+  Future<String?> loadUuid(){
+    return _localRepository.sharedPrefLoad(key: PrefKey.uuid);
   }
 
   Future<String?> loadPassword() {
