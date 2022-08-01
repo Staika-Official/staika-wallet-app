@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/test_name.dart';
+import 'package:staika_app/presentation/components/back_callback.dart';
 
 class DefaultContainer extends StatelessWidget {
   final Widget child;
@@ -10,6 +11,7 @@ class DefaultContainer extends StatelessWidget {
   final Widget? trailingChild;
   final bool disableSafeArea;
   final Color? backgroundColor;
+  final BackCallBack? backButtonCallback;
   const DefaultContainer({
     Key? key,
     required this.child,
@@ -18,6 +20,7 @@ class DefaultContainer extends StatelessWidget {
     this.trailingChild,
     this.backgroundColor = Colors.white,
     this.disableSafeArea = false,
+    this.backButtonCallback,
   }) : super(key: key);
 
   @override
@@ -46,7 +49,10 @@ class DefaultContainer extends StatelessWidget {
                       child: InkWell(
                         key: const Key(TestNameKey.backButton),
                         borderRadius: BorderRadius.circular(24),
-                        onTap: () => Get.back(),
+                        onTap: () async{
+                          await backButtonCallback?.backCallBack();
+                          Get.back();
+                        } ,
                         child: SvgPicture.asset(
                           fit: BoxFit.fitWidth,
                           'assets/images/icons/icon_chevron_left_black.svg',

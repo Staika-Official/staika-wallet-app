@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/core/event/event_model.dart';
+import 'package:staika_app/presentation/components/back_callback.dart';
 import 'package:staika_app/presentation/components/default_container.dart';
 import 'package:staika_app/presentation/components/mixin/base_view_mixin.dart';
 import 'package:staika_app/presentation/components/mixin/network_data_helper.dart';
@@ -29,15 +30,25 @@ abstract class BaseViewWidget<T extends GetxController> extends StatelessWidget 
 
   Widget buildChildWidget(T? controller);
 
-  //todo: titleChild 구현시 오버로딩 필요.
+  //todo: 앱바 타이틀 필요시 오버로딩 필요.
+  @protected
   Widget buildAppbarTitleChild() {
     return const SizedBox();
   }
 
+  //todo: 앱바 끝쪽 필요시 오버라이딩
+  @protected
   Widget buildAppbarTrailingChild() {
     return const SizedBox();
   }
+  //todo: back 버튼 콜백 필요시 오버라이딩
+  @protected
+  BackCallBack? setBackButtonCallBack(){
+    return null;
+  }
 
+  //todo: 왼쪽 아이콘 히든 하고싶으면 오버라이딩
+  @protected
   bool setIsLeadingShow({bool isLeadingShow = true}) {
     return isLeadingShow;
   }
@@ -52,6 +63,7 @@ abstract class BaseViewWidget<T extends GetxController> extends StatelessWidget 
         trailingChild: setAppbarTrailingChildWidget(controller),
         disableSafeArea: disableSafeArea,
         backgroundColor: backgroundColor,
+        backButtonCallback: setBackButtonCallBack(),
         child: buildChildWidget(controller),
       );
     }
@@ -80,6 +92,7 @@ abstract class BaseViewWidget<T extends GetxController> extends StatelessWidget 
       height: 50,
     );
   }
+
   @protected
   Widget setAppbarTrailingChildWidget(T? controller) {
     return const SizedBox();
@@ -104,7 +117,12 @@ abstract class BaseTabViewWidget<T extends GetxController> extends BaseViewWidge
       return DefaultTabController(
         length: tabCount,
         child: DefaultContainer(
+          isLeadingShow: setIsLeadingShow(),
           titleChild: setAppbarTitleChildWidget(controller),
+          trailingChild: setAppbarTrailingChildWidget(controller),
+          disableSafeArea: disableSafeArea,
+          backgroundColor: backgroundColor,
+          backButtonCallback: setBackButtonCallBack(),
           child: buildChildWidget(controller),
         ),
       );
