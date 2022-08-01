@@ -2,6 +2,8 @@ import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/event/event_bus.dart';
+import 'package:staika_app/core/event/event_model.dart';
+import 'package:staika_app/core/event/on_event/on_event_listener_impl.dart';
 import 'package:staika_app/data/models/send_model.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/send_usecase.dart';
@@ -15,16 +17,33 @@ import 'package:staika_app/presentation/manager/common/base_get_controller.dart'
 class SendRecentComponentController extends BaseGetXController implements SelectFavoriteImp<SendModel> {
   final RxList<SendModel> recentList = RxList();
   final SendUseCase _sendUseCase = SendUseCase();
-
+  final Rx<SendMainViewIndexEvent> _event = Rx(SendMainViewIndexEvent());
+  late OnEventSendMainViewTabIndex _onEventSendMainViewTabIndex;
+  
   @override
   List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
     return list..add(_sendUseCase);
   }
 
   @override
+  void onInit() {
+    super.onInit();
+    _onEventSendMainViewTabIndex = OnEventSendMainViewTabIndex(_event, WhereFromSelectMemberType.recent);
+    _event.stream.skip(1).listen((index) {
+      _getRecentList();
+    });
+  }
+  
+  @override
   void onReady() {
     super.onReady();
     _getRecentList();
+  }
+
+  @override
+  void onClose() {
+    super.onClose();
+    _onEventSendMainViewTabIndex.unRegisterListener();
   }
 
   _getRecentList() async{
@@ -43,9 +62,10 @@ class SendRecentComponentController extends BaseGetXController implements Select
 
   @override
   selectMember(SendModel member) {
-    member.whereType = WhereFromSelectMemberType.recent;
     RxEventBus.getInstance().postOneEvent(member);
     Get.toNamed(Routes.coinPrice);
   }
+
+
 
 }

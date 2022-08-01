@@ -44,6 +44,9 @@ class PriceCalculatorUseCase {
     return sumValue;
   }
   String priceTransaction({required String currentValue , required String onePrice}){
+    if(double.parse(currentValue) == 0) {
+      return '0';
+    }
     return (double.parse(currentValue) * double.parse(onePrice)).toStringAsFixed(4);
   }
 }

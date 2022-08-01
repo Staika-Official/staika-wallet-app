@@ -245,7 +245,8 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
               ],
             ),
           ),
-          SizedBox(
+          Container(
+            margin: const EdgeInsets.only(bottom: 25),
             height: 60,
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.end,
@@ -341,29 +342,21 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                     ),
                   ),
                 ),
-                Container(
-                  margin: const EdgeInsets.only(top: 20, left: 20, right: 20),
-                  padding: const EdgeInsets.all(15),
-                  decoration: BoxDecoration(
-                      color: const Color.fromARGB(255, 239, 239, 239),
-                      borderRadius: BorderRadius.circular(15.0)),
-                  child: Obx(() {
-                    return Row(
-                      children: [
-                        Text(
-                          style: const TextStyle(fontSize: 16),
-                          controller!.recipientType.value,
-                        ),
-                        Expanded(
-                          child: Text(
-                            style: const TextStyle(fontSize: 16),
-                            controller!.recipient.value,
-                          ),
-                        ),
-                      ],
-                    );
-                  }),
-                ),
+                Obx(() {
+                  return Container(
+                    margin: const EdgeInsets.only(top: 20, left: 20, right: 20),
+                    padding: const EdgeInsets.all(15),
+                    decoration: BoxDecoration(
+                        color: const Color.fromARGB(255, 239, 239, 239),
+                        borderRadius: BorderRadius.circular(15.0)),
+                    child: Text(
+                      style: const TextStyle(fontSize: 16),
+                      controller!.recipient.value,
+                      maxLines: 1,
+                    ),
+
+                  );
+                }),
                 /*Container(
                   margin: const EdgeInsets.only(left: 20, right: 20, top: 20),
                   child: Row(
@@ -406,13 +399,13 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                         controller!.isShortage.isFalse,
                     child: Container(
                       decoration: BoxDecoration(
-                        border: Border.all(
-                            width: 1,
-                            color: const Color.fromARGB(255, 239, 239, 239)
-                        ),
-                        borderRadius: const BorderRadius.all(
-                          Radius.circular(5.0)
-                        )
+                          border: Border.all(
+                              width: 1,
+                              color: const Color.fromARGB(255, 239, 239, 239)
+                          ),
+                          borderRadius: const BorderRadius.all(
+                              Radius.circular(5.0)
+                          )
                       ),
                       margin: const EdgeInsets.all(10.0),
                       child: Column(
@@ -447,9 +440,11 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                                 ),
                                 Expanded(
                                   child: Container(
-                                    margin: const EdgeInsets.only(right: 10.0, top: 10.0, bottom: 10.0),
+                                    margin: const EdgeInsets.only(
+                                        right: 10.0, top: 10.0, bottom: 10.0),
                                     child: Text(controller!.notExistMessage.value,
-                                      style: const TextStyle(color: Color.fromARGB(255, 38, 38, 38)),
+                                      style: const TextStyle(
+                                          color: Color.fromARGB(255, 38, 38, 38)),
                                     ),
                                   ),
                                 )
@@ -593,8 +588,7 @@ class NumberButton extends StatelessWidget {
   final String numberText;
   final GestureTapCallback onClick;
 
-  const NumberButton(
-      {Key? key, required this.numberText, required this.onClick})
+  const NumberButton({Key? key, required this.numberText, required this.onClick})
       : super(key: key);
 
   @override
@@ -623,8 +617,7 @@ class PercentButton extends StatelessWidget {
   final String percentText;
   final GestureTapCallback onClick;
 
-  const PercentButton(
-      {Key? key, required this.percentText, required this.onClick})
+  const PercentButton({Key? key, required this.percentText, required this.onClick})
       : super(key: key);
 
   @override

@@ -32,6 +32,7 @@ class WalletItemModel {
   AmountEntity balance;
   List<PriceInfoModel> priceInfo;
   AmountEntity solBalance;
+  List<PriceInfoModel> solPriceInfo;
   bool isNew;
   CurrencyType currencyType = CurrencyType.kor;
 
@@ -43,6 +44,7 @@ class WalletItemModel {
     this.balance = const AmountEntity(),
     this.solBalance = const AmountEntity(),
     required this.priceInfo,
+    required this.solPriceInfo,
   });
 
   factory WalletItemModel.fromJson(Map<String, dynamic> json) => _$WalletItemModelFromJson(json);

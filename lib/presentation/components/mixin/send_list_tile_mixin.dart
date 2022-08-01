@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/data/models/send_model.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/select_favorite_imp.dart';
 
@@ -7,6 +8,7 @@ import 'package:staika_app/presentation/manager/coin/wallet/send/select_favorite
 /// Date: 2022/06/23
 /// Time: 5:29 오후
 mixin SendListTileMixin {
+
   Widget getRecentWidget({
     required SendModel item,
     required SelectFavoriteImp imp,
@@ -35,8 +37,8 @@ mixin SendListTileMixin {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(item.nickname),
-            Text(item.email),
+            Text(item.whereType == WhereFromSelectMemberType.favorite ? item.favoritesName : item.nickname),
+            Text(item.publicKey,overflow: TextOverflow.ellipsis),
           ],
         ),
       ),

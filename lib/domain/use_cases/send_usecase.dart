@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/data/models/send_model.dart';
 import 'package:staika_app/data/models/send_favorite_model.dart';
 import 'package:staika_app/data/repositories/wallets_repo_impl.dart';
@@ -16,10 +17,11 @@ class SendUseCase extends BaseUseCase {
   final GetSearchMemberRepositoryImpl memberRepositoryImpl = GetSearchMemberRepositoryImpl();
   final FavoriteRepository _favoriteRepositoryImpl = FavoriteListRepositoryImpl();
 
-  Future<List<SendModel>> getFavoriteList(){
+  Future<List<SendModel>> getFavoriteList() {
     final Completer<List<SendModel>> completer = Completer();
 
-    helper.execute<List<WalletMemberEntity>>((ct) => _favoriteRepositoryImpl.getFavoriteList(ct), (item) {
+    helper.execute<List<WalletMemberEntity>>((ct) => _favoriteRepositoryImpl.getFavoriteList(ct),
+        (item) {
       final List<SendModel> tempList = [];
       item.asMap().forEach((index, value) {
         final SendModel model = SendModel(
@@ -32,7 +34,9 @@ class SendUseCase extends BaseUseCase {
           profileImageUrl: value.profileImageUrl,
           walletId: value.walletId,
           walletName: value.walletName,
-          viewType: value.email.isEmpty ? 2 : 3 ,
+          whereType: WhereFromSelectMemberType.favorite,
+          isFavorite: value.favoritesName.isNotEmpty,
+          viewType: value.email.isEmpty ? 2 : 3,
           idx: index,
         );
         tempList.add(model);
@@ -42,6 +46,7 @@ class SendUseCase extends BaseUseCase {
 
     return completer.future;
   }
+
   Future<List<SendModel>> getRecentMember() {
     final Completer<List<SendModel>> completer = Completer();
 
@@ -58,7 +63,9 @@ class SendUseCase extends BaseUseCase {
           profileImageUrl: value.profileImageUrl,
           walletId: value.walletId,
           walletName: value.walletName,
-          viewType: value.email.isEmpty ? 2 : 3 ,
+          isFavorite: value.favoritesName.isNotEmpty,
+          whereType: WhereFromSelectMemberType.recent,
+          viewType: value.email.isEmpty ? 2 : 3,
           idx: index,
         );
         tempList.add(model);
@@ -69,7 +76,8 @@ class SendUseCase extends BaseUseCase {
     return completer.future;
   }
 
-  Future<List<SendModel>> searchMember({String cursorAddress = "", String cursorNickname = "", required String keyWord}) {
+  Future<List<SendModel>> searchMember(
+      {String cursorAddress = "", String cursorNickname = "", required String keyWord}) {
     final Completer<List<SendModel>> completer = Completer();
     Map<String, dynamic> tempMap = {
       'cursor-address': cursorAddress,
@@ -77,7 +85,8 @@ class SendUseCase extends BaseUseCase {
       "keyWord": keyWord,
       "size": 30
     };
-    helper.execute<List<WalletMemberEntity>>((ct) => memberRepositoryImpl.searchMember(ct, tempMap), (item) {
+    helper.execute<List<WalletMemberEntity>>((ct) => memberRepositoryImpl.searchMember(ct, tempMap),
+        (item) {
       final List<SendModel> tempList = [];
       item.asMap().forEach((index, value) {
         final SendModel model = SendModel(
@@ -89,6 +98,8 @@ class SendUseCase extends BaseUseCase {
           nickname: value.nickname,
           profileImageUrl: value.profileImageUrl,
           walletId: value.walletId,
+          isFavorite: value.favoritesName.isNotEmpty,
+          whereType: WhereFromSelectMemberType.memberSearch,
           walletName: value.walletName,
           viewType: 3,
           idx: index,
@@ -102,7 +113,10 @@ class SendUseCase extends BaseUseCase {
 
   List<SendModel> selectFavorite(List<SendModel> lists, SendModel item) {
     ///API 통신 데이터 전송
-    item.isFavorite ? _removeFavorite(item.favoritesId) : _addFavorite(item.publicKey, item.favoritesName.isEmpty ? item.nickname : item.favoritesName);
+    item.isFavorite
+        ? _removeFavorite(item.favoritesId)
+        : _addFavorite(
+            item.publicKey, _getFavoritesName(item));
 
     /// UI data 갱신
     return lists.map((e) {
@@ -113,16 +127,29 @@ class SendUseCase extends BaseUseCase {
     }).toList();
   }
 
+  String _getFavoritesName( SendModel item) {
+    switch (item.whereType) {
+      case WhereFromSelectMemberType.none:
+        return '';
+      case WhereFromSelectMemberType.memberSearch:
+        return item.nickname;
+      case WhereFromSelectMemberType.recent:
+        return item.nickname.isEmpty ? '' : item.nickname;
+      case WhereFromSelectMemberType.favorite:
+        return item.favoritesName;
+      case WhereFromSelectMemberType.address:
+        return item.publicKey;
+    }
+  }
+
   _addFavorite(String address, String favoritesName) {
     final SendFavoriteModel model =
         SendFavoriteModel(address: address, favoritesName: favoritesName);
     helper.execute<WalletMemberEntity>(
-            (ct) => _favoriteRepositoryImpl.postFavorite(ct, model),
-            (p0){});
-
+        (ct) => _favoriteRepositoryImpl.postFavorite(ct, model), (p0) {},isShowProgress: false);
   }
 
   _removeFavorite(int id) {
-    helper.execute((ct) => _favoriteRepositoryImpl.deleteFavorite(ct, id), (p0) => null);
+    helper.execute((ct) => _favoriteRepositoryImpl.deleteFavorite(ct, id), (p0) => null,isShowProgress: false);
   }
 }

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:staika_app/core/constants/route_names.dart';
-import 'package:staika_app/presentation/components/mixin/base_view_mixin.dart';
+import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/components/mixin/send_list_tile_mixin.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/send_recent_component_controller.dart';
 
@@ -9,13 +8,12 @@ import 'package:staika_app/presentation/manager/coin/wallet/send/send_recent_com
 /// Created by Lim JaeHyo
 /// Date: 2022/06/10
 /// Time: 11:32 오전
-class SendRecentComponent extends StatelessWidget with SendListTileMixin, BaseViewMixin {
-  SendRecentComponent({Key? key}) : super(key: key);
+class SendRecentComponent extends BaseViewWidget<SendRecentComponentController> with SendListTileMixin {
+  SendRecentComponent({Key? key}) : super(key: key, controller: SendRecentComponentController(), useDefaultContainer: false);
 
   @override
-  Widget build(BuildContext context) {
-    final controller = Get.put(SendRecentComponentController());
-    baseViewMixinInit(context, controller);
+  Widget buildChildWidget(SendRecentComponentController? controller) {
+    controller!;
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 20),
       child: Obx(

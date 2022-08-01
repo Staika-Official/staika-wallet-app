@@ -73,8 +73,7 @@ class WalletsUseCase extends BaseUseCase {
               isUp: item2[index].priceInfo.isEmpty
                   ? false
                   : item2[index].priceInfo[priceIndex].percentChange1h >= 0,
-              priceUI:
-                  NumberFormatUtil.getNumberToWon(item2[index].priceInfo[priceIndex].price, 4),
+              priceUI: NumberFormatUtil.getNumberToWon(item2[index].priceInfo[priceIndex].price, 4),
               percentChange1hUI:
                   item2[index].priceInfo[priceIndex].percentChange1h.toStringAsFixed(2),
               marketCapDateTimeUI: item2[index].priceInfo[priceIndex].lastUpdated == ''
@@ -92,15 +91,19 @@ class WalletsUseCase extends BaseUseCase {
             solBalance: value.balance,
             balance: value.balance,
             isNew: false,
-            owner: value.owner));
+            owner: value.owner,
+            solPriceInfo: priceInfo));
       });
       final AmountEntity solItem =
-          tempList.where((element) => element.tokenInfo.symbol == 'SOL').last.balance;
+          tempList.where((element) => element.tokenInfo.symbol == TokenType.sol.tokenName).last.balance;
+      final  List<PriceInfoModel> solPriceItem =
+          tempList.where((element) => element.tokenInfo.symbol == TokenType.sol.tokenName).last.priceInfo;
 
       final WalletModel walletModel = WalletModel(
           itemList: tempList.map((e) {
-        if (e.tokenInfo.symbol == TokenType.ezt.name) {
+        if (e.tokenInfo.symbol == TokenType.ezt.tokenName) {
           e.solBalance = solItem;
+          e.solPriceInfo = solPriceItem;
         }
         return e;
       }).toList());
@@ -123,9 +126,10 @@ class WalletsUseCase extends BaseUseCase {
       final List<TransactionModel> tempList = [];
       for (var e in value) {
         for (var e2 in e.type) {
-          final TransactionType tempType = TransactionType.values.where((item) => item.name == e2).first;
+          final TransactionType tempType =
+              TransactionType.values.where((item) => item.name == e2).first;
           final String transactionAmount = _getTransactionAmount(tempType, e);
-          final TransactionModel model =  TransactionModel(
+          final TransactionModel model = TransactionModel(
             type: e.type,
             amount: e.amount,
             destination: e.destination,
@@ -226,7 +230,10 @@ class WalletsUseCase extends BaseUseCase {
         SendTransferModel(amount: amount, secretKey: password, destination: destination);
     helper.execute<WalletTransferEntity>(
         (ct) => _transfer.postTransfer(ct, wallet!, account, model),
-        (value) => completer.complete(value),error: error);
+        (value) => completer.complete(value),
+        error: (error){
+          completer.completeError(error);
+        });
     return completer.future;
   }
 }

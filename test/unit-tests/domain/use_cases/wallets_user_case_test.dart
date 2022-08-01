@@ -10,11 +10,6 @@ void main() {
   test('월넷 유즈 케이스 어카운트 + 가격 합치기 테스트', () {
     WalletsUseCase user = WalletsUseCase();
 
-    user.getWalletModels().forEach((element) {
-        print(element.toJson());
-      });
-
-    print(user.getTransactions().obs);
   });
 
   test('darttest', () => {

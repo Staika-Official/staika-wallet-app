@@ -59,3 +59,9 @@ class QrEvent {
 
   QrEvent(this.address);
 }
+
+class SendMainViewIndexEvent {
+  final int index;
+
+  SendMainViewIndexEvent({this.index = 0});
+}

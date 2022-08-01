@@ -57,13 +57,15 @@ class NetworkDataHelper {
 
   //
 
-  execute<T>(Future<T> Function(CancelToken ct) item, Function(T) data, {Function(String err)? error}) {
+  execute<T>(Future<T> Function(CancelToken ct) item, Function(T) data, {bool isShowProgress = true,Function(String err)? error}) {
     ///중복 호출 방지용
     if (_cancelToken.containsKey(item.runtimeType.toString())) {
       return;
     }
-    _setState(NetWorkState.Idle);
-    _setState(NetWorkState.Loading);
+    if(isShowProgress){
+      _setState(NetWorkState.Idle);
+      _setState(NetWorkState.Loading);
+    }
 
     var cancelToken = CancelToken();
 
@@ -74,11 +76,15 @@ class NetworkDataHelper {
     item(cancelToken).then((value) {
       _logger.log(Level.debug, value);
       data(value);
-      _setState(NetWorkState.Completion);
+      if(isShowProgress){
+        _setState(NetWorkState.Completion);
+      }
       _removeCancelToken(item.runtimeType.toString());
     }).catchError((Object obj) {
       _logger.log(Level.error, obj.toString());
-      _setState(NetWorkState.Error);
+      if(isShowProgress){
+        _setState(NetWorkState.Error);
+      }
       _removeCancelToken(item.runtimeType.toString());
       _errorHandler(_logger, obj, error: error);
     });
@@ -97,13 +103,15 @@ class NetworkDataHelper {
   ///       log(item2.toString());
   ///     }
   ///     );
-  syncExecute2<A, B>(Future<A> Function(CancelToken ct) item, Future<B> Function(CancelToken ct, A a) item2, Function(A a, B b) data2, {Function(String err)? error}) async {
+  syncExecute2<A, B>(Future<A> Function(CancelToken ct) item, Future<B> Function(CancelToken ct, A a) item2, Function(A a, B b) data2, {bool isShowProgress = true,Function(String err)? error}) async {
     ///중복 호출 방지용
     if (_cancelToken.containsKey(item.runtimeType.toString())) {
       return;
     }
-    _setState(NetWorkState.Idle);
-    _setState(NetWorkState.Loading);
+    if(isShowProgress){
+      _setState(NetWorkState.Idle);
+      _setState(NetWorkState.Loading);
+    }
 
     try {
       var cancelToken = CancelToken();
@@ -120,24 +128,30 @@ class NetworkDataHelper {
       var temp2Item = await item2(cancelToken, tempItem);
       _logger.log(Level.debug, temp2Item);
       data2(tempItem, temp2Item);
-      _setState(NetWorkState.Completion);
+      if(isShowProgress) {
+        _setState(NetWorkState.Completion);
+      }
       _removeCancelToken(item2.runtimeType.toString());
     } catch (obj) {
       _logger.log(Level.error, obj.toString());
-      _setState(NetWorkState.Error);
+      if(isShowProgress) {
+        _setState(NetWorkState.Error);
+      }
       _removeCancelToken(item.runtimeType.toString());
       _errorHandler(_logger, obj, error: error);
     }
   }
 
   syncExecute3<A, B, C>(Future<A> Function(CancelToken ct) item, Future<B> Function(CancelToken ct, A a) item2, Future<C> Function(CancelToken ct, A a, B b) item3, Function(A a, B b, C c) data3,
-      {Function(String err)? error}) async {
+      {bool isShowProgress = true, Function(String err)? error}) async {
     ///중복 호출 방지용
     if (_cancelToken.containsKey(item.runtimeType.toString())) {
       return;
     }
-    _setState(NetWorkState.Idle);
-    _setState(NetWorkState.Loading);
+    if(isShowProgress){
+      _setState(NetWorkState.Idle);
+      _setState(NetWorkState.Loading);
+    }
     try {
       var cancelToken = CancelToken();
       if (item.runtimeType.toString().contains('CancelToken')) {
@@ -160,12 +174,16 @@ class NetworkDataHelper {
       var temp3Item = await item3(cancelToken, tempItem, temp2Item);
       _logger.log(Level.debug, temp3Item);
       data3(tempItem, temp2Item, temp3Item);
-      _setState(NetWorkState.Completion);
+      if(isShowProgress) {
+        _setState(NetWorkState.Completion);
+      }
       _removeCancelToken(item2.runtimeType.toString());
       _setState(NetWorkState.Completion);
     } catch (obj) {
       _logger.log(Level.error, obj.toString());
-      _setState(NetWorkState.Error);
+      if(isShowProgress) {
+        _setState(NetWorkState.Error);
+      }
       _removeCancelToken(item.runtimeType.toString());
       _errorHandler(_logger, obj, error: error);
     }
@@ -179,13 +197,15 @@ class NetworkDataHelper {
   ///     },(p0) async{
   ///     log(p0.toString());
   ///     },);
-  multiExecute(List<Future<dynamic>> Function(CancelToken ct) item, Function(List<dynamic>) data, {Function(String err)? error}) async {
+  multiExecute(List<Future<dynamic>> Function(CancelToken ct) item, Function(List<dynamic>) data, {bool isShowProgress = true,Function(String err)? error}) async {
     ///중복 호출 방지용
     if (_cancelToken.containsKey(item.runtimeType.toString())) {
       return;
     }
-    _setState(NetWorkState.Idle);
-    _setState(NetWorkState.Loading);
+    if(isShowProgress){
+      _setState(NetWorkState.Idle);
+      _setState(NetWorkState.Loading);
+    }
     var cancelToken = CancelToken();
 
     ///캔슬이 필요할경우 관리 등록
@@ -194,11 +214,15 @@ class NetworkDataHelper {
     }
     await Future.wait(item(cancelToken)).then((value) {
       _logger.log(Level.debug, value.toString());
-      _setState(NetWorkState.Completion);
+      if(isShowProgress) {
+        _setState(NetWorkState.Completion);
+      }
       data(value);
     }).catchError((Object obj) {
       _logger.log(Level.error, obj.toString());
-      _setState(NetWorkState.Error);
+      if(isShowProgress) {
+        _setState(NetWorkState.Error);
+      }
       _removeCancelToken(item.runtimeType.toString());
       _errorHandler(_logger, obj, error: error);
     });
