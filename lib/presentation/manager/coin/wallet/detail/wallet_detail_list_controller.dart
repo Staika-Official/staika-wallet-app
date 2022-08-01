@@ -37,7 +37,9 @@ class WalletDetailListController extends BaseCoinGetXController
   _getDetailList() async {
     if (walletItem.value.publicKey.isNotEmpty) {
       final String account = walletItem.value.publicKey;
-      list.value = await _walletsUseCase.getTransactions(account: account);
+      list.value = await _walletsUseCase.getTransactions(account: account,error: (error){
+        sendErrorMessage(error);
+      });
 
     }
   }

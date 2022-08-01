@@ -83,9 +83,10 @@ class APIClient {
         var refreshDio = Dio();
         /// 토큰 갱신 API 요청 시 AccessToken(만료), RefreshToken 포함
         refreshDio.options.headers['Authorization'] = 'Bearer $refreshToken';
+
         /// 토큰 갱신 API 요청
           final StringBuffer buffer = StringBuffer();
-           refreshDio.post('${BaseUrl.uaa.value}/api/sign-in/token').then((value){
+           refreshDio.post('${BaseUrl.uaa.value}/api/sign-in/token',data: {'clientId':'WALLET'}).then((value){
              final Map<String, dynamic> map = value.data;
              final newAccessToken = map['accessToken'];
              final newRefreshToken = map['refreshToken'];
@@ -103,39 +104,46 @@ class APIClient {
                logger.log(Level.error, error.toString());
                if(error is DioError){
                  final res =(error).response;
-                 logger.log(Level.error, '원래 재요청 실패');
-                 logger.log(Level.error, res!.statusMessage);
+                 buffer.clear();
+                 buffer.write('원래 api 재요청 실패');
+                 buffer.write('\n${res!.statusMessage}');
+                 logger.log(Level.error, buffer.toString());
+                 handler.next(error);
                }
              });
-
+              ///요청 로그
              buffer.clear();
-             buffer.write("\n dio 수행하지 못했던 API 요청 복사본 요청}");
+             buffer.write("dio 수행하지 못했던 API 요청 복사본 요청");
+             buffer.write("\n--> ${error.requestOptions.method.toUpperCase()}");
+             buffer.write('\n${error.requestOptions.baseUrl} ${error.requestOptions.path}');
              buffer.write("\n headers -> ${error.requestOptions.headers}");
              buffer.write("\n queryParameters -> ${error.requestOptions.queryParameters}");
              buffer.write("\n params -> ${error.requestOptions.data}");
-             logger.d(buffer.toString());
+             logger.log(Level.error,buffer.toString());
              ///API 복사본으로 재요청
 
            },onError: (error){
              logger.log(Level.error, error.toString());
              if(error is DioError){
                final res =(error).response;
-               logger.log(Level.error, '리플레쉬 토큰 갱신 애러');
-               logger.log(Level.error, res!.statusMessage);
+               buffer.clear();
+               buffer.write('리플레쉬 토큰 갱신 에러');
+               buffer.write('\n${res!.statusMessage}');
+               logger.log(Level.error, buffer.toString());
              }
              error.response?.statusCode = ResponseStatus.reLogin;
              error.response?.statusMessage = "reLogin";
              handler.next(error);
            });
-
-          final  RequestOptions options =(refreshDio.options as RequestOptions);
-          buffer.write("\n dio refreshToken 요청}");
-          buffer.write("--> ${options.method.toUpperCase()}");
-          buffer.write(" ${options.baseUrl}${options.path }");
-          buffer.write("\n headers -> ${options.headers}");
-          buffer.write("\n queryParameters -> ${options.queryParameters}");
-          buffer.write("\n params -> ${options.data}");
-          logger.d(buffer.toString());
+           ///refreshToken 토큰 로그
+          buffer.clear();
+          buffer.write("dio refreshToken 요청");
+          buffer.write("\n--> ${refreshDio.options.method.toUpperCase()}");
+          buffer.write('\n${BaseUrl.uaa.value}/api/sign-in/token');
+          buffer.write("\n headers -> ${refreshDio.options.headers}");
+          buffer.write("\n queryParameters -> ${refreshDio.options.queryParameters}");
+          buffer.write("\n params -> ${refreshDio.options.extra}");
+          logger.log(Level.error,buffer.toString());
         return 'ok';
       default:
         return handler.next(error);
