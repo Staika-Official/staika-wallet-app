@@ -71,9 +71,9 @@ class NetworkDataHelper {
     var cancelToken = CancelToken();
 
     ///캔슬이 필요할경우 관리 등록
-    if (key.contains('CancelToken')) {
+    // if (key.contains('CancelToken')) {
       _cancelToken[key] = cancelToken;
-    }
+    // }
     item(cancelToken).then((value) {
       _logger.log(Level.debug, value);
       data(value);
