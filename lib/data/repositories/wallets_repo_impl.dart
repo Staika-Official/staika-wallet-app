@@ -83,8 +83,8 @@ class WalletTransactionRepositoryImpl extends BaseRepository implements GetTrans
   BaseUrl baseUrl = BaseUrl.wallet;
 
   @override
-  Future<List<TransactionEntity>> getTransactions(CancelToken token, String wallet, String account) {
-    return getAPIClient().getTransaction(token, wallet, account);
+  Future<List<TransactionEntity>> getTransactions(CancelToken token, String wallet, String account,Map<String, dynamic> queries) {
+    return getAPIClient().getTransaction(token, wallet, account,queries);
   }
 }
 

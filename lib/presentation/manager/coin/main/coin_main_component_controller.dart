@@ -36,6 +36,8 @@ class CoinComponentController extends BaseCoinGetXController {
     _walletsUseCase.getWalletModels().then((value) {
       walletModelItems.value = value;
       refreshController.refreshCompleted();
+    },onError:(error){
+      sendErrorMessage(error);
     });
   }
 

@@ -17,25 +17,25 @@ import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 /// https://mings.in/retrofit.dart/ 참고
 class NetworkDataHelper {
   final Logger _logger = Logger();
-  final Rx<NetWorkState> networkState = NetWorkState.Idle.obs;
-  final List<NetWorkState> tempList = [];
+  final Rx<NetWorkState> _networkState = NetWorkState.Idle.obs;
+  final List<NetWorkState> _tempProgressList = [];
   final Map<String, CancelToken> _cancelToken = HashMap();
 
   _setState(NetWorkState state) {
     switch (state) {
       case NetWorkState.Idle:
-        networkState.value = state;
+        _networkState.value = state;
         break;
       case NetWorkState.Loading:
-        tempList.add(state);
-        networkState.value = state;
+        _tempProgressList.add(state);
+        _networkState.value = state;
         break;
       case NetWorkState.Completion:
       case NetWorkState.Error:
-        final int index = tempList.indexOf(NetWorkState.Loading);
-        tempList.removeAt(index);
-        if (tempList.isEmpty) {
-          networkState.value = state;
+        final int index = _tempProgressList.indexOf(NetWorkState.Loading);
+        _tempProgressList.removeAt(index);
+        if (_tempProgressList.isEmpty) {
+          _networkState.value = state;
         }
         break;
     }
@@ -239,7 +239,7 @@ mixin NetworkState {
   final NetworkDataHelper helper = NetworkDataHelper();
 
   Rx<NetWorkState> getNetWorkState() {
-    return helper.networkState;
+    return helper._networkState;
   }
 
   NetworkDataHelper getNetworkDataHelper() {
@@ -247,4 +247,4 @@ mixin NetworkState {
   }
 }
 
-enum NetWorkState { Idle, Loading, Completion, Error }
+

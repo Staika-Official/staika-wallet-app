@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo 
@@ -8,9 +9,12 @@ mixin ScrollControllerMixIn {
   double _offset = 0.8;
   bool _isTriggered = false;
 
-  setListScrollController<T>(ScrollController controller,Function() func) {
+  setListScrollController<T>(ScrollController controller,Function() func ,{RxBool? animated ,int animatedOffSet = 0}) {
     controller.addListener(() async {
       double trigger = _offset * controller.position.maxScrollExtent;
+      if (animated != null) {
+        animated.value = controller.offset >= 30;
+      }
       if (controller.position.pixels > trigger) {
         if (!_isTriggered) {
           _isTriggered = true;

@@ -127,6 +127,7 @@ extension HiveKeyName on HiveKey {
     }
   }
 }
+enum NetWorkState { Idle, Loading, Completion, Error }
 
 enum LoginStatus { created, success, successButFakeEmail, failed }
 

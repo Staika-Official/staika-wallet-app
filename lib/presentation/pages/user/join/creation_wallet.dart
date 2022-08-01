@@ -32,7 +32,7 @@ class CreationWallet extends BaseViewWidget<CreationWalletController> {
             children: [
               Obx(() {
                 return Visibility(
-                  visible: isProgress.value,
+                  visible: getProgressValue().value,
                   child: Column(
                     children: [
                       Lottie.asset(
@@ -63,7 +63,7 @@ class CreationWallet extends BaseViewWidget<CreationWalletController> {
               }),
               Obx(() {
                 return Visibility(
-                  visible: isErrorProgress.value,
+                  visible: getErrorProgress().value,
                   child: Column(
                     children: <Widget>[
                       SizedBox(
@@ -102,7 +102,7 @@ class CreationWallet extends BaseViewWidget<CreationWalletController> {
             height: 60,
             child: Obx(() {
               return Visibility(
-                  visible: isErrorProgress.value,
+                  visible: getErrorProgress().value,
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 20),
                     child: Row(

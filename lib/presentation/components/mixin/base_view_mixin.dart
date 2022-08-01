@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/event/event_model.dart';
 import 'package:staika_app/presentation/components/error_view_mixin.dart';
 import 'package:staika_app/presentation/components/mixin/network_data_helper.dart';
@@ -10,8 +11,8 @@ import 'package:staika_app/presentation/manager/common/base_get_controller.dart'
 /// Date: 2022/06/23
 /// Time: 6:58 오후
 mixin BaseViewMixin {
-  final RxBool isProgress = RxBool(false);
-  final RxBool isErrorProgress = RxBool(false);
+  final RxBool _isProgress = RxBool(false);
+  final RxBool _isErrorProgress = RxBool(false);
   final Rxn<BuildContext> _context = Rxn<BuildContext>();
   final ErrorView _errorView = ErrorView();
 
@@ -23,9 +24,15 @@ mixin BaseViewMixin {
   setContext(BuildContext context) {
     _context.value = context;
     ///프로그래스바 설정
-    isProgress.listen((value) {
+    _isProgress.listen((value) {
       value ? showProgressBarUI() : dismissProgressBarUI();
     });
+  }
+  RxBool getProgressValue(){
+    return _isProgress;
+  }
+  RxBool getErrorProgress(){
+    return _isErrorProgress;
   }
   setEventMessage(BaseGetXController controller){
     controller.errorEvent.listen((event) {
@@ -40,20 +47,20 @@ mixin BaseViewMixin {
     state.getNetWorkState().listen((state) {
       switch (state) {
         case NetWorkState.Idle:
-          isErrorProgress.value = false;
-          isProgress.value = true;
+          _isErrorProgress.value = false;
+          _isProgress.value = true;
           break;
         case NetWorkState.Completion:
-          isProgress.value = false;
-          isErrorProgress.value = false;
+          _isProgress.value = false;
+          _isErrorProgress.value = false;
           break;
         case NetWorkState.Error:
-          isProgress.value = false;
-          isErrorProgress.value = true;
+          _isProgress.value = false;
+          _isErrorProgress.value = true;
           break;
         case NetWorkState.Loading:
-          isProgress.value = true;
-          isErrorProgress.value = false;
+          _isProgress.value = true;
+          _isErrorProgress.value = false;
           break;
       }
     });
@@ -64,11 +71,11 @@ mixin BaseViewMixin {
   }
 
   void showProgressBar() {
-    isProgress.value = true;
+    _isProgress.value = true;
   }
 
   void dismissProgressBar() {
-    isProgress.value = false;
+    _isProgress.value = false;
   }
 
   void showProgressBarUI() {

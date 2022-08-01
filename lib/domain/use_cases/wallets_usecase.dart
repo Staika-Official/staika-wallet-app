@@ -39,7 +39,7 @@ class WalletsUseCase extends BaseUseCase {
     return _priceRepo.getPriceInfo(token, mint);
   }
 
-  Future<WalletModel> getWalletModels() {
+  Future<WalletModel> getWalletModels({ Function(String err)? error}) {
     Completer<WalletModel> completer = Completer();
 
     helper.syncExecute2<List<AccountInfoEntity>, List<PriceInfoEntity>>(
@@ -108,20 +108,28 @@ class WalletsUseCase extends BaseUseCase {
         return e;
       }).toList());
       completer.complete(walletModel);
-    });
+    },error: error);
 
     return completer.future;
   }
 
-  Future<List<TransactionModel>> getTransactions({required String account ,Function(String err)? error}) async {
+  Future<List<TransactionModel>> getTransactions({required String account ,String cursor = '' ,Function(String err)? error}) async {
     final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
     final String? wallet = await localSaveUseCase.loadPublicKey();
     final Completer<List<TransactionModel>> completer = Completer();
     if (wallet == null) {
       completer.completeError('wallet 존재안함');
     }
+    Map<String, dynamic> tempMap = {
+      'cursor': cursor,
+      'size': 5,
+    };
+
+    if(cursor.isEmpty){
+      tempMap.remove('cursor');
+    }
     helper.execute<List<TransactionEntity>>(
-        (cancelToken) => _transaction.getTransactions(cancelToken, wallet!, account), (value) {
+        (cancelToken) => _transaction.getTransactions(cancelToken, wallet!, account,tempMap), (value) {
       final localFormat = DateFormat("yyyy.MM.dd HH:mm:ss");
       final List<TransactionModel> tempList = [];
       for (var e in value) {
