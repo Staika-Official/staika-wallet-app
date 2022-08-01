@@ -1,5 +1,4 @@
 import 'package:get/get.dart';
-import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/event/event_bus.dart';
@@ -23,7 +22,7 @@ class CoinComponentController extends BaseCoinGetXController {
   final Rx<WalletModel> walletModelItems = Rx(WalletModel(itemList: []));
   final RxBool isKRW = RxBool(false);
   final RxString currentSumPriceUI = RxString('0');
-  final RefreshController refreshController = RefreshController(initialRefresh: false);
+  // final RefreshController refreshController = RefreshController(initialRefresh: false);
   @override
   List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
     return list
@@ -34,7 +33,7 @@ class CoinComponentController extends BaseCoinGetXController {
   Future<void> getWallets() async {
     _walletsUseCase.getWalletModels().then((value) {
       walletModelItems.value = value;
-      refreshController.refreshCompleted();
+      // refreshController.refreshCompleted();
     });
   }
 
