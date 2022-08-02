@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
@@ -16,12 +17,14 @@ import 'package:staika_app/presentation/manager/coin/wallet/base_coin_controller
 /// Created by Lim JaeHyo
 /// Date: 2022/06/03
 /// Time: 11:22 오전
-class CoinComponentController extends BaseCoinGetXController {
+class CoinComponentController extends BaseCoinGetXController with GetSingleTickerProviderStateMixin{
   final LocalSaveUseCase _localSaveUseCase = LocalSaveUseCase();
   final WalletsUseCase _walletsUseCase = WalletsUseCase();
   final MemberUseCase _memberUseCase = MemberUseCase();
   final Rx<MemberUserModel> user = Rx(MemberUserModel(id: 0));
   final Rx<WalletModel> walletModelItems = Rx(WalletModel(itemList: []));
+  final RxBool startAnimation = RxBool(false);
+
   RxBool get isKRW {
     return RxBool(currency.value.name == 'krw');
   }
@@ -67,14 +70,13 @@ class CoinComponentController extends BaseCoinGetXController {
   }
 
   void setCurrentSumPriceUI(List<WalletItemModel> item , Currency currency) {
-
     currentSumPriceUI.value = '0';
     for (var element in item) {
       if (double.parse(element.balance.uiAmountString) != 0) {
         if (element.priceInfo.isNotEmpty) {
           currentSumPriceUI.value = NumberFormatUtil.getNumberToWon((double.parse(currentSumPriceUI.value) + element.priceInfo[currencyIndex.value].price), 4).toString();
-          element.currency = currency;
         }
+        element.currency = currency;
       }
     }
   }
@@ -91,9 +93,7 @@ class CoinComponentController extends BaseCoinGetXController {
     getWallets();
     user.value = await initMemberInfo();
   }
-
   void next(WalletItemModel item) {
-    print(item.currency);
     RxEventBus.getInstance().postOneEvent(item);
     Get.toNamed(Routes.coinDetail);
   }

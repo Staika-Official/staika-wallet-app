@@ -28,7 +28,7 @@ class SendFavoriteComponentController extends BaseGetXController implements Sele
   @override
   void onInit() {
     super.onInit();
-    _onEventSendMainViewTabIndex = OnEventSendMainViewTabIndex(_event, WhereFromSelectMemberType.recent);
+    _onEventSendMainViewTabIndex = OnEventSendMainViewTabIndex(_event, WhereFromSelectMemberType.favorite);
     _event.stream.skip(1).listen((index) {
       _getFavoriteList();
     });

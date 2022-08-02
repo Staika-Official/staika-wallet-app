@@ -98,51 +98,40 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
                         onTap: () {
                           logic.setSwitchValue(!logic.isKRW.value);
                         },
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: const Color.fromARGB(255, 217, 217, 217),
-                            borderRadius: BorderRadius.circular(30.0),
-                          ),
-                          child: Row(
-                            children: [
-                              Container(
-                                width: 30,
-                                height: 22,
-                                decoration: BoxDecoration(
-                                  color: !logic.isKRW.value ? Colors.transparent : const Color.fromARGB(255, 255, 160, 160),
-                                  borderRadius: BorderRadius.circular(30.0),
-                                ),
-                                child: Padding(
-                                  padding: const EdgeInsets.symmetric(vertical: 5),
-                                  child: Text(
-                                    logic.isKRW.value ? '' : 'USD',
-                                    style: const TextStyle(fontSize: 10, color: Colors.black),
-                                    textAlign: TextAlign.end,
+                        child: Stack(alignment: logic.isKRW.value ? Alignment.centerLeft : Alignment.centerRight, children: [
+                          Container(
+                            width: 64,
+                            height: 22,
+                            decoration: BoxDecoration(
+                              color: const Color.fromARGB(255, 217, 217, 217),
+                              borderRadius: BorderRadius.circular(30.0),
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 9),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: const [
+                                  Text(
+                                    'USD',
+                                    style: TextStyle(fontSize: 10, color: Colors.black),
                                   ),
-                                ),
-                              ),
-                              const SizedBox(
-                                width: 5,
-                              ),
-                              Container(
-                                width: 30,
-                                height: 22,
-                                decoration: BoxDecoration(
-                                  color: !logic.isKRW.value ? const Color.fromARGB(255, 255, 160, 160) : Colors.transparent,
-                                  borderRadius: BorderRadius.circular(30.0),
-                                ),
-                                child: Padding(
-                                  padding: const EdgeInsets.symmetric(vertical: 5),
-                                  child: Text(
-                                    logic.isKRW.value ? 'KRW' : '',
-                                    style: const TextStyle(fontSize: 10, color: Colors.black),
-                                    textAlign: TextAlign.left,
+                                  Text(
+                                    'KRW',
+                                    style: TextStyle(fontSize: 10, color: Colors.black),
                                   ),
-                                ),
-                              )
-                            ],
+                                ],
+                              ),
+                            ),
                           ),
-                        ),
+                          Container(
+                            width: 31,
+                            height: 22,
+                            decoration: BoxDecoration(
+                              color: const Color.fromARGB(255, 255, 160, 160),
+                              borderRadius: BorderRadius.circular(30.0),
+                            ),
+                          ),
+                        ]),
                       ),
                     ],
                   );
@@ -153,7 +142,8 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
                 Obx(() {
                   return Column(
                     children: <Widget>[
-                      ...logic.walletModelItems.value.itemList.map((e) => _getWalletItemWidget(logic, e)),
+                      ...logic.walletModelItems.value.itemList
+                          .map((e) => _getWalletItemWidget(logic, e)),
                     ],
                   );
                 }),
@@ -164,94 +154,108 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
       ),
     );
   }
+void _animate(){
+    Future.delayed(const Duration(milliseconds: 500),() {
+      logic.startAnimation.value = true;
+    },);
+}
 
   Widget _getWalletItemWidget(CoinComponentController controller, WalletItemModel item) {
     controller.setWalletItemModel(item);
-    return Card(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      elevation: 4,
-      margin: const EdgeInsets.only(left: 15, right: 15, bottom: 12),
-      child: ListTile(
-        title: SizedBox(
-          height: 90,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
-                children: [
-                  Stack(
-                    children: [
-                      Container(
-                        margin: const EdgeInsets.only(right: 11),
-                        width: 36,
-                        child: ClipRRect(borderRadius: BorderRadius.circular(20), child: Image.network(controller.logoUrl.value)),
-                      ),
-                      Visibility(
-                        visible: item.isNew,
-                        child: SizedBox(
+    _animate();
+    final int index = controller.walletModelItems.value.itemList.indexOf(item);
+    return AnimatedOpacity(
+      duration:  Duration(milliseconds: 500 * (index + 2)),
+      opacity: controller.startAnimation.value ? 1.0 : 0.0,
+      child: Card(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        elevation: 4,
+        margin: const EdgeInsets.only(left: 15, right: 15, bottom: 12),
+        child: ListTile(
+          title: SizedBox(
+            height: 90,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  children: [
+                    Stack(
+                      children: [
+                        Container(
+                          margin: const EdgeInsets.only(right: 11),
                           width: 36,
-                          child: Container(
-                              margin: const EdgeInsets.only(left: 20),
-                              width: 10,
-                              height: 10,
-                              decoration: BoxDecoration(
-                                color: item.isNew ? Colors.red : Colors.transparent,
-                                shape: BoxShape.circle,
-                              )),
+                          child: ClipRRect(
+                              borderRadius: BorderRadius.circular(20),
+                              child: Image.network(controller.logoUrl.value)),
                         ),
-                      ),
-                    ],
-                  ),
-                  Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        controller.tokenName.value,
-                        style: const TextStyle(fontSize: 16),
-                      ),
-                      Visibility(
-                        visible: controller.isPriceInfo.value,
-                        child: Row(
-                          children: [
-                            Text(
-                              controller.increaseValue.value,
-                              style: TextStyle(fontSize: 12, color: controller.increaseColor.value),
-                            ),
-                          ],
+                        Visibility(
+                          visible: item.isNew,
+                          child: SizedBox(
+                            width: 36,
+                            child: Container(
+                                margin: const EdgeInsets.only(left: 20),
+                                width: 10,
+                                height: 10,
+                                decoration: BoxDecoration(
+                                  color: item.isNew ? Colors.red : Colors.transparent,
+                                  shape: BoxShape.circle,
+                                )),
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-              Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Text(
-                        item.balance.uiAmountString,
-                        style: const TextStyle(fontSize: 20),
-                      ),
-                      const SizedBox(
-                        width: 2,
-                      ),
-                      Text(item.tokenInfo.symbol, style: const TextStyle(fontSize: 14)),
-                    ],
-                  ),
-                  Text(controller.priceUI.value, style: const TextStyle(fontSize: 10, color: Colors.grey)),
-                ],
-              ),
-            ],
+                      ],
+                    ),
+                    Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          controller.tokenName.value,
+                          style: const TextStyle(fontSize: 16),
+                        ),
+                        Visibility(
+                          visible: controller.isPriceInfo.value,
+                          child: Row(
+                            children: [
+                              Text(
+                                controller.increaseValue.value,
+                                style: TextStyle(fontSize: 12, color: controller.increaseColor.value),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Text(
+                          item.balance.uiAmountString,
+                          style: const TextStyle(fontSize: 20),
+                        ),
+                        const SizedBox(
+                          width: 2,
+                        ),
+                        Text(item.tokenInfo.symbol, style: const TextStyle(fontSize: 14)),
+                      ],
+                    ),
+                    Text(controller.priceUI.value,
+                        style: const TextStyle(fontSize: 10, color: Colors.grey)),
+                  ],
+                ),
+              ],
+            ),
           ),
+          onTap: () {
+            controller.next(item);
+          },
         ),
-        onTap: () {
-          controller.next(item);
-        },
       ),
     );
   }

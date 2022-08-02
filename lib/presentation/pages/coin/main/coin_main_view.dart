@@ -22,7 +22,7 @@ class CoinMainView extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
           iconTheme: const IconThemeData(color: Colors.black),
-          backgroundColor: Color(0xfff6f7f7),
+          backgroundColor: const Color(0xfff6f7f7),
           shadowColor: Colors.transparent,
           leadingWidth: 100,
           leading: Container(
@@ -53,14 +53,14 @@ class CoinMainView extends StatelessWidget {
         ),
         // endDrawer: CoinMainDrawerComponent<CoinMainController>(drawer: logic),
         body: Container(
-          color: Color(0xfff6f7f7),
+          color: const Color(0xfff6f7f7),
           child: Column(
             children: [
               Container(
                 height: 47,
                 margin: const EdgeInsets.only(left: 20, right: 20),
                 decoration: BoxDecoration(
-                  color: Color(0xffF0F0F0),
+                  color: const Color(0xffF0F0F0),
                   borderRadius: BorderRadius.circular(25.0),
                 ),
                 child: TabBar(
@@ -79,7 +79,7 @@ class CoinMainView extends StatelessWidget {
                     ],
                   ),
                   labelColor: Colors.black,
-                  unselectedLabelColor: Color(0xffA5A5A5),
+                  unselectedLabelColor: const Color(0xffA5A5A5),
                   labelStyle: const TextStyle(fontSize: 18),
                   tabs: const [
                     Tab(
