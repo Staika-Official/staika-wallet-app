@@ -2,11 +2,13 @@ import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/core/event/event_model.dart';
+import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/domain/use_cases/verification_email_confirm_usecase.dart';
 import 'package:staika_app/presentation/components/mixin/network_data_helper.dart';
+import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
-class VerificationEmailConfirmController extends GetxController  with NetworkState implements OnEventListener<VerificationEmailEvent>{
+class VerificationEmailConfirmController extends BaseGetXController implements OnEventListener<VerificationEmailEvent>{
   final VerificationEmailConfirmUseCase _useCase = VerificationEmailConfirmUseCase();
 
   final RxString _time = RxString('');
@@ -27,7 +29,7 @@ class VerificationEmailConfirmController extends GetxController  with NetworkSta
   @override
   onInit(){
     super.onInit();
-    _useCase.setNetWorkDataHelper(getNetworkDataHelper());
+    // _useCase.setNetWorkDataHelper(getNetworkDataHelper());
     RxEventBus.getInstance().oneEventRegisterListener(this);
   }
 
@@ -45,8 +47,10 @@ class VerificationEmailConfirmController extends GetxController  with NetworkSta
     }
   }
 
-  confirmCode(Function(String errMsg) errFunc) async{
-    if(await _useCase.validate(_email.value, _code, errFunc)){
+  confirmCode() async{
+    if(await _useCase.validate(_email.value, _code, (errorMsg){
+      sendErrorMessage(errorMsg);
+    })){
       Get.offAndToNamed(Routes.joinCreationWalletPassword);
     }
   }
@@ -60,5 +64,10 @@ class VerificationEmailConfirmController extends GetxController  with NetworkSta
       _validTime = isValid;
       _validValue();
     });
+  }
+
+  @override
+  List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
+    return list..add(_useCase);
   }
 }

@@ -155,9 +155,7 @@ class VerificationEmailConfirm extends BaseViewWidget<VerificationEmailConfirmCo
                 ),
                 onPressed: controller.validConfirm.value ? () {
                   FocusScope.of(getContext()).requestFocus(FocusNode());
-                  controller.confirmCode((errMsg){
-                    showSnackbar(contentText: Text(errMsg, textAlign : TextAlign.center, style: TextStyle(color: Colors.white),));
-                  });
+                  controller.confirmCode();
                 }
                     : null,
                 child: const Text('확인'));
