@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/constants/test_name.dart';
+import 'package:staika_app/core/event/event_model.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/components/default_container.dart';
+import 'package:staika_app/presentation/components/error_view_mixin.dart';
 import 'package:staika_app/presentation/manager/user/join/verification_email_confirm_controller.dart';
 import 'package:staika_app/presentation/components/page_header_title.dart';
 
@@ -163,5 +165,9 @@ class VerificationEmailConfirm extends BaseViewWidget<VerificationEmailConfirmCo
         ),
       ],
     );
+  }
+  @override
+  void showErrorMessage(ErrorMessageEvent event, ErrorView view){
+    view.singleErrorBottomWidget(event.message, () => Get.back());
   }
 }

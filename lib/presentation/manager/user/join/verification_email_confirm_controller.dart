@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:staika_app/core/constants/response_status.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/core/event/event_model.dart';
@@ -48,10 +49,12 @@ class VerificationEmailConfirmController extends BaseGetXController implements O
   }
 
   confirmCode() async{
-    if(await _useCase.validate(_email.value, _code, (errorMsg){
-      sendErrorMessage(errorMsg);
-    })){
+    int statusCode = await _useCase.validate(_email.value, _code);
+
+    if(statusCode == ResponseStatus.created){
       Get.offAndToNamed(Routes.joinCreationWalletPassword);
+    }else if(statusCode == ResponseStatus.success){
+      Get.offAndToNamed(Routes.joinFinish);
     }
   }
 

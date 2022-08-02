@@ -95,7 +95,7 @@ class NetworkDataHelper {
   multiExecute(List<Future<dynamic>> Function(CancelToken ct) item, Function(List<dynamic>) data, {bool isOverLapCheck = true, bool isShowProgress = true, Function(String err)? error}) async {
     ///중복 호출 방지용
 
-    if (!_hasCancelTokenRegister(item.runtimeType.toString())) {
+    if (_hasCancelTokenRegister(item.runtimeType.toString())) {
       return;
     }
     if (isShowProgress) {

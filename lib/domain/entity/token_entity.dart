@@ -8,8 +8,8 @@ part 'token_entity.g.dart';
 class TokenEntity with _$TokenEntity {
   const factory TokenEntity({
     @Default(0) int statusCode,
-    required String accessToken,
-    required String refreshToken,
+    @Default('') String accessToken,
+    @Default('') String refreshToken,
   }) = _TokenEntity;
 
 

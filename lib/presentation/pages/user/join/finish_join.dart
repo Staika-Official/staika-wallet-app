@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/manager/user/join/finish_join_controller.dart';
 
 class FinishJoin extends BaseViewWidget<FinishJoinController> {
   FinishJoin({Key? key})
-      : super(key: key, controller: FinishJoinController(), useDefaultContainer: false);
+      : super(
+      key: key, controller: FinishJoinController(), useDefaultContainer: false);
 
   @override
   bool setIsLeadingShow({bool isLeadingShow = true}) {
@@ -43,19 +45,21 @@ class FinishJoin extends BaseViewWidget<FinishJoinController> {
                         fontWeight: FontWeight.w500),
                   ),
                   const SizedBox(height: 24.0),
-                  Visibility(
-                    visible: controller!.hasIntegration.value,
-                    child: Container(
-                      margin: const EdgeInsets.symmetric(horizontal: 43),
-                      padding: const EdgeInsets.all(20),
-                      decoration: BoxDecoration(
-                          color: const Color.fromARGB(255, 251, 238, 218),
-                          borderRadius: BorderRadius.circular(15.0)),
-                      child: const Text(
-                          '기존에 가입된 회원정보가 있어 계정 연동이 완료 되었습니다. 연결된 계정은 \'계정 정보\'에서 확인 가능합니다.',
-                          textAlign: TextAlign.center),
-                    ),
-                  ),
+                  Obx(() {
+                    return Visibility(
+                      visible: controller!.hasIntegration.value,
+                      child: Container(
+                        margin: const EdgeInsets.symmetric(horizontal: 43),
+                        padding: const EdgeInsets.all(20),
+                        decoration: BoxDecoration(
+                            color: const Color.fromARGB(255, 251, 238, 218),
+                            borderRadius: BorderRadius.circular(15.0)),
+                        child: const Text(
+                            '기존에 가입된 회원정보가 있어 계정 연동이 완료 되었습니다. 연결된 계정은 \'계정 정보\'에서 확인 가능합니다.',
+                            textAlign: TextAlign.center),
+                      ),
+                    );
+                  }),
                 ],
               ),
             ),
@@ -98,7 +102,7 @@ class FinishJoin extends BaseViewWidget<FinishJoinController> {
                   ),
                 ),
                 onPressed: () {
-                  controller.next();
+                  controller!.next();
                 },
                 child: const Text(
                   '시작하기',
