@@ -26,6 +26,7 @@ import 'package:staika_app/presentation/pages/preference/favourite.dart';
 import 'package:staika_app/presentation/pages/preference/index.dart';
 import 'package:staika_app/presentation/pages/preference/my_page.dart';
 import 'package:staika_app/presentation/pages/preference/notification_alert.dart';
+import 'package:staika_app/presentation/pages/preference/select_currency.dart';
 import 'package:staika_app/presentation/pages/terms/index.dart';
 import 'package:staika_app/presentation/pages/user/join/creation_wallet_password.dart';
 import 'package:staika_app/presentation/pages/user/join/finish_join.dart';
@@ -131,6 +132,7 @@ class MyApp extends StatelessWidget {
         GetPage(name: Routes.eventDetail, page: () => EventDetail()),
         GetPage(name: Routes.eventInvitation, page: () => EventInvitation()),
         GetPage(name: Routes.preferences, page: () => Preferences()),
+        GetPage(name: Routes.preferenceCurrency, page: () => SelectCurrency()),
         GetPage(name: Routes.preferenceFavourite, page: () => Favourite()),
         GetPage(name: Routes.preferenceBoard, page: () => AccordionBoard()),
         GetPage(name: Routes.preferenceNotificationAlert, page: () => NotificationAlert()),

@@ -113,7 +113,7 @@ class WalletsUseCase extends BaseUseCase {
     return completer.future;
   }
 
-  Future<List<TransactionModel>> getTransactions({required String account}) async {
+  Future<List<TransactionModel>> getTransactions({required String account ,Function(String err)? error}) async {
     final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
     final String? wallet = await localSaveUseCase.loadPublicKey();
     final Completer<List<TransactionModel>> completer = Completer();
@@ -149,7 +149,7 @@ class WalletsUseCase extends BaseUseCase {
         }
       }
       completer.complete(tempList);
-    });
+    },error: error);
     return completer.future;
   }
 

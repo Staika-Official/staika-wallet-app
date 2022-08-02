@@ -81,55 +81,70 @@ class APIClient {
         // final refreshToken = SocialType.TEST.refreshToken;
 
         var refreshDio = Dio();
-
         /// 토큰 갱신 API 요청 시 AccessToken(만료), RefreshToken 포함
         refreshDio.options.headers['Authorization'] = 'Bearer $refreshToken';
 
         /// 토큰 갱신 API 요청
-        try {
           final StringBuffer buffer = StringBuffer();
-          buffer.write("\n dio refreshToken 요청}");
-          buffer.write("\n headers -> ${error.requestOptions.headers}");
-          buffer.write("\n queryParameters -> ${error.requestOptions.queryParameters}");
-          buffer.write("\n params -> ${error.requestOptions.data}");
-          logger.d(buffer.toString());
+           refreshDio.post('${BaseUrl.uaa.value}/api/sign-in/token',data: {'clientId':'WALLET'}).then((value){
+             final Map<String, dynamic> map = value.data;
+             final newAccessToken = map['accessToken'];
+             final newRefreshToken = map['refreshToken'];
+             localSaveUseCase.saveAccessToken(accessToken: newAccessToken);
+             localSaveUseCase.saveRefreshToken(refreshToken: newRefreshToken);
+             /// AccessToken의 만료로 수행하지 못했던 API 요청에 담겼던 AccessToken 갱신
+             error.requestOptions.headers['Authorization'] = 'Bearer $newAccessToken';
 
-          final refreshResponse = await refreshDio.post('${BaseUrl.uaa.value}/api/sign-in/token');
-          final Map<String, dynamic> map = refreshResponse.data;
-          final newAccessToken = map['accessToken'];
-          final newRefreshToken = map['refreshToken'];
-          localSaveUseCase.saveAccessToken(accessToken: newAccessToken);
-          localSaveUseCase.saveRefreshToken(refreshToken: newRefreshToken);
-          /// AccessToken의 만료로 수행하지 못했던 API 요청에 담겼던 AccessToken 갱신
-          error.requestOptions.headers['Authorization'] = 'Bearer $newAccessToken';
+             /// 수행하지 못했던 API 요청 복사본 생성
+             dio.request(error.requestOptions.baseUrl + error.requestOptions.path,
+                 options: Options(method: error.requestOptions.method, headers: error.requestOptions.headers), data: error.requestOptions.data, queryParameters: error.requestOptions.queryParameters)
+                 .then((value){
+               return handler.resolve(value);
+             },onError: (error){
+               logger.log(Level.error, error.toString());
+               if(error is DioError){
+                 final res =(error).response;
+                 buffer.clear();
+                 buffer.write('원래 api 재요청 실패');
+                 buffer.write('\n${res!.statusMessage}');
+                 logger.log(Level.error, buffer.toString());
+                 handler.next(error);
+               }
+             });
+              ///요청 로그
+             buffer.clear();
+             buffer.write("dio 수행하지 못했던 API 요청 복사본 요청");
+             buffer.write("\n--> ${error.requestOptions.method.toUpperCase()}");
+             buffer.write('\n${error.requestOptions.baseUrl} ${error.requestOptions.path}');
+             buffer.write("\n headers -> ${error.requestOptions.headers}");
+             buffer.write("\n queryParameters -> ${error.requestOptions.queryParameters}");
+             buffer.write("\n params -> ${error.requestOptions.data}");
+             logger.log(Level.error,buffer.toString());
+             ///API 복사본으로 재요청
 
-          /// 수행하지 못했던 API 요청 복사본 생성
-          final clonedRequest = await dio.request(error.requestOptions.baseUrl + error.requestOptions.path,
-              options: Options(method: error.requestOptions.method, headers: error.requestOptions.headers), data: error.requestOptions.data, queryParameters: error.requestOptions.queryParameters);
-
+           },onError: (error){
+             logger.log(Level.error, error.toString());
+             if(error is DioError){
+               final res =(error).response;
+               buffer.clear();
+               buffer.write('리플레쉬 토큰 갱신 에러');
+               buffer.write('\n${res!.statusMessage}');
+               logger.log(Level.error, buffer.toString());
+             }
+             error.response?.statusCode = ResponseStatus.reLogin;
+             error.response?.statusMessage = "reLogin";
+             handler.next(error);
+           });
+           ///refreshToken 토큰 로그
           buffer.clear();
-          buffer.write("\n dio 수행하지 못했던 API 요청 복사본 여청}");
-          buffer.write("\n headers -> ${clonedRequest.requestOptions.headers}");
-          buffer.write("\n queryParameters -> ${clonedRequest.requestOptions.queryParameters}");
-          buffer.write("\n params -> ${clonedRequest.requestOptions.data}");
-          logger.d(buffer.toString());
-          ///API 복사본으로 재요청
-          return handler.resolve(clonedRequest);
-        } catch (obj ) {
-          logger.log(Level.error, obj.toString());
-          if(obj is DioError){
-            final res =(obj).response;
-            logger.log(Level.error, '원래 재요청 실패');
-            logger.log(Level.error, res!.statusMessage);
-          }
-
-          error.response?.statusCode = ResponseStatus.reLogin;
-          error.response?.statusMessage = "reLogin";
-          handler.next(error);
-        }
-
+          buffer.write("dio refreshToken 요청");
+          buffer.write("\n--> ${refreshDio.options.method.toUpperCase()}");
+          buffer.write('\n${BaseUrl.uaa.value}/api/sign-in/token');
+          buffer.write("\n headers -> ${refreshDio.options.headers}");
+          buffer.write("\n queryParameters -> ${refreshDio.options.queryParameters}");
+          buffer.write("\n params -> ${refreshDio.options.extra}");
+          logger.log(Level.error,buffer.toString());
         return 'ok';
-
       default:
         return handler.next(error);
     }
