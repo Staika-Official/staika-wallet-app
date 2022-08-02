@@ -50,7 +50,7 @@ abstract class RestClient {
 
   ///SPL-Token account 의 거래내역 조회
   @GET("/api/wallet/{wallet}/token/{account}/transaction")
-  Future<List<TransactionEntity>> getTransaction(@CancelRequest() CancelToken cancelToken, @Path() String wallet, @Path() String account);
+  Future<List<TransactionEntity>> getTransaction(@CancelRequest() CancelToken cancelToken, @Path() String wallet, @Path() String account, @Queries() Map<String, dynamic> queries);
 
   ///회원 검색
   @GET("/api/destination/wallet")

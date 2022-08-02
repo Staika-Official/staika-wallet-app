@@ -22,273 +22,290 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
     controller!;
     return Scaffold(
       body: Obx(() {
-        return CustomScrollView(
-          slivers: <Widget>[
-            SliverAppBar(
-              expandedHeight: 260,
-              toolbarHeight: 44,
-              floating: false,
-              pinned: true,
-              backgroundColor: Colors.white,
-              automaticallyImplyLeading: false,
-              elevation: 0,
-              titleSpacing: 0,
-              title: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 15),
-                child: Row(
-                  children: [
-                    SizedBox(
-                      width: 24,
-                      height: 24,
-                      child: InkWell(
-                        key: const Key(TestNameKey.backButton),
-                        borderRadius: BorderRadius.circular(24),
-                        onTap: () => Get.back(),
-                        child: SvgPicture.asset(
-                          fit: BoxFit.fitWidth,
-                          'assets/images/icons/icon_chevron_left_black.svg',
-                        ),
-                      ),
-                    ),
-                    Expanded(
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Container(
-                            margin: const EdgeInsets.only(right: 5),
-                            width: 20,
-                            height: 20,
-                            child: ClipRRect(
-                                borderRadius: BorderRadius.circular(20),
-                                child: Image.network(controller.logoUrl.value)),
-                          ),
-                          Text(
-                            controller.tokenName.value,
-                            style: const TextStyle(fontSize: 18, color: Colors.black),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              flexibleSpace: FlexibleSpaceBar(
-                centerTitle: true,
-                background: Column(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
+        return Stack(
+          children: [
+            CustomScrollView(
+              controller: controller.listScrollController,
+              slivers: <Widget>[
+                SliverAppBar(
+                  expandedHeight: 260,
+                  toolbarHeight: 44,
+                  floating: false,
+                  pinned: true,
+                  backgroundColor: Colors.white,
+                  automaticallyImplyLeading: false,
+                  elevation: 0,
+                  titleSpacing: 0,
+                  title: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 15),
+                    child: Row(
                       children: [
-                        Text(
-                          controller.onePriceUI.value,
-                          style: const TextStyle(
-                              fontSize: 14, color: Color.fromARGB(255, 142, 142, 142)),
+                        SizedBox(
+                          width: 24,
+                          height: 24,
+                          child: InkWell(
+                            key: const Key(TestNameKey.backButton),
+                            borderRadius: BorderRadius.circular(24),
+                            onTap: () => Get.back(),
+                            child: SvgPicture.asset(
+                              fit: BoxFit.fitWidth,
+                              'assets/images/icons/icon_chevron_left_black.svg',
+                            ),
+                          ),
                         ),
-                        Text(
-                          ' ${controller.increaseValue.value}',
-                          style: TextStyle(fontSize: 14, color: controller.increaseColor.value),
-                        )
+                        Expanded(
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Container(
+                                margin: const EdgeInsets.only(right: 5),
+                                width: 20,
+                                height: 20,
+                                child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(20),
+                                    child: Image.network(controller.logoUrl.value)),
+                              ),
+                              Text(
+                                controller.tokenName.value,
+                                style: const TextStyle(fontSize: 18, color: Colors.black),
+                              ),
+                            ],
+                          ),
+                        ),
                       ],
                     ),
-                    Text(controller.marketCapDateTimeUI.value,
-                        style: const TextStyle(fontSize: 10, color: Colors.grey)),
-                    const SizedBox(
-                      height: 22,
-                    ),
-                    Text('${controller.amountUI.value} ${controller.symbol.value}',
-                        style: const TextStyle(fontSize: 30, color: Colors.black)),
-                    Text(
-                      '≈ ${controller.priceUI.value}',
-                      style:
-                          const TextStyle(fontSize: 16, color: Color.fromARGB(255, 123, 123, 123)),
-                    ),
-                    const SizedBox(
-                      height: 25,
-                    ),
-                    Container(
-                      margin: const EdgeInsets.only(left: 15, right: 15),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          Expanded(
-                            flex: 3,
-                            child: ElevatedButton(
-                              style: ElevatedButton.styleFrom(
-                                minimumSize: const Size(133, 55),
-                                primary: const Color.fromARGB(255, 240, 240, 240),
-                              ),
-                              onPressed: () {
-                                Get.to(() => WalletReceive());
-                              },
-                              child: const Text(
-                                '받기',
-                                style: TextStyle(color: Colors.black),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(
-                            width: 10,
-                          ),
-                          Expanded(
-                            flex: 4,
-                            child: ElevatedButton(
-                              style: ElevatedButton.styleFrom(
-                                minimumSize: const Size(133, 55),
-                                primary: Colors.black,
-                              ),
-                              onPressed: () {
-                                controller.isCertifiedCheck(
-                                  (isCertified) {
-                                    if (isCertified) {
-                                      Get.toNamed(Routes.coinSend);
-                                      return;
-                                    }
-                                    showBottom(
-                                        height: getContext().size!.height * 0.5,
-                                        contentsWidget: certificateBottomWidget());
-                                  },
-                                );
-                              },
-                              child: const Text(
-                                '보내기',
-                                style: TextStyle(color: Colors.white),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    const SizedBox(
-                      child: Divider(
-                        thickness: 8.0,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            SliverFixedExtentList(
-                delegate: SliverChildBuilderDelegate(childCount: controller.list.length,
-                    (context, index) {
-                  return InkWell(
-                    onTap: () {
-                      Get.toNamed(Routes.webView,
-                          arguments: {'url': controller.list[index].solScanUrl});
-                    },
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                  ),
+                  flexibleSpace: FlexibleSpaceBar(
+                    centerTitle: true,
+                    background: Column(
+                      mainAxisAlignment: MainAxisAlignment.end,
                       children: [
-                        const SizedBox(
-                          height: 20,
-                        ),
                         Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            const SizedBox(
-                              width: 20,
+                            Text(
+                              controller.onePriceUI.value,
+                              style: const TextStyle(
+                                  fontSize: 14, color: Color.fromARGB(255, 142, 142, 142)),
                             ),
-                            Image.asset(
-                              controller.list[index].transactionType.imagePath,
-                              width: 18,
-                              height: 18,
-                            ),
-                            const SizedBox(
-                              width: 6,
-                            ),
-                            Text(controller.list[index].transactionType.text),
-                            Expanded(
-                              flex: 1,
-                              child: Container(
-                                margin: const EdgeInsets.only(right: 20),
-                                child: Text(
-                                  '${controller.list[index].transactionAmountUI} ${controller.list[index].source.tokenInfo.symbol}',
-                                  textAlign: TextAlign.end,
-                                ),
-                              ),
+                            Text(
+                              ' ${controller.increaseValue.value}',
+                              style: TextStyle(fontSize: 14, color: controller.increaseColor.value),
                             )
                           ],
                         ),
-                        Row(
-                          children: [
-                            const SizedBox(
-                              width: 46,
-                            ),
-                            Text(
-                              controller.list[index].timestamp,
-                              style: const TextStyle(
-                                  color: Color.fromARGB(255, 165, 165, 165), fontSize: 12),
-                            ),
-                          ],
+                        Text(controller.marketCapDateTimeUI.value,
+                            style: const TextStyle(fontSize: 10, color: Colors.grey)),
+                        const SizedBox(
+                          height: 22,
+                        ),
+                        Text('${controller.amountUI.value} ${controller.symbol.value}',
+                            style: const TextStyle(fontSize: 30, color: Colors.black)),
+                        Text(
+                          '≈ ${controller.priceUI.value}',
+                          style: const TextStyle(
+                              fontSize: 16, color: Color.fromARGB(255, 123, 123, 123)),
+                        ),
+                        const SizedBox(
+                          height: 25,
+                        ),
+                        Container(
+                          margin: const EdgeInsets.only(left: 15, right: 15),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              Expanded(
+                                flex: 3,
+                                child: ElevatedButton(
+                                  style: ElevatedButton.styleFrom(
+                                    minimumSize: const Size(133, 55),
+                                    primary: const Color.fromARGB(255, 240, 240, 240),
+                                  ),
+                                  onPressed: () {
+                                    Get.to(() => WalletReceive());
+                                  },
+                                  child: const Text(
+                                    '받기',
+                                    style: TextStyle(color: Colors.black),
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(
+                                width: 10,
+                              ),
+                              Expanded(
+                                flex: 4,
+                                child: ElevatedButton(
+                                  style: ElevatedButton.styleFrom(
+                                    minimumSize: const Size(133, 55),
+                                    primary: Colors.black,
+                                  ),
+                                  onPressed: () {
+                                    controller.isCertifiedCheck(
+                                      (isCertified) {
+                                        if (isCertified) {
+                                          Get.toNamed(Routes.coinSend);
+                                          return;
+                                        }
+                                        showBottom(
+                                            height: getContext().size!.height * 0.5,
+                                            contentsWidget: certificateBottomWidget());
+                                      },
+                                    );
+                                  },
+                                  child: const Text(
+                                    '보내기',
+                                    style: TextStyle(color: Colors.white),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                         const SizedBox(
                           height: 10,
                         ),
-                        Row(
+                        const SizedBox(
+                          child: Divider(
+                            thickness: 8.0,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                SliverFixedExtentList(
+                    delegate: SliverChildBuilderDelegate(childCount: controller.list.length,
+                        (context, index) {
+                      return InkWell(
+                        onTap: () {
+                          Get.toNamed(Routes.webView,
+                              arguments: {'url': controller.list[index].solScanUrl});
+                        },
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             const SizedBox(
-                              width: 46,
+                              height: 20,
                             ),
-                            Visibility(
-                              visible: controller.list[index].source.owner.nickname.isNotEmpty,
-                              child: Text(
-                                controller.list[index].source.owner.nickname,
-                                style: const TextStyle(
-                                    color: Color.fromARGB(255, 165, 165, 165), fontSize: 12),
-                              ),
-                            ),
-                            Visibility(
-                              visible: controller.list[index].source.owner.nickname.isNotEmpty,
-                              child: Container(
-                                height: 4,
-                                width: 4,
-                                margin: const EdgeInsets.only(left: 6, right: 6),
-                                decoration: BoxDecoration(
-                                  color: Colors.grey[200],
-                                  borderRadius: BorderRadius.circular(25.0),
+                            Row(
+                              children: [
+                                const SizedBox(
+                                  width: 20,
                                 ),
-                              ),
-                            ),
-                            Expanded(
-                              child: Padding(
-                                padding: const EdgeInsets.only(right: 20),
-                                child: Text(
-                                  controller.list[index].source.publicKey,
-                                  overflow: TextOverflow.ellipsis,
-                                  maxLines: 1,
-                                  style: const TextStyle(
-                                      color: Color.fromARGB(255, 165, 165, 165), fontSize: 12),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(
-                          height: 5,
-                        ),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Container(
-                                alignment: Alignment.centerRight,
-                                margin: const EdgeInsets.symmetric(horizontal: 20),
-                                child: Image.asset(
-                                  'assets/images/ic_arrow_more.png',
+                                Image.asset(
+                                  controller.list[index].transactionType.imagePath,
                                   width: 18,
                                   height: 18,
                                 ),
-                              ),
+                                const SizedBox(
+                                  width: 6,
+                                ),
+                                Text(controller.list[index].transactionType.text),
+                                Expanded(
+                                  flex: 1,
+                                  child: Container(
+                                    margin: const EdgeInsets.only(right: 20),
+                                    child: Text(
+                                      '${controller.list[index].transactionAmountUI} ${controller.list[index].source.tokenInfo.symbol}',
+                                      textAlign: TextAlign.end,
+                                    ),
+                                  ),
+                                )
+                              ],
                             ),
+                            Row(
+                              children: [
+                                const SizedBox(
+                                  width: 46,
+                                ),
+                                Text(
+                                  controller.list[index].timestamp,
+                                  style: const TextStyle(
+                                      color: Color.fromARGB(255, 165, 165, 165), fontSize: 12),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(
+                              height: 10,
+                            ),
+                            Row(
+                              children: [
+                                const SizedBox(
+                                  width: 46,
+                                ),
+                                Visibility(
+                                  visible: controller.list[index].source.owner.nickname.isNotEmpty,
+                                  child: Text(
+                                    controller.list[index].source.owner.nickname,
+                                    style: const TextStyle(
+                                        color: Color.fromARGB(255, 165, 165, 165), fontSize: 12),
+                                  ),
+                                ),
+                                Visibility(
+                                  visible: controller.list[index].source.owner.nickname.isNotEmpty,
+                                  child: Container(
+                                    height: 4,
+                                    width: 4,
+                                    margin: const EdgeInsets.only(left: 6, right: 6),
+                                    decoration: BoxDecoration(
+                                      color: Colors.grey[200],
+                                      borderRadius: BorderRadius.circular(25.0),
+                                    ),
+                                  ),
+                                ),
+                                Expanded(
+                                  child: Padding(
+                                    padding: const EdgeInsets.only(right: 20),
+                                    child: Text(
+                                      controller.list[index].source.publicKey,
+                                      overflow: TextOverflow.ellipsis,
+                                      maxLines: 1,
+                                      style: const TextStyle(
+                                          color: Color.fromARGB(255, 165, 165, 165), fontSize: 12),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(
+                              height: 5,
+                            ),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Container(
+                                    alignment: Alignment.centerRight,
+                                    margin: const EdgeInsets.symmetric(horizontal: 20),
+                                    child: Image.asset(
+                                      'assets/images/ic_arrow_more.png',
+                                      width: 18,
+                                      height: 18,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const Divider(),
                           ],
                         ),
-                        const Divider(),
-                      ],
-                    ),
-                  );
-                }),
-                itemExtent: 116),
+                      );
+                    }),
+                    itemExtent: 116),
+              ],
+            ),
+            Container(
+                height: double.infinity,
+                alignment: Alignment.bottomRight,
+                margin: const EdgeInsets.only(right: 20, bottom: 20),
+                child: AnimatedOpacity(
+                  
+                  opacity: controller.showTopButton.value ? 1.0 : 0.0,
+                  duration: const Duration(milliseconds: 500),
+                  child: IconButton(
+                      onPressed: () => controller.topClickButton(),
+                      icon: Image.asset('assets/images/ic_top.png')),
+                )),
           ],
         );
       }),

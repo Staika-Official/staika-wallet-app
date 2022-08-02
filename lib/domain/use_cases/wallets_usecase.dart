@@ -39,11 +39,10 @@ class WalletsUseCase extends BaseUseCase {
     return _priceRepo.getPriceInfo(token, mint);
   }
 
-  Future<WalletModel> getWalletModels() {
+  Future<WalletModel> getWalletModels({Function(String err)? error}) {
     Completer<WalletModel> completer = Completer();
 
-    helper.syncExecute2<List<AccountInfoEntity>, List<PriceInfoEntity>>(
-        (cancelToken) => _getInfo(cancelToken), (cancelToken, item) {
+    helper.syncExecute2<List<AccountInfoEntity>, List<PriceInfoEntity>>((cancelToken) => _getInfo(cancelToken), (cancelToken, item) {
       final StringBuffer sb = StringBuffer();
       item.asMap().forEach((index, value) {
         sb.write(value.tokenInfo.publicKey.isEmpty ? '' : value.tokenInfo.publicKey);
@@ -70,18 +69,10 @@ class WalletsUseCase extends BaseUseCase {
               percentChange7d: item2[index].priceInfo[priceIndex].percentChange7d,
               percentChange24h: item2[index].priceInfo[priceIndex].percentChange24h,
               volumeChange24h: item2[index].priceInfo[priceIndex].volumeChange24h,
-              isUp: item2[index].priceInfo.isEmpty
-                  ? false
-                  : item2[index].priceInfo[priceIndex].percentChange1h >= 0,
+              isUp: item2[index].priceInfo.isEmpty ? false : item2[index].priceInfo[priceIndex].percentChange1h >= 0,
               priceUI: NumberFormatUtil.getNumberToWon(item2[index].priceInfo[priceIndex].price, 4),
-              percentChange1hUI:
-                  item2[index].priceInfo[priceIndex].percentChange1h.toStringAsFixed(2),
-              marketCapDateTimeUI: item2[index].priceInfo[priceIndex].lastUpdated == ''
-                  ? ''
-                  : localFormat
-                      .format(
-                          DateTime.parse(item2[index].priceInfo[priceIndex].lastUpdated).toLocal())
-                      .toString());
+              percentChange1hUI: item2[index].priceInfo[priceIndex].percentChange1h.toStringAsFixed(2),
+              marketCapDateTimeUI: item2[index].priceInfo[priceIndex].lastUpdated == '' ? '' : localFormat.format(DateTime.parse(item2[index].priceInfo[priceIndex].lastUpdated).toLocal()).toString());
           priceInfo.add(priceInfoModel);
         });
         tempList.add(WalletItemModel(
@@ -94,10 +85,8 @@ class WalletsUseCase extends BaseUseCase {
             owner: value.owner,
             solPriceInfo: priceInfo));
       });
-      final AmountEntity solItem =
-          tempList.where((element) => element.tokenInfo.symbol == TokenType.sol.tokenName).last.balance;
-      final  List<PriceInfoModel> solPriceItem =
-          tempList.where((element) => element.tokenInfo.symbol == TokenType.sol.tokenName).last.priceInfo;
+      final AmountEntity solItem = tempList.where((element) => element.tokenInfo.symbol == TokenType.sol.tokenName).last.balance;
+      final List<PriceInfoModel> solPriceItem = tempList.where((element) => element.tokenInfo.symbol == TokenType.sol.tokenName).last.priceInfo;
 
       final WalletModel walletModel = WalletModel(
           itemList: tempList.map((e) {
@@ -108,26 +97,32 @@ class WalletsUseCase extends BaseUseCase {
         return e;
       }).toList());
       completer.complete(walletModel);
-    });
+    }, error: error);
 
     return completer.future;
   }
 
-  Future<List<TransactionModel>> getTransactions({required String account ,Function(String err)? error}) async {
+  Future<List<TransactionModel>> getTransactions({required String account, String cursor = '', Function(String err)? error}) async {
     final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
     final String? wallet = await localSaveUseCase.loadPublicKey();
     final Completer<List<TransactionModel>> completer = Completer();
     if (wallet == null) {
       completer.completeError('wallet 존재안함');
     }
-    helper.execute<List<TransactionEntity>>(
-        (cancelToken) => _transaction.getTransactions(cancelToken, wallet!, account), (value) {
+    Map<String, dynamic> tempMap = {
+      'cursor': cursor,
+      'size': 5,
+    };
+
+    if (cursor.isEmpty) {
+      tempMap.remove('cursor');
+    }
+    helper.execute<List<TransactionEntity>>((cancelToken) => _transaction.getTransactions(cancelToken, wallet!, account, tempMap), (value) {
       final localFormat = DateFormat("yyyy.MM.dd HH:mm:ss");
       final List<TransactionModel> tempList = [];
       for (var e in value) {
         for (var e2 in e.type) {
-          final TransactionType tempType =
-              TransactionType.values.where((item) => item.name == e2).first;
+          final TransactionType tempType = TransactionType.values.where((item) => item.name == e2).first;
           final String transactionAmount = _getTransactionAmount(tempType, e);
           final TransactionModel model = TransactionModel(
             type: e.type,
@@ -149,7 +144,7 @@ class WalletsUseCase extends BaseUseCase {
         }
       }
       completer.complete(tempList);
-    },error: error);
+    }, error: error);
     return completer.future;
   }
 
@@ -172,11 +167,7 @@ class WalletsUseCase extends BaseUseCase {
     return transactionAmount;
   }
 
-  Future<WalletFeeEntity> getFee(
-      {required String account,
-      required String destination,
-      required String password,
-      Function(String errormessage)? func}) async {
+  Future<WalletFeeEntity> getFee({required String account, required String destination, required String password, Function(String errormessage)? func}) async {
     final Completer<WalletFeeEntity> completer = Completer();
     final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
     final String? wallet = await localSaveUseCase.loadPublicKey();
@@ -186,13 +177,9 @@ class WalletsUseCase extends BaseUseCase {
         func('wallet 존재안함');
       }
     }
-    final SendTransferModel model =
-        SendTransferModel(amount: 0, destination: destination, secretKey: password);
-    helper.execute<WalletFeeEntity>(
-        (cancelToken) => _fee.getFee(cancelToken, wallet!, account, model), (value) {
-      final FeeState state = FeeState.values
-          .where((element) => element.stateName.contains(value.destination.status))
-          .first;
+    final SendTransferModel model = SendTransferModel(amount: 0, destination: destination, secretKey: password);
+    helper.execute<WalletFeeEntity>((cancelToken) => _fee.getFee(cancelToken, wallet!, account, model), (value) {
+      final FeeState state = FeeState.values.where((element) => element.stateName.contains(value.destination.status)).first;
       switch (state) {
         case FeeState.notExist:
         case FeeState.available:
@@ -214,26 +201,17 @@ class WalletsUseCase extends BaseUseCase {
     return completer.future;
   }
 
-  Future<WalletTransferEntity> postTransfer(
-      {required String account,
-      required String destination,
-      required String password,
-      required double amount,
-      Function(String err)? error}) async {
+  Future<WalletTransferEntity> postTransfer({required String account, required String destination, required String password, required double amount, Function(String err)? error}) async {
     final Completer<WalletTransferEntity> completer = Completer();
     final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
     final String? wallet = await localSaveUseCase.loadPublicKey();
     if (wallet == null) {
       completer.completeError('wallet 존재안함');
     }
-    final SendTransferModel model =
-        SendTransferModel(amount: amount, secretKey: password, destination: destination);
-    helper.execute<WalletTransferEntity>(
-        (ct) => _transfer.postTransfer(ct, wallet!, account, model),
-        (value) => completer.complete(value),
-        error: (error){
-          completer.completeError(error);
-        });
+    final SendTransferModel model = SendTransferModel(amount: amount, secretKey: password, destination: destination);
+    helper.execute<WalletTransferEntity>((ct) => _transfer.postTransfer(ct, wallet!, account, model), (value) => completer.complete(value), error: (error) {
+      completer.completeError(error);
+    });
     return completer.future;
   }
 }

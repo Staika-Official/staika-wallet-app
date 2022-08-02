@@ -43,7 +43,7 @@ abstract class GetPriceInfoRepository {
 }
 
 abstract class GetTransactionRepository {
-  Future<List<TransactionEntity>> getTransactions(CancelToken token,String wallet, String account);
+  Future<List<TransactionEntity>> getTransactions(CancelToken token,String wallet, String account ,Map<String, dynamic> queries);
 }
 abstract class GetFeeInfoRepository {
   Future<WalletFeeEntity> getFee(CancelToken token, String wallet, String account, SendTransferModel model);
