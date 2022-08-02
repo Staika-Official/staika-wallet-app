@@ -33,19 +33,21 @@ class SendFavoriteComponentController extends BaseGetXController implements Sele
       _getFavoriteList();
     });
   }
+
   @override
   void onReady() {
     super.onReady();
     _getFavoriteList();
   }
 
-  _getFavoriteList() async{
+  _getFavoriteList() async {
     favoriteList.value = await _sendUseCase.getFavoriteList();
   }
+
   @override
   void onClose() {
-    super.onClose();
     _onEventSendMainViewTabIndex.unRegisterListener();
+    super.onClose();
   }
 
   @override
@@ -54,13 +56,8 @@ class SendFavoriteComponentController extends BaseGetXController implements Sele
   }
 
   @override
-  selectMember(SendModel model){
+  selectMember(SendModel model) {
     RxEventBus.getInstance().postOneEvent(model);
     Get.toNamed(Routes.coinPrice);
   }
-
-
-
-
-
 }

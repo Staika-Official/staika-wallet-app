@@ -43,7 +43,7 @@ class MemberUseCase extends BaseUseCase {
     helper.execute<MemberUserEntity>((cancelToken) => _accountRepoImpl.updateMemberInfo(cancelToken, user.id.toString(), user), (user) {
       _localSaveUseCase.saveNickname(nickname: user.nickname);
       completer.complete(user);
-    });
+    }, isOverLapCheck: false);
     return completer.future;
   }
 

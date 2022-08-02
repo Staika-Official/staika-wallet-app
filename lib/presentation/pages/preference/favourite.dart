@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
+import 'package:staika_app/presentation/components/mixin/send_list_tile_mixin.dart';
 import 'package:staika_app/presentation/manager/preference/favourite_controller.dart';
 
-class Favourite extends BaseViewWidget<FavouriteController> {
+class Favourite extends BaseViewWidget<FavouriteController> with SendListTileMixin {
   Favourite({Key? key}) : super(key: key, controller: FavouriteController());
 
   bool isEmpty = false;
@@ -230,109 +231,55 @@ class Favourite extends BaseViewWidget<FavouriteController> {
               ],
             ),
           )
-        : Column(
-            children: [FavouriteListItem(controller: controller!)],
-          );
-  }
-}
-
-class FavouriteListItem extends StatelessWidget {
-  const FavouriteListItem({
-    Key? key,
-    required this.controller,
-  }) : super(key: key);
-
-  final FavouriteController controller;
-
-  void showSnackbar() {
-    Get.showSnackbar(
-      GetSnackBar(
-        borderRadius: 50,
-        backgroundColor: const Color.fromRGBO(0, 0, 0, 0.6),
-        maxWidth: 230,
-        margin: const EdgeInsets.only(
-          bottom: 100,
-        ),
-        animationDuration: const Duration(milliseconds: 200),
-        duration: const Duration(seconds: 1),
-        messageText: Text(
-          controller.favourite.value ? '즐겨찾기가 추가되었습니다.' : '즐겨찾기가 해제 되었습니다.',
-          textAlign: TextAlign.center,
-          style: const TextStyle(
-            color: Colors.white,
-            fontWeight: FontWeight.w500,
-            fontSize: 16,
-            height: 1,
-          ),
-        ),
-      ),
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(
-        left: 20,
-        top: 15,
-        right: 15,
-        bottom: 15,
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(36),
-            child: Image.network(
-              'https://picsum.photos/36/36',
-              width: 36,
-              height: 36,
-            ),
-          ),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 10),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: const [
-                  Text(
-                    '당근이 아빠님1',
-                    style: TextStyle(
-                      color: Colors.black,
-                      fontSize: 18,
-                      fontWeight: FontWeight.w500,
-                      height: 14 / 18,
-                      letterSpacing: -0.5,
-                    ),
+        : Container(
+            child: Obx(
+              () => Stack(
+                children: <Widget>[
+                  ListView.builder(
+                    scrollDirection: Axis.vertical,
+                    itemCount: controller!.favoriteList.length,
+                    itemBuilder: (context, index) => getRecentWidget(item: controller.favoriteList[index], imp: controller, onClick: () => controller.selectMember(controller.favoriteList[index])),
                   ),
-                  Padding(
-                    padding: EdgeInsets.only(top: 6),
-                    child: Text(
-                      'abcd@abc.com',
-                      style: TextStyle(
-                        color: Color(0xffa5a5a5),
-                        fontSize: 14,
-                        fontWeight: FontWeight.w500,
-                        height: 1,
-                      ),
+                  Visibility(
+                    visible: controller.favoriteList.isEmpty,
+                    child: Column(
+                      children: <Widget>[
+                        Container(
+                          width: 90,
+                          height: 90,
+                          alignment: Alignment.center,
+                          margin: const EdgeInsets.only(top: 70),
+                          child: Image.asset('assets/images/ic_bookmark.png'),
+                        ),
+                        const Center(
+                          child: Text(
+                            '자주쓰는 주소를 즐겨찾기에 등록해보세요 ',
+                            style: TextStyle(fontSize: 18, color: Color.fromARGB(255, 165, 165, 165)),
+                          ),
+                        ),
+                        Container(
+                          margin: const EdgeInsets.only(top: 30),
+                          width: 127,
+                          height: 48,
+                          child: ElevatedButton(
+                            style: ElevatedButton.styleFrom(
+                              elevation: 0,
+                              minimumSize: const Size(0, 55),
+                              primary: const Color.fromARGB(255, 244, 244, 244),
+                            ),
+                            onPressed: () => {},
+                            child: const Text(
+                              '즐겨찾기 등록',
+                              style: TextStyle(color: Color.fromARGB(255, 123, 123, 123)),
+                            ),
+                          ),
+                        )
+                      ],
                     ),
                   ),
                 ],
               ),
             ),
-          ),
-          InkWell(
-            borderRadius: BorderRadius.circular(100),
-            onTap: () {
-              controller.toggleFavourite();
-              showSnackbar();
-            },
-            child: Obx(() {
-              return SvgPicture.asset(controller.favourite.value ? 'assets/images/icons/icon_star_active.svg' : 'assets/images/icons/icon_star_inactive.svg');
-            }),
-          )
-        ],
-      ),
-    );
+          );
   }
 }
