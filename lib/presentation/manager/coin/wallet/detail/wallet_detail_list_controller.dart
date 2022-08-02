@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:staika_app/core/constants/enums.dart';
@@ -13,15 +15,13 @@ import 'package:staika_app/presentation/manager/coin/wallet/base_coin_controller
 /// Created by Lim JaeHyo
 /// Date: 2022/06/16
 /// Time: 11:19 오전
-class WalletDetailListController extends BaseCoinGetXController
-    implements OnEventListener<WalletItemModel> {
+class WalletDetailListController extends BaseCoinGetXController implements OnEventListener<WalletItemModel> {
   final WalletsUseCase _walletsUseCase = WalletsUseCase();
   final RxList<TransactionModel> list = RxList<TransactionModel>();
   final RxString solScanUrl = RxString('');
   final RxString timeStamp = RxString('');
   final RxString nickName = RxString('');
   final RxString publicKey = RxString('');
-
 
   @override
   List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
@@ -37,15 +37,17 @@ class WalletDetailListController extends BaseCoinGetXController
   _getDetailList() async {
     if (walletItem.value.publicKey.isNotEmpty) {
       final String account = walletItem.value.publicKey;
-      list.value = await _walletsUseCase.getTransactions(account: account);
-
+      list.value = await _walletsUseCase.getTransactions(
+          account: account,
+          error: (error) {
+            sendErrorMessage(error);
+          });
     }
   }
 
   @override
   void onEvent(WalletItemModel e) {
     walletItem.value = e;
-    setCurrencyString(walletItem.value.currencyType);
     setWalletItemModel(walletItem.value);
     _getDetailList();
   }

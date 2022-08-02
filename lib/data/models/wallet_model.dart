@@ -34,7 +34,7 @@ class WalletItemModel {
   AmountEntity solBalance;
   List<PriceInfoModel> solPriceInfo;
   bool isNew;
-  CurrencyType currencyType = CurrencyType.kor;
+  Currency currency = Currency.krw;
 
   WalletItemModel({
     this.publicKey = '',
@@ -108,7 +108,6 @@ class TransactionModel {
   FeeInfoEntity fee;
   TransactionType transactionType;
   String transactionAmountUI;
-
 
   TransactionModel(
       {this.signature = '',

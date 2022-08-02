@@ -9,7 +9,6 @@ import 'package:staika_app/domain/use_cases/price_event_usecase.dart';
 import 'package:staika_app/domain/use_cases/wallets_usecase.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/base_coin_controller.dart';
 
-
 /// app-flutter
 /// Created by Lim JaeHyo
 /// Date: 2022/06/16
@@ -46,7 +45,9 @@ class SendPriceController extends BaseCoinGetXController {
 
   @override
   List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
-    return list..add(_walletsUseCase)..add(_priceEventUseCase);
+    return list
+      ..add(_walletsUseCase)
+      ..add(_priceEventUseCase);
   }
 
   @override
@@ -54,22 +55,16 @@ class SendPriceController extends BaseCoinGetXController {
     super.onInit();
     _priceEventUseCase.secretKeyEventListen(isTrigger);
     _priceEventUseCase.priceEvent.listen((value) {
-      setCurrencyString(value.itemModel.currencyType);
       setWalletItemModel(value.itemModel);
       recipient.value = getPriorityRecipientType(value.sendModel);
       recipientType.value = value.sendModel.favoritesName.isEmpty ? '주소 :  ' : '받는 사람 :  ';
     });
 
     _priceEventUseCase.feeEntity.listen((value) {
-      fee.value =
-      '${value.fee.uiAmountString} ${_priceEventUseCase.isSol() ? TokenType.sol.tokenName : symbol.value}';
-      totalWithdrawal.value =
-      '${symbol.value == TokenType.sol.tokenName ? double.parse(resultRx.value) +
-          double.parse(value.fee.uiAmountString) : double.parse(resultRx.value)} ${symbol.value}';
+      fee.value = '${value.fee.uiAmountString} ${_priceEventUseCase.isSol() ? TokenType.sol.tokenName : symbol.value}';
+      totalWithdrawal.value = '${symbol.value == TokenType.sol.tokenName ? double.parse(resultRx.value) + double.parse(value.fee.uiAmountString) : double.parse(resultRx.value)} ${symbol.value}';
       _isNotExist.value = value.destination.status == FeeState.notExist.stateName;
-      notExistMessage.value = _isNotExist.value
-          ? '받는 분께서 토큰 계정을 가지고 있지 않아 계정 생성 비용이 발생하며, 이를 이해하고 진행을 원합니다.'
-          : '';
+      notExistMessage.value = _isNotExist.value ? '받는 분께서 토큰 계정을 가지고 있지 않아 계정 생성 비용이 발생하며, 이를 이해하고 진행을 원합니다.' : '';
       creationDestinationFee.value = '${value.destination.uiAmountString} ${_priceEventUseCase.isSol() ? TokenType.sol.tokenName : symbol.value}';
       isShortage.value = _priceEventUseCase.isShortage();
       shortageMessage.value = isShortage.value ? _priceEventUseCase.getAmount() : "";
@@ -77,7 +72,7 @@ class SendPriceController extends BaseCoinGetXController {
     });
 
     resultRx.listen((value) {
-      priceTransaction.value = _useCase.priceTransaction(currentValue: value,onePrice: price.value);
+      priceTransaction.value = _useCase.priceTransaction(currentValue: value, onePrice: price.value);
     });
     isShortage.listen((isShortage) {
       isNext.value = !isShortage;
@@ -88,7 +83,7 @@ class SendPriceController extends BaseCoinGetXController {
   }
 
   @override
-  onClose(){
+  onClose() {
     super.onClose();
     _priceEventUseCase.onEventSecretKey.unregisterListener();
   }
@@ -100,10 +95,8 @@ class SendPriceController extends BaseCoinGetXController {
     }
   }
 
-
   void percentCalculator(String percent) {
-    resultRx.value =
-        _useCase.percentageCalculator(maxPrice: amountUI.value, percent: percent).toString();
+    resultRx.value = _useCase.percentageCalculator(maxPrice: amountUI.value, percent: percent).toString();
   }
 
   void dotCalculator() {
@@ -115,8 +108,7 @@ class SendPriceController extends BaseCoinGetXController {
   }
 
   void addStringNumber(String input) {
-    resultRx.value = _useCase.addStringNumber(
-        maxValue: amountUI.value, currentValue: resultRx.value, inputValue: input);
+    resultRx.value = _useCase.addStringNumber(maxValue: amountUI.value, currentValue: resultRx.value, inputValue: input);
   }
 
   void initResultString() {
@@ -124,7 +116,9 @@ class SendPriceController extends BaseCoinGetXController {
   }
 
   void inputPassword() {
-    _priceEventUseCase.priceEvent.update((val) {val!.amount = double.parse(resultRx.value);});
+    _priceEventUseCase.priceEvent.update((val) {
+      val!.amount = double.parse(resultRx.value);
+    });
     Get.toNamed(Routes.coinPassword);
   }
 

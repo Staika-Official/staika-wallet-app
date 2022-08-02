@@ -115,7 +115,7 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
                               child: Padding(
                                 padding: const EdgeInsets.symmetric(vertical: 5),
                                 child: Text(
-                                  logic.isKRW.value ? 'USD' : '',
+                                  logic.isKRW.value ? 'KRW' : '',
                                   style: const TextStyle(fontSize: 10, color: Colors.black),
                                   textAlign: TextAlign.end,
                                 ),
@@ -134,7 +134,7 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
                               child: Padding(
                                 padding: const EdgeInsets.symmetric(vertical: 5),
                                 child: Text(
-                                  logic.isKRW.value ? '' : 'KRW',
+                                  logic.isKRW.value ? '' : 'USD',
                                   style: const TextStyle(fontSize: 10, color: Colors.black),
                                   textAlign: TextAlign.left,
                                 ),
@@ -218,7 +218,6 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
                         visible: controller.isPriceInfo.value,
                         child: Row(
                           children: [
-
                             Text(
                               controller.increaseValue.value,
                               style: TextStyle(fontSize: 12, color: controller.increaseColor.value),

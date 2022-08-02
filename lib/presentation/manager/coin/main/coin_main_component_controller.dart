@@ -7,6 +7,7 @@ import 'package:staika_app/core/event/on_event/on_event_listener_impl.dart';
 import 'package:staika_app/data/models/member_user_model.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
+import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/domain/use_cases/member_usecase.dart';
 import 'package:staika_app/domain/use_cases/wallets_usecase.dart';
 import 'package:staika_app/presentation/common/number_format.dart';
@@ -17,14 +18,19 @@ import 'package:staika_app/presentation/manager/coin/wallet/base_coin_controller
 /// Date: 2022/06/03
 /// Time: 11:22 오전
 class CoinComponentController extends BaseCoinGetXController {
+  final LocalSaveUseCase _localSaveUseCase = LocalSaveUseCase();
   final WalletsUseCase _walletsUseCase = WalletsUseCase();
   final MemberUseCase _memberUseCase = MemberUseCase();
   final Rx<MemberUserModel> user = Rx(MemberUserModel(id: 0));
   final Rx<WalletModel> walletModelItems = Rx(WalletModel(itemList: []));
-  final RxBool isKRW = RxBool(false);
+  RxBool get isKRW {
+    return RxBool(currency.value.name == 'krw');
+  }
+
   final RxString currentSumPriceUI = RxString('0');
   final RefreshController refreshController = RefreshController(initialRefresh: false);
   late OnEventMemberUserModel _eventMemberUserModel;
+  late OnEventCurrency _eventCurrency;
 
   @override
   List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
@@ -41,17 +47,23 @@ class CoinComponentController extends BaseCoinGetXController {
   }
 
   @override
-  void onInit() {
+  void onInit() async {
     super.onInit();
     walletModelItems.listen((item) {
       setCurrentSumPriceUI(item.itemList);
     });
     _eventMemberUserModel = OnEventMemberUserModel(user);
+    _eventCurrency = OnEventCurrency(currency);
+    currency.value = await _localSaveUseCase.loadDisplayCurrency();
+    ever(currency, (_) {
+      setCurrentSumPriceUI(walletModelItems.value.itemList);
+    });
   }
 
   @override
   void onClose() {
     _eventMemberUserModel.unregisterListener();
+    _eventCurrency.unregisterListener();
     super.onClose();
   }
 
@@ -67,8 +79,9 @@ class CoinComponentController extends BaseCoinGetXController {
   }
 
   void setSwitchValue(bool value) {
-    isKRW.value = value;
-    setCurrencyIndex(value ? 1 : 0);
+    currency.value = value ? Currency.krw : Currency.usd;
+    _localSaveUseCase.saveDisplayCurrency(currency: currency.value);
+    print(currencyIndex.value);
     setCurrentSumPriceUI(walletModelItems.value.itemList);
   }
 
@@ -80,8 +93,8 @@ class CoinComponentController extends BaseCoinGetXController {
   }
 
   void next(WalletItemModel item) {
-    final CurrencyType type = CurrencyType.values.where((element) => element.index == currencyIndex.value).first;
-    item.currencyType = type;
+    item.currency = currency.value;
+    print(item.currency);
     RxEventBus.getInstance().postOneEvent(item);
     Get.toNamed(Routes.coinDetail);
   }

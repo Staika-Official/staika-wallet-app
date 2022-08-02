@@ -54,6 +54,10 @@ class LocalSaveUseCase {
     AuthService.to.socialType.value = type;
   }
 
+  void saveDisplayCurrency({required Currency currency}) {
+    _localRepository.sharedPrefSave(key: PrefKey.currency, value: currency.name);
+  }
+
   void savePassword({required String value}) {
     _localRepository.hiveSave(key: HiveKey.password, value: value);
   }
@@ -110,6 +114,10 @@ class LocalSaveUseCase {
 
   Future<String?> loadSocialType() {
     return _localRepository.sharedPrefLoad(key: PrefKey.socialType);
+  }
+
+  Future<Currency> loadDisplayCurrency() async {
+    return Currency.values.byName((await _localRepository.sharedPrefLoad(key: PrefKey.currency))!);
   }
 
   Future<String?> loadPassword() {

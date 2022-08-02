@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
@@ -11,9 +13,19 @@ import 'package:staika_app/presentation/manager/common/base_get_controller.dart'
 /// Date: 2022/07/25
 /// Time: 1:59 오후
 abstract class BaseCoinGetXController extends BaseGetXController {
-  final RxInt currencyIndex = RxInt(0);
-  final RxString currencyString = RxString('₩');
-  final RxString currencyStringUI = RxString(' 원');
+  RxInt get currencyIndex {
+    print(RxInt(Currency.values.indexOf(currency.value)).value);
+    return RxInt(Currency.values.indexOf(currency.value));
+  }
+
+  RxString get currencyString {
+    return RxString(currency.value == Currency.krw ? '₩' : '\$');
+  }
+
+  RxString get currencyStringUI {
+    return RxString(currency.value == Currency.krw ? '원' : '달러');
+  }
+
   final RxString increaseValue = RxString('');
   final RxString marketCapDateTimeUI = RxString('');
   final RxString logoUrl = RxString('');
@@ -25,11 +37,13 @@ abstract class BaseCoinGetXController extends BaseGetXController {
   final RxBool isPriceInfo = RxBool(false);
   final RxString onePriceUI = RxString('');
   final Rx<Color> increaseColor = Rx(Colors.blueAccent);
-  final Rx<CurrencyType> currencyType = Rx(CurrencyType.kor);
+  final Rx<Currency> currency = Rx(Currency.krw);
   final Rx<WalletItemModel> walletItem = Rx(WalletItemModel(priceInfo: [], solPriceInfo: []));
 
-  setWalletItemModel(WalletItemModel model) {
+  void setWalletItemModel(WalletItemModel model) {
     walletItem.value = model;
+    print('currency: ${currency.value}');
+    print('wallet: ${walletItem.value.currency}');
     logoUrl.value = _getLogoUrl(walletItem.value);
     tokenName.value = _getTokenName(walletItem.value);
     isPriceInfo.value = _isPriceInfo(walletItem.value);
@@ -43,15 +57,7 @@ abstract class BaseCoinGetXController extends BaseGetXController {
     symbol.value = _getSymbol(walletItem.value);
   }
 
-  setCurrencyString(CurrencyType type) {
-    final int index =
-        CurrencyType.values.where((element) => element.index == type.index).first.index;
-
-    setCurrencyIndex(index);
-  }
-
   String getPriorityRecipientType(SendModel sendModel) {
-
     switch (sendModel.whereType) {
       case WhereFromSelectMemberType.none:
         return '';
@@ -66,16 +72,8 @@ abstract class BaseCoinGetXController extends BaseGetXController {
     }
   }
 
-  void setCurrencyIndex(int index) {
-    currencyIndex.value = index;
-    currencyString.value = currencyIndex.value == 1 ? '\$' : '₩';
-    currencyStringUI.value = currencyIndex.value == 1 ? '달러' : ' 원';
-  }
-
   String _getMarketCapDateTime(WalletItemModel item) {
-    return _isPriceInfo(item)
-        ? '${item.priceInfo[currencyIndex.value].marketCapDateTimeUI} (CoinMarketCap)'
-        : '';
+    return _isPriceInfo(item) ? '${item.priceInfo[currencyIndex.value].marketCapDateTimeUI} (CoinMarketCap)' : '';
   }
 
   String _getAmount(WalletItemModel item) {
@@ -99,9 +97,7 @@ abstract class BaseCoinGetXController extends BaseGetXController {
   }
 
   String _getOnePriceUI(WalletItemModel item) {
-    return _isPriceInfo(item)
-        ? '1${item.tokenInfo.symbol} = ${currencyString.value}${item.priceInfo[currencyIndex.value].priceUI}'
-        : ' $currencyString 0';
+    return _isPriceInfo(item) ? '1${item.tokenInfo.symbol} = ${currencyString.value}${item.priceInfo[currencyIndex.value].priceUI}' : ' $currencyString 0';
   }
 
   String _getIncrease(WalletItemModel item) {
@@ -119,9 +115,7 @@ abstract class BaseCoinGetXController extends BaseGetXController {
   }
 
   String _getPriceUI(WalletItemModel item) {
-    return _isPriceInfo(item)
-        ? '${currencyString.value} ${NumberFormatUtil.getNumberToWon(item.priceInfo[currencyIndex.value].price * double.parse(amountUI.value), 4)}'
-        : '${currencyString.value} 0';
+    return _isPriceInfo(item) ? '${currencyString.value} ${NumberFormatUtil.getNumberToWon(item.priceInfo[currencyIndex.value].price * double.parse(amountUI.value), 4)}' : '${currencyString.value} 0';
   }
 
   String _getPrice(WalletItemModel item) {

@@ -18,6 +18,7 @@ class Routes {
   static const String eventDetail = '/event-detail';
   static const String eventInvitation = '/event-invitation';
   static const String preferences = '/preferences';
+  static const String preferenceCurrency = '/preferences/currency';
   static const String preferenceFavourite = '/preferences/favourite';
   static const String preferenceNotificationAlert = '/preferences/notification';
   static const String preferenceBoard = '/preferences/board/:boardType';

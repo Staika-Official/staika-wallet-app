@@ -179,15 +179,19 @@ class Preferences extends BaseViewWidget<PreferenceController> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                  child: GestureDetector(
-                    onTap: () => Get.toNamed(Routes.eventDetail),
-                    child: Image.asset(
-                      'assets/images/banner_event.png',
-                      width: double.infinity,
-                    ),
-                  ),
+                // Padding(
+                //   padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                //   child: GestureDetector(
+                //     onTap: () => Get.toNamed(Routes.eventDetail),
+                //     child: Image.asset(
+                //       'assets/images/banner_event.png',
+                //       width: double.infinity,
+                //     ),
+                //   ),
+                // ),
+                PreferenceItem(
+                  title: '표시 통화 선택',
+                  onTap: () => Get.toNamed(Routes.preferenceCurrency),
                 ),
                 PreferenceItem(
                   title: '즐겨찾기',

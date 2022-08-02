@@ -82,6 +82,7 @@ enum PrefKey {
   email,
   provider,
   certified,
+  currency,
 }
 
 extension PrefKeyName on PrefKey {
@@ -109,6 +110,8 @@ extension PrefKeyName on PrefKey {
         return 'PROVIDER';
       case PrefKey.certified:
         return 'CERTIFIED';
+      case PrefKey.currency:
+        return 'CURRENCY';
     }
   }
 }
@@ -136,11 +139,11 @@ enum ErrorViewType { normal, confirm }
 
 enum TokenType { sol, ezt }
 
-enum CurrencyType { kor, usa }
+enum Currency { krw, usd }
 
 enum TransactionType { IN, OUT, FEE, UNKNOWN }
 
-enum WhereFromSelectMemberType {none,memberSearch, recent, favorite, address}
+enum WhereFromSelectMemberType { none, memberSearch, recent, favorite, address }
 
 extension TransactionName on TransactionType {
   String get text {
@@ -168,17 +171,6 @@ extension TransactionImageName on TransactionType {
         return "assets/images/ic_commission.png";
       case TransactionType.UNKNOWN:
         return "assets/images/ic_commission.png";
-    }
-  }
-}
-
-extension CurrencyIndex on CurrencyType {
-  int get index {
-    switch (this) {
-      case CurrencyType.kor:
-        return 0;
-      case CurrencyType.usa:
-        return 1;
     }
   }
 }

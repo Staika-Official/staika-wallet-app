@@ -1,4 +1,5 @@
 import 'dart:ffi';
+import 'dart:math';
 
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
@@ -88,22 +89,40 @@ class OnEventQrScan implements OnEventListener<QrEvent> {
     RxEventBus.getInstance().unRegisterListener(runtimeType);
   }
 }
-class OnEventSendMainViewTabIndex implements OnEventListener<SendMainViewIndexEvent>{
+
+class OnEventSendMainViewTabIndex implements OnEventListener<SendMainViewIndexEvent> {
   final Rx<SendMainViewIndexEvent> event;
   final WhereFromSelectMemberType type;
 
-  OnEventSendMainViewTabIndex(this.event , this.type){
+  OnEventSendMainViewTabIndex(this.event, this.type) {
     RxEventBus.getInstance().registerListener<SendMainViewIndexEvent>(this);
   }
 
   @override
   void onEvent(SendMainViewIndexEvent e) {
-    if (type.index -1 == e.index) {
+    if (type.index - 1 == e.index) {
       event.value = e;
     }
   }
-  void unRegisterListener(){
+
+  void unRegisterListener() {
     RxEventBus.getInstance().unRegisterListener(runtimeType);
   }
+}
 
+class OnEventCurrency implements OnEventListener<Currency> {
+  final Rx<Currency> currency;
+
+  @override
+  void onEvent(Currency currency) {
+    this.currency.value = currency;
+  }
+
+  OnEventCurrency(this.currency) {
+    RxEventBus.getInstance().registerListener<Currency>(this);
+  }
+
+  unregisterListener() {
+    RxEventBus.getInstance().unRegisterListener(runtimeType);
+  }
 }
