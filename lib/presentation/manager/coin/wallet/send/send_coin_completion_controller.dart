@@ -87,9 +87,8 @@ class SendCoinCompletionController extends BaseCoinGetXController implements OnE
 
   @override
   void onEvent(PriceEvent e) {
-    setWalletItemModel(e.itemModel);
+    setCurrencyWalletItem(e.itemModel);
     priceEvent.value = e;
-
     _setUIData();
 
     sendTransfer(account: priceEvent.value.itemModel.publicKey, destination: priceEvent.value.sendModel.publicKey, secretKey: priceEvent.value.secretKey, amount: priceEvent.value.amount);

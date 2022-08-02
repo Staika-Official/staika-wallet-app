@@ -55,7 +55,7 @@ class SendPriceController extends BaseCoinGetXController {
     super.onInit();
     _priceEventUseCase.secretKeyEventListen(isTrigger);
     _priceEventUseCase.priceEvent.listen((value) {
-      setWalletItemModel(value.itemModel);
+      setCurrencyWalletItem(value.itemModel);
       recipient.value = getPriorityRecipientType(value.sendModel);
       recipientType.value = value.sendModel.favoritesName.isEmpty ? '주소 :  ' : '받는 사람 :  ';
     });
