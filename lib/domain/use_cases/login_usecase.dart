@@ -46,8 +46,9 @@ class LoginUseCase extends BaseUseCase {
       }
 
       PackageInfo info = await PackageInfo.fromPlatform();
+      String? deviceId = await localSaveUseCase.loadUuid();
       final SignInSocialModel signInSocialModel =
-          SignInSocialModel(fcmToken: fcmToken ??= '', provider: type.name, token: token, deviceId: 'deviceId', appVersion: info.version, platform: Platform.isAndroid ? 'Android' : 'iOS');
+          SignInSocialModel(fcmToken: fcmToken ??= '', provider: type.name, token: token, deviceId: deviceId ??= 'deviceId', appVersion: info.version, platform: Platform.isAndroid ? 'Android' : 'iOS');
 
       helper.syncExecute2<TokenEntity, UserEntity>((ct) => repository.sendToken(ct, signInSocialModel), (ct, tokenEntity) {
         localSaveUseCase.saveAccessToken(accessToken: tokenEntity.accessToken);

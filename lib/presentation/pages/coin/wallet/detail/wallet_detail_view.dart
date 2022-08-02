@@ -14,8 +14,7 @@ import 'package:staika_app/presentation/pages/coin/wallet/recive/wallet_receive_
 /// Date: 2022/06/02
 /// Time: 6:41 오후
 class WalletDetailView extends BaseViewWidget<WalletDetailListController> with CertificateMixIn {
-  WalletDetailView({Key? key})
-      : super(key: key, controller: WalletDetailListController(), useDefaultContainer: false);
+  WalletDetailView({Key? key}) : super(key: key, controller: WalletDetailListController(), useDefaultContainer: false);
 
   @override
   Widget buildChildWidget(WalletDetailListController? controller) {
@@ -61,9 +60,7 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                                 margin: const EdgeInsets.only(right: 5),
                                 width: 20,
                                 height: 20,
-                                child: ClipRRect(
-                                    borderRadius: BorderRadius.circular(20),
-                                    child: Image.network(controller.logoUrl.value)),
+                                child: ClipRRect(borderRadius: BorderRadius.circular(20), child: Image.network(controller.logoUrl.value)),
                               ),
                               Text(
                                 controller.tokenName.value,
@@ -85,8 +82,7 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                           children: [
                             Text(
                               controller.onePriceUI.value,
-                              style: const TextStyle(
-                                  fontSize: 14, color: Color.fromARGB(255, 142, 142, 142)),
+                              style: const TextStyle(fontSize: 14, color: Color.fromARGB(255, 142, 142, 142)),
                             ),
                             Text(
                               ' ${controller.increaseValue.value}',
@@ -94,17 +90,14 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                             )
                           ],
                         ),
-                        Text(controller.marketCapDateTimeUI.value,
-                            style: const TextStyle(fontSize: 10, color: Colors.grey)),
+                        Text(controller.marketCapDateTimeUI.value, style: const TextStyle(fontSize: 10, color: Colors.grey)),
                         const SizedBox(
                           height: 22,
                         ),
-                        Text('${controller.amountUI.value} ${controller.symbol.value}',
-                            style: const TextStyle(fontSize: 30, color: Colors.black)),
+                        Text('${controller.amountUI.value} ${controller.symbol.value}', style: const TextStyle(fontSize: 30, color: Colors.black)),
                         Text(
                           '≈ ${controller.priceUI.value}',
-                          style: const TextStyle(
-                              fontSize: 16, color: Color.fromARGB(255, 123, 123, 123)),
+                          style: const TextStyle(fontSize: 16, color: Color.fromARGB(255, 123, 123, 123)),
                         ),
                         const SizedBox(
                           height: 25,
@@ -147,9 +140,7 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                                           Get.toNamed(Routes.coinSend);
                                           return;
                                         }
-                                        showBottom(
-                                            height: getContext().size!.height * 0.5,
-                                            contentsWidget: certificateBottomWidget());
+                                        showBottom(height: getContext().size!.height * 0.5, contentsWidget: certificateBottomWidget());
                                       },
                                     );
                                   },
@@ -175,12 +166,10 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                   ),
                 ),
                 SliverFixedExtentList(
-                    delegate: SliverChildBuilderDelegate(childCount: controller.list.length,
-                        (context, index) {
+                    delegate: SliverChildBuilderDelegate(childCount: controller.list.length, (context, index) {
                       return InkWell(
                         onTap: () {
-                          Get.toNamed(Routes.webView,
-                              arguments: {'url': controller.list[index].solScanUrl});
+                          Get.toNamed(Routes.webView, arguments: {'url': controller.list[index].solScanUrl});
                         },
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -221,8 +210,7 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                                 ),
                                 Text(
                                   controller.list[index].timestamp,
-                                  style: const TextStyle(
-                                      color: Color.fromARGB(255, 165, 165, 165), fontSize: 12),
+                                  style: const TextStyle(color: Color.fromARGB(255, 165, 165, 165), fontSize: 12),
                                 ),
                               ],
                             ),
@@ -238,8 +226,7 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                                   visible: controller.list[index].source.owner.nickname.isNotEmpty,
                                   child: Text(
                                     controller.list[index].source.owner.nickname,
-                                    style: const TextStyle(
-                                        color: Color.fromARGB(255, 165, 165, 165), fontSize: 12),
+                                    style: const TextStyle(color: Color.fromARGB(255, 165, 165, 165), fontSize: 12),
                                   ),
                                 ),
                                 Visibility(
@@ -261,8 +248,7 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                                       controller.list[index].source.publicKey,
                                       overflow: TextOverflow.ellipsis,
                                       maxLines: 1,
-                                      style: const TextStyle(
-                                          color: Color.fromARGB(255, 165, 165, 165), fontSize: 12),
+                                      style: const TextStyle(color: Color.fromARGB(255, 165, 165, 165), fontSize: 12),
                                     ),
                                   ),
                                 ),
@@ -299,12 +285,9 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                 alignment: Alignment.bottomRight,
                 margin: const EdgeInsets.only(right: 20, bottom: 20),
                 child: AnimatedOpacity(
-                  
                   opacity: controller.showTopButton.value ? 1.0 : 0.0,
                   duration: const Duration(milliseconds: 500),
-                  child: IconButton(
-                      onPressed: () => controller.topClickButton(),
-                      icon: Image.asset('assets/images/ic_top.png')),
+                  child: IconButton(onPressed: () => controller.topClickButton(), icon: Image.asset('assets/images/ic_top.png')),
                 )),
           ],
         );

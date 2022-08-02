@@ -107,7 +107,7 @@ class JoinTerm extends BaseViewWidget<JoinTermController> {
                                 ),
                               ),
                             ),
-                            title: const Text('필수항목 모두 동의하기'),
+                            title: const Text('모든 항목 동의하기'),
                           ),
                         ),
                         ...renderTermsList(controller),

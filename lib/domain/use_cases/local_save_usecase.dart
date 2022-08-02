@@ -58,6 +58,10 @@ class LocalSaveUseCase {
     _localRepository.sharedPrefSave(key: PrefKey.currency, value: currency.name);
   }
 
+  void saveUuid({required String uuid}) {
+    _localRepository.sharedPrefSave(key: PrefKey.uuid, value: uuid);
+  }
+
   void savePassword({required String value}) {
     _localRepository.hiveSave(key: HiveKey.password, value: value);
   }
@@ -118,6 +122,10 @@ class LocalSaveUseCase {
 
   Future<Currency> loadDisplayCurrency() async {
     return Currency.values.byName((await _localRepository.sharedPrefLoad(key: PrefKey.currency))!);
+  }
+
+  Future<String?> loadUuid() {
+    return _localRepository.sharedPrefLoad(key: PrefKey.uuid);
   }
 
   Future<String?> loadPassword() {

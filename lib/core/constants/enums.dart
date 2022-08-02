@@ -76,6 +76,7 @@ enum PrefKey {
   refreshToken,
   signInStep,
   socialType,
+  uuid,
   nickname,
   profileImage,
   uaaId,
@@ -98,6 +99,8 @@ extension PrefKeyName on PrefKey {
         return "SIGN_IN_STEP";
       case PrefKey.socialType:
         return "SOCIAL_TYPE";
+      case PrefKey.uuid:
+        return "UUID";
       case PrefKey.uaaId:
         return "UAA_ID";
       case PrefKey.nickname:
