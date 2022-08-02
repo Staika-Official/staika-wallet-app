@@ -35,7 +35,7 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
               titleSpacing: 0,
               title: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 15),
-                child: Row(
+                child: Stack(
                   children: [
                     SizedBox(
                       width: 24,
@@ -50,24 +50,22 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                         ),
                       ),
                     ),
-                    Expanded(
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Container(
-                            margin: const EdgeInsets.only(right: 5),
-                            width: 20,
-                            height: 20,
-                            child: ClipRRect(
-                                borderRadius: BorderRadius.circular(20),
-                                child: Image.network(controller.logoUrl.value)),
-                          ),
-                          Text(
-                            controller.tokenName.value,
-                            style: const TextStyle(fontSize: 18, color: Colors.black),
-                          ),
-                        ],
-                      ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Container(
+                          margin: const EdgeInsets.only(right: 5),
+                          width: 20,
+                          height: 20,
+                          child: ClipRRect(
+                              borderRadius: BorderRadius.circular(20),
+                              child: Image.network(controller.logoUrl.value)),
+                        ),
+                        Text(
+                          controller.tokenName.value,
+                          style: const TextStyle(fontSize: 18, color: Colors.black),
+                        ),
+                      ],
                     ),
                   ],
                 ),
