@@ -59,7 +59,8 @@ class WalletDetailListController extends BaseCoinGetXController with ScrollContr
   @override
   void onEvent(WalletItemModel e) {
     walletItem.value = e;
-    setWalletItemModel(walletItem.value);
+    setCurrency(e.currency);
+    setWalletItemModel(e);
     _getDetailList();
   }
 

@@ -109,13 +109,13 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
                                 width: 30,
                                 height: 22,
                                 decoration: BoxDecoration(
-                                  color: logic.isKRW.value ? Colors.transparent : const Color.fromARGB(255, 255, 160, 160),
+                                  color: !logic.isKRW.value ? Colors.transparent : const Color.fromARGB(255, 255, 160, 160),
                                   borderRadius: BorderRadius.circular(30.0),
                                 ),
                                 child: Padding(
                                   padding: const EdgeInsets.symmetric(vertical: 5),
                                   child: Text(
-                                    logic.isKRW.value ? 'KRW' : '',
+                                    logic.isKRW.value ? '' : 'USD',
                                     style: const TextStyle(fontSize: 10, color: Colors.black),
                                     textAlign: TextAlign.end,
                                   ),
@@ -128,13 +128,13 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
                                 width: 30,
                                 height: 22,
                                 decoration: BoxDecoration(
-                                  color: logic.isKRW.value ? const Color.fromARGB(255, 255, 160, 160) : Colors.transparent,
+                                  color: !logic.isKRW.value ? const Color.fromARGB(255, 255, 160, 160) : Colors.transparent,
                                   borderRadius: BorderRadius.circular(30.0),
                                 ),
                                 child: Padding(
                                   padding: const EdgeInsets.symmetric(vertical: 5),
                                   child: Text(
-                                    logic.isKRW.value ? '' : 'USD',
+                                    logic.isKRW.value ? 'KRW' : '',
                                     style: const TextStyle(fontSize: 10, color: Colors.black),
                                     textAlign: TextAlign.left,
                                   ),

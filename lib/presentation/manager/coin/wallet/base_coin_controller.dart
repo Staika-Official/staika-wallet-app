@@ -14,7 +14,6 @@ import 'package:staika_app/presentation/manager/common/base_get_controller.dart'
 /// Time: 1:59 오후
 abstract class BaseCoinGetXController extends BaseGetXController {
   RxInt get currencyIndex {
-    print(RxInt(Currency.values.indexOf(currency.value)).value);
     return RxInt(Currency.values.indexOf(currency.value));
   }
 
@@ -42,19 +41,22 @@ abstract class BaseCoinGetXController extends BaseGetXController {
 
   void setWalletItemModel(WalletItemModel model) {
     walletItem.value = model;
-    print('currency: ${currency.value}');
-    print('wallet: ${walletItem.value.currency}');
-    logoUrl.value = _getLogoUrl(walletItem.value);
-    tokenName.value = _getTokenName(walletItem.value);
-    isPriceInfo.value = _isPriceInfo(walletItem.value);
-    onePriceUI.value = _getOnePriceUI(walletItem.value);
-    increaseValue.value = _getIncrease(walletItem.value);
-    amountUI.value = _getAmount(walletItem.value);
-    increaseColor.value = _getIncreaseColor(walletItem.value);
-    priceUI.value = _getPriceUI(walletItem.value);
-    price.value = _getPrice(walletItem.value);
-    marketCapDateTimeUI.value = _getMarketCapDateTime(walletItem.value);
-    symbol.value = _getSymbol(walletItem.value);
+    logoUrl.value = _getLogoUrl(model);
+    tokenName.value = _getTokenName(model);
+    isPriceInfo.value = _isPriceInfo(model);
+    onePriceUI.value = _getOnePriceUI(model);
+    increaseValue.value = _getIncrease(model);
+    amountUI.value = _getAmount(model);
+    increaseColor.value = _getIncreaseColor(model);
+    priceUI.value = _getPriceUI(model);
+    price.value = _getPrice(model);
+    marketCapDateTimeUI.value = _getMarketCapDateTime(model);
+    symbol.value = _getSymbol(model);
+  }
+
+  void setCurrency(Currency currency){
+    this.currency.value = currency;
+    walletItem.value.currency = currency;
   }
 
   String getPriorityRecipientType(SendModel sendModel) {

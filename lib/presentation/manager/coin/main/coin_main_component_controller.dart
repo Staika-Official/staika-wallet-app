@@ -49,13 +49,13 @@ class CoinComponentController extends BaseCoinGetXController {
   void onInit() async {
     super.onInit();
     walletModelItems.listen((item) {
-      setCurrentSumPriceUI(item.itemList);
+      setCurrentSumPriceUI(item.itemList , currency.value);
     });
     _eventMemberUserModel = OnEventMemberUserModel(user);
     _eventCurrency = OnEventCurrency(currency);
     currency.value = await _localSaveUseCase.loadDisplayCurrency();
-    ever(currency, (_) {
-      setCurrentSumPriceUI(walletModelItems.value.itemList);
+    ever(currency, (value) {
+      setCurrentSumPriceUI(walletModelItems.value.itemList,value as Currency);
     });
   }
 
@@ -66,12 +66,14 @@ class CoinComponentController extends BaseCoinGetXController {
     super.onClose();
   }
 
-  void setCurrentSumPriceUI(List<WalletItemModel> item) {
+  void setCurrentSumPriceUI(List<WalletItemModel> item , Currency currency) {
+
     currentSumPriceUI.value = '0';
     for (var element in item) {
       if (double.parse(element.balance.uiAmountString) != 0) {
         if (element.priceInfo.isNotEmpty) {
           currentSumPriceUI.value = NumberFormatUtil.getNumberToWon((double.parse(currentSumPriceUI.value) + element.priceInfo[currencyIndex.value].price), 4).toString();
+          element.currency = currency;
         }
       }
     }
@@ -80,8 +82,7 @@ class CoinComponentController extends BaseCoinGetXController {
   void setSwitchValue(bool value) {
     currency.value = value ? Currency.krw : Currency.usd;
     _localSaveUseCase.saveDisplayCurrency(currency: currency.value);
-    print(currencyIndex.value);
-    setCurrentSumPriceUI(walletModelItems.value.itemList);
+
   }
 
   @override
@@ -92,7 +93,6 @@ class CoinComponentController extends BaseCoinGetXController {
   }
 
   void next(WalletItemModel item) {
-    item.currency = currency.value;
     print(item.currency);
     RxEventBus.getInstance().postOneEvent(item);
     Get.toNamed(Routes.coinDetail);
