@@ -18,141 +18,148 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
     baseViewMixinInit(context, logic);
 
     return Scaffold(
-      backgroundColor: Color(0xfff6f7f7),
-      body: SingleChildScrollView(
-        child: Column(
-          children: <Widget>[
-            Stack(
-              children: [
-                Container(
-                  margin: const EdgeInsets.only(top: 24),
-                  height: 70,
-                  width: 70,
-                  decoration: const BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topLeft,
-                      colors: [
-                        Color(0xffff960b),
-                        Color(0xffffc90b),
-                      ],
+      backgroundColor: const Color(0xfff6f7f7),
+      body: RefreshIndicator(
+        onRefresh: logic.getWallets,
+        child: SizedBox(
+          height: double.infinity,
+          child: SingleChildScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            child: Column(
+              children: <Widget>[
+                Stack(
+                  children: [
+                    Container(
+                      margin: const EdgeInsets.only(top: 24),
+                      height: 70,
+                      width: 70,
+                      decoration: const BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topLeft,
+                          colors: [
+                            Color(0xffff960b),
+                            Color(0xffffc90b),
+                          ],
+                        ),
+                        borderRadius: BorderRadius.all(Radius.circular(70 / 2)),
+                      ),
+                      child: Container(
+                        margin: const EdgeInsets.all(2),
+                        decoration: const BoxDecoration(
+                          color: Colors.white,
+                          shape: BoxShape.circle,
+                        ),
+                      ),
                     ),
-                    borderRadius: BorderRadius.all(Radius.circular(70 / 2)),
-                  ),
-                  child: Container(
-                    margin: const EdgeInsets.all(2),
-                    decoration: const BoxDecoration(
-                      color: Colors.white,
-                      shape: BoxShape.circle,
-                    ),
-                  ),
+                    Obx(() {
+                      return Container(
+                        margin: const EdgeInsets.only(top: 29, left: 5),
+                        height: 60,
+                        width: 60,
+                        alignment: Alignment.topCenter,
+                        child: CircleAvatar(
+                          radius: 35,
+                          backgroundImage: logic.user.value.profileImageUrl.isNotEmpty
+                              ? NetworkImage(
+                                  logic.user.value.profileImageUrl,
+                                )
+                              : const AssetImage(
+                                  'assets/images/coin_main_profile.png',
+                                ) as ImageProvider,
+                        ),
+                      );
+                    }),
+                  ],
+                ),
+                const SizedBox(
+                  height: 8,
                 ),
                 Obx(() {
-                  return Container(
-                    margin: const EdgeInsets.only(top: 29, left: 5),
-                    height: 60,
-                    width: 60,
-                    alignment: Alignment.topCenter,
-                    child: CircleAvatar(
-                      radius: 35,
-                      backgroundImage: logic.user.value.profileImageUrl.isNotEmpty
-                          ? NetworkImage(
-                              logic.user.value.profileImageUrl,
-                            )
-                          : const AssetImage(
-                              'assets/images/coin_main_profile.png',
-                            ) as ImageProvider,
-                    ),
+                  return Text(
+                    logic.user.value.nickname,
+                    style: const TextStyle(fontSize: 14, color: Colors.grey),
+                  );
+                }),
+                const SizedBox(
+                  height: 11,
+                ),
+                Obx(() {
+                  return Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        '${logic.currentSumPriceUI} ${logic.currencyStringUI.value}',
+                        style: const TextStyle(fontSize: 26),
+                      ),
+                      const SizedBox(
+                        width: 12,
+                      ),
+                      InkWell(
+                        onTap: () {
+                          logic.setSwitchValue(!logic.isKRW.value);
+                        },
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: const Color.fromARGB(255, 217, 217, 217),
+                            borderRadius: BorderRadius.circular(30.0),
+                          ),
+                          child: Row(
+                            children: [
+                              Container(
+                                width: 30,
+                                height: 22,
+                                decoration: BoxDecoration(
+                                  color: logic.isKRW.value ? Colors.transparent : const Color.fromARGB(255, 255, 160, 160),
+                                  borderRadius: BorderRadius.circular(30.0),
+                                ),
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(vertical: 5),
+                                  child: Text(
+                                    logic.isKRW.value ? 'KRW' : '',
+                                    style: const TextStyle(fontSize: 10, color: Colors.black),
+                                    textAlign: TextAlign.end,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(
+                                width: 5,
+                              ),
+                              Container(
+                                width: 30,
+                                height: 22,
+                                decoration: BoxDecoration(
+                                  color: logic.isKRW.value ? const Color.fromARGB(255, 255, 160, 160) : Colors.transparent,
+                                  borderRadius: BorderRadius.circular(30.0),
+                                ),
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(vertical: 5),
+                                  child: Text(
+                                    logic.isKRW.value ? '' : 'USD',
+                                    style: const TextStyle(fontSize: 10, color: Colors.black),
+                                    textAlign: TextAlign.left,
+                                  ),
+                                ),
+                              )
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  );
+                }),
+                const SizedBox(
+                  height: 29,
+                ),
+                Obx(() {
+                  return Column(
+                    children: <Widget>[
+                      ...logic.walletModelItems.value.itemList.map((e) => _getWalletItemWidget(logic, e)),
+                    ],
                   );
                 }),
               ],
             ),
-            const SizedBox(
-              height: 8,
-            ),
-            Obx(() {
-              return Text(
-                logic.user.value.nickname,
-                style: const TextStyle(fontSize: 14, color: Colors.grey),
-              );
-            }),
-            const SizedBox(
-              height: 11,
-            ),
-            Obx(() {
-              return Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    '${logic.currentSumPriceUI} ${logic.currencyStringUI.value}',
-                    style: const TextStyle(fontSize: 26),
-                  ),
-                  const SizedBox(
-                    width: 12,
-                  ),
-                  InkWell(
-                    onTap: () {
-                      logic.setSwitchValue(!logic.isKRW.value);
-                    },
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: const Color.fromARGB(255, 217, 217, 217),
-                        borderRadius: BorderRadius.circular(30.0),
-                      ),
-                      child: Row(
-                        children: [
-                          Container(
-                            width: 30,
-                            height: 22,
-                            decoration: BoxDecoration(
-                              color: logic.isKRW.value ? Colors.transparent : const Color.fromARGB(255, 255, 160, 160),
-                              borderRadius: BorderRadius.circular(30.0),
-                            ),
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 5),
-                              child: Text(
-                                logic.isKRW.value ? 'KRW' : '',
-                                style: const TextStyle(fontSize: 10, color: Colors.black),
-                                textAlign: TextAlign.end,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(
-                            width: 5,
-                          ),
-                          Container(
-                            width: 30,
-                            height: 22,
-                            decoration: BoxDecoration(
-                              color: logic.isKRW.value ? const Color.fromARGB(255, 255, 160, 160) : Colors.transparent,
-                              borderRadius: BorderRadius.circular(30.0),
-                            ),
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 5),
-                              child: Text(
-                                logic.isKRW.value ? '' : 'USD',
-                                style: const TextStyle(fontSize: 10, color: Colors.black),
-                                textAlign: TextAlign.left,
-                              ),
-                            ),
-                          )
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              );
-            }),
-            const SizedBox(
-              height: 29,
-            ),
-            Obx(() {
-              return Column(
-                children: <Widget>[
-                  ...logic.walletModelItems.value.itemList.map((e) => _getWalletItemWidget(logic, e)),
-                ],
-              );
-            }),
-          ],
+          ),
         ),
       ),
     );
