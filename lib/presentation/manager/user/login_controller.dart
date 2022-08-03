@@ -33,6 +33,9 @@ class LoginController extends BaseGetXController {
         localSaveUseCase.saveSignInStep(step: SignInStep.complete);
         Get.toNamed(Routes.coinList);
         break;
+      case LoginStatus.termination:
+
+        break;
       case LoginStatus.failed:
         break;
     }
