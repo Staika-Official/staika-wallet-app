@@ -53,6 +53,7 @@ import 'presentation/pages/coin/wallet/send/send_coin_completion_view.dart';
 import 'presentation/pages/coin/wallet/send/send_password_confirm_view.dart';
 import 'presentation/pages/coin/wallet/send/send_price_view.dart';
 import 'presentation/pages/coin/wallet/send/send_qr_scan_view.dart';
+import 'presentation/pages/user/join/account_activation.dart';
 import 'presentation/pages/user/join/creation_wallet.dart';
 
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
@@ -150,6 +151,7 @@ class MyApp extends StatelessWidget {
         GetPage(name: Routes.terms, page: () => Terms()),
         GetPage(name: Routes.walletPassword, page: () => WalletPassword()),
         GetPage(name: Routes.webView, page: () => BasicWebView()),
+        GetPage(name: Routes.accountActivation, page: () => AccountActivation()),
       ],
     );
   }

@@ -47,14 +47,26 @@ class LoginUseCase extends BaseUseCase {
 
       PackageInfo info = await PackageInfo.fromPlatform();
       String? deviceId = await localSaveUseCase.loadUuid();
-      final SignInSocialModel signInSocialModel =
-          SignInSocialModel(fcmToken: fcmToken ??= '', provider: type.name, token: token, deviceId: deviceId ??= 'deviceId', appVersion: info.version, platform: Platform.isAndroid ? 'Android' : 'iOS');
+      final SignInSocialModel signInSocialModel = SignInSocialModel(
+          fcmToken: fcmToken ??= '', provider: type.name, token: token, deviceId: deviceId ??= 'deviceId', appVersion: info.version, platform: Platform.isAndroid ? 'Android' : 'iOS');
 
       helper.syncExecute2<TokenEntity, UserEntity>((ct) => repository.sendToken(ct, signInSocialModel), (ct, tokenEntity) {
         localSaveUseCase.saveAccessToken(accessToken: tokenEntity.accessToken);
         localSaveUseCase.saveRefreshToken(refreshToken: tokenEntity.refreshToken);
 
-        return _uaaAccountRepo.getUaaAccount(ct);
+        final String status = tokenEntity.accountStatus;
+
+        if (status == 'NORMAL') {
+          return _uaaAccountRepo.getUaaAccount(ct);
+        }
+
+        completer.complete(status.endsWith('REQUESTED')
+                ? LoginStatus.terminationRequested
+                : // 탈퇴 요청 후, 14일 이내
+                LoginStatus.terminationCompleted // 탈퇴 요청 후, 15일 이후
+            );
+
+        return Future.delayed(const Duration(milliseconds: 100));
       }, (tokenEntity, userEntity) async {
         // 아이디, 이메일, 프로바이더, 인증여부 저장
         localSaveUseCase.saveUaaID(id: userEntity.id.toString());
@@ -66,6 +78,7 @@ class LoginUseCase extends BaseUseCase {
 
         // 기가입자
         if (tokenEntity.statusCode == ResponseStatus.success) {
+          // 탈퇴 미신청자 이면서~
           // 이메일 인증이 안끝난 상태
           if (isFakeEmail(userEntity.email)) {
             completer.complete(LoginStatus.successButFakeEmail);

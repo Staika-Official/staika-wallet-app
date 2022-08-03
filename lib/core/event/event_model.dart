@@ -15,8 +15,9 @@ class WalletModelEvent {
 class ErrorMessageEvent {
   final String message;
   final ErrorViewType type;
+  final String title;
 
-  ErrorMessageEvent(this.message, {this.type = ErrorViewType.normal});
+  ErrorMessageEvent(this.message, {this.type = ErrorViewType.normal, this.title = ''});
 }
 
 class SocialTypeEvent {

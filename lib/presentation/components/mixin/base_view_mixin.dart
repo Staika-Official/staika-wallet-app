@@ -139,8 +139,8 @@ mixin BaseViewMixin {
   }
 
   void showErrorMessage(ErrorMessageEvent event ,ErrorView view){
-    showBottom(height: _context.value!.size!.height * 0.3,
-        contentsWidget: view.singleErrorBottomWidget(event.message, () => Get.back()));
+    showBottom(height: _context.value!.size!.height * 0.35,
+        contentsWidget: view.singleErrorBottomWidget(event.message, () => Get.back(), title: event.title));
   }
 
 }
