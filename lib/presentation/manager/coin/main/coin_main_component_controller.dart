@@ -17,8 +17,7 @@ import 'package:staika_app/presentation/manager/coin/wallet/base_coin_controller
 /// Created by Lim JaeHyo
 /// Date: 2022/06/03
 /// Time: 11:22 오전
-class CoinComponentController extends BaseCoinGetXController
-    with GetSingleTickerProviderStateMixin {
+class CoinComponentController extends BaseCoinGetXController {
   final LocalSaveUseCase _localSaveUseCase = LocalSaveUseCase();
   final WalletsUseCase _walletsUseCase = WalletsUseCase();
   final MemberUseCase _memberUseCase = MemberUseCase();
@@ -92,9 +91,6 @@ class CoinComponentController extends BaseCoinGetXController
   void setSwitchValue(bool value) {
     currency.value = value ? Currency.krw : Currency.usd;
     _localSaveUseCase.saveDisplayCurrency(currency: currency.value);
-    // if (switchAnimation.value!.isCompleted) {
-
-    // }
     switchAnimation.value!.reset();
     switchAnimation.value!.forward();
   }
