@@ -37,22 +37,14 @@ class WalletDetailListController extends BaseCoinGetXController with ScrollContr
   _getDetailList({String cursor = ''}) async {
     if (walletItem.value.publicKey.isNotEmpty) {
       final String account = walletItem.value.publicKey;
-      if (list.isEmpty) {
-        list.value = await _walletsUseCase.getTransactions(
-            account: account,
-            cursor: cursor,
-            error: (error) {
-              sendErrorMessage(error);
-            });
-      } else {
-        List<TransactionModel> tempList = await _walletsUseCase.getTransactions(
-            account: account,
-            cursor: cursor,
-            error: (error) {
-              sendErrorMessage(error);
-            });
-        list.addAll(tempList);
-      }
+
+      list.addAll(await _walletsUseCase.getTransactions(
+          account: account,
+          cursor: cursor,
+          error: (error) {
+            sendErrorMessage(error);
+          }));
+
     }
   }
 

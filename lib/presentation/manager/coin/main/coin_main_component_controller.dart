@@ -75,8 +75,7 @@ class CoinComponentController extends BaseCoinGetXController {
   void setCurrentSumPriceUI(List<WalletItemModel> item, Currency currency) {
     currentSumPriceUI.value = '0';
 
-    currentSumPriceUI.value = item
-        .map((e) {
+    currentSumPriceUI.value = item.map((e) {
           e.currency = currency;
           return e;
         }).where((element) => double.parse(element.balance.uiAmountString) != 0)

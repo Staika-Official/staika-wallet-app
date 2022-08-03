@@ -96,7 +96,7 @@ class SendPriceController extends BaseCoinGetXController {
   }
 
   void percentCalculator(String percent) {
-    resultRx.value = _useCase.percentageCalculator(maxPrice: amountUI.value, percent: percent).toString();
+    resultRx.value = _useCase.percentageCalculator(maxPrice: amountTakeFee.value, percent: percent).toString();
   }
 
   void dotCalculator() {
@@ -108,7 +108,7 @@ class SendPriceController extends BaseCoinGetXController {
   }
 
   void addStringNumber(String input) {
-    resultRx.value = _useCase.addStringNumber(maxValue: amountUI.value, currentValue: resultRx.value, inputValue: input);
+    resultRx.value = _useCase.addStringNumber(maxValue: amountTakeFee.value, currentValue: resultRx.value, inputValue: input);
   }
 
   void initResultString() {

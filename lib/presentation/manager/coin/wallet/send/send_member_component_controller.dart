@@ -17,7 +17,9 @@ import 'package:staika_app/presentation/manager/common/base_get_controller.dart'
 /// Date: 2022/06/10
 /// Time: 11:16 오전
 ///
-class SendMemberComponentController extends BaseGetXController with ScrollControllerMixIn implements SelectFavoriteImp<SendModel>{
+class SendMemberComponentController extends BaseGetXController
+    with ScrollControllerMixIn
+    implements SelectFavoriteImp<SendModel> {
   final RxList<SendModel> friends = List<SendModel>.empty().obs;
   final RxString searchKeyword = RxString('');
   final SendUseCase _sendUseCase = SendUseCase();
@@ -37,36 +39,44 @@ class SendMemberComponentController extends BaseGetXController with ScrollContro
     textEditingController.addListener(() {
       setEditText(textEditingController.text);
     });
-    setListScrollController(listScrollController!, () =>  searchMember(cursorAddress: friends.last.publicKey, cursorNickname: friends.last.nickname));
-    _onEventSendMainViewTabIndex = OnEventSendMainViewTabIndex(_event, WhereFromSelectMemberType.recent);
+    setListScrollController(
+        listScrollController!,
+        () => searchMember(
+            cursorAddress: friends.last.publicKey, cursorNickname: friends.last.nickname));
+    _onEventSendMainViewTabIndex =
+        OnEventSendMainViewTabIndex(_event, WhereFromSelectMemberType.recent);
     _event.stream.listen((index) {
       friends.clear();
       clearText();
     });
   }
+
   @override
   void onClose() {
     super.onClose();
     _onEventSendMainViewTabIndex.unRegisterListener();
     textEditingController.dispose();
   }
+
   setEditText(String text) {
     searchKeyword.value = text;
   }
-  void clearText(){
+
+  void clearText() {
     textEditingController.clear();
   }
 
-  searchMember({String cursorAddress = "", String cursorNickname = ""}) async {
+  searchMember({isDone = false,String cursorAddress = "", String cursorNickname = ""}) async {
     if (searchKeyword.value.isEmpty) {
       return;
     }
-    if (friends.isEmpty) {
-      friends.value = await _sendUseCase.searchMember(cursorAddress: cursorAddress, cursorNickname: cursorNickname, keyWord: searchKeyword.value);
-    } else {
-      List<SendModel> list = await _sendUseCase.searchMember(cursorAddress: cursorAddress, cursorNickname: cursorNickname, keyWord: searchKeyword.value);
-      friends.addAll(list);
+    if(isDone){
+      friends.clear();
     }
+    friends.addAll(await _sendUseCase.searchMember(
+        cursorAddress: cursorAddress,
+        cursorNickname: cursorNickname,
+        keyWord: searchKeyword.value));
   }
 
   @override

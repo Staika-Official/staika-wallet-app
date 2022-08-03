@@ -9,6 +9,9 @@ class PriceCalculatorUseCase {
     int dot = maxPrice.indexOf('.');
     dot = dot == -1 ? 0 : dot;
 
+    if (double.parse(percent) == 100) {
+      return maxPrice;
+    }
     return (double.parse(maxPrice) * (double.parse(percent) / 100)).toStringAsFixed(dot);
   }
 

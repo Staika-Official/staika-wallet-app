@@ -1,14 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:staika_app/core/constants/route_names.dart';
-import 'package:staika_app/core/event/event_model.dart';
-import 'package:staika_app/core/services.dart';
-import 'package:staika_app/data/models/wallet_model.dart';
-import 'package:staika_app/domain/entity/wallet_fee_entity.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
-import 'package:staika_app/presentation/manager/coin/main/coin_main_component_controller.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/send_price_controller.dart';
-import 'package:staika_app/presentation/pages/coin/wallet/send/send_password_confirm_view.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
@@ -92,7 +85,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                     decoration: BoxDecoration(
                         color: const Color.fromARGB(255, 251, 238, 218),
                         borderRadius: BorderRadius.circular(15.0)),
-                    child: Text('전송 가능 수량 : ${controller.amountUI.value}'),
+                    child: Text('전송 가능 수량 : ${controller.amountTakeFee.value}'),
                   ),
                   Padding(
                     padding: const EdgeInsets.only(top: 5.0, bottom: 5.0),

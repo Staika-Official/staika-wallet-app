@@ -29,7 +29,7 @@ class SendMemberComponent extends BaseViewWidget<SendMemberComponentController> 
               ),
               TextField(
                 textInputAction: TextInputAction.search,
-                onSubmitted: (value) => controller.searchMember(),
+                onSubmitted: (value) => controller.searchMember(isDone: true),
                 controller: controller.textEditingController,
                 decoration: InputDecoration(
                   prefixIcon: const Icon(Icons.search, color: Color.fromARGB(255, 207, 207, 207)),

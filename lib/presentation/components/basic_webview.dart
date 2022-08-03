@@ -11,6 +11,12 @@ class BasicWebView extends BaseViewWidget{
     return WebView(
       initialUrl: Get.arguments['url'],
       javascriptMode: JavascriptMode.unrestricted,
+      onPageFinished: (url) {
+        dismissProgressBarUI();
+      },
+      onWebViewCreated: (controller) {
+        showProgressBarUI();
+      },
     );
   }
 }
