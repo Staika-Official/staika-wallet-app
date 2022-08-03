@@ -105,4 +105,20 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin {
       user!.profileImageUrl = profileImageEntity.profileImageUrl;
     });
   }
+
+  String getSocialIcon(String provider) {
+    String iconPath = '';
+    switch (provider) {
+      case 'KAKAO':
+        iconPath = 'assets/images/icons/icon_kakao.svg';
+        break;
+      case 'GOOGLE':
+        iconPath = 'assets/images/icons/icon_google.svg';
+        break;
+      case 'APPLE':
+        iconPath = 'assets/images/icons/icon_apple.svg';
+        break;
+    }
+    return iconPath;
+  }
 }

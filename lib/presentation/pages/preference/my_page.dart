@@ -261,13 +261,21 @@ class MyPage extends BaseViewWidget<MyPageController> {
                                   Expanded(
                                     child: Row(
                                       mainAxisAlignment: MainAxisAlignment.end,
-                                      children: controller.providerList.value.map((provider) {
-                                        return Padding(
-                                          padding: const EdgeInsets.only(left: 8.0),
-                                          child: Text(
-                                            provider,
-                                            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: Color.fromARGB(255, 168, 168, 168)),
-                                          ),
+                                      children: controller.providerList.map((provider) {
+                                        return Row(
+                                          children: [
+                                            Padding(
+                                              padding: const EdgeInsets.only(left: 10),
+                                              child: SvgPicture.asset(controller.getSocialIcon(provider)),
+                                            ),
+                                            Padding(
+                                              padding: const EdgeInsets.only(left: 6.0),
+                                              child: Text(
+                                                provider,
+                                                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: Color.fromARGB(255, 168, 168, 168)),
+                                              ),
+                                            ),
+                                          ],
                                         );
                                       }).toList(),
                                     ),

@@ -18,13 +18,13 @@ class Favourite extends BaseViewWidget<FavouriteController> with SendListTileMix
           children: [
             Positioned(
               top: 60,
-              child: Container(
+              child: SizedBox(
                 width: MediaQuery.of(getContext()).size.width,
                 height: 20,
                 child: Stack(
                   alignment: Alignment.center,
                   children: [
-                    Text(
+                    const Text(
                       '즐겨찾기',
                       textAlign: TextAlign.center,
                       style: TextStyle(
@@ -73,7 +73,7 @@ class Favourite extends BaseViewWidget<FavouriteController> with SendListTileMix
                         child: Container(
                           height: 48,
                           decoration: BoxDecoration(
-                            color: Color(0xfff0f0f0),
+                            color: const Color(0xfff0f0f0),
                             borderRadius: BorderRadius.circular(30.0),
                           ),
                           child: TabBar(
@@ -94,7 +94,7 @@ class Favourite extends BaseViewWidget<FavouriteController> with SendListTileMix
                               ],
                             ),
                             labelColor: Colors.black,
-                            unselectedLabelColor: Color(0xffA5A5A5),
+                            unselectedLabelColor: const Color(0xffA5A5A5),
                             labelStyle: const TextStyle(fontSize: 18),
                             tabs: const [
                               Tab(
