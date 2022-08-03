@@ -79,10 +79,10 @@ class CoinComponentController extends BaseCoinGetXController {
         .map((e) {
           e.currency = currency;
           return e;
-        }).where((element) => element.priceInfo.isNotEmpty)
-        .fold<String>(currentSumPriceUI.value,
-            (previousValue, element) => NumberFormatUtil.getNumberToWon(
-                double.parse(previousValue) + element.priceInfo[currencyIndex.value].price, 4)).toString();
+        })
+        .where((element) => element.priceInfo.isNotEmpty)
+        .fold<String>(currentSumPriceUI.value, (previousValue, element) => NumberFormatUtil.getNumberToWon(double.parse(previousValue) + element.priceInfo[currencyIndex.value].price, 4))
+        .toString();
   }
 
   void setSwitchValue(bool value) {
@@ -106,6 +106,7 @@ class CoinComponentController extends BaseCoinGetXController {
 
   Future<MemberUserModel> initMemberInfo() async {
     MemberUserModel user = await _memberUseCase.getMemberUserInfo();
+    if (user.nickname == '' || user.nickname == user.email) user.nickname = await _memberUseCase.nickname;
     return user;
   }
 }
