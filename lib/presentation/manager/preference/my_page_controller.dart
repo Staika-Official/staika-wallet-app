@@ -19,6 +19,7 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin {
   final MemberUseCase _memberUseCase = MemberUseCase();
   final LocalSaveUseCase _localSaveUseCase = LocalSaveUseCase();
   final Rx<MemberUserModel> user = Rx(MemberUserModel(id: -1));
+  final RxString displayNickname = RxString('');
   final Rx<XFile?> pickedImage = Rx(null);
   final RxString address = ''.obs;
   final int maxNickNameLength = 20;
@@ -63,6 +64,7 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin {
 
   void getMemberInfo() async {
     user.value = await _memberUseCase.getMemberUserInfo();
+    if (user.value.nickname == '' || user.value.nickname == user.value.email) displayNickname.value = await _memberUseCase.nickname;
   }
 
   void pickImage() async {

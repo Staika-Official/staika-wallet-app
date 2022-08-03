@@ -121,6 +121,7 @@ class CoinComponentController extends BaseCoinGetXController {
 
   Future<MemberUserModel> initMemberInfo() async {
     MemberUserModel user = await _memberUseCase.getMemberUserInfo();
+    if (user.nickname == '' || user.nickname == user.email) user.nickname = await _memberUseCase.nickname;
     return user;
   }
 }

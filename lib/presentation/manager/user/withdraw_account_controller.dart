@@ -52,6 +52,6 @@ class WithdrawAccountController extends BaseGetXController {
   void withdrawAccount() async {
     await _withdrawUseCase.withdrawAccount();
     _localSaveUseCase.removeAllData();
-    Get.offAll(Routes.withdrawComplete);
+    Get.offAllNamed(Routes.withdrawComplete);
   }
 }
