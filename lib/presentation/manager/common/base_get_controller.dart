@@ -23,8 +23,8 @@ abstract class BaseGetXController extends GetxController with NetworkState  {
     return _useCases.elementAt(_useCases.indexOf(useCase));
   }
 
-  sendErrorMessage(String message , {ErrorViewType type = ErrorViewType.normal}){
-    final ErrorMessageEvent event = ErrorMessageEvent(message ,type: type);
+  sendErrorMessage(String message , {ErrorViewType type = ErrorViewType.confirm, String title = ''}){
+    final ErrorMessageEvent event = ErrorMessageEvent(message ,type: type, title: title);
     errorEvent.value = event;
   }
 

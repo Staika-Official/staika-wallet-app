@@ -45,6 +45,9 @@ class LoginUseCase extends BaseUseCase {
         return completer.future;
       }
 
+      List<int> list = [1, 2, 3, 4, 5];
+      list.indexWhere((element) => element.)
+
       PackageInfo info = await PackageInfo.fromPlatform();
       String? deviceId = await localSaveUseCase.loadUuid();
       final SignInSocialModel signInSocialModel =
@@ -54,7 +57,19 @@ class LoginUseCase extends BaseUseCase {
         localSaveUseCase.saveAccessToken(accessToken: tokenEntity.accessToken);
         localSaveUseCase.saveRefreshToken(refreshToken: tokenEntity.refreshToken);
 
-        return _uaaAccountRepo.getUaaAccount(ct);
+        final String status = tokenEntity.accountStatus;
+
+        if(status == 'NORMAL'){
+          return _uaaAccountRepo.getUaaAccount(ct);
+        }
+
+        completer.complete(
+          status.endsWith('REQUESTED') ?
+          LoginStatus.terminationRequested : // 탈퇴 요청 후, 14일 이내
+          LoginStatus.terminationCompleted   // 탈퇴 요청 후, 15일 이후
+        );
+
+        return Future.delayed(const Duration(milliseconds: 100));
       }, (tokenEntity, userEntity) async {
         // 아이디, 이메일, 프로바이더, 인증여부 저장
         localSaveUseCase.saveUaaID(id: userEntity.id.toString());
@@ -66,28 +81,21 @@ class LoginUseCase extends BaseUseCase {
 
         // 기가입자
         if (tokenEntity.statusCode == ResponseStatus.success) {
-          // 탈퇴 신청자
-          // if(tokenEntity.terminationRequested.startsWith('TERMINATION')){
-          if(tokenEntity.terminationRequested){
-            completer.complete(LoginStatus.termination);
+          // 탈퇴 미신청자 이면서~
+          // 이메일 인증이 안끝난 상태
+          if (isFakeEmail(userEntity.email)) {
+            completer.complete(LoginStatus.successButFakeEmail);
           }
-          // 탈퇴 미신청자
-          else{
-            // 이메일 인증이 안끝난 상태
-            if (isFakeEmail(userEntity.email)) {
-              completer.complete(LoginStatus.successButFakeEmail);
-            }
-            // 이메일 인증 완료 상태
-            else {
-              helper.execute<WalletEntity>((ct) => getWalletSecretKeyRepository.getWalletSecretKey(ct), (WalletEntity model) {
-                localSaveUseCase.saveSecretKey(value: model.secretKey);
-                localSaveUseCase.savePublicKey(value: model.publicKey);
+          // 이메일 인증 완료 상태
+          else {
+            helper.execute<WalletEntity>((ct) => getWalletSecretKeyRepository.getWalletSecretKey(ct), (WalletEntity model) {
+              localSaveUseCase.saveSecretKey(value: model.secretKey);
+              localSaveUseCase.savePublicKey(value: model.publicKey);
 
-                completer.complete(LoginStatus.success);
-              }, error: (err) {
-                completer.complete(LoginStatus.failed);
-              });
-            }
+              completer.complete(LoginStatus.success);
+            }, error: (err) {
+              completer.complete(LoginStatus.failed);
+            });
           }
         }
         // 최초 생성
