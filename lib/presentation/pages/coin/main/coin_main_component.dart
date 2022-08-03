@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
@@ -61,11 +62,11 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
                           radius: 35,
                           backgroundImage: logic.user.value.profileImageUrl.isNotEmpty
                               ? NetworkImage(
-                                  logic.user.value.profileImageUrl,
-                                )
+                            logic.user.value.profileImageUrl,
+                          )
                               : const AssetImage(
-                                  'assets/images/coin_main_profile.png',
-                                ) as ImageProvider,
+                            'assets/images/coin_main_profile.png',
+                          ) as ImageProvider,
                         ),
                       );
                     }),
@@ -94,50 +95,51 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
                       const SizedBox(
                         width: 12,
                       ),
-                      InkWell(
-                        onTap: () {
-                          logic.setSwitchValue(!logic.isKRW.value);
-                        },
-                        child: Stack(alignment: logic.isKRW.value ? Alignment.centerLeft : Alignment.centerRight, children: [
-                          Container(
-                            width: 64,
-                            height: 22,
-                            decoration: BoxDecoration(
-                              color: const Color.fromARGB(255, 217, 217, 217),
-                              borderRadius: BorderRadius.circular(30.0),
-                            ),
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 9),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: const [
-                                  Text(
-                                    'USD',
-                                    style: TextStyle(fontSize: 10, color: Colors.black),
-                                  ),
-                                  Text(
-                                    'KRW',
-                                    style: TextStyle(fontSize: 10, color: Colors.black),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                          Container(
-                            width: 31,
-                            height: 22,
-                            decoration: BoxDecoration(
-                              color: const Color.fromARGB(255, 255, 160, 160),
-                              borderRadius: BorderRadius.circular(30.0),
-                            ),
-                          ),
-                        ]),
-                      ),
                     ],
                   );
                 }),
                 const SizedBox(
-                  height: 29,
+                  height: 21,
+                ),
+                Container(
+                  width: double.infinity,
+                  margin: const EdgeInsets.symmetric(horizontal: 20),
+                  height: 22,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 9),
+                    child: GestureDetector(
+                      onTap: () {
+                        logic.setSwitchValue(!logic.isKRW.value);
+                      },
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          Spin(
+                              spins: 0.5,
+                              duration: const Duration(milliseconds: 500),
+                              animate: false,
+                              manualTrigger: true,
+                              controller: (con) {
+                                logic.switchAnimation.value = con;
+                              },
+                              child: Image.asset('assets/images/ic_switch.png')),
+                          const SizedBox(
+                            width: 10,
+                          ),
+                          Obx(() {
+                            return Text(
+                              logic.isKRW.value ? 'KRW' : 'USD',
+                              style: const TextStyle(fontSize: 10, color: Color.fromARGB(255, 165, 165, 165)),
+                            );
+                          }),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+
+                const SizedBox(
+                  height: 12,
                 ),
                 Obx(() {
                   return Column(
@@ -154,19 +156,13 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
       ),
     );
   }
-void _animate(){
-    Future.delayed(const Duration(milliseconds: 500),() {
-      logic.startAnimation.value = true;
-    },);
-}
 
   Widget _getWalletItemWidget(CoinComponentController controller, WalletItemModel item) {
     controller.setWalletItemModel(item);
-    _animate();
     final int index = controller.walletModelItems.value.itemList.indexOf(item);
-    return AnimatedOpacity(
-      duration:  Duration(milliseconds: 500 * (index + 2)),
-      opacity: controller.startAnimation.value ? 1.0 : 0.0,
+    return FadeInUp(
+      delay: Duration(milliseconds: 250 * (index + 1)),
+      // opacity: controller.startAnimation.value ? 1.0 : 0.0,
       child: Card(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         elevation: 4,
@@ -219,7 +215,8 @@ void _animate(){
                             children: [
                               Text(
                                 controller.increaseValue.value,
-                                style: TextStyle(fontSize: 12, color: controller.increaseColor.value),
+                                style:
+                                TextStyle(fontSize: 12, color: controller.increaseColor.value),
                               ),
                             ],
                           ),

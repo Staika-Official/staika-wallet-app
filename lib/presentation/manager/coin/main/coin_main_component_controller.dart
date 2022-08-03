@@ -17,13 +17,15 @@ import 'package:staika_app/presentation/manager/coin/wallet/base_coin_controller
 /// Created by Lim JaeHyo
 /// Date: 2022/06/03
 /// Time: 11:22 오전
-class CoinComponentController extends BaseCoinGetXController with GetSingleTickerProviderStateMixin{
+class CoinComponentController extends BaseCoinGetXController
+    with GetSingleTickerProviderStateMixin {
   final LocalSaveUseCase _localSaveUseCase = LocalSaveUseCase();
   final WalletsUseCase _walletsUseCase = WalletsUseCase();
   final MemberUseCase _memberUseCase = MemberUseCase();
   final Rx<MemberUserModel> user = Rx(MemberUserModel(id: 0));
   final Rx<WalletModel> walletModelItems = Rx(WalletModel(itemList: []));
   final RxBool startAnimation = RxBool(false);
+  final Rxn<AnimationController> switchAnimation = Rxn();
 
   RxBool get isKRW {
     return RxBool(currency.value.name == 'krw');
@@ -41,8 +43,10 @@ class CoinComponentController extends BaseCoinGetXController with GetSingleTicke
   }
 
   Future<void> getWallets() async {
+    walletModelItems.value = WalletModel(itemList: []);
     _walletsUseCase.getWalletModels().then((value) {
       walletModelItems.value = value;
+      update();
     }, onError: (error) {
       sendErrorMessage(error);
     });
@@ -52,13 +56,13 @@ class CoinComponentController extends BaseCoinGetXController with GetSingleTicke
   void onInit() async {
     super.onInit();
     walletModelItems.listen((item) {
-      setCurrentSumPriceUI(item.itemList , currency.value);
+      setCurrentSumPriceUI(item.itemList, currency.value);
     });
     _eventMemberUserModel = OnEventMemberUserModel(user);
     _eventCurrency = OnEventCurrency(currency);
     currency.value = await _localSaveUseCase.loadDisplayCurrency();
     ever(currency, (value) {
-      setCurrentSumPriceUI(walletModelItems.value.itemList,value as Currency);
+      setCurrentSumPriceUI(walletModelItems.value.itemList, value as Currency);
     });
   }
 
@@ -69,12 +73,16 @@ class CoinComponentController extends BaseCoinGetXController with GetSingleTicke
     super.onClose();
   }
 
-  void setCurrentSumPriceUI(List<WalletItemModel> item , Currency currency) {
+  void setCurrentSumPriceUI(List<WalletItemModel> item, Currency currency) {
     currentSumPriceUI.value = '0';
     for (var element in item) {
       if (double.parse(element.balance.uiAmountString) != 0) {
         if (element.priceInfo.isNotEmpty) {
-          currentSumPriceUI.value = NumberFormatUtil.getNumberToWon((double.parse(currentSumPriceUI.value) + element.priceInfo[currencyIndex.value].price), 4).toString();
+          currentSumPriceUI.value = NumberFormatUtil.getNumberToWon(
+                  (double.parse(currentSumPriceUI.value) +
+                      element.priceInfo[currencyIndex.value].price),
+                  4)
+              .toString();
         }
         element.currency = currency;
       }
@@ -84,7 +92,11 @@ class CoinComponentController extends BaseCoinGetXController with GetSingleTicke
   void setSwitchValue(bool value) {
     currency.value = value ? Currency.krw : Currency.usd;
     _localSaveUseCase.saveDisplayCurrency(currency: currency.value);
+    // if (switchAnimation.value!.isCompleted) {
 
+    // }
+    switchAnimation.value!.reset();
+    switchAnimation.value!.forward();
   }
 
   @override
@@ -93,6 +105,7 @@ class CoinComponentController extends BaseCoinGetXController with GetSingleTicke
     getWallets();
     user.value = await initMemberInfo();
   }
+
   void next(WalletItemModel item) {
     RxEventBus.getInstance().postOneEvent(item);
     Get.toNamed(Routes.coinDetail);
