@@ -9,7 +9,7 @@ import 'package:staika_app/presentation/manager/coin/wallet/send/send_favorite_c
 /// Date: 2022/06/21
 /// Time: 10:11 오전
 class SendFavoriteComponent extends BaseViewWidget<SendFavoriteComponentController> with SendListTileMixin {
-  SendFavoriteComponent({Key? key}) : super(key: key,controller: SendFavoriteComponentController(),useDefaultContainer: false);
+  SendFavoriteComponent({Key? key}) : super(key: key, controller: SendFavoriteComponentController(), useDefaultContainer: false);
 
   @override
   Widget buildChildWidget(SendFavoriteComponentController? controller) {
@@ -17,15 +17,12 @@ class SendFavoriteComponent extends BaseViewWidget<SendFavoriteComponentControll
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 20),
       child: Obx(
-            () => Stack(
+        () => Stack(
           children: <Widget>[
             ListView.builder(
               scrollDirection: Axis.vertical,
               itemCount: controller.favoriteList.length,
-              itemBuilder: (context, index) => getRecentWidget(
-                  item: controller.favoriteList[index],
-                  imp: controller,
-                  onClick: () => controller.selectMember(controller.favoriteList[index])),
+              itemBuilder: (context, index) => getRecentWidget(item: controller.favoriteList[index], imp: controller, onClick: () => controller.selectMember(controller.favoriteList[index])),
             ),
             Visibility(
               visible: controller.favoriteList.isEmpty,
@@ -44,17 +41,17 @@ class SendFavoriteComponent extends BaseViewWidget<SendFavoriteComponentControll
                       style: TextStyle(fontSize: 18, color: Color.fromARGB(255, 165, 165, 165)),
                     ),
                   ),
-                  Container(
-                    margin: const EdgeInsets.only(top: 30),
-                    width: 127,
-                    height: 48,
-                    child: ElevatedButton(style: ElevatedButton.styleFrom(
-                      elevation: 0,
-                      minimumSize: const Size(0, 55),
-                      primary: const Color.fromARGB(255, 244, 244, 244),
-                    ),onPressed: ()=>{}, child: const Text('즐겨찾기 등록',style: TextStyle(color:  Color.fromARGB(255, 123, 123, 123)),),
-                    ),
-                  )
+                  // Container(
+                  //   margin: const EdgeInsets.only(top: 30),
+                  //   width: 127,
+                  //   height: 48,
+                  //   child: ElevatedButton(style: ElevatedButton.styleFrom(
+                  //     elevation: 0,
+                  //     minimumSize: const Size(0, 55),
+                  //     primary: const Color.fromARGB(255, 244, 244, 244),
+                  //   ),onPressed: ()=>{}, child: const Text('즐겨찾기 등록',style: TextStyle(color:  Color.fromARGB(255, 123, 123, 123)),),
+                  //   ),
+                  // )
                 ],
               ),
             ),
@@ -63,5 +60,4 @@ class SendFavoriteComponent extends BaseViewWidget<SendFavoriteComponentControll
       ),
     );
   }
-
 }

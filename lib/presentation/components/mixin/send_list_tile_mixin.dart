@@ -8,18 +8,18 @@ import 'package:staika_app/presentation/manager/coin/wallet/send/select_favorite
 /// Date: 2022/06/23
 /// Time: 5:29 오후
 mixin SendListTileMixin {
-
   Widget getRecentWidget({
     required SendModel item,
     required SelectFavoriteImp imp,
     GestureTapCallback? onClick,
+    bool hideTrailingWidget = false,
   }) {
     switch (item.viewType) {
       case 1:
       case 2:
-        return _addressWidget(item, imp, onClick);
+        return _addressWidget(item, imp, onClick, hideTrailingWidget);
       case 3:
-        return _emailTypeWidget(item, imp, onClick);
+        return _emailTypeWidget(item, imp, onClick, hideTrailingWidget);
       default:
         return Container();
     }
@@ -29,6 +29,7 @@ mixin SendListTileMixin {
     SendModel item,
     SelectFavoriteImp imp,
     GestureTapCallback? onClick,
+    bool hideTrailingWidget,
   ) {
     return ListTile(
       leading: _getProfileImageAsset(item.profileImageUrl),
@@ -38,27 +39,32 @@ mixin SendListTileMixin {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(item.whereType == WhereFromSelectMemberType.favorite ? item.favoritesName : item.nickname),
-            Text(item.publicKey,overflow: TextOverflow.ellipsis),
+            Text(item.publicKey, overflow: TextOverflow.ellipsis),
           ],
         ),
       ),
-      trailing: Container(
-        width: 20,
-        height: 20,
-        margin: const EdgeInsets.only(left: 20),
-        alignment: Alignment.centerRight,
-        decoration: BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage(
-              item.isFavorite ? 'assets/images/ic_bookmark_on.png' : 'assets/images/ic_bookmark_off.png',
+      trailing: hideTrailingWidget
+          ? const SizedBox(
+              width: 0,
+              height: 0,
+            )
+          : Container(
+              width: 20,
+              height: 20,
+              margin: const EdgeInsets.only(left: 20),
+              alignment: Alignment.centerRight,
+              decoration: BoxDecoration(
+                image: DecorationImage(
+                  image: AssetImage(
+                    item.isFavorite ? 'assets/images/ic_bookmark_on.png' : 'assets/images/ic_bookmark_off.png',
+                  ),
+                ),
+              ),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(24),
+                onTap: () => imp.selectFavorite(item),
+              ),
             ),
-          ),
-        ),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(24),
-          onTap: () => imp.selectFavorite(item),
-        ),
-      ),
       onTap: onClick,
     );
   }
@@ -79,30 +85,40 @@ mixin SendListTileMixin {
     );
   }
 
-  Widget _addressWidget(SendModel item, SelectFavoriteImp imp, GestureTapCallback? onClick) {
+  Widget _addressWidget(
+    SendModel item,
+    SelectFavoriteImp imp,
+    GestureTapCallback? onClick,
+    bool hideTrailingWidget,
+  ) {
     return ListTile(
       leading: _getProfileImageAsset(item.profileImageUrl),
       title: Text(
         item.publicKey,
         overflow: TextOverflow.ellipsis,
       ),
-      trailing: Container(
-        width: 20,
-        height: 20,
-        margin: const EdgeInsets.only(left: 20),
-        alignment: Alignment.centerRight,
-        decoration: BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage(
-              item.isFavorite ? 'assets/images/ic_bookmark_on.png' : 'assets/images/ic_bookmark_off.png',
+      trailing: hideTrailingWidget
+          ? const SizedBox(
+              width: 0,
+              height: 0,
+            )
+          : Container(
+              width: 20,
+              height: 20,
+              margin: const EdgeInsets.only(left: 20),
+              alignment: Alignment.centerRight,
+              decoration: BoxDecoration(
+                image: DecorationImage(
+                  image: AssetImage(
+                    item.isFavorite ? 'assets/images/ic_bookmark_on.png' : 'assets/images/ic_bookmark_off.png',
+                  ),
+                ),
+              ),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(24),
+                onTap: () => imp.selectFavorite(item),
+              ),
             ),
-          ),
-        ),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(24),
-          onTap: () => imp.selectFavorite(item),
-        ),
-      ),
       onTap: onClick,
     );
   }

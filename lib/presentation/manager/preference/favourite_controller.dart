@@ -1,18 +1,29 @@
+import 'dart:developer';
+
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/data/models/send_model.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/send_usecase.dart';
 import 'package:staika_app/presentation/components/mixin/keyboard_visibility_mixin.dart';
+import 'package:staika_app/presentation/components/mixin/scroll_controller_mixin.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/select_favorite_imp.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
-class FavouriteController extends BaseGetXController with KeyboardVisibilityMixin implements SelectFavoriteImp<SendModel> {
-  final RxList<SendModel> favoriteList = RxList();
+class FavouriteController extends BaseGetXController with KeyboardVisibilityMixin, ScrollControllerMixIn, GetSingleTickerProviderStateMixin implements SelectFavoriteImp<SendModel> {
   final SendUseCase _sendUseCase = SendUseCase();
-  final RxBool favourite = true.obs;
-  final RxString nickname = ''.obs;
+  final RxList<SendModel> friends = List<SendModel>.empty().obs;
+  final RxList<SendModel> searchList = List<SendModel>.empty().obs;
+  final RxString searchKeyword = RxString('');
+  final RxInt activeTabIndex = 0.obs;
+  final RxString favouriteName = ''.obs;
   final RxString walletAddress = ''.obs;
   final RxBool isKeyboardVisible = false.obs;
+  final TextEditingController searchEditingController = TextEditingController();
+  final TextEditingController addressController = TextEditingController();
+  final TextEditingController favouriteNameController = TextEditingController();
+  late final TabController tabController = TabController(length: 2, vsync: this);
+  final RxBool isSelected = RxBool(false);
 
   @override
   List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
@@ -21,26 +32,76 @@ class FavouriteController extends BaseGetXController with KeyboardVisibilityMixi
 
   @override
   void onInit() {
-    super.onInit();
     keyboardSubscription = initKeyboardVisibilityListener(isKeyboardVisible);
-    _getFavoriteList();
+    super.onInit();
+    listScrollController = ScrollController();
+    setListScrollController(listScrollController!, () => searchMember(cursorAddress: friends.last.publicKey, cursorNickname: friends.last.nickname));
+    getFavoriteList();
   }
 
   @override
   selectMember(SendModel member) {
+    activeTabIndex.value = 1;
+    tabController.animateTo(1);
+    addressController.text = member.publicKey;
+    walletAddress.value = member.publicKey;
+    favouriteNameController.clear();
+    favouriteName.value = '';
     return;
   }
 
   @override
   selectFavorite(SendModel item) {
-    favoriteList.value = _sendUseCase.selectFavorite(favoriteList, item);
+    friends.value = _sendUseCase.selectFavorite(friends, item);
+    return;
   }
 
-  void toggleFavourite() {
-    favourite.value = !favourite.value;
+  void switchTab(index) {
+    if (index == 1) {
+      favouriteName.value = '';
+      favouriteNameController.clear();
+      walletAddress.value = '';
+      addressController.clear();
+    }
+    activeTabIndex.value = index;
   }
 
-  _getFavoriteList() async {
-    favoriteList.value = await _sendUseCase.getFavoriteList();
+  getFavoriteList() async {
+    friends.value = await _sendUseCase.getFavoriteList();
+  }
+
+  searchMember({String cursorAddress = "", String cursorNickname = ""}) async {
+    if (searchKeyword.value.isEmpty) {
+      return;
+    }
+    if (searchList.isEmpty) {
+      searchList.value = await _sendUseCase.searchMember(cursorAddress: cursorAddress, cursorNickname: cursorNickname, keyWord: searchKeyword.value);
+    } else {
+      List<SendModel> list = await _sendUseCase.searchMember(cursorAddress: cursorAddress, cursorNickname: cursorNickname, keyWord: searchKeyword.value);
+      searchList.addAll(list);
+    }
+  }
+
+  updateText(String text, RxString target) {
+    target.value = text;
+  }
+
+  void clearText() {
+    searchEditingController.clear();
+  }
+
+  void resetForm() {
+    searchEditingController.clear();
+    favouriteNameController.clear();
+    addressController.clear();
+    tabController.index = 0;
+    activeTabIndex.value = 0;
+    friends.value = [];
+  }
+
+  void addToFavourite() {
+    Get.back();
+    _sendUseCase.addFavorite(walletAddress.value, favouriteName.value);
+    getFavoriteList();
   }
 }
