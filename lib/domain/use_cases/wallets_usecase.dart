@@ -109,14 +109,11 @@ class WalletsUseCase extends BaseUseCase {
     if (wallet == null) {
       completer.completeError('wallet 존재안함');
     }
-    Map<String, dynamic> tempMap = {
+    final Map<String, dynamic> tempMap = {
       'cursor': cursor,
       'size': 5,
-    };
+    }..removeWhere((key, value) => value == '');
 
-    if (cursor.isEmpty) {
-      tempMap.remove('cursor');
-    }
     helper.execute<List<TransactionEntity>>((cancelToken) => _transaction.getTransactions(cancelToken, wallet!, account, tempMap), (value) {
       final localFormat = DateFormat("yyyy.MM.dd HH:mm:ss");
       final List<TransactionModel> tempList = [];

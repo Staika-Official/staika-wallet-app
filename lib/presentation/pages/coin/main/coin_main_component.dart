@@ -123,13 +123,14 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
                                 logic.switchAnimation.value = con;
                               },
                               child: Image.asset('assets/images/ic_switch.png')),
-                          const SizedBox(
-                            width: 10,
-                          ),
                           Obx(() {
-                            return Text(
-                              logic.isKRW.value ? 'KRW' : 'USD',
-                              style: const TextStyle(fontSize: 10, color: Color.fromARGB(255, 165, 165, 165)),
+                            return  SizedBox(
+                              width: 30,
+                              child: Text(
+                                logic.isKRW.value ? 'KRW' : 'USD',
+                                textAlign: TextAlign.end,
+                                style: const TextStyle(fontSize: 10, color: Color.fromARGB(255, 165, 165, 165)),
+                              ),
                             );
                           }),
                         ],

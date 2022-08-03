@@ -74,18 +74,15 @@ class CoinComponentController extends BaseCoinGetXController {
 
   void setCurrentSumPriceUI(List<WalletItemModel> item, Currency currency) {
     currentSumPriceUI.value = '0';
-    for (var element in item) {
-      if (double.parse(element.balance.uiAmountString) != 0) {
-        if (element.priceInfo.isNotEmpty) {
-          currentSumPriceUI.value = NumberFormatUtil.getNumberToWon(
-                  (double.parse(currentSumPriceUI.value) +
-                      element.priceInfo[currencyIndex.value].price),
-                  4)
-              .toString();
-        }
-        element.currency = currency;
-      }
-    }
+    currentSumPriceUI.value = item
+        .where((element) => double.parse(element.balance.uiAmountString) != 0)
+        .map((e) {
+          e.currency = currency;
+          return e;
+        }).where((element) => element.priceInfo.isNotEmpty)
+        .fold<String>(currentSumPriceUI.value,
+            (previousValue, element) => NumberFormatUtil.getNumberToWon(
+                double.parse(previousValue) + element.priceInfo[currencyIndex.value].price, 4)).toString();
   }
 
   void setSwitchValue(bool value) {
