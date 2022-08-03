@@ -45,13 +45,10 @@ class LoginUseCase extends BaseUseCase {
         return completer.future;
       }
 
-      List<int> list = [1, 2, 3, 4, 5];
-      list.indexWhere((element) => element.)
-
       PackageInfo info = await PackageInfo.fromPlatform();
       String? deviceId = await localSaveUseCase.loadUuid();
-      final SignInSocialModel signInSocialModel =
-          SignInSocialModel(fcmToken: fcmToken ??= '', provider: type.name, token: token, deviceId: deviceId ??= 'deviceId', appVersion: info.version, platform: Platform.isAndroid ? 'Android' : 'iOS');
+      final SignInSocialModel signInSocialModel = SignInSocialModel(
+          fcmToken: fcmToken ??= '', provider: type.name, token: token, deviceId: deviceId ??= 'deviceId', appVersion: info.version, platform: Platform.isAndroid ? 'Android' : 'iOS');
 
       helper.syncExecute2<TokenEntity, UserEntity>((ct) => repository.sendToken(ct, signInSocialModel), (ct, tokenEntity) {
         localSaveUseCase.saveAccessToken(accessToken: tokenEntity.accessToken);
@@ -59,15 +56,15 @@ class LoginUseCase extends BaseUseCase {
 
         final String status = tokenEntity.accountStatus;
 
-        if(status == 'NORMAL'){
+        if (status == 'NORMAL') {
           return _uaaAccountRepo.getUaaAccount(ct);
         }
 
-        completer.complete(
-          status.endsWith('REQUESTED') ?
-          LoginStatus.terminationRequested : // 탈퇴 요청 후, 14일 이내
-          LoginStatus.terminationCompleted   // 탈퇴 요청 후, 15일 이후
-        );
+        completer.complete(status.endsWith('REQUESTED')
+                ? LoginStatus.terminationRequested
+                : // 탈퇴 요청 후, 14일 이내
+                LoginStatus.terminationCompleted // 탈퇴 요청 후, 15일 이후
+            );
 
         return Future.delayed(const Duration(milliseconds: 100));
       }, (tokenEntity, userEntity) async {
