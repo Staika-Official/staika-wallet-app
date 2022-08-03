@@ -20,8 +20,7 @@ class SendUseCase extends BaseUseCase {
   Future<List<SendModel>> getFavoriteList() {
     final Completer<List<SendModel>> completer = Completer();
 
-    helper.execute<List<WalletMemberEntity>>((ct) => _favoriteRepositoryImpl.getFavoriteList(ct),
-        (item) {
+    helper.execute<List<WalletMemberEntity>>((ct) => _favoriteRepositoryImpl.getFavoriteList(ct), (item) {
       final List<SendModel> tempList = [];
       item.asMap().forEach((index, value) {
         final SendModel model = SendModel(
@@ -76,17 +75,10 @@ class SendUseCase extends BaseUseCase {
     return completer.future;
   }
 
-  Future<List<SendModel>> searchMember(
-      {String cursorAddress = "", String cursorNickname = "", required String keyWord}) {
+  Future<List<SendModel>> searchMember({String cursorAddress = "", String cursorNickname = "", required String keyWord}) {
     final Completer<List<SendModel>> completer = Completer();
-    Map<String, dynamic> tempMap = {
-      'cursor-address': cursorAddress,
-      'cursor-nickname': cursorNickname,
-      "keyWord": keyWord,
-      "size": 30
-    };
-    helper.execute<List<WalletMemberEntity>>((ct) => memberRepositoryImpl.searchMember(ct, tempMap),
-        (item) {
+    Map<String, dynamic> tempMap = {'cursor-address': cursorAddress, 'cursor-nickname': cursorNickname, "keyWord": keyWord, "size": 30};
+    helper.execute<List<WalletMemberEntity>>((ct) => memberRepositoryImpl.searchMember(ct, tempMap), (item) {
       final List<SendModel> tempList = [];
       item.asMap().forEach((index, value) {
         final SendModel model = SendModel(
@@ -113,10 +105,7 @@ class SendUseCase extends BaseUseCase {
 
   List<SendModel> selectFavorite(List<SendModel> lists, SendModel item) {
     ///API 통신 데이터 전송
-    item.isFavorite
-        ? _removeFavorite(item.favoritesId)
-        : _addFavorite(
-            item.publicKey, _getFavoritesName(item));
+    item.isFavorite ? _removeFavorite(item.favoritesId) : addFavorite(item.publicKey, _getFavoritesName(item));
 
     /// UI data 갱신
     return lists.map((e) {
@@ -127,7 +116,7 @@ class SendUseCase extends BaseUseCase {
     }).toList();
   }
 
-  String _getFavoritesName( SendModel item) {
+  String _getFavoritesName(SendModel item) {
     switch (item.whereType) {
       case WhereFromSelectMemberType.none:
         return '';
@@ -142,14 +131,12 @@ class SendUseCase extends BaseUseCase {
     }
   }
 
-  _addFavorite(String address, String favoritesName) {
-    final SendFavoriteModel model =
-        SendFavoriteModel(address: address, favoritesName: favoritesName);
-    helper.execute<WalletMemberEntity>(
-        (ct) => _favoriteRepositoryImpl.postFavorite(ct, model), (p0) {},isShowProgress: false);
+  addFavorite(String address, String favoritesName) {
+    final SendFavoriteModel model = SendFavoriteModel(address: address, favoritesName: favoritesName);
+    helper.execute<WalletMemberEntity>((ct) => _favoriteRepositoryImpl.postFavorite(ct, model), (p0) {}, isShowProgress: false, isOverLapCheck: false);
   }
 
   _removeFavorite(int id) {
-    helper.execute((ct) => _favoriteRepositoryImpl.deleteFavorite(ct, id), (p0) => null,isShowProgress: false);
+    helper.execute((ct) => _favoriteRepositoryImpl.deleteFavorite(ct, id), (p0) => null, isShowProgress: false, isOverLapCheck: false);
   }
 }

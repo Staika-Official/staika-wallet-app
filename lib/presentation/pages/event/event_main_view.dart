@@ -73,17 +73,40 @@ class EventMainView extends BaseViewWidget<EventMainController> {
                     width: 90,
                     height: 90,
                     alignment: Alignment.center,
-                    margin: const EdgeInsets.only(top: 70),
-                    child: Image.asset('assets/images/ic_recent.png'), //TODO. 이벤트용으로 이미지 교체 필요함
+                    margin: const EdgeInsets.only(top: 100),
+                    child: SizedBox(
+                      width: 62,
+                      child: Image.asset(
+                        'assets/images/ic_no_event.png',
+                        fit: BoxFit.fitWidth,
+                      ),
+                    ),
                   ),
                   const Padding(
-                    padding: EdgeInsets.all(8.0),
+                    padding: EdgeInsets.only(top: 20),
                     child: Text(
-                      '이벤트를 준비중입니다.',
+                      '이벤트를 준비중입니다',
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        fontSize: 18,
-                        color: Color.fromARGB(255, 165, 165, 165),
+                        fontSize: 20,
+                        fontWeight: FontWeight.w500,
+                        height: 26 / 20,
+                        letterSpacing: -0.5,
+                        color: Colors.black,
+                      ),
+                    ),
+                  ),
+                  const Padding(
+                    padding: EdgeInsets.only(top: 5),
+                    child: Text(
+                      '조금만 기다려주세요!',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w500,
+                        height: 26 / 16,
+                        letterSpacing: -0.5,
+                        color: Color(0xff7b7b7b),
                       ),
                     ),
                   ),

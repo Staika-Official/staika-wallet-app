@@ -3,13 +3,13 @@ import 'package:get/get.dart';
 import 'package:staika_app/presentation/components/mixin/send_list_tile_mixin.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/send_member_component_controller.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
+
 /// app-flutter
 /// Created by Lim JaeHyo
 /// Date: 2022/06/09
 /// Time: 6:49 오후
 class SendMemberComponent extends BaseViewWidget<SendMemberComponentController> with SendListTileMixin {
-
-  SendMemberComponent({Key? key}) : super(key: key,controller:SendMemberComponentController(),useDefaultContainer: false);
+  SendMemberComponent({Key? key}) : super(key: key, controller: SendMemberComponentController(), useDefaultContainer: false);
 
   @override
   Widget buildChildWidget(SendMemberComponentController? controller) {
@@ -49,18 +49,15 @@ class SendMemberComponent extends BaseViewWidget<SendMemberComponentController> 
         ),
         Expanded(
           child: Obx(
-                () => Container(
+            () => Container(
               margin: const EdgeInsets.symmetric(vertical: 20),
               child: Scrollbar(
-                controller:  controller.listScrollController,
+                controller: controller.listScrollController,
                 child: ListView.builder(
-                    controller:  controller.listScrollController,
+                    controller: controller.listScrollController,
                     scrollDirection: Axis.vertical,
                     itemCount: controller.friends.length,
-                    itemBuilder: (context, index) => getRecentWidget(
-                        item: controller.friends[index],
-                        imp: controller,
-                        onClick: () => controller.selectMember(controller.friends[index]))),
+                    itemBuilder: (context, index) => getRecentWidget(item: controller.friends[index], imp: controller, onClick: () => controller.selectMember(controller.friends[index]))),
               ),
             ),
           ),
@@ -75,7 +72,7 @@ class CircleIconButton extends StatelessWidget {
   final GestureTapCallback onPressed;
   final IconData icon;
 
-   const CircleIconButton({Key? key, this.size = 20.0, this.icon = Icons.clear, required this.onPressed}) : super(key: key);
+  const CircleIconButton({Key? key, this.size = 20.0, this.icon = Icons.clear, required this.onPressed}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
