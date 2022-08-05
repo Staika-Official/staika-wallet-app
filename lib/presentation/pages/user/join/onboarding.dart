@@ -1,34 +1,76 @@
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:carousel_slider/carousel_controller.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:staika_app/core/constants/enums.dart';
-import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/constants/test_name.dart';
-import 'package:staika_app/data/repositories/shared_pref.dart';
 import 'package:staika_app/presentation/manager/user/join/onboarding_controller.dart';
 
-
-class OnBoarding extends StatelessWidget{
+class OnBoarding extends StatelessWidget {
   OnBoarding({Key? key}) : super(key: key);
 
   final CarouselController _ccontroller = CarouselController();
   final OnBoardingController _controller = Get.put(OnBoardingController());
 
-  List<Widget> _getImageSliders(){
-    return _controller.imgList.map((item) => Image.network(item)).toList();
+  List<Widget> _getImageSliders() {
+    return _controller.imgList
+        .map((item) => Container(
+              width: double.infinity,
+              padding: const EdgeInsets.only(top: 10, bottom: 100),
+              child: Container(
+                constraints: BoxConstraints(
+                  minHeight: item['height'],
+                ),
+                child: Center(
+                  child: Image.asset(
+                    item['path'],
+                    fit: BoxFit.fitHeight,
+                  ),
+                ),
+              ),
+            ))
+        .toList();
   }
 
   List<Widget> _getTextList(BuildContext c) {
-    return List.generate(_getImageSliders().length, (index){
+    return List.generate(_getImageSliders().length, (index) {
       return Opacity(
         opacity: _controller.ops[index],
-        child: Center(
-          child: Text(_controller.getText(index),
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.w500
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: SizedBox(
+            width: double.infinity,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: index != _getImageSliders().length - 1 ? CrossAxisAlignment.start : CrossAxisAlignment.center,
+              children: [
+                AutoSizeText(
+                  _controller.getText(index)['title'],
+                  maxLines: 2,
+                  textAlign: index != _getImageSliders().length - 1 ? TextAlign.left : TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 40,
+                    fontWeight: FontWeight.w900,
+                    height: 1,
+                    letterSpacing: -0.5,
+                    color: Colors.black,
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(top: 10),
+                  child: Text(
+                    _controller.getText(index)['content'],
+                    textAlign: index != _getImageSliders().length - 1 ? TextAlign.left : TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w400,
+                      height: 28 / 18,
+                      letterSpacing: -0.5,
+                      color: Colors.black,
+                    ),
+                  ),
+                )
+              ],
             ),
           ),
         ),
@@ -39,13 +81,14 @@ class OnBoarding extends StatelessWidget{
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Color(0xffe5e5e5),
       body: SafeArea(
         child: Column(
           children: <Widget>[
             Align(
               alignment: Alignment.centerRight,
               child: TextButton(
-                 key: const Key(TestNameKey.skipButton),
+                key: const Key(TestNameKey.skipButton),
                 onPressed: () {
                   _ccontroller.animateToPage(_controller.pageSize - 1);
                 },
@@ -71,7 +114,7 @@ class OnBoarding extends StatelessWidget{
                   onPageChanged: (index, reason) {
                     _controller.setCurrent(index);
                   },
-                  onScrolled: (op){
+                  onScrolled: (op) {
                     _controller.setValue(op!);
                   },
                 ),
@@ -81,6 +124,7 @@ class OnBoarding extends StatelessWidget{
               padding: const EdgeInsets.symmetric(vertical: 8.0),
               child: Obx(() {
                 return Stack(
+                  fit: StackFit.loose,
                   children: <Widget>[
                     ..._getTextList(context),
                   ],
@@ -89,21 +133,15 @@ class OnBoarding extends StatelessWidget{
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: _controller.imgList
-                  .asMap()
-                  .entries
-                  .map((entry) {
+              children: _controller.imgList.asMap().entries.map((entry) {
                 return GestureDetector(
                   onTap: () => _ccontroller.animateToPage(entry.key),
                   child: Obx(() {
                     return Container(
-                      width: 8.0,
-                      height: 8.0,
-                      margin: const EdgeInsets.only(top: 8.0, left: 4.0, right: 4.0, bottom: 16.0),
-                      decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: _controller.current.value == entry.key ? const Color.fromARGB(255, 64, 64, 64) : const Color.fromARGB(255, 235, 235, 235)
-                      ),
+                      width: 25.0,
+                      height: 3.0,
+                      margin: const EdgeInsets.only(top: 32, left: 7.0, right: 7.0, bottom: 43),
+                      decoration: BoxDecoration(shape: BoxShape.rectangle, color: _controller.current.value == entry.key ? const Color.fromRGBO(0, 0, 0, 1) : const Color.fromRGBO(0, 0, 0, 0.31)),
                     );
                   }),
                 );
@@ -112,7 +150,7 @@ class OnBoarding extends StatelessWidget{
             Container(
               height: 60,
               width: double.infinity,
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
+              margin: const EdgeInsets.only(left: 15, right: 15, bottom: 20),
               child: Obx(() {
                 return Visibility(
                   // visible: _controller.current.value == _controller.pageSize - 1,
@@ -121,7 +159,7 @@ class OnBoarding extends StatelessWidget{
                       key: const Key(TestNameKey.nextButton),
                       style: ElevatedButton.styleFrom(
                         onPrimary: Colors.white,
-                        primary: const Color.fromARGB(255, 249, 115, 48),
+                        primary: Colors.black,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10),
                         ),
@@ -139,4 +177,3 @@ class OnBoarding extends StatelessWidget{
     );
   }
 }
-

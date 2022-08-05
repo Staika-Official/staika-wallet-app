@@ -74,7 +74,7 @@ void main({isTest = false}) async {
 
     final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
     String? uuid = await localSaveUseCase.loadUuid();
-    if(uuid == null || uuid.isEmpty){
+    if (uuid == null || uuid.isEmpty) {
       localSaveUseCase.saveUuid(uuid: const Uuid().v4());
     }
 
@@ -113,7 +113,7 @@ class MyApp extends StatelessWidget {
       ],
       supportedLocales: Lang.delegate.supportedLocales,
       navigatorObservers: <NavigatorObserver>[observer],
-      initialRoute: Routes.init,
+      initialRoute: Routes.joinOnboard,
       getPages: [
         GetPage(name: Routes.init, middlewares: [AuthMiddleware()], page: () => _flavorBanner(child: Login(), show: F.isDev)),
         GetPage(name: Routes.login, page: () => Login()),

@@ -14,19 +14,28 @@ class OnBoardingController extends GetxController {
     pageSize = imgList.length;
   }
 
-  final List<String> _content = [
-    '이제는 쉽게\n디지털 자산 투자할때',
-    '스타이카 월렛 하나로\n다양한 디지털 자산을 관리',
-    '편안한 디지털 자산 투자\n스타이카 시작합니다!'
+  final List<Map<String, String>> _content = [
+    {'title': 'Decentalized\nAssets,', 'content': '쉽고 간편한 회원가입'},
+    {'title': 'Integrated\nManagement,', 'content': '빠르고 안전한 디지털 자산 송금'},
+    {'title': 'Staika focuses\non these problems,', 'content': '편안한 마음 편안한 디지털 자산 관리'}
   ];
 
-  final List<String> imgList = [
-    'https://images.unsplash.com/photo-1520342868574-5fa3804e551c?ixlib=rb-0.3.5&ixid=eyJhcHBfaWQiOjEyMDd9&s=6ff92caffcdd63681a35134a6770ed3b&auto=format&fit=crop&w=1951&q=80',
-    'https://images.unsplash.com/photo-1522205408450-add114ad53fe?ixlib=rb-0.3.5&ixid=eyJhcHBfaWQiOjEyMDd9&s=368f45b0888aeb0b7b08e3a1084d3ede&auto=format&fit=crop&w=1950&q=80',
-    'https://images.unsplash.com/photo-1519125323398-675f0ddb6308?ixlib=rb-0.3.5&ixid=eyJhcHBfaWQiOjEyMDd9&s=94a1e718d89ca60a6337a6008341ca50&auto=format&fit=crop&w=1950&q=80',
+  final List<Map<String, dynamic>> imgList = [
+    {
+      'path': 'assets/images/onboarding_1.png',
+      'height': 250.0,
+    },
+    {
+      'path': 'assets/images/onboarding_2.png',
+      'height': 310.0,
+    },
+    {
+      'path': 'assets/images/onboarding_3.png',
+      'height': 275.0,
+    },
   ];
 
-  String getText(int index) {
+  Map getText(int index) {
     return _content[index];
   }
 
