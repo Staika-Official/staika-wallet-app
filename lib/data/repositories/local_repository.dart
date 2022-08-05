@@ -27,10 +27,16 @@ class LocalRepository {
     await box.close();
     return loadData;
   }
-  void sharedPrefRemove() async{
+
+  void sharedPrefRemove() async {
     SharedPref.getInstance().clearData();
   }
-  void hiveRemove() async{
+
+  void hiveRemove() async {
     Hive.deleteFromDisk();
+  }
+
+  void removeEntry(PrefKey key) {
+    SharedPref.getInstance().removeEntry(key.name);
   }
 }

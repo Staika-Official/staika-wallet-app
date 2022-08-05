@@ -47,7 +47,7 @@ class PreferenceController extends BaseGetXController {
 
   logout() async {
     await _memberUseCase.signOut();
-    LocalSaveUseCase().removeAllData();
+    _localSaveUseCase.removeTokens();
     AuthService.to.signInStep.value = SignInStep.init;
     Get.offAllNamed(Routes.init);
   }
