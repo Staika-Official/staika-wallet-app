@@ -113,7 +113,7 @@ class MyApp extends StatelessWidget {
       ],
       supportedLocales: Lang.delegate.supportedLocales,
       navigatorObservers: <NavigatorObserver>[observer],
-      initialRoute: Routes.joinOnboard,
+      initialRoute: Routes.init,
       getPages: [
         GetPage(name: Routes.init, middlewares: [AuthMiddleware()], page: () => _flavorBanner(child: Login(), show: F.isDev)),
         GetPage(name: Routes.login, page: () => Login()),
