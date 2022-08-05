@@ -43,7 +43,10 @@ class LoginController extends BaseGetXController {
       case LoginStatus.success:
         localSaveUseCase.saveSocialType(type: socialType);
         localSaveUseCase.saveSignInStep(step: SignInStep.complete);
-        return true;
+        if(!forceLogin) {
+          Get.toNamed(Routes.coinList);
+        }
+        return forceLogin;
       case LoginStatus.alreadyConnectedDevice:
         // sendErrorMessage('다른 기기에 로그인되어 있습니다. 해당 기기의 로그인을 해제 후 로그인 하시겠습니까?', type: ErrorViewType.customNormal, title: '확인해주세요');
         // break;
