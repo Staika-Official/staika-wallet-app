@@ -135,7 +135,7 @@ extension HiveKeyName on HiveKey {
 }
 enum NetWorkState { Idle, Loading, Completion, Error }
 
-enum LoginStatus { created, success, successButFakeEmail, failed, terminationRequested, terminationCompleted }
+enum LoginStatus { created, success, successButFakeEmail, failed, terminationRequested, terminationCompleted, alreadyConnectedDevice }
 
 enum FeeState { available, notExist, notAvailable, unknown }
 

@@ -13,8 +13,9 @@ class SignInSocialModel {
   final String appVersion;
   final String platform;
   final String clientId;
+  final bool forceLogin;
 
-  SignInSocialModel({this.deviceId = '', required this.fcmToken, required this.provider, required this.token, required this.appVersion, required this.platform, this.clientId = 'WALLET'});
+  SignInSocialModel({this.deviceId = '', required this.fcmToken, required this.provider, required this.token, required this.appVersion, required this.platform, this.clientId = 'WALLET', required this.forceLogin});
 
   factory SignInSocialModel.fromJson(Map<String, dynamic> json) =>
       _$SignInSocialModelFromJson(json);

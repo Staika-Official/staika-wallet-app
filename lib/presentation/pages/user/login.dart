@@ -1,10 +1,13 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/test_name.dart';
+import 'package:staika_app/core/event/event_model.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
+import 'package:staika_app/presentation/components/error_view_mixin.dart';
 import 'package:staika_app/presentation/manager/user/login_controller.dart';
 
 class Login extends BaseViewWidget<LoginController> {
@@ -56,7 +59,8 @@ class Login extends BaseViewWidget<LoginController> {
                         key: const Key(TestNameKey.kakaoLogin),
                         filename: 'social_login_kakao',
                         onTap: () {
-                          controller!.login(SocialType.KAKAO);
+                          _login(SocialType.KAKAO);
+                          // controller!.login(SocialType.KAKAO);
                         }),
                     const SizedBox(height: 8),
                     Visibility(
@@ -65,7 +69,8 @@ class Login extends BaseViewWidget<LoginController> {
                           key: const Key(TestNameKey.appleLogin),
                           filename: 'social_login_apple',
                           onTap: () {
-                            controller!.login(SocialType.APPLE);
+                            _login(SocialType.APPLE);
+                            // controller!.login(SocialType.APPLE);
                           }),
                     ),
                     const SizedBox(height: 8),
@@ -73,7 +78,8 @@ class Login extends BaseViewWidget<LoginController> {
                         key: const Key(TestNameKey.googleLogin),
                         filename: 'social_login_google',
                         onTap: () {
-                          controller!.login(SocialType.GOOGLE);
+                          _login(SocialType.GOOGLE);
+                          // controller!.login(SocialType.GOOGLE);
                         }),
                     Visibility(
                         visible: Platform.isAndroid,
@@ -87,6 +93,96 @@ class Login extends BaseViewWidget<LoginController> {
         ),
       ),
     );
+  }
+
+  _login(SocialType socialType, {bool forceLogin = false}) async{
+    bool? overwrite = await controller?.login(socialType, forceLogin : forceLogin);
+    if(overwrite != null && overwrite){
+      Get.bottomSheet(
+          Container(
+            height: getContext().height * 0.35,
+            padding: const EdgeInsets.symmetric(vertical: 20),
+            decoration: const BoxDecoration(
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(20),
+                topRight: Radius.circular(20),
+              ),
+              color: Colors.white,
+            ),
+            child: SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.only(left: 20, right: 20, top: 10),
+                child: Column(
+                  children: <Widget>[
+                    const Center(
+                      child: Text(
+                        '확인해주세요',
+                        style: TextStyle(color: Colors.black, fontSize: 22, fontWeight: FontWeight.bold),
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                    const Expanded(
+                      child: Center(
+                        child: Text(
+                          '다른 기기에 로그인되어 있습니다. 해당 기기의 로그인을 해제 후 로그인 하시겠습니까?',
+                          style: TextStyle(color: Colors.black, fontSize: 16),
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                    ),
+                    Row(
+                      children: <Widget>[
+                        Expanded(
+                          flex: 133,
+                          child: MaterialButton(
+                            onPressed: () {
+                              Get.back();
+                            },
+                            height: 55,
+                            elevation: 0,
+                            color: const Color.fromARGB(255, 232, 232, 232),
+                            shape: const RoundedRectangleBorder(
+                              borderRadius: BorderRadius.all(
+                                Radius.circular(15),
+                              ),
+                            ),
+                            child: const Text('아니요',
+                                style: TextStyle(color: Color.fromARGB(255, 115, 115, 115))
+                            ),
+                          ),
+                        ),
+                        const Spacer(
+                          flex: 10,
+                        ),
+                        Expanded(
+                          flex: 202,
+                          child: MaterialButton(
+                            onPressed: () {
+                              Get.back();
+                              _login(socialType, forceLogin: true);
+                            },
+                            height: 55,
+                            elevation: 0,
+                            color: Colors.black,
+                            shape: const RoundedRectangleBorder(
+                              borderRadius: BorderRadius.all(
+                                Radius.circular(15),
+                              ),
+                            ),
+                            child: const Text('네',
+                                style: TextStyle(color: Colors.white)
+                            ),
+                          ),
+                        ),
+                      ],
+                    )
+                  ],
+                ),
+              ),
+            ),
+          ),
+      );
+    }
   }
 }
 

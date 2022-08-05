@@ -23,8 +23,17 @@ class LoginUseCase extends BaseUseCase {
   final UaaAccountRepoImpl _uaaAccountRepo = UaaAccountRepoImpl();
   final GetWalletSecretKeyRepository getWalletSecretKeyRepository = GetWalletSecretKeyRepositoryImpl();
 
-  Future<LoginStatus> login(SocialType type, LocalSaveUseCase localSaveUseCase) async {
-    final String token = await SocialLoginFactory().getSocialObject(type).getToken();
+  String? savedToken;
+
+  Future<LoginStatus> login(SocialType type, LocalSaveUseCase localSaveUseCase, bool forceLogin) async {
+    String token;
+    if(savedToken != null && forceLogin){
+      token = savedToken!;
+      savedToken = null;
+    }else{
+      token = await SocialLoginFactory().getSocialObject(type).getToken();
+      savedToken = token;
+    }
     final Completer<LoginStatus> completer = Completer();
 
     if (token.isNotEmpty) {
@@ -48,7 +57,7 @@ class LoginUseCase extends BaseUseCase {
       PackageInfo info = await PackageInfo.fromPlatform();
       String? deviceId = await localSaveUseCase.loadUuid();
       final SignInSocialModel signInSocialModel = SignInSocialModel(
-          fcmToken: fcmToken ??= '', provider: type.name, token: token, deviceId: deviceId ??= 'deviceId', appVersion: info.version, platform: Platform.isAndroid ? 'Android' : 'iOS');
+          fcmToken: fcmToken ??= '', provider: type.name, token: token, deviceId: deviceId ?? 'deviceId', appVersion: info.version, platform: Platform.isAndroid ? 'Android' : 'iOS', forceLogin: forceLogin);
 
       helper.syncExecute2<TokenEntity, UserEntity>((ct) => repository.sendToken(ct, signInSocialModel), (ct, tokenEntity) {
         localSaveUseCase.saveAccessToken(accessToken: tokenEntity.accessToken);
@@ -59,14 +68,18 @@ class LoginUseCase extends BaseUseCase {
         if (status == 'NORMAL') {
           return _uaaAccountRepo.getUaaAccount(ct);
         }
-
-        completer.complete(status.endsWith('REQUESTED')
-                ? LoginStatus.terminationRequested
-                : // 탈퇴 요청 후, 14일 이내
-                LoginStatus.terminationCompleted // 탈퇴 요청 후, 15일 이후
-            );
-
-        return Future.delayed(const Duration(milliseconds: 100));
+        else if(status.startsWith('TERMINATION')){
+          completer.complete(status.endsWith('REQUESTED') ?
+              LoginStatus.terminationRequested : // 탈퇴 요청 후, 14일 이내
+              LoginStatus.terminationCompleted // 탈퇴 요청 후, 15일 이후
+          );
+        }
+        else if(status == 'ALREADY_CONNECTED_DEVICE'){
+          completer.complete(LoginStatus.alreadyConnectedDevice);
+        }else{
+          completer.complete(LoginStatus.failed);
+        }
+        return Future.delayed(const Duration());
       }, (tokenEntity, userEntity) async {
         // 아이디, 이메일, 프로바이더, 인증여부 저장
         localSaveUseCase.saveUaaID(id: userEntity.id.toString());
