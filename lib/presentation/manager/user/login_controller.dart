@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
@@ -11,14 +12,14 @@ class LoginController extends BaseGetXController {
   final LoginUseCase useCase = LoginUseCase();
   final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
 
+
   @override
   List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
     return list..add(useCase);
   }
 
-  void login(SocialType socialType) async {
-
-    final LoginStatus loginStatus = await useCase.login(socialType, localSaveUseCase);
+  Future<bool> login(SocialType socialType, {bool forceLogin = false}) async {
+    final LoginStatus loginStatus = await useCase.login(socialType, localSaveUseCase, forceLogin);
     switch (loginStatus) {
       case LoginStatus.created:
         localSaveUseCase.saveSocialType(type: socialType);
@@ -43,6 +44,11 @@ class LoginController extends BaseGetXController {
         break;
       case LoginStatus.failed:
         break;
+      case LoginStatus.alreadyConnectedDevice:
+        // sendErrorMessage('다른 기기에 로그인되어 있습니다. 해당 기기의 로그인을 해제 후 로그인 하시겠습니까?', type: ErrorViewType.customNormal, title: '확인해주세요');
+        // break;
+        return true;
     }
+    return false;
   }
 }

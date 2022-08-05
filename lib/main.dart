@@ -74,7 +74,7 @@ void main({isTest = false}) async {
 
     final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
     String? uuid = await localSaveUseCase.loadUuid();
-    if(uuid == null){
+    if(uuid == null || uuid.isEmpty){
       localSaveUseCase.saveUuid(uuid: const Uuid().v4());
     }
 
