@@ -21,9 +21,9 @@
 		<key>CFBundleShortVersionString</key>
 		<string>$(FLUTTER_BUILD_NAME)</string>
 		<key>io.flutter.embedded_views_preview</key>
-        <true/>
-        <key>NSCameraUsageDescription</key>
-        <string>QR Code 스캔을 위한 권한이 필요 합니다.</string>
+		<true/>
+		<key>NSCameraUsageDescription</key>
+		<string>QR Code 스캔을 위한 권한이 필요 합니다.</string>
 		<key>CFBundleSignature</key>
 		<string>????</string>
 		<key>CFBundleURLTypes</key>

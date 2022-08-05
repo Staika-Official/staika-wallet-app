@@ -102,6 +102,7 @@ dev_dependencies:
 
   freezed: ^2.0.3+1
   flutter_native_splash: ^2.1.6
+  flutter_launcher_icons: ^0.9.2
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
 
@@ -200,3 +201,9 @@ flutter_intl:
   localizely:
     project_id: 8140be92-9330-4c5c-abce-968b07e68d46
     ota_enabled: false
+
+flutter_icons:
+  android: "ic_launcher"
+  ios: true
+  remove_alpha_ios: true
+  image_path: "assets/images/launcher_icon.png"
