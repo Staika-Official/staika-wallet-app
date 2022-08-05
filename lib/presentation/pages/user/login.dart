@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
+import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/constants/test_name.dart';
 import 'package:staika_app/core/event/event_model.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
@@ -98,6 +99,12 @@ class Login extends BaseViewWidget<LoginController> {
   _login(SocialType socialType, {bool forceLogin = false}) async{
     bool? overwrite = await controller?.login(socialType, forceLogin : forceLogin);
     if(overwrite != null && overwrite){
+      if(forceLogin){
+        showBottom(height: getContext().size!.height * 0.35,
+            enableDrag: false,
+            contentsWidget: ErrorView().singleErrorBottomWidget('사용 중인 계정이 다른 기기에서 로그인하여 접속이 종료 되었습니다.', () => Get.toNamed(Routes.coinList), title: '알림'));
+        return;
+      }
       Get.bottomSheet(
           Container(
             height: getContext().height * 0.35,
