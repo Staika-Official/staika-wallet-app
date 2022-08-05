@@ -99,7 +99,8 @@ mixin BaseViewMixin {
       {double? height,
       required Widget contentsWidget,
       bool isScrollControlled = true,
-      bool isDismissible = false}) {
+      bool isDismissible = false,
+      bool enableDrag = true}) {
     Get.bottomSheet(
         Container(
           height: height,
@@ -116,7 +117,8 @@ mixin BaseViewMixin {
           ),
         ),
         isScrollControlled: isScrollControlled,
-        isDismissible: isDismissible);
+        isDismissible: isDismissible,
+        enableDrag: enableDrag);
   }
 
   void showSnackbar(
