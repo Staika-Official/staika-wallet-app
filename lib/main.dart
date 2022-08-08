@@ -166,7 +166,7 @@ class MyApp extends StatelessWidget {
       show
           ? Banner(
               location: BannerLocation.topStart,
-              message: F.appFlavor!.projectName,
+              message: F.appFlavor!.name,
               color: Colors.green.withOpacity(0.6),
               textStyle: const TextStyle(
                 fontWeight: FontWeight.w700,

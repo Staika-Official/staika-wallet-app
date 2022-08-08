@@ -178,7 +178,17 @@ flavorizr:
         bundleId: "kr.co.eztechfin.staika-app.dev"
         firebase:
           config: ".firebase/dev/GoogleService-Info.plist"
-
+    stage:
+      app:
+        name: "Staika-stage"
+      android:
+        applicationId: "kr.co.eztechfin.staika_app.dev"
+        firebase:
+          config: ".firebase/dev/google-services.json"
+      ios:
+        bundleId: "kr.co.eztechfin.staika-app.dev"
+        firebase:
+          config: ".firebase/dev/GoogleService-Info.plist"
     prod:
       app:
         name: "Staika"
