@@ -37,12 +37,9 @@ class PriceCalculatorUseCase {
       {required String maxValue, required String currentValue, required String inputValue}) {
     
     if (currentValue == '0') {
-      if(double.parse(maxValue) >= double.parse(inputValue)){
-        return inputValue;
-      }
-      return maxValue;
+      return inputValue;
     }
-    ///현재 값이 최대값 보다 클때
+    ///현재 값이 최대갑보다 클때
     String sumValue = '$currentValue$inputValue';
     if (double.parse(maxValue) <= (double.parse(sumValue))) {
       return maxValue;

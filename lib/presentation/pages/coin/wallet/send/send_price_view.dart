@@ -127,17 +127,9 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
-                          const Text('잔액',
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: Color.fromARGB(255, 142, 142, 142),
-                            ),),
+                          const Text('잔액'),
                           Text(controller.amountUI.value),
-                          const Text('수수료 | 0.00005 SOL',
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: Color.fromARGB(255, 142, 142, 142),
-                            ),),
+                          const Text('수수료 | 0.00005 SOL'),
                         ],
                       ),
                     ),
@@ -258,16 +250,13 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                     style: ElevatedButton.styleFrom(
                       minimumSize: const Size(133, 50),
                       primary: const Color.fromARGB(255, 240, 240, 240),
-                        elevation: 0,
-                        shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10),
-                        )
                     ),
                     onPressed: () {
                       controller.initResultString();
                     },
                     child: const Text(
-                      '초기화', style: TextStyle(color: Colors.black),
+                      '초기화',
+                      style: TextStyle(color: Colors.black),
                     ),
                   ),
                 ),
@@ -276,25 +265,19 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                 ),
                 Expanded(
                   flex: 4,
-                  child: Obx(() {
-                    return ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        minimumSize: const Size(133, 50),
-                        primary: Colors.black,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        )
-                      ),
-                      onPressed:
-                      controller.isFeeCheck.isTrue
-                          ? () =>  controller.inputPassword()
-                          : null,
-                      child: const Text(
-                        '보내기',
-                        style: TextStyle(color: Colors.white),
-                      ),
-                    );
-                  }),
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      minimumSize: const Size(133, 50),
+                      primary: Colors.black,
+                    ),
+                    onPressed: () {
+                      controller.inputPassword();
+                    },
+                    child: const Text(
+                      '보내기',
+                      style: TextStyle(color: Colors.white),
+                    ),
+                  ),
                 ),
               ],
             ),
