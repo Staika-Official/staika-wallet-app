@@ -113,7 +113,7 @@ class Login extends BaseViewWidget<LoginController> {
         showBottom(
             height: getContext().size!.height * 0.35,
             enableDrag: false,
-            contentsWidget: ErrorView().singleErrorBottomWidget('사용 중인 계정이 다른 기기에서 로그인하여 접속이 종료 되었습니다.', () => Get.toNamed(Routes.coinList), title: '알림'));
+            contentsWidget: ErrorView().singleErrorBottomWidget('사용 중인 계정이 다른 기기에서 로그인하여 접속이 종료 되었습니다.', () => Get.offAllNamed(Routes.coinList), title: '알림'));
         return;
       }
 
