@@ -1084,6 +1084,7 @@
 			baseConfigurationReference = 9F08AF0347AB601CC8F6B101 /* Pods-Runner.debug-stage.xcconfig */;
 			buildSettings = {
 				DEVELOPMENT_TEAM = T726HG3M98;
+				GOOGLE_LOGIN = "com.googleusercontent.apps.725823838069-tdns3uvqnpk3m9tgsv2mgkinv2n5kslk";
 				PRODUCT_NAME = Runner;
 			};
 			name = "Debug-stage";
@@ -1093,6 +1094,7 @@
 			baseConfigurationReference = 12E96DD3132FE26CCF8F1FC0 /* Pods-Runner.profile-stage.xcconfig */;
 			buildSettings = {
 				DEVELOPMENT_TEAM = T726HG3M98;
+				GOOGLE_LOGIN = "com.googleusercontent.apps.725823838069-tdns3uvqnpk3m9tgsv2mgkinv2n5kslk";
 				PRODUCT_NAME = Runner;
 			};
 			name = "Profile-stage";
@@ -1102,6 +1104,7 @@
 			baseConfigurationReference = CF0125080D51B6FAA8297CB8 /* Pods-Runner.release-stage.xcconfig */;
 			buildSettings = {
 				DEVELOPMENT_TEAM = T726HG3M98;
+				GOOGLE_LOGIN = "com.googleusercontent.apps.725823838069-tdns3uvqnpk3m9tgsv2mgkinv2n5kslk";
 				PRODUCT_NAME = Runner;
 			};
 			name = "Release-stage";
