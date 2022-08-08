@@ -75,7 +75,7 @@ class SendPriceController extends BaseCoinGetXController {
 
     resultRx.listen((value) {
       priceTransaction.value = _useCase.priceTransaction(currentValue: value, onePrice: price.value);
-      isFeeCheck.value = value == '0' || value == '0.' ? false : true;
+      isFeeCheck.value = value == '0' || value == '0.' ? false : true; 
     });
     isShortage.listen((isShortage) {
       isNext.value = !isShortage;
