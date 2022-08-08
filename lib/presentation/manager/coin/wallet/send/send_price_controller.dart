@@ -3,7 +3,6 @@ import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/core/event/event_model.dart';
-import 'package:staika_app/domain/entity/wallet_fee_entity.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/price_calculator_usecase.dart';
 import 'package:staika_app/domain/use_cases/price_event_usecase.dart';
