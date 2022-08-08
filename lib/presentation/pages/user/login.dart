@@ -6,7 +6,6 @@ import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/constants/test_name.dart';
-import 'package:staika_app/core/event/event_model.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/flavors.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
@@ -20,7 +19,7 @@ class Login extends BaseViewWidget<LoginController> {
   Widget buildChildWidget(LoginController? controller) {
     return Scaffold(
       body: Container(
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           color: Color(0xffF97330),
           image: DecorationImage(
             fit: BoxFit.fitWidth,
@@ -62,44 +61,42 @@ class Login extends BaseViewWidget<LoginController> {
                   ),
                 ),
               ),
-              Center(
-                child: Container(
-                  margin: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 5.0),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      LoginButton(
-                          key: const Key(TestNameKey.kakaoLogin),
-                          filename: 'social_login_kakao',
-                          onTap: () {
-                            _login(SocialType.KAKAO);
-                            // controller!.login(SocialType.KAKAO);
-                          }),
-                      Padding(
-                        padding: const EdgeInsets.only(top: 8.0),
-                        child: Visibility(
-                          visible: Platform.isIOS,
-                          child: LoginButton(
-                              key: const Key(TestNameKey.appleLogin),
-                              filename: 'social_login_apple',
-                              onTap: () {
-                                _login(SocialType.APPLE);
-                                // controller!.login(SocialType.APPLE);
-                              }),
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.only(top: 16, bottom: 20),
+              Container(
+                margin: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 5.0),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    LoginButton(
+                        key: const Key(TestNameKey.kakaoLogin),
+                        filename: 'social_login_kakao',
+                        onTap: () {
+                          _login(SocialType.KAKAO);
+                          // controller!.login(SocialType.KAKAO);
+                        }),
+                    Padding(
+                      padding: const EdgeInsets.only(top: 16),
+                      child: Visibility(
+                        visible: Platform.isIOS,
                         child: LoginButton(
-                            key: const Key(TestNameKey.googleLogin),
-                            filename: 'social_login_google',
+                            key: const Key(TestNameKey.appleLogin),
+                            filename: 'social_login_apple',
                             onTap: () {
-                              _login(SocialType.GOOGLE);
-                              // controller!.login(SocialType.GOOGLE);
+                              _login(SocialType.APPLE);
+                              // controller!.login(SocialType.APPLE);
                             }),
                       ),
-                    ],
-                  ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(top: 16, bottom: 20),
+                      child: LoginButton(
+                          key: const Key(TestNameKey.googleLogin),
+                          filename: 'social_login_google',
+                          onTap: () {
+                            _login(SocialType.GOOGLE);
+                            // controller!.login(SocialType.GOOGLE);
+                          }),
+                    ),
+                  ],
                 ),
               ),
             ],
@@ -211,20 +208,17 @@ class LoginButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Ink(
-      width: double.infinity,
-      height: 60,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(10),
-        onTap: onTap,
-        child: Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(5),
-            image: DecorationImage(
-              image: AssetImage('assets/images/$filename.png'),
-              fit: BoxFit.fitWidth,
-            ),
-          ),
+    return Material(
+      color: Colors.transparent,
+      child: Ink.image(
+        width: double.infinity,
+        height: 60,
+        image: AssetImage(
+          'assets/images/$filename.png',
+        ),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(10),
         ),
       ),
     );
