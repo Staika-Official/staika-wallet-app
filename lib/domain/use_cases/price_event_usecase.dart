@@ -40,7 +40,7 @@ class PriceEventUseCase extends BaseUseCase{
     ///시크릿 키 입력후 입력받는 이벤트
     onEventSecretKey = OnEventSecretKey(_secretKeyEvent);
 
-    setShortageType(SolShortage(feeEntity, priceEvent));
+    setShortageType(SolShortage(feeEntity: feeEntity.value, priceEvent: priceEvent.value));
   }
 
   setShortageType(ShortageType shortageType){
@@ -70,14 +70,15 @@ class PriceEventUseCase extends BaseUseCase{
     return _shortageType.isShortage();
   }
 
+
   String getAmount() {
     final String symbol = priceEvent.value.itemModel.tokenInfo.symbol;
 
     if(symbol == TokenType.sol.tokenName){
-      setShortageType(SolShortage(feeEntity, priceEvent));
+      setShortageType(SolShortage(feeEntity: feeEntity.value, priceEvent: priceEvent.value));
     }
     else if(symbol == TokenType.ezt.tokenName){
-      setShortageType(EZTShortage(feeEntity, priceEvent));
+      setShortageType(EZTShortage(feeEntity: feeEntity.value, priceEvent: priceEvent.value));
     }
 
     return _shortageType.isShortage() ? '수수료 부족으로 진행할 수 없습니다.' : '';
@@ -94,8 +95,8 @@ class PriceEventUseCase extends BaseUseCase{
 }
 
 abstract class ShortageType{
-  final Rx<WalletFeeEntity> feeEntity;
-  final Rx<PriceModel> priceEvent;
+  final WalletFeeEntity feeEntity;
+  final PriceModel priceEvent;
 
   ShortageType({required this.feeEntity, required this.priceEvent});
 
@@ -103,17 +104,17 @@ abstract class ShortageType{
 }
 
 class SolShortage extends ShortageType{
-  SolShortage(Rx<WalletFeeEntity> feeEntity, Rx<PriceModel> priceEvent) : super(feeEntity : feeEntity, priceEvent : priceEvent);
+  SolShortage({required super.feeEntity, required super.priceEvent});
 
   @override
   bool isShortage() {
-    bool isNotExist = feeEntity.value.destination.status == FeeState.notExist.stateName;
-    final String amountString = priceEvent.value.itemModel.solBalance.uiAmountString;
+    bool isNotExist = feeEntity.destination.status == FeeState.notExist.stateName;
+    final String amountString = priceEvent.itemModel.solBalance.uiAmountString;
     double sum = 0;
     if(isNotExist){
-      sum = double.parse(feeEntity.value.fee.uiAmountString) + double.parse(feeEntity.value.destination.uiAmountString) + priceEvent.value.amount;
+      sum = double.parse(feeEntity.fee.uiAmountString) + double.parse(feeEntity.destination.uiAmountString) + priceEvent.amount;
     }else{
-      sum = double.parse(feeEntity.value.fee.uiAmountString) + priceEvent.value.amount;
+      sum = double.parse(feeEntity.fee.uiAmountString) + priceEvent.amount;
     }
     return double.parse(amountString) < sum;
   }
@@ -121,17 +122,19 @@ class SolShortage extends ShortageType{
 }
 
 class EZTShortage extends ShortageType {
-  EZTShortage(Rx<WalletFeeEntity> feeEntity, Rx<PriceModel> priceEvent) : super(feeEntity : feeEntity, priceEvent : priceEvent);
+  EZTShortage({required super.feeEntity, required super.priceEvent});
+
+
 
   @override
   bool isShortage() {
-    bool isNotExist = feeEntity.value.destination.status == FeeState.notExist.stateName;
-    final String amountString = priceEvent.value.itemModel.solBalance.uiAmountString;
+    bool isNotExist = feeEntity.destination.status == FeeState.notExist.stateName;
+    final String amountString = priceEvent.itemModel.solBalance.uiAmountString;
     double sum = 0;
     if(isNotExist){
-      sum = double.parse(feeEntity.value.fee.uiAmountString) + double.parse(feeEntity.value.destination.uiAmountString);
+      sum = double.parse(feeEntity.fee.uiAmountString) + double.parse(feeEntity.destination.uiAmountString);
     }else{
-      sum = double.parse(feeEntity.value.fee.uiAmountString);
+      sum = double.parse(feeEntity.fee.uiAmountString);
     }
     return double.parse(amountString) < sum;
   }

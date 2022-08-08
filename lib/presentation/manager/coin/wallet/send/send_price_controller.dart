@@ -3,6 +3,7 @@ import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/core/event/event_model.dart';
+import 'package:staika_app/domain/entity/wallet_fee_entity.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/price_calculator_usecase.dart';
 import 'package:staika_app/domain/use_cases/price_event_usecase.dart';
@@ -37,6 +38,7 @@ class SendPriceController extends BaseCoinGetXController {
   final RxString totalWithdrawal = RxString('');
   final RxString creationDestinationFee = RxString('');
   final RxBool isNext = RxBool(true);
+  final RxBool isFeeCheck = RxBool(false);
   final RxBool isAgreement = RxBool(false);
   final RxBool _isNotExist = RxBool(false);
   final RxBool isShortage = RxBool(false);
@@ -73,6 +75,7 @@ class SendPriceController extends BaseCoinGetXController {
 
     resultRx.listen((value) {
       priceTransaction.value = _useCase.priceTransaction(currentValue: value, onePrice: price.value);
+      isFeeCheck.value = value == '0' || value == '0.' ? false : true;
     });
     isShortage.listen((isShortage) {
       isNext.value = !isShortage;
