@@ -44,7 +44,7 @@ class LoginController extends BaseGetXController {
         localSaveUseCase.saveSocialType(type: socialType);
         localSaveUseCase.saveSignInStep(step: SignInStep.complete);
         if(!forceLogin) {
-          Get.toNamed(Routes.coinList);
+          Get.offAllNamed(Routes.coinList);
         }
         return forceLogin;
       case LoginStatus.alreadyConnectedDevice:

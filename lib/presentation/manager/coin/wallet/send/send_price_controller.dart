@@ -37,6 +37,7 @@ class SendPriceController extends BaseCoinGetXController {
   final RxString totalWithdrawal = RxString('');
   final RxString creationDestinationFee = RxString('');
   final RxBool isNext = RxBool(true);
+  final RxBool isFeeCheck = RxBool(false);
   final RxBool isAgreement = RxBool(false);
   final RxBool _isNotExist = RxBool(false);
   final RxBool isShortage = RxBool(false);
@@ -73,6 +74,7 @@ class SendPriceController extends BaseCoinGetXController {
 
     resultRx.listen((value) {
       priceTransaction.value = _useCase.priceTransaction(currentValue: value, onePrice: price.value);
+      isFeeCheck.value = value == '0' || value == '0.' ? false : true;
     });
     isShortage.listen((isShortage) {
       isNext.value = !isShortage;
