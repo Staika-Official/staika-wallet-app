@@ -37,7 +37,7 @@ class Login extends BaseViewWidget<LoginController> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: <Widget>[
                       GestureDetector(
-                        onTap: F.isDev
+                        onTap: F.appFlavor!.name == Flavor.DEV.name
                             ? () {
                                 print('Removed All Data');
                                 LocalSaveUseCase().removeAllData();
@@ -49,7 +49,7 @@ class Login extends BaseViewWidget<LoginController> {
                         padding: const EdgeInsets.only(top: 20),
                         child: GestureDetector(
                           key: const Key(TestNameKey.skipOnboard),
-                          onTap: F.isDev
+                          onTap: F.appFlavor!.name == Flavor.DEV.name
                               ? () {
                                   controller!.login(SocialType.TEST);
                                 }

@@ -8,7 +8,7 @@ import 'package:staika_app/flavors.dart';
 
 Future<void> initFirebase() async {
   await Firebase.initializeApp(
-    name: F.projectName,
+    name: F.appFlavor!.projectName,
     options: BaseFirebaseOptions.currentPlatform,
   );
 }

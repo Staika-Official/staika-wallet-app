@@ -22,13 +22,14 @@ extension UrlExtension on BaseUrl {
   String get value {
     switch (this) {
       case BaseUrl.wallet:
-        return F.isDev ? '${ServerUrl.dev}/services/wallet' : '${ServerUrl.prod}/services/wallet';
+
+        return '${F.appFlavor!.serverUrl}/services/wallet' ;
       case BaseUrl.uaa:
-        return F.isDev ? '${ServerUrl.dev}/services/uaa' : '${ServerUrl.prod}/services/uaa';
+        return '${F.appFlavor!.serverUrl}/services/uaa';
       case BaseUrl.board:
-        return F.isDev ? '${ServerUrl.dev}/services/board' : '${ServerUrl.prod}/services/board';
+        return '${F.appFlavor!.serverUrl}/services/board';
       case BaseUrl.member:
-        return F.isDev ? '${ServerUrl.dev}/services/member' : '${ServerUrl.prod}/services/member';
+        return'${F.appFlavor!.serverUrl}/services/member';
     }
   }
 }

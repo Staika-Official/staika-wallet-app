@@ -118,7 +118,7 @@ class MyApp extends StatelessWidget {
       navigatorObservers: <NavigatorObserver>[observer],
       initialRoute: Routes.init,
       getPages: [
-        GetPage(name: Routes.init, middlewares: [AuthMiddleware()], page: () => _flavorBanner(child: Login(), show: F.isDev)),
+        GetPage(name: Routes.init, middlewares: [AuthMiddleware()], page: () => _flavorBanner(child: Login(), show: F.appFlavor!.name == Flavor.DEV.name || F.appFlavor!.name == Flavor.STAGE.name)),
         GetPage(name: Routes.login, page: () => Login()),
         GetPage(name: Routes.joinCreationWallet, page: () => CreationWallet()),
         GetPage(name: Routes.joinOnboard, page: () => OnBoarding()),
@@ -166,7 +166,7 @@ class MyApp extends StatelessWidget {
       show
           ? Banner(
               location: BannerLocation.topStart,
-              message: F.name,
+              message: F.appFlavor!.projectName,
               color: Colors.green.withOpacity(0.6),
               textStyle: const TextStyle(
                 fontWeight: FontWeight.w700,
