@@ -12,11 +12,11 @@ import 'package:staika_app/domain/use_cases/verification_private_key_usecase.dar
 class SendPasswordConfirmController extends GetxController {
   RxString password = RxString('');
 
-  setTextPassWord(String text){
+  setTextPassWord(String text) {
     password.value = text;
   }
 
-  void isConfirmPassword(Function(String msg) f) async{
+  void isConfirmPassword(Function(String msg) f) async {
     final VerificationPrivateKeyUseCase useCase = VerificationPrivateKeyUseCase();
     final LocalSaveUseCase local = LocalSaveUseCase();
     final String? secretKey = await local.loadSecretKey();
@@ -29,8 +29,8 @@ class SendPasswordConfirmController extends GetxController {
       return;
     }
 
-      RxEventBus.getInstance().postEvent(SecretKeyEvent(resultSecretKey));
-      Get.back();
-      // Get.toNamed (Routes.coinPrice);
+    RxEventBus.getInstance().postEvent(SecretKeyEvent(resultSecretKey));
+    Get.back();
+    // Get.toNamed (Routes.coinPrice);
   }
 }
