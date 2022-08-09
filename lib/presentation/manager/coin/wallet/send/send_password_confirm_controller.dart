@@ -15,14 +15,15 @@ class SendPasswordConfirmController extends GetxController {
   setTextPassWord(String text){
     password.value = text;
   }
+
   void isConfirmPassword(Function(String msg) f) async{
     final VerificationPrivateKeyUseCase useCase = VerificationPrivateKeyUseCase();
     final LocalSaveUseCase local = LocalSaveUseCase();
     final String? secretKey = await local.loadSecretKey();
     final String? email = await local.loadEmail();
 
+    String? resultSecretKey = useCase.decrypt(secretKey!, email!, password.value);
 
-      String? resultSecretKey = useCase.decrypt(secretKey!, email!, password.value);
     if (resultSecretKey == null) {
       f('비밀번호가 일치하지 않습니다.');
       return;
