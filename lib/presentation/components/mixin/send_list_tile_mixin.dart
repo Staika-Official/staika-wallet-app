@@ -38,8 +38,13 @@ mixin SendListTileMixin {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(item.whereType == WhereFromSelectMemberType.favorite ? item.favoritesName : item.nickname),
-            Text(item.publicKey, overflow: TextOverflow.ellipsis),
+            Text(
+              item.whereType == WhereFromSelectMemberType.favorite ? item.favoritesName : item.nickname,
+              overflow: TextOverflow.ellipsis,
+            ),
+            Text(
+              '${item.publicKey.substring(0, 6)}...${item.publicKey.substring(item.publicKey.length - 6)}',
+            ),
           ],
         ),
       ),
