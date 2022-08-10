@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/test_name.dart';
@@ -129,28 +130,33 @@ class VerificationMobile extends BaseViewWidget<VerificationMobileController> {
                             mainAxisSize: MainAxisSize.max,
                             children: [
                               Expanded(
-                                child: Obx(() {
-                                  return controller!.telecom.value.isNotEmpty
-                                      ? Text(
-                                          controller.telecom.value,
-                                          style: const TextStyle(
-                                            color: Colors.black,
-                                            fontSize: 20,
-                                            fontWeight: FontWeight.w500,
-                                            height: 1,
-                                          ),
-                                          overflow: TextOverflow.ellipsis,
-                                        )
-                                      : const Text(
-                                          '통신사',
-                                          style: TextStyle(
-                                            color: Colors.black,
-                                            fontSize: 20,
-                                            fontWeight: FontWeight.w500,
-                                            height: 1,
-                                          ),
-                                        );
-                                }),
+                                child: ConstrainedBox(
+                                  constraints: const BoxConstraints(
+                                    minWidth: 70,
+                                  ),
+                                  child: Obx(() {
+                                    return controller!.telecom.value.isNotEmpty
+                                        ? Text(
+                                            controller.telecom.value,
+                                            style: const TextStyle(
+                                              color: Colors.black,
+                                              fontSize: 20,
+                                              fontWeight: FontWeight.w500,
+                                              height: 1,
+                                            ),
+                                            overflow: TextOverflow.ellipsis,
+                                          )
+                                        : const Text(
+                                            '통신사',
+                                            style: TextStyle(
+                                              color: Colors.black,
+                                              fontSize: 20,
+                                              fontWeight: FontWeight.w500,
+                                              height: 1,
+                                            ),
+                                          );
+                                  }),
+                                ),
                               ),
                               SvgPicture.asset('assets/images/icons/icon_chevron_down_grey.svg'),
                             ],
@@ -181,6 +187,10 @@ class VerificationMobile extends BaseViewWidget<VerificationMobileController> {
                           cursorColor: Colors.black,
                           onChanged: (mobileNumber) => controller!.updateMobileNumber(mobileNumber),
                           keyboardType: TextInputType.number,
+                          inputFormatters: [
+                            FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
+                            FilteringTextInputFormatter.digitsOnly,
+                          ],
                           maxLength: 11,
                         ),
                       )

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/test_name.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
@@ -63,7 +64,11 @@ class VerificationDetail extends BaseViewWidget<VerificationDetailController> {
                   ),
                   maxLength: 8,
                   cursorColor: Colors.black,
-                  keyboardType: TextInputType.name,
+                  keyboardType: TextInputType.number,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
+                    FilteringTextInputFormatter.digitsOnly,
+                  ],
                 ),
                 const Divider(
                   height: 12,
