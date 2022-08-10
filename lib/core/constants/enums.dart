@@ -76,7 +76,6 @@ enum PrefKey {
   refreshToken,
   signInStep,
   socialType,
-  uuid,
   nickname,
   profileImage,
   uaaId,
@@ -99,8 +98,6 @@ extension PrefKeyName on PrefKey {
         return "SIGN_IN_STEP";
       case PrefKey.socialType:
         return "SOCIAL_TYPE";
-      case PrefKey.uuid:
-        return "UUID";
       case PrefKey.uaaId:
         return "UAA_ID";
       case PrefKey.nickname:
@@ -119,7 +116,7 @@ extension PrefKeyName on PrefKey {
   }
 }
 
-enum HiveKey { password, publicKey, secretKey }
+enum HiveKey { password, publicKey, secretKey, uuid }
 
 extension HiveKeyName on HiveKey {
   String get name {
@@ -130,6 +127,8 @@ extension HiveKeyName on HiveKey {
         return "publicKey";
       case HiveKey.secretKey:
         return "secretKey";
+      case HiveKey.uuid:
+        return "uuid";
     }
   }
 }

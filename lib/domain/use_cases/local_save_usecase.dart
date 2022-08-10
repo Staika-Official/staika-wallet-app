@@ -59,7 +59,7 @@ class LocalSaveUseCase {
   }
 
   void saveUuid({required String uuid}) {
-    _localRepository.sharedPrefSave(key: PrefKey.uuid, value: uuid);
+    _localRepository.hiveSave(key: HiveKey.uuid, value: uuid);
   }
 
   void savePassword({required String value}) {
@@ -125,7 +125,7 @@ class LocalSaveUseCase {
   }
 
   Future<String?> loadUuid() {
-    return _localRepository.sharedPrefLoad(key: PrefKey.uuid);
+    return _localRepository.hiveLoad(key: HiveKey.uuid);
   }
 
   Future<String?> loadPassword() {
