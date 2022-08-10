@@ -7,14 +7,14 @@
 ### Android
 
 ```bash
-flutter build [apk | appbundle] --flavor [dev | prod] [--debug | --release(default) | --profile]
+flutter build [apk | appbundle] --flavor [dev | prod] [--debug | --release(default) | --profile] -t lib/main_[dev/stage/prod].dart
 ```
 
 ### iOS
 --export-method 옵션을 넣지 않으면 --export-method app-store가 기본값이다.
 
 ```bash
-flutter build ipa --flavor [dev | prod] --export-method [ad-hoc | app-store(default) | development] [--debug | --release(default) | --profile]
+flutter build ipa --flavor [dev | prod] --export-method [ad-hoc | app-store(default) | development] -t lib/main_[dev/stage/prod].dart [--debug | --release(default) | --profile]
 ```
 
 ## 프로젝트 실행 전 세팅
