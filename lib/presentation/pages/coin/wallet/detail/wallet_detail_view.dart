@@ -245,8 +245,7 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                                   child: Padding(
                                     padding: const EdgeInsets.only(right: 20),
                                     child: Text(
-                                      controller.list[index].source.publicKey,
-                                      overflow: TextOverflow.ellipsis,
+                                      '${controller.list[index].source.publicKey.substring(0, 10)}...${controller.list[index].source.publicKey.substring(controller.list[index].source.publicKey.length - 6)}',
                                       maxLines: 1,
                                       style: const TextStyle(color: Color.fromARGB(255, 165, 165, 165), fontSize: 12),
                                     ),

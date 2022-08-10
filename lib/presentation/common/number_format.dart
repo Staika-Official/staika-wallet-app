@@ -1,19 +1,23 @@
 import 'package:intl/intl.dart';
+import 'package:staika_app/core/constants/enums.dart';
 /// app-flutter
 /// Created by Lim JaeHyo 
 /// Date: 2022/07/13
 /// Time: 3:47 오후
 class NumberFormatUtil {
-  static String getNumberToWon(double value , int decimals){
+  static String getNumberToWon(double value , Currency currency){
     StringBuffer sb = StringBuffer();
-    for (int i = 0; i < decimals; i++) {
-      if(i == decimals-1){
-        sb.write('#');
-        break;
-      }
-      sb.write(0);
-    }
     var f = NumberFormat('###,###,###,###.${sb.toString()}');
+
+    switch(currency){
+      case Currency.krw:
+        f =  NumberFormat('###,###,###,###');
+        break;
+
+      case Currency.usd:
+        f =  NumberFormat('###,###,###,###.##');
+        break;
+    }
     if(value == 0){
       return '0';
     }

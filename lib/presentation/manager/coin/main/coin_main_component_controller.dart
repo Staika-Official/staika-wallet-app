@@ -81,9 +81,10 @@ class CoinComponentController extends BaseCoinGetXController {
         }).where((element) => double.parse(element.balance.uiAmountString) != 0)
         .where((element) => element.priceInfo.isNotEmpty)
         .fold<String>(
+
             currentSumPriceUI.value,
             (previousValue, element) => NumberFormatUtil.getNumberToWon(
-                double.parse(previousValue) + element.priceInfo[currencyIndex.value].price, 4))
+                double.parse(previousValue) + element.priceInfo[currencyIndex.value].price * double.parse(element.balance.uiAmountString), currency))
         .toString();
   }
 

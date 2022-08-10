@@ -133,7 +133,7 @@ abstract class BaseCoinGetXController extends BaseGetXController {
   }
 
   String _getPriceUI(WalletItemModel item) {
-    return _isPriceInfo(item) ? '${currencyString.value} ${NumberFormatUtil.getNumberToWon(item.priceInfo[currencyIndex.value].price * double.parse(amountUI.value), 4)}' : '${currencyString.value} 0';
+    return _isPriceInfo(item) ? '${currencyString.value} ${NumberFormatUtil.getNumberToWon(item.priceInfo[currencyIndex.value].price * double.parse(amountUI.value), currency.value)}' : '${currencyString.value} 0';
   }
 
   String _getPrice(WalletItemModel item) {

@@ -70,7 +70,7 @@ class WalletsUseCase extends BaseUseCase {
               percentChange24h: item2[index].priceInfo[priceIndex].percentChange24h,
               volumeChange24h: item2[index].priceInfo[priceIndex].volumeChange24h,
               isUp: item2[index].priceInfo.isEmpty ? false : item2[index].priceInfo[priceIndex].percentChange1h >= 0,
-              priceUI: NumberFormatUtil.getNumberToWon(item2[index].priceInfo[priceIndex].price, 4),
+              priceUI: NumberFormatUtil.getNumberToWon(item2[index].priceInfo[priceIndex].price, Currency.values.where((element) => element.index == priceIndex).first),
               percentChange1hUI: item2[index].priceInfo[priceIndex].percentChange1h.toStringAsFixed(2),
               marketCapDateTimeUI: item2[index].priceInfo[priceIndex].lastUpdated == '' ? '' : localFormat.format(DateTime.parse(item2[index].priceInfo[priceIndex].lastUpdated).toLocal()).toString());
           priceInfo.add(priceInfoModel);
