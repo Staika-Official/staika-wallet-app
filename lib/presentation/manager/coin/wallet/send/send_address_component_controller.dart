@@ -29,12 +29,14 @@ class SendAddressComponentController extends GetxController {
   @override
   void onClose() {
     _eventQrScan.unregisterListener();
+    _rxWorker.dispose();
     super.onClose();
   }
 
   Worker streamEvent() {
     return ever(qrEvent, (_) {
       textEditingController.text = qrEvent.value.address;
+      address.value = qrEvent.value.address;
     });
   }
 
