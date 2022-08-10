@@ -64,7 +64,7 @@ class WithdrawComplete extends StatelessWidget {
                   ),
                   onPressed: () => {Get.offAllNamed(Routes.login)},
                   child: const Text(
-                    '다음',
+                    '확인',
                     style: TextStyle(
                       color: Colors.white,
                       fontWeight: FontWeight.w500,
