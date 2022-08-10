@@ -45,10 +45,10 @@ class NotificationAlert extends BaseViewWidget<NotificationController> {
               Obx(() {
                 return Switch.adaptive(
                   activeColor: const Color(0xffF97330),
+                  activeTrackColor: const Color(0xffF97330),
                   inactiveTrackColor: const Color.fromRGBO(120, 120, 128, 0.16),
                   thumbColor: MaterialStateProperty.all(Colors.white),
                   overlayColor: MaterialStateProperty.all(Colors.transparent),
-                  trackColor: MaterialStateProperty.all(const Color(0xffF97330)),
                   value: controller!.transactionNotification.value,
                   onChanged: (val) => controller.toggleSwitch(val, 'TRANS'),
                 );
@@ -79,10 +79,10 @@ class NotificationAlert extends BaseViewWidget<NotificationController> {
               Obx(() {
                 return Switch.adaptive(
                   activeColor: const Color(0xffF97330),
+                  activeTrackColor: const Color(0xffF97330),
                   inactiveTrackColor: const Color.fromRGBO(120, 120, 128, 0.16),
                   thumbColor: MaterialStateProperty.all(Colors.white),
                   overlayColor: MaterialStateProperty.all(Colors.transparent),
-                  trackColor: MaterialStateProperty.all(const Color(0xffF97330)),
                   value: controller!.eventNotification.value,
                   onChanged: (val) => controller.toggleSwitch(val, 'EVENT'),
                 );

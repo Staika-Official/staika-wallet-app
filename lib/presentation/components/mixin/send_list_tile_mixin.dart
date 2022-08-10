@@ -38,8 +38,13 @@ mixin SendListTileMixin {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(item.whereType == WhereFromSelectMemberType.favorite ? item.favoritesName : item.nickname),
-            Text(item.publicKey, overflow: TextOverflow.ellipsis),
+            Text(
+              item.whereType == WhereFromSelectMemberType.favorite ? item.favoritesName : item.nickname,
+              overflow: TextOverflow.ellipsis,
+            ),
+            Text(
+              '${item.publicKey.substring(0, 6)}...${item.publicKey.substring(item.publicKey.length - 6)}',
+            ),
           ],
         ),
       ),
@@ -70,17 +75,19 @@ mixin SendListTileMixin {
   }
 
   Widget _getProfileImageAsset(String imageName) {
-    return ClipOval(
-      child: Container(
-        width: 36,
-        height: 36,
-        decoration: BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage(
-              imageName.isEmpty ? 'assets/images/img_default_friends.png' : imageName,
-            ),
-          ),
-        ),
+    return SizedBox(
+      width: 36,
+      height: 36,
+      child: CircleAvatar(
+        radius: 36,
+        backgroundColor: Colors.white,
+        foregroundImage: imageName.isNotEmpty
+            ? NetworkImage(
+                imageName,
+              )
+            : const AssetImage(
+                'assets/images/img_default_friends.png',
+              ) as ImageProvider,
       ),
     );
   }

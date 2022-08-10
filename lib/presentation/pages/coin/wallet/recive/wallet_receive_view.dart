@@ -100,7 +100,12 @@ class WalletReceive extends BaseViewWidget<CoinReceiveController> {
                   ),
                 ),
                 onPressed: () async {
-                  await Share.share(controller!.publicKey.value);
+                  final box = getContext().findRenderObject() as RenderBox?;
+
+                  await Share.share(
+                    controller!.publicKey.value,
+                    sharePositionOrigin: box!.localToGlobal(Offset.zero) & box.size,
+                  );
                 },
                 child: const Text(
                   '주소 공유',

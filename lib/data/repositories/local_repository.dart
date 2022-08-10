@@ -21,9 +21,9 @@ class LocalRepository {
     await box.close();
   }
 
-  Future<String> hiveLoad({required HiveKey key}) async {
+  Future<String?> hiveLoad({required HiveKey key}) async {
     final Box box = await Hive.openBox('user');
-    String loadData = await box.get(key.name);
+    String? loadData = await box.get(key.name);
     await box.close();
     return loadData;
   }

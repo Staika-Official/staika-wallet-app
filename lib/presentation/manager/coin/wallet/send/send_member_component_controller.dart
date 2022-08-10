@@ -17,9 +17,7 @@ import 'package:staika_app/presentation/manager/common/base_get_controller.dart'
 /// Date: 2022/06/10
 /// Time: 11:16 오전
 ///
-class SendMemberComponentController extends BaseGetXController
-    with ScrollControllerMixIn
-    implements SelectFavoriteImp<SendModel> {
+class SendMemberComponentController extends BaseGetXController with ScrollControllerMixIn implements SelectFavoriteImp<SendModel> {
   final RxList<SendModel> friends = List<SendModel>.empty().obs;
   final RxString searchKeyword = RxString('');
   final SendUseCase _sendUseCase = SendUseCase();
@@ -39,12 +37,8 @@ class SendMemberComponentController extends BaseGetXController
     textEditingController.addListener(() {
       setEditText(textEditingController.text);
     });
-    setListScrollController(
-        listScrollController!,
-        () => searchMember(
-            cursorAddress: friends.last.publicKey, cursorNickname: friends.last.nickname));
-    _onEventSendMainViewTabIndex =
-        OnEventSendMainViewTabIndex(_event, WhereFromSelectMemberType.recent);
+    setListScrollController(listScrollController!, () => searchMember(cursorAddress: friends.last.publicKey, cursorNickname: friends.last.nickname));
+    _onEventSendMainViewTabIndex = OnEventSendMainViewTabIndex(_event, WhereFromSelectMemberType.recent);
     _event.stream.listen((index) {
       friends.clear();
       clearText();
@@ -66,17 +60,30 @@ class SendMemberComponentController extends BaseGetXController
     textEditingController.clear();
   }
 
-  searchMember({isDone = false,String cursorAddress = "", String cursorNickname = ""}) async {
-    if (searchKeyword.value.isEmpty) {
+  searchMember({isDone = false, String cursorAddress = "", String cursorNickname = ""}) async {
+    if (searchKeyword.value.isEmpty || searchKeyword.value.length < 4) {
+      Get.showSnackbar(
+        const GetSnackBar(
+          borderRadius: 50,
+          backgroundColor: Color.fromRGBO(0, 0, 0, 0.6),
+          maxWidth: 300,
+          margin: EdgeInsets.only(
+            bottom: 20,
+          ),
+          animationDuration: Duration(milliseconds: 200),
+          duration: Duration(seconds: 3),
+          messageText: Text(
+            '4자 이상 입력해주세요',
+            style: TextStyle(color: Colors.white),
+          ),
+        ),
+      );
       return;
     }
-    if(isDone){
+    if (isDone) {
       friends.clear();
     }
-    friends.addAll(await _sendUseCase.searchMember(
-        cursorAddress: cursorAddress,
-        cursorNickname: cursorNickname,
-        keyWord: searchKeyword.value));
+    friends.addAll(await _sendUseCase.searchMember(cursorAddress: cursorAddress, cursorNickname: cursorNickname, keyWord: searchKeyword.value));
   }
 
   @override

@@ -60,13 +60,14 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
                         alignment: Alignment.topCenter,
                         child: CircleAvatar(
                           radius: 35,
-                          backgroundImage: logic.user.value.profileImageUrl.isNotEmpty
+                          backgroundColor: Colors.white,
+                          foregroundImage: logic.user.value.profileImageUrl.isNotEmpty
                               ? NetworkImage(
-                            logic.user.value.profileImageUrl,
-                          )
+                                  logic.user.value.profileImageUrl,
+                                )
                               : const AssetImage(
-                            'assets/images/coin_main_profile.png',
-                          ) as ImageProvider,
+                                  'assets/images/img_default_friends.png',
+                                ) as ImageProvider,
                         ),
                       );
                     }),
@@ -124,7 +125,7 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
                               },
                               child: Image.asset('assets/images/ic_switch.png')),
                           Obx(() {
-                            return  SizedBox(
+                            return SizedBox(
                               width: 30,
                               child: Text(
                                 logic.isKRW.value ? 'KRW' : 'USD',
@@ -138,15 +139,13 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
                     ),
                   ),
                 ),
-
                 const SizedBox(
                   height: 12,
                 ),
                 Obx(() {
                   return Column(
                     children: <Widget>[
-                      ...logic.walletModelItems.value.itemList
-                          .map((e) => _getWalletItemWidget(logic, e)),
+                      ...logic.walletModelItems.value.itemList.map((e) => _getWalletItemWidget(logic, e)),
                     ],
                   );
                 }),
@@ -182,9 +181,7 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
                         Container(
                           margin: const EdgeInsets.only(right: 11),
                           width: 36,
-                          child: ClipRRect(
-                              borderRadius: BorderRadius.circular(20),
-                              child: Image.network(controller.logoUrl.value)),
+                          child: ClipRRect(borderRadius: BorderRadius.circular(20), child: Image.network(controller.logoUrl.value)),
                         ),
                         Visibility(
                           visible: item.isNew,
@@ -216,8 +213,7 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
                             children: [
                               Text(
                                 controller.increaseValue.value,
-                                style:
-                                TextStyle(fontSize: 12, color: controller.increaseColor.value),
+                                style: TextStyle(fontSize: 12, color: controller.increaseColor.value),
                               ),
                             ],
                           ),
@@ -243,8 +239,7 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
                         Text(item.tokenInfo.symbol, style: const TextStyle(fontSize: 14)),
                       ],
                     ),
-                    Text(controller.priceUI.value,
-                        style: const TextStyle(fontSize: 10, color: Colors.grey)),
+                    Text(controller.priceUI.value, style: const TextStyle(fontSize: 10, color: Colors.grey)),
                   ],
                 ),
               ],

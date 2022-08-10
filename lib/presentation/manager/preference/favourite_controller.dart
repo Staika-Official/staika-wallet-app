@@ -71,7 +71,23 @@ class FavouriteController extends BaseGetXController with KeyboardVisibilityMixi
   }
 
   searchMember({String cursorAddress = "", String cursorNickname = ""}) async {
-    if (searchKeyword.value.isEmpty) {
+    if (searchKeyword.value.isEmpty || searchKeyword.value.length < 4) {
+      Get.showSnackbar(
+        const GetSnackBar(
+          borderRadius: 50,
+          backgroundColor: Color.fromRGBO(0, 0, 0, 0.6),
+          maxWidth: 300,
+          margin: EdgeInsets.only(
+            bottom: 20,
+          ),
+          animationDuration: Duration(milliseconds: 200),
+          duration: Duration(seconds: 3),
+          messageText: Text(
+            '4자 이상 입력해주세요',
+            style: TextStyle(color: Colors.white),
+          ),
+        ),
+      );
       return;
     }
     if (searchList.isEmpty) {
@@ -99,9 +115,8 @@ class FavouriteController extends BaseGetXController with KeyboardVisibilityMixi
     friends.value = [];
   }
 
-  void addToFavourite() {
+  void addToFavourite() async {
+    friends.value = await _sendUseCase.refreshFavouriteList(walletAddress.value, favouriteName.value);
     Get.back();
-    _sendUseCase.addFavorite(walletAddress.value, favouriteName.value);
-    getFavoriteList();
   }
 }

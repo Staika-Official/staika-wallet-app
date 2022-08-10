@@ -51,7 +51,8 @@ class MyPage extends BaseViewWidget<MyPageController> {
                         children: <Widget>[
                           CircleAvatar(
                             radius: 35,
-                            backgroundImage: controller!.pickedImage.value != null
+                            backgroundColor: Colors.white,
+                            foregroundImage: controller!.pickedImage.value != null
                                 ? FileImage(
                                     File(controller.pickedImage.value!.path),
                                   ) as ImageProvider
@@ -60,7 +61,7 @@ class MyPage extends BaseViewWidget<MyPageController> {
                                         controller.user.value.profileImageUrl,
                                       ) as ImageProvider
                                     : AssetImage(
-                                        'assets/images/coin_main_profile.png',
+                                        'assets/images/img_default_friends.png',
                                       ) as ImageProvider,
                           ),
                           controller.isEditMode.value
