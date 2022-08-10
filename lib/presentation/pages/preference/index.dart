@@ -126,12 +126,13 @@ class Preferences extends BaseViewWidget<PreferenceController> {
                   Obx(() {
                     return CircleAvatar(
                       radius: 22.5,
-                      backgroundImage: controller!.user.value.profileImageUrl.isNotEmpty
+                      backgroundColor: Colors.white,
+                      foregroundImage: controller!.user.value.profileImageUrl.isNotEmpty
                           ? NetworkImage(
                               controller.user.value.profileImageUrl,
                             ) as ImageProvider
                           : AssetImage(
-                              'assets/images/coin_main_profile.png',
+                              'assets/images/img_default_friends.png',
                             ) as ImageProvider,
                     );
                   }),

@@ -70,17 +70,19 @@ mixin SendListTileMixin {
   }
 
   Widget _getProfileImageAsset(String imageName) {
-    return ClipOval(
-      child: Container(
-        width: 36,
-        height: 36,
-        decoration: BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage(
-              imageName.isEmpty ? 'assets/images/img_default_friends.png' : imageName,
-            ),
-          ),
-        ),
+    return SizedBox(
+      width: 36,
+      height: 36,
+      child: CircleAvatar(
+        radius: 36,
+        backgroundColor: Colors.white,
+        foregroundImage: imageName.isNotEmpty
+            ? NetworkImage(
+                imageName,
+              )
+            : const AssetImage(
+                'assets/images/img_default_friends.png',
+              ) as ImageProvider,
       ),
     );
   }
