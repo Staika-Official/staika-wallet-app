@@ -99,9 +99,8 @@ class FavouriteController extends BaseGetXController with KeyboardVisibilityMixi
     friends.value = [];
   }
 
-  void addToFavourite() {
+  void addToFavourite() async {
+    friends.value = await _sendUseCase.refreshFavouriteList(walletAddress.value, favouriteName.value);
     Get.back();
-    _sendUseCase.addFavorite(walletAddress.value, favouriteName.value);
-    getFavoriteList();
   }
 }

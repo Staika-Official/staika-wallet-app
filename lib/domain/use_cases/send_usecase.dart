@@ -139,4 +139,35 @@ class SendUseCase extends BaseUseCase {
   _removeFavorite(int id) {
     helper.execute((ct) => _favoriteRepositoryImpl.deleteFavorite(ct, id), (p0) => null, isShowProgress: false, isOverLapCheck: false);
   }
+
+  Future<List<SendModel>> refreshFavouriteList(String address, String favoritesName) async {
+    final Completer<List<SendModel>> completer = Completer();
+    final SendFavoriteModel model = SendFavoriteModel(address: address, favoritesName: favoritesName);
+
+    helper.syncExecute2<WalletMemberEntity, List<WalletMemberEntity>>((ct) => _favoriteRepositoryImpl.postFavorite(ct, model), (ct, a) => _favoriteRepositoryImpl.getFavoriteList(ct), (walletMember, walletMemberList) {
+      final List<SendModel> tempList = [];
+
+      walletMemberList.asMap().forEach((index, value) {
+        final SendModel model = SendModel(
+          publicKey: value.publicKey,
+          userId: value.userId,
+          favoritesName: value.favoritesName,
+          email: value.email,
+          favoritesId: value.favoritesId,
+          nickname: value.nickname,
+          profileImageUrl: value.profileImageUrl,
+          walletId: value.walletId,
+          walletName: value.walletName,
+          whereType: WhereFromSelectMemberType.favorite,
+          isFavorite: value.favoritesName.isNotEmpty,
+          viewType: value.email.isEmpty ? 2 : 3,
+          idx: index,
+        );
+        tempList.add(model);
+      });
+
+      completer.complete(tempList);
+    });
+    return completer.future;
+  }
 }
