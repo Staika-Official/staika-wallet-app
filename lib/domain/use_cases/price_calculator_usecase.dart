@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 /// app-flutter
@@ -34,7 +35,7 @@ class PriceCalculatorUseCase {
   }
 
   String addStringNumber(
-      {required String maxValue, required String currentValue, required String inputValue}) {
+      {required String maxValue, required String currentValue, required String inputValue ,required int decimals}) {
     
     if (currentValue == '0') {
       if(double.parse(maxValue) >= double.parse(inputValue)){
@@ -42,12 +43,19 @@ class PriceCalculatorUseCase {
       }
       return maxValue;
     }
+
     ///현재 값이 최대값 보다 클때
-    String sumValue = '$currentValue$inputValue';
+    final String sumValue = '$currentValue$inputValue';
+    var decimalCount = maxValue.indexOf('.') + decimals;
     if (double.parse(maxValue) <= (double.parse(sumValue))) {
-      return maxValue;
+        return maxValue;
     }
-    return sumValue;
+
+    try {
+      return sumValue.substring(0,decimalCount);
+    } catch (e) {
+      return sumValue;
+    }
   }
   String priceTransaction({required String currentValue , required String onePrice}){
     if(double.parse(currentValue) == 0) {

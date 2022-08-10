@@ -74,6 +74,7 @@ class SendPriceController extends BaseCoinGetXController {
 
     resultRx.listen((value) {
       priceTransaction.value = _useCase.priceTransaction(currentValue: value, onePrice: price.value);
+      //fixme: _isPriceZero(value);
       isFeeCheck.value = value == '0' || value == '0.' ? false : true;
     });
     isShortage.listen((isShortage) {
@@ -82,6 +83,16 @@ class SendPriceController extends BaseCoinGetXController {
     isNext.listen((isNext) {
       resultMsg.value = isNext ? '코인을 송금하시겠습니까?' : '송금할수 없습니다';
     });
+  }
+  
+  _isPriceZero(String value){
+    String temp = value;
+    while(temp.endsWith('0')){
+      print(temp);
+      temp.substring(0,temp.length-1);
+    }
+    print('aaa = ${temp}');
+    return temp;
   }
 
   @override
@@ -110,7 +121,7 @@ class SendPriceController extends BaseCoinGetXController {
   }
 
   void addStringNumber(String input) {
-    resultRx.value = _useCase.addStringNumber(maxValue: amountTakeFee.value, currentValue: resultRx.value, inputValue: input);
+    resultRx.value = _useCase.addStringNumber(maxValue: amountTakeFee.value, currentValue: resultRx.value, inputValue: input,decimals: _priceEventUseCase.priceEvent.value.itemModel.tokenInfo.decimals);
   }
 
   void initResultString() {
