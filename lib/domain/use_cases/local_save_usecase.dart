@@ -121,7 +121,7 @@ class LocalSaveUseCase {
   }
 
   Future<Currency> loadDisplayCurrency() async {
-    return Currency.values.byName((await _localRepository.sharedPrefLoad(key: PrefKey.currency))!);
+    return Currency.values.byName((await _localRepository.sharedPrefLoad(key: PrefKey.currency)) ?? Currency.krw.name);
   }
 
   Future<String?> loadUuid() {

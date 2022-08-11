@@ -4,6 +4,7 @@ import 'package:staika_app/data/models/member_update_model.dart';
 import 'package:staika_app/data/models/send_favorite_model.dart';
 import 'package:staika_app/data/models/send_transfer_model.dart';
 import 'package:staika_app/data/models/sign_in_social_model.dart';
+import 'package:staika_app/data/models/sign_out_social_model.dart';
 import 'package:staika_app/data/models/sign_up_verify_email_model.dart';
 import 'package:staika_app/data/models/terms_history_model.dart';
 import 'package:staika_app/data/models/wallet_secretkey_model.dart';
@@ -94,7 +95,7 @@ abstract class RestClient {
 
   ///로그아웃
   @DELETE("/api/sign-out")
-  Future<void> deleteSignOut(@CancelRequest() CancelToken cancelToken);
+  Future<void> deleteSignOut(@CancelRequest() CancelToken cancelToken, @Body() SignOutSocialModel signOutSocialModel);
 
   ///로그인후 id 얻기위한 uua account
   @GET("/api/account")

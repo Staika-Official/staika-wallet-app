@@ -39,8 +39,8 @@ class Login extends BaseViewWidget<LoginController> {
                       GestureDetector(
                         onTap: F.appFlavor!.name == Flavor.DEV.name
                             ? () {
-                                print('Removed All Data');
-                                LocalSaveUseCase().removeAllData();
+                                // print('Removed All Data');
+                                // LocalSaveUseCase().removeAllData();
                               }
                             : () => null,
                         child: Image.asset('assets/images/icons/icon_brand_image.png', width: 45),

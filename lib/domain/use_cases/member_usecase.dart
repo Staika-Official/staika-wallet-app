@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:staika_app/data/models/member_update_model.dart';
 import 'package:staika_app/data/models/member_user_model.dart';
+import 'package:staika_app/data/models/sign_out_social_model.dart';
 import 'package:staika_app/data/repositories/member_repo_impl.dart';
 import 'package:staika_app/data/repositories/uaa_repo_impl.dart';
 import 'package:staika_app/domain/entity/member_user_entity.dart';
@@ -56,9 +57,14 @@ class MemberUseCase extends BaseUseCase {
     return completer.future;
   }
 
-  Future<void> signOut() {
+  Future<void> signOut() async{
     final Completer<void> completer = Completer();
-    helper.execute<void>((cancelToken) => _accountRepoImpl.signOut(cancelToken), (isSuccess) => completer.complete());
+    String? deviceId = await _localSaveUseCase.loadUuid();
+    if(deviceId == null || deviceId.isEmpty){
+      completer.completeError('DeviceId가 없습니다');
+    }
+    SignOutSocialModel model = SignOutSocialModel(deviceId: deviceId!);
+    helper.execute<void>((cancelToken) => _accountRepoImpl.signOut(cancelToken, model), (isSuccess) => completer.complete());
     return completer.future;
   }
 }

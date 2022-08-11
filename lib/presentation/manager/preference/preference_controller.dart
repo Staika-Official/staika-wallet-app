@@ -44,9 +44,10 @@ class PreferenceController extends BaseGetXController {
   }
 
   logout() async {
-    await _memberUseCase.signOut();
-    _localSaveUseCase.removeTokens();
-    AuthService.to.signInStep.value = SignInStep.init;
-    Get.offAllNamed(Routes.init);
+    _memberUseCase.signOut().then((value) {
+      _localSaveUseCase.removeTokens();
+      AuthService.to.signInStep.value = SignInStep.init;
+      Get.offAllNamed(Routes.init);
+    }, onError: (err) => sendErrorMessage(err));
   }
 }

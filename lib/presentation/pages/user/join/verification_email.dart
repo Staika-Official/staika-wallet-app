@@ -101,9 +101,7 @@ class VerificationEmail extends BaseViewWidget<VerificationEmailController> {
                     ? () {
                         FocusScope.of(getContext()).requestFocus(FocusNode());
                         controller.sendEmail((errMsg) {
-                          showSnackbar(
-                            contentText: 'asdf $errMsg',
-                          );
+                          showSnackbar(contentText: errMsg);
                         });
                       }
                     : null,
