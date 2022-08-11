@@ -37,7 +37,7 @@
 			<string>Editor</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>kakaoe8ea291eec9e97b48d48a97ef89d283e</string>
+				<string>$(KAKAO_SDK)</string>
 			</array>
 		</dict>
 	</array>
