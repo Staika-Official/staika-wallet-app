@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:staika_app/data/models/member_update_model.dart';
+import 'package:staika_app/data/models/sign_out_social_model.dart';
 import 'package:staika_app/domain/entity/member_user_entity.dart';
 import 'package:staika_app/domain/entity/uaa_user_entity.dart';
 
@@ -14,7 +15,7 @@ abstract class UaaAccountRepository {
 
   Future<MemberUserEntity> postProfileImage(CancelToken token, String id, FormData profileImageForm);
 
-  Future<void> signOut(CancelToken token);
+  Future<void> signOut(CancelToken token, SignOutSocialModel signOutSocialModel);
 
   Future<void> withdrawAccount(CancelToken token);
 }
