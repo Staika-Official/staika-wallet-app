@@ -29,7 +29,7 @@
         <action android:name="android.intent.action.VIEW" />
         <category android:name="android.intent.category.DEFAULT" />
         <category android:name="android.intent.category.BROWSABLE" />
-        <data android:scheme="kakaofa0fa3062cb5ef31a36c16fe46f0b80c" android:host="oauth"/>
+        <data android:scheme="kakaoe8ea291eec9e97b48d48a97ef89d283e" android:host="oauth"/>
       </intent-filter>
     </activity>
   </application>
