@@ -99,6 +99,9 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
+      builder: (context, child) {
+        return MediaQuery(data: MediaQuery.of(context).copyWith(textScaleFactor: 1), child: child!);
+      },
       title: 'Flutter Demo',
       theme: ThemeData(
         fontFamily: 'Pretendard',
