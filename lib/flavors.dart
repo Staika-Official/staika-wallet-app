@@ -30,6 +30,19 @@ extension FlavorServerUrl on Flavor {
     }
   }
 }
+
+extension FlavorKakaoSdk on Flavor {
+  String get nativeAppKey {
+    switch(this){
+      case Flavor.DEV:
+      case Flavor.STAGE:
+        return 'e8ea291eec9e97b48d48a97ef89d283e';
+      case Flavor.PROD:
+        return '7c5aef0e356ab764222543efbe469776';
+    }
+  }
+}
+
 class F {
   static Flavor? appFlavor;
 
