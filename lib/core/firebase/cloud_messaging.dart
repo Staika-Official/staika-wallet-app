@@ -7,19 +7,18 @@ import 'package:staika_app/data/repositories/shared_pref.dart';
 late AndroidNotificationChannel channel;
 late FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin;
 
-//TODO. 개발자 계정 생성 후, iOS 클라이언트 셋업이 필요함.
 Future<void> initFcm() async {
   await requestPermission();
 
   await FirebaseMessaging.instance.getToken().then((value) {
-    if(value != null && value.isNotEmpty) {
+    if (value != null && value.isNotEmpty) {
       print('get fcmToken : $value');
       SharedPref.getInstance().saveData(PrefKey.fcmToken, value);
     }
   });
 
   FirebaseMessaging.instance.onTokenRefresh.listen((fcmToken) {
-    if(fcmToken.isNotEmpty) {
+    if (fcmToken.isNotEmpty) {
       SharedPref.getInstance().saveData(PrefKey.fcmToken, fcmToken);
     }
     print('refresh fcmToken : $fcmToken');
