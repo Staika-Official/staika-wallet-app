@@ -75,16 +75,17 @@ class CoinComponentController extends BaseCoinGetXController {
   void setCurrentSumPriceUI(List<WalletItemModel> item, Currency currency) {
     currentSumPriceUI.value = '0';
 
-    currentSumPriceUI.value = item.map((e) {
+    currentSumPriceUI.value = item
+        .map((e) {
           e.currency = currency;
           return e;
-        }).where((element) => double.parse(element.balance.uiAmountString) != 0)
+        })
+        .where((element) => double.parse(element.balance.uiAmountString) != 0)
         .where((element) => element.priceInfo.isNotEmpty)
         .fold<String>(
-
             currentSumPriceUI.value,
-            (previousValue, element) => NumberFormatUtil.getNumberToWon(
-                double.parse(previousValue) + element.priceInfo[currencyIndex.value].price * double.parse(element.balance.uiAmountString), currency))
+            (previousValue, element) =>
+                NumberFormatUtil.getNumberToWon(double.parse(previousValue) + element.priceInfo[currencyIndex.value].price * double.parse(element.balance.uiAmountString), currency))
         .toString();
   }
 
@@ -109,7 +110,6 @@ class CoinComponentController extends BaseCoinGetXController {
 
   Future<MemberUserModel> initMemberInfo() async {
     MemberUserModel user = await _memberUseCase.getMemberUserInfo();
-    if (user.nickname == '' || user.nickname == user.email) user.nickname = await _memberUseCase.nickname;
     return user;
   }
 }

@@ -78,7 +78,7 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
                 ),
                 Obx(() {
                   return Text(
-                    logic.user.value.nickname,
+                    logic.user.value.nickname == '' || logic.user.value.nickname == logic.user.value.email ? '사용자' : logic.user.value.nickname,
                     style: const TextStyle(fontSize: 14, color: Colors.grey),
                   );
                 }),

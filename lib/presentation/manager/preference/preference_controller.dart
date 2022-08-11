@@ -12,7 +12,6 @@ import 'package:staika_app/presentation/manager/common/base_get_controller.dart'
 class PreferenceController extends BaseGetXController {
   final MemberUseCase _memberUseCase = MemberUseCase();
   final LocalSaveUseCase _localSaveUseCase = LocalSaveUseCase();
-  final RxString displayNickname = ''.obs;
   final RxBool isCertified = false.obs;
   final Rx<MemberUserModel> user = Rx(MemberUserModel(id: -1));
   late OnEventMemberUserModel _eventMemberUserModel;
@@ -37,7 +36,6 @@ class PreferenceController extends BaseGetXController {
   @override
   void onReady() async {
     super.onReady();
-    // displayNickname.value = await _memberUseCase.nickname;
     user.update((user) async {
       user!.nickname = await _memberUseCase.nickname;
       user.profileImageUrl = await _memberUseCase.profileImageUrl;

@@ -146,7 +146,7 @@ class MyPage extends BaseViewWidget<MyPageController> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: <Widget>[
                               Text(
-                                controller.user.value.nickname == '' ? controller.displayNickname.value : controller.user.value.nickname,
+                                controller.user.value.nickname == '' || controller.user.value.nickname == controller.user.value.email ? '사용자' : controller.user.value.nickname,
                                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
                               ),
                               InkWell(

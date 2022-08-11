@@ -42,6 +42,7 @@ class MemberUseCase extends BaseUseCase {
     final Completer<MemberUserEntity> completer = Completer();
     helper.execute<MemberUserEntity>((cancelToken) => _accountRepoImpl.updateMemberInfo(cancelToken, user.id.toString(), user), (user) {
       _localSaveUseCase.saveNickname(nickname: user.nickname);
+      _localSaveUseCase.saveProfileImage(profileImageUrl: user.profileImageUrl);
       completer.complete(user);
     }, isOverLapCheck: false);
     return completer.future;
