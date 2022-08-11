@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/event/event_bus.dart';
@@ -16,6 +18,7 @@ class SendCoinCompletionController extends BaseCoinGetXController implements OnE
       Rx(PriceEvent(secretKey: '', sendModel: SendModel(), itemModel: WalletItemModel(priceInfo: <PriceInfoModel>[], solPriceInfo: <PriceInfoModel>[]), feeEntity: const WalletFeeEntity()));
   RxBool finishNetwork = RxBool(false);
   RxString resultMessage = RxString('전송중');
+  Rx<Color> resultColor = Rx(Colors.black);
   RxString animationSrc = RxString('assets/images/coin_success.json');
   RxString address = RxString('');
   RxString sendFee = RxString('');
@@ -40,10 +43,12 @@ class SendCoinCompletionController extends BaseCoinGetXController implements OnE
     _walletsUseCase.postTransfer(account: account, destination: destination, password: secretKey, amount: amount).then((value) {
       finishNetwork.value = true;
       resultMessage.value = '보내기 신청 완료';
+      resultColor.value = Colors.black;
     }, onError: (error) {
       finishNetwork.value = true;
       animationSrc.value = 'assets/images/coin_failed.json';
-      resultMessage.value = '보내기 신청 실패';
+      resultMessage.value = error;
+      resultColor.value = Colors.red;
     });
   }
 
