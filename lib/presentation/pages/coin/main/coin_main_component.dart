@@ -90,7 +90,7 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        '${logic.currentSumPriceUI} ${logic.currencyString.value}',
+                        '${logic.currencyString.value} ${logic.currentSumPriceUI}',
                         style: const TextStyle(fontSize: 26),
                       ),
                       const SizedBox(
