@@ -35,7 +35,7 @@ class AccountActivation extends BaseViewWidget<AccountActivationController>{
                   Container(
                     margin: const EdgeInsets.only(top: 16),
                     child: const Text(
-                      '휴면 해제 하시겠습니까?',
+                      '탈퇴 후 14일 이내 로그인 시\n기존 회원정보 계정으로 복구됩니다.\n복구를 하시겠습니까?',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 16,
@@ -100,7 +100,7 @@ class AccountActivation extends BaseViewWidget<AccountActivationController>{
                           controller!.activationAccount();
                         },
                         child: const Text(
-                          '휴면 해제 진행',
+                          '계정 복구 진행',
                           style: TextStyle(
                             color: Colors.white,
                             fontWeight: FontWeight.w500,
