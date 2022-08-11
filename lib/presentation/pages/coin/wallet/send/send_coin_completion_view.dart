@@ -47,10 +47,11 @@ class SendCoinCompletionView
                   }),
                   Container(
                     margin: const EdgeInsets.symmetric(vertical: 20),
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
                     child: Obx(() {
                       return Text(
                         controller.resultMessage.value,
-                        style: const TextStyle(fontSize: 20),
+                        style: TextStyle(fontSize: 20,color: controller.resultColor.value),
                       );
                     }),
                   ),
