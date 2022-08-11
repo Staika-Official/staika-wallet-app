@@ -12,31 +12,13 @@ class VerificationCertCode extends BaseViewWidget<VerificationCertCodeController
 
   void showConfirmationSnackbar() {
     showSnackbar(
-      contentText: const Text(
-        '인증코드가 재전송 되었습니다.',
-        textAlign: TextAlign.center,
-        style: TextStyle(
-          color: Colors.white,
-          fontWeight: FontWeight.w500,
-          fontSize: 16,
-          height: 1,
-        ),
-      ),
+      contentText: '인증코드가 재전송 되었습니다.',
     );
   }
 
   void showVerificationResult() {
     showSnackbar(
-      contentText: const Text(
-        '\u{1F389} 본인인증이 완료되었습니다. \u{1F389}',
-        textAlign: TextAlign.center,
-        style: TextStyle(
-          color: Colors.white,
-          fontWeight: FontWeight.w500,
-          fontSize: 16,
-          height: 1,
-        ),
-      ),
+      contentText: '\u{1F389} 본인인증이 완료되었습니다. \u{1F389}',
     );
   }
 

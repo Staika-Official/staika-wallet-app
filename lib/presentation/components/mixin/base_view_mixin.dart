@@ -16,28 +16,32 @@ mixin BaseViewMixin {
   final Rxn<BuildContext> _context = Rxn<BuildContext>();
   final ErrorView _errorView = ErrorView();
 
-  baseViewMixinInit(BuildContext context,NetworkState state){
+  baseViewMixinInit(BuildContext context, NetworkState state) {
     setContext(context);
     setNetworkDataHelper(state);
   }
 
   setContext(BuildContext context) {
     _context.value = context;
+
     ///프로그래스바 설정
     _isProgress.listen((value) {
       value ? showProgressBarUI() : dismissProgressBarUI();
     });
   }
-  RxBool getProgressValue(){
+
+  RxBool getProgressValue() {
     return _isProgress;
   }
-  RxBool getErrorProgress(){
+
+  RxBool getErrorProgress() {
     return _isErrorProgress;
   }
-  setEventMessage(BaseGetXController controller){
+
+  setEventMessage(BaseGetXController controller) {
     controller.errorEvent.listen((event) {
       if (event.message.isNotEmpty) {
-        showErrorMessage(event ,_errorView);
+        showErrorMessage(event, _errorView);
       }
     });
   }
@@ -79,8 +83,7 @@ mixin BaseViewMixin {
   }
 
   void showProgressBarUI() {
-    Get.dialog(const Center(child: CircularProgressIndicator()),
-        useSafeArea: true, barrierDismissible: false);
+    Get.dialog(const Center(child: CircularProgressIndicator()), useSafeArea: true, barrierDismissible: false);
   }
 
   void dismissProgressBarUI() {
@@ -95,12 +98,7 @@ mixin BaseViewMixin {
     }
   }
 
-  void showBottom(
-      {double? height,
-      required Widget contentsWidget,
-      bool isScrollControlled = true,
-      bool isDismissible = false,
-      bool enableDrag = true}) {
+  void showBottom({double? height, required Widget contentsWidget, bool isScrollControlled = true, bool isDismissible = false, bool enableDrag = true}) {
     Get.bottomSheet(
         Container(
           height: height,
@@ -121,28 +119,36 @@ mixin BaseViewMixin {
         enableDrag: enableDrag);
   }
 
-  void showSnackbar(
-      {required Text contentText,
-      Duration duration = const Duration(seconds: 3),
-      Duration animationDuration = const Duration(milliseconds: 200)}) {
+  void showSnackbar({
+    required String contentText,
+    Duration duration = const Duration(seconds: 3),
+    Duration animationDuration = const Duration(milliseconds: 200),
+    double bottom = 100,
+  }) {
     Get.showSnackbar(
       GetSnackBar(
-        borderRadius: 50,
-        backgroundColor: const Color.fromRGBO(0, 0, 0, 0.6),
-        maxWidth: 300,
-        margin: const EdgeInsets.only(
-          bottom: 100,
-        ),
-        animationDuration: animationDuration,
-        duration: duration,
-        messageText: contentText,
-      ),
+          borderRadius: 50,
+          backgroundColor: const Color.fromRGBO(0, 0, 0, 0.6),
+          maxWidth: 300,
+          margin: EdgeInsets.only(
+            bottom: bottom,
+          ),
+          animationDuration: animationDuration,
+          duration: duration,
+          messageText: Text(
+            contentText,
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              color: Colors.white,
+              fontWeight: FontWeight.w500,
+              fontSize: 16,
+              height: 1,
+            ),
+          )),
     );
   }
 
-  void showErrorMessage(ErrorMessageEvent event ,ErrorView view){
-    showBottom(height: _context.value!.size!.height * 0.35,
-        contentsWidget: view.singleErrorBottomWidget(event.message, () => Get.back(), title: event.title));
+  void showErrorMessage(ErrorMessageEvent event, ErrorView view) {
+    showBottom(height: _context.value!.size!.height * 0.35, contentsWidget: view.singleErrorBottomWidget(event.message, () => Get.back(), title: event.title));
   }
-
 }

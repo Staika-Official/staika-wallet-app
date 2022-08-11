@@ -49,13 +49,7 @@ class WalletReceive extends BaseViewWidget<CoinReceiveController> {
           onPressed: () {
             Clipboard.setData(ClipboardData(text: controller.publicKey.value));
             showSnackbar(
-              contentText: const Text(
-                '주소가 복사 되었습니다.',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: Colors.white,
-                ),
-              ),
+              contentText: '주소가 복사 되었습니다.',
             );
             // Get.snackbar('', '주소가 복사 되었습니다.',snackPosition: SnackPosition.BOTTOM);
           },

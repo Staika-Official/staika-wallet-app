@@ -28,7 +28,7 @@ class SendPassWordConfirmView extends BaseViewWidget<SendPasswordConfirmControll
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: TextField(
                     textInputAction: TextInputAction.done,
-                    onSubmitted: (value) =>  controller.isConfirmPassword(errorMessage),
+                    onSubmitted: (value) => controller.isConfirmPassword(errorMessage),
                     obscureText: true,
                     enableSuggestions: false,
                     autocorrect: false,
@@ -56,9 +56,11 @@ class SendPassWordConfirmView extends BaseViewWidget<SendPasswordConfirmControll
                   borderRadius: BorderRadius.circular(10),
                 ),
               ),
-              onPressed: controller.password.isEmpty ? null : () {
-                controller.isConfirmPassword(errorMessage);
-              },
+              onPressed: controller.password.isEmpty
+                  ? null
+                  : () {
+                      controller.isConfirmPassword(errorMessage);
+                    },
               child: const Text('확인'),
             );
           }),
@@ -66,7 +68,8 @@ class SendPassWordConfirmView extends BaseViewWidget<SendPasswordConfirmControll
       ],
     );
   }
-  errorMessage(String msg){
-    showSnackbar(contentText: Text(msg, textAlign: TextAlign.center,style: const TextStyle(color: Colors.white),),);
+
+  errorMessage(String msg) {
+    showSnackbar(contentText: msg);
   }
 }

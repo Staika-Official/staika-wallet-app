@@ -8,6 +8,7 @@ import 'package:staika_app/core/event/on_event/on_event_listener_impl.dart';
 import 'package:staika_app/data/models/send_model.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/send_usecase.dart';
+import 'package:staika_app/presentation/components/mixin/base_view_mixin.dart';
 import 'package:staika_app/presentation/components/mixin/scroll_controller_mixin.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/select_favorite_imp.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
@@ -17,7 +18,7 @@ import 'package:staika_app/presentation/manager/common/base_get_controller.dart'
 /// Date: 2022/06/10
 /// Time: 11:16 오전
 ///
-class SendMemberComponentController extends BaseGetXController with ScrollControllerMixIn implements SelectFavoriteImp<SendModel> {
+class SendMemberComponentController extends BaseGetXController with ScrollControllerMixIn, BaseViewMixin implements SelectFavoriteImp<SendModel> {
   final RxList<SendModel> friends = List<SendModel>.empty().obs;
   final RxString searchKeyword = RxString('');
   final SendUseCase _sendUseCase = SendUseCase();
@@ -62,22 +63,7 @@ class SendMemberComponentController extends BaseGetXController with ScrollContro
 
   searchMember({isDone = false, String cursorAddress = "", String cursorNickname = ""}) async {
     if (searchKeyword.value.isEmpty || searchKeyword.value.length < 4) {
-      Get.showSnackbar(
-        const GetSnackBar(
-          borderRadius: 50,
-          backgroundColor: Color.fromRGBO(0, 0, 0, 0.6),
-          maxWidth: 300,
-          margin: EdgeInsets.only(
-            bottom: 20,
-          ),
-          animationDuration: Duration(milliseconds: 200),
-          duration: Duration(seconds: 3),
-          messageText: Text(
-            '4자 이상 입력해주세요',
-            style: TextStyle(color: Colors.white),
-          ),
-        ),
-      );
+      showSnackbar(contentText: '4자 이상 입력해주세요', bottom: 20);
       return;
     }
     if (isDone) {

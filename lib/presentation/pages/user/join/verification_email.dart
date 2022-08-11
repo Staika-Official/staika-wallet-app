@@ -13,7 +13,7 @@ class VerificationEmail extends BaseViewWidget<VerificationEmailController> {
 
   @override
   bool setIsLeadingShow({bool isLeadingShow = true}) {
-    if(Get.previousRoute.isEmpty){
+    if (Get.previousRoute.isEmpty) {
       return false;
     }
     return Get.previousRoute != Get.currentRoute;
@@ -97,12 +97,16 @@ class VerificationEmail extends BaseViewWidget<VerificationEmailController> {
                     borderRadius: BorderRadius.circular(10),
                   ),
                 ),
-                onPressed: controller!.isValidEmail.value ? () {
-                  FocusScope.of(getContext()).requestFocus(FocusNode());
-                  controller.sendEmail((errMsg){
-                    showSnackbar(contentText: Text('asdf $errMsg', textAlign : TextAlign.center, style: TextStyle(color: Colors.white),));
-                  });
-                } : null,
+                onPressed: controller!.isValidEmail.value
+                    ? () {
+                        FocusScope.of(getContext()).requestFocus(FocusNode());
+                        controller.sendEmail((errMsg) {
+                          showSnackbar(
+                            contentText: 'asdf $errMsg',
+                          );
+                        });
+                      }
+                    : null,
                 child: const Text('인증 코드 발송'));
           }),
         ),

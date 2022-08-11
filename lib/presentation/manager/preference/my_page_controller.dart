@@ -11,10 +11,11 @@ import 'package:staika_app/domain/entity/member_user_entity.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/domain/use_cases/member_usecase.dart';
+import 'package:staika_app/presentation/components/mixin/base_view_mixin.dart';
 import 'package:staika_app/presentation/components/mixin/keyboard_visibility_mixin.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
-class MyPageController extends BaseGetXController with KeyboardVisibilityMixin {
+class MyPageController extends BaseGetXController with KeyboardVisibilityMixin, BaseViewMixin {
   final ImagePicker _picker = ImagePicker();
   final MemberUseCase _memberUseCase = MemberUseCase();
   final LocalSaveUseCase _localSaveUseCase = LocalSaveUseCase();
@@ -77,6 +78,7 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin {
   }
 
   void updateMemberInfo() async {
+    if (user.value.nickname.length < 3) {}
     MemberUpdateModel updateUserModel = MemberUpdateModel(id: user.value.id);
 
     if (pickedImage.value != null) {
