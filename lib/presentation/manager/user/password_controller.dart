@@ -12,9 +12,13 @@ class PasswordController extends GetxController {
     Get.bottomSheet(
       isDismissible: false,
       Container(
-        decoration: BoxDecoration(
+        padding: const EdgeInsets.symmetric(vertical: 20),
+        decoration: const BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(20),
+              topRight: Radius.circular(20),
+            )
         ),
         child: SafeArea(
           child: Column(
@@ -23,7 +27,7 @@ class PasswordController extends GetxController {
                 child: Column(
                   children: [
                     Container(
-                      margin: const EdgeInsets.only(top: 60, bottom: 25),
+                      margin: const EdgeInsets.only(top: 25, bottom: 25),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(20),
                       ),
@@ -45,7 +49,7 @@ class PasswordController extends GetxController {
                       ),
                     ),
                     const Padding(
-                      padding: EdgeInsets.only(top: 14),
+                      padding: EdgeInsets.only(top: 10),
                       child: Text(
                         '스타이카 월렛은 회원님의 비밀번호를\n저장하지 않기 때문에 비밀번호 찾기 또한\n불가능 합니다. 설정하신 비밀번호는\n반드시 안전하게 보관해 주시길 바랍니다.',
                         textAlign: TextAlign.center,
@@ -63,7 +67,7 @@ class PasswordController extends GetxController {
                 width: double.infinity,
                 padding: EdgeInsets.symmetric(horizontal: 15),
                 child: MaterialButton(
-                  height: 60,
+                  height: 50,
                   elevation: 0,
                   color: Colors.black,
                   disabledColor: const Color(0xffe8e8e8),

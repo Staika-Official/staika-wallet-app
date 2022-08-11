@@ -30,18 +30,25 @@ class WalletsUseCase extends BaseUseCase {
   final PostTransferRepositoryImpl _transfer = PostTransferRepositoryImpl();
 
   Future<List<AccountInfoEntity>> _getInfo(CancelToken token) async {
-    final LocalSaveUseCase saveUseCase = LocalSaveUseCase();
-    final String? publicKey = await saveUseCase.loadPublicKey();
-    return _account.getAccountInfo(token, publicKey!);
+    return _account.getAccountInfo(token, await _getLocalPublicKey());
   }
 
+  Future<String> _getLocalPublicKey() async{
+    final LocalSaveUseCase saveUseCase = LocalSaveUseCase();
+    final String? publicKey = await saveUseCase.loadPublicKey();
+    return publicKey ?? '';
+  }
   Future<List<PriceInfoEntity>> _getPriceInfo(CancelToken token, String mint) {
     return _priceRepo.getPriceInfo(token, mint);
   }
 
-  Future<WalletModel> getWalletModels({Function(String err)? error}) {
+  Future<WalletModel> getWalletModels({Function(String err)? error}) async{
     Completer<WalletModel> completer = Completer();
+    final hasPublicKey = await _getLocalPublicKey();
+    if(hasPublicKey.isEmpty){
+      completer.completeError('지갑 없음 에러');
 
+    }
     helper.syncExecute2<List<AccountInfoEntity>, List<PriceInfoEntity>>((cancelToken) => _getInfo(cancelToken), (cancelToken, item) {
       final StringBuffer sb = StringBuffer();
       item.asMap().forEach((index, value) {

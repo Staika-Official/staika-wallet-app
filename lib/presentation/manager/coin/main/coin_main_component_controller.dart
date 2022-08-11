@@ -47,6 +47,11 @@ class CoinComponentController extends BaseCoinGetXController {
       walletModelItems.value = value;
       update();
     }, onError: (error) {
+      if(error == '지갑 없음 에러'){
+        _localSaveUseCase.saveSignInStep(step: SignInStep.password);
+        Get.offAllNamed(Routes.walletPassword);
+        return;
+      }
       sendErrorMessage(error);
     });
   }

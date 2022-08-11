@@ -99,6 +99,9 @@ class LoginUseCase extends BaseUseCase {
           // 이메일 인증 완료 상태
           else {
             helper.execute<WalletEntity>((ct) => getWalletSecretKeyRepository.getWalletSecretKey(ct), (WalletEntity model) {
+              if (model.publicKey.isEmpty) {
+                completer.complete(LoginStatus.successButNotWallet);
+              }
               localSaveUseCase.saveSecretKey(value: model.secretKey);
               localSaveUseCase.savePublicKey(value: model.publicKey);
 
