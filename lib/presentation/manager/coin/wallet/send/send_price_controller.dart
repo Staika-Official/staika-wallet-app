@@ -74,8 +74,8 @@ class SendPriceController extends BaseCoinGetXController {
 
     resultRx.listen((value) {
       priceTransaction.value = _useCase.priceTransaction(currentValue: value, onePrice: price.value);
-      //fixme: _isPriceZero(value);
-      isFeeCheck.value = value == '0' || value == '0.' ? false : true;
+
+      isFeeCheck.value = _isPriceZero(value);
     });
     isShortage.listen((isShortage) {
       isNext.value = !isShortage;
@@ -85,14 +85,11 @@ class SendPriceController extends BaseCoinGetXController {
     });
   }
   
-  _isPriceZero(String value){
-    String temp = value;
-    while(temp.endsWith('0')){
-      print(temp);
-      temp.substring(0,temp.length-1);
-    }
-    print('aaa = ${temp}');
-    return temp;
+  bool _isPriceZero(String value){
+      final String tempReplace = value.replaceAll('.', '');
+      final int result = int.parse(tempReplace);
+    return result != 0;
+
   }
 
   @override
