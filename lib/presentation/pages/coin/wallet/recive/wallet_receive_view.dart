@@ -103,7 +103,7 @@ class WalletReceive extends BaseViewWidget<CoinReceiveController> {
                   final box = getContext().findRenderObject() as RenderBox?;
 
                   await Share.share(
-                    controller!.publicKey.value,
+                    '${controller!.publicKey.value} ', //TODO. 공백이 있어야만 스트링으로 인식되는 문제가 있음
                     sharePositionOrigin: box!.localToGlobal(Offset.zero) & box.size,
                   );
                 },
