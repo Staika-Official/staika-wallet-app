@@ -39,13 +39,19 @@ class MemberUseCase extends BaseUseCase {
     return completer.future;
   }
 
-  Future<MemberUserEntity> updateMemberInfo(MemberUpdateModel user) async {
+  Future<MemberUserEntity> updateMemberInfo(MemberUpdateModel user, {Function? errFunc}) async {
     final Completer<MemberUserEntity> completer = Completer();
-    helper.execute<MemberUserEntity>((cancelToken) => _accountRepoImpl.updateMemberInfo(cancelToken, user.id.toString(), user), (user) {
-      _localSaveUseCase.saveNickname(nickname: user.nickname);
-      _localSaveUseCase.saveProfileImage(profileImageUrl: user.profileImageUrl);
-      completer.complete(user);
-    }, isOverLapCheck: false);
+    helper.execute<MemberUserEntity>(
+        (cancelToken) => _accountRepoImpl.updateMemberInfo(cancelToken, user.id.toString(), user),
+        (user) {
+          _localSaveUseCase.saveNickname(nickname: user.nickname);
+          _localSaveUseCase.saveProfileImage(profileImageUrl: user.profileImageUrl);
+          completer.complete(user);
+        },
+        isOverLapCheck: false,
+        error: (errMsg) {
+          errFunc!(errMsg);
+        });
     return completer.future;
   }
 
@@ -57,10 +63,10 @@ class MemberUseCase extends BaseUseCase {
     return completer.future;
   }
 
-  Future<void> signOut() async{
+  Future<void> signOut() async {
     final Completer<void> completer = Completer();
     String? deviceId = await _localSaveUseCase.loadUuid();
-    if(deviceId == null || deviceId.isEmpty){
+    if (deviceId == null || deviceId.isEmpty) {
       completer.completeError('DeviceId가 없습니다');
     }
     SignOutSocialModel model = SignOutSocialModel(deviceId: deviceId!);

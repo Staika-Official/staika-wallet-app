@@ -78,7 +78,10 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin, 
   }
 
   void updateMemberInfo() async {
-    if (user.value.nickname.length < 3) {}
+    if (user.value.nickname.length < 3) {
+      showSnackbar(contentText: '닉네임은 3글자 이상 입력해 주세요.');
+      return;
+    }
     MemberUpdateModel updateUserModel = MemberUpdateModel(id: user.value.id);
 
     if (pickedImage.value != null) {
@@ -91,7 +94,10 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin, 
       if (user.value.email != user.value.nickname) {
         updateUserModel.nickname = user.value.nickname;
       }
-      final MemberUserEntity updatedUser = await _memberUseCase.updateMemberInfo(updateUserModel);
+      final MemberUserEntity updatedUser = await _memberUseCase.updateMemberInfo(updateUserModel, errFunc: (errMsg) {
+        showSnackbar(contentText: errMsg);
+        return;
+      });
       RxEventBus.getInstance().postEvent(MemberUserModel.fromJson(updatedUser.toJson()));
     }
     toggleEditMode();
