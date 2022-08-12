@@ -1,4 +1,5 @@
 import 'package:animate_do/animate_do.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
@@ -62,7 +63,7 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
                           radius: 35,
                           backgroundColor: Colors.white,
                           foregroundImage: logic.user.value.profileImageUrl.isNotEmpty
-                              ? NetworkImage(
+                              ? CachedNetworkImageProvider(
                                   logic.user.value.profileImageUrl,
                                 )
                               : const AssetImage(
@@ -181,7 +182,14 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
                         Container(
                           margin: const EdgeInsets.only(right: 11),
                           width: 36,
-                          child: ClipRRect(borderRadius: BorderRadius.circular(20), child: Image.network(controller.logoUrl.value)),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(20),
+                            child: CachedNetworkImage(
+                              imageUrl: controller.logoUrl.value,
+                              placeholder: (context, url) => const CircularProgressIndicator(),
+                              errorWidget: (context, url, error) => const Icon(Icons.error),
+                            ),
+                          ),
                         ),
                         Visibility(
                           visible: item.isNew,

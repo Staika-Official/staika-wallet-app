@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -60,7 +61,14 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                                 margin: const EdgeInsets.only(right: 5),
                                 width: 20,
                                 height: 20,
-                                child: ClipRRect(borderRadius: BorderRadius.circular(20), child: Image.network(controller.logoUrl.value)),
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(20),
+                                  child: CachedNetworkImage(
+                                    imageUrl: controller.logoUrl.value,
+                                    placeholder: (context, url) => const CircularProgressIndicator(),
+                                    errorWidget: (context, url, error) => const Icon(Icons.error),
+                                  ),
+                                ),
                               ),
                               Text(
                                 controller.tokenName.value,

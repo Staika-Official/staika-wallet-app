@@ -6,10 +6,10 @@ import 'package:staika_app/presentation/pages/user/withdrawal/withdraw_confirm_c
 import 'package:staika_app/presentation/pages/user/withdrawal/withdraw_info_component.dart';
 
 class WithdrawAccount extends BaseViewWidget<WithdrawAccountController> {
-  WithdrawAccount({Key? key})
-      : super(key: key, controller: WithdrawAccountController());
+  WithdrawAccount({Key? key}) : super(key: key, controller: WithdrawAccountController());
 
-  Widget setAppBarTitleChildWidget(WithdrawAccountController? controller) {
+  @override
+  Widget setAppbarTitleChildWidget(WithdrawAccountController? controller) {
     return const Text(
       '회원 탈퇴 신청',
       style: TextStyle(
@@ -24,9 +24,11 @@ class WithdrawAccount extends BaseViewWidget<WithdrawAccountController> {
   @override
   Widget buildChildWidget(WithdrawAccountController? controller) {
     return Obx(() {
-      return controller!.isWithdrawable.value
-          ? WithdrawConfirm(controller: controller)
-          : WithdrawInfo(controller: controller);
+      if (controller!.isLoading.value) {
+        return Container();
+      } else {
+        return controller.isWithdrawable.value ? WithdrawConfirm(controller: controller) : WithdrawInfo(controller: controller);
+      }
     });
   }
 }

@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -128,10 +129,10 @@ class Preferences extends BaseViewWidget<PreferenceController> {
                       radius: 22.5,
                       backgroundColor: Colors.white,
                       foregroundImage: controller!.user.value.profileImageUrl.isNotEmpty
-                          ? NetworkImage(
+                          ? CachedNetworkImageProvider(
                               controller.user.value.profileImageUrl,
-                            ) as ImageProvider
-                          : AssetImage(
+                            )
+                          : const AssetImage(
                               'assets/images/img_default_friends.png',
                             ) as ImageProvider,
                     );

@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/presentation/components/page_header_title.dart';
@@ -13,7 +14,7 @@ class WithdrawInfo extends StatelessWidget {
         .map((account) => AccountInfoComponent(
               coinImage: account.tokenInfo.logoUrl,
               coinName: account.tokenInfo.name,
-              amount: account.balance.amount.toString(),
+              amount: account.balance.uiAmountString,
               symbol: account.tokenInfo.symbol,
             ))
         .toList();
@@ -91,9 +92,10 @@ class AccountInfoComponent extends StatelessWidget {
                 height: 18,
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(18),
-                  child: Image.network(
-                    coinImage,
-                    fit: BoxFit.fitWidth,
+                  child: CachedNetworkImage(
+                    imageUrl: coinImage,
+                    placeholder: (context, url) => const CircularProgressIndicator(),
+                    errorWidget: (context, url, error) => const Icon(Icons.error),
                   ),
                 ),
               ),

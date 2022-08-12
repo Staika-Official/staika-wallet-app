@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
@@ -10,11 +11,8 @@ import 'package:staika_app/presentation/manager/coin/wallet/send/send_coin_compl
 /// Created by Lim JaeHyo
 /// Date: 2022/06/21
 /// Time: 6:28 오후
-class SendCoinCompletionView
-    extends BaseViewWidget<SendCoinCompletionController> {
-  SendCoinCompletionView({Key? key}) : super(key: key,
-      controller: SendCoinCompletionController(),
-      disableSafeArea: true);
+class SendCoinCompletionView extends BaseViewWidget<SendCoinCompletionController> {
+  SendCoinCompletionView({Key? key}) : super(key: key, controller: SendCoinCompletionController(), disableSafeArea: true);
 
   @override
   bool setIsLeadingShow({bool isLeadingShow = true}) {
@@ -40,9 +38,7 @@ class SendCoinCompletionView
                       margin: const EdgeInsets.only(top: 20),
                       width: 90,
                       height: 90,
-                      child: controller.finishNetwork.isTrue ?
-                      Lottie.asset(controller.animationSrc.value, repeat: false)
-                          : const Spacer(),
+                      child: controller.finishNetwork.isTrue ? Lottie.asset(controller.animationSrc.value, repeat: false) : const Spacer(),
                     );
                   }),
                   Container(
@@ -51,7 +47,7 @@ class SendCoinCompletionView
                     child: Obx(() {
                       return Text(
                         controller.resultMessage.value,
-                        style: TextStyle(fontSize: 20,color: controller.resultColor.value),
+                        style: TextStyle(fontSize: 20, color: controller.resultColor.value),
                       );
                     }),
                   ),
@@ -65,16 +61,16 @@ class SendCoinCompletionView
                           height: 36,
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(20),
-                            child: Image.network(
-                                controller.priceEvent.value.itemModel.tokenInfo
-                                    .logoUrl
+                            child: CachedNetworkImage(
+                              imageUrl: controller.priceEvent.value.itemModel.tokenInfo.logoUrl,
+                              placeholder: (context, url) => const CircularProgressIndicator(),
+                              errorWidget: (context, url, error) => const Icon(Icons.error),
                             ),
                           ),
                         ),
                         const SizedBox(width: 6),
                         Text(
-                          '${controller.priceEvent.value.amount} ${controller
-                              .priceEvent.value.itemModel.tokenInfo.symbol}',
+                          '${controller.priceEvent.value.amount} ${controller.priceEvent.value.itemModel.tokenInfo.symbol}',
                           style: const TextStyle(fontSize: 26),
                         ),
                       ],
@@ -83,11 +79,10 @@ class SendCoinCompletionView
                   Container(
                     margin: const EdgeInsets.symmetric(vertical: 20),
                     padding: const EdgeInsets.all(15),
-                    decoration: BoxDecoration(
-                        color: const Color.fromARGB(255, 239, 239, 239),
-                        borderRadius: BorderRadius.circular(15.0)),
+                    decoration: BoxDecoration(color: const Color.fromARGB(255, 239, 239, 239), borderRadius: BorderRadius.circular(15.0)),
                     child: Obx(() {
-                      return Text(controller.address.value,
+                      return Text(
+                        controller.address.value,
                         style: const TextStyle(fontSize: 16),
                       );
                     }),
@@ -99,14 +94,12 @@ class SendCoinCompletionView
                       children: <Widget>[
                         const Text(
                           '예상 송금 수수료',
-                          style: TextStyle(fontSize: 16,
-                              color: Color.fromARGB(255, 123, 123, 123)),
+                          style: TextStyle(fontSize: 16, color: Color.fromARGB(255, 123, 123, 123)),
                         ),
                         Obx(() {
-                          return Text(controller.sendFee.value,
-                            style: const TextStyle(
-                                fontSize: 16,
-                                color: Color.fromARGB(255, 123, 123, 123)),
+                          return Text(
+                            controller.sendFee.value,
+                            style: const TextStyle(fontSize: 16, color: Color.fromARGB(255, 123, 123, 123)),
                           );
                         }),
                       ],
@@ -116,28 +109,24 @@ class SendCoinCompletionView
                     return Visibility(
                       visible: controller.makeFee.value.isNotEmpty,
                       child: Container(
-                        margin: const EdgeInsets.only(
-                            left: 20, right: 20, top: 50),
+                        margin: const EdgeInsets.only(left: 20, right: 20, top: 50),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: <Widget>[
                             const Text(
                               '계정 생성 수수료',
-                              style: TextStyle(fontSize: 16,
-                                  color: Color.fromARGB(255, 123, 123, 123)),
+                              style: TextStyle(fontSize: 16, color: Color.fromARGB(255, 123, 123, 123)),
                             ),
-                            Text(controller.makeFee.value,
-                              style: const TextStyle(
-                                  fontSize: 16,
-                                  color: Color.fromARGB(255, 123, 123, 123)),
+                            Text(
+                              controller.makeFee.value,
+                              style: const TextStyle(fontSize: 16, color: Color.fromARGB(255, 123, 123, 123)),
                             ),
                           ],
                         ),
                       ),
                     );
                   }),
-                  Container(margin: const EdgeInsets.only(top: 20),
-                      child: const Divider()),
+                  Container(margin: const EdgeInsets.only(top: 20), child: const Divider()),
                   Container(
                     margin: const EdgeInsets.only(left: 20, right: 20, top: 20),
                     child: Row(
@@ -159,16 +148,15 @@ class SendCoinCompletionView
                     ),
                   ),
                   Container(
-                    margin: const EdgeInsets.only(
-                        left: 20, right: 20, top: 10, bottom: 20),
+                    margin: const EdgeInsets.only(left: 20, right: 20, top: 10, bottom: 20),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: <Widget>[
                         const SizedBox(),
                         Obx(() {
-                          return Text(controller.remainBalanceCurrency.value,
-                            style: const TextStyle(fontSize: 14, color: Color
-                                .fromARGB(255, 123, 123, 123)),
+                          return Text(
+                            controller.remainBalanceCurrency.value,
+                            style: const TextStyle(fontSize: 14, color: Color.fromARGB(255, 123, 123, 123)),
                           );
                         }),
                       ],
@@ -178,9 +166,7 @@ class SendCoinCompletionView
                     return Visibility(
                       visible: controller.remainSolBalance.isNotEmpty,
                       child: Container(
-                        margin: const EdgeInsets.only(left: 20,
-                            right: 20,
-                            top: 20),
+                        margin: const EdgeInsets.only(left: 20, right: 20, top: 20),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: <Widget>[
@@ -203,17 +189,14 @@ class SendCoinCompletionView
                     return Visibility(
                       visible: controller.remainSolBalance.isNotEmpty,
                       child: Container(
-                        margin: const EdgeInsets.only(
-                            left: 20, right: 20, top: 10, bottom: 20),
+                        margin: const EdgeInsets.only(left: 20, right: 20, top: 10, bottom: 20),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: <Widget>[
                             const SizedBox(),
                             Text(
                               controller.remainSolBalanceCurrency.value,
-                              style: const TextStyle(
-                                  fontSize: 14, color: Color
-                                  .fromARGB(255, 123, 123, 123)),
+                              style: const TextStyle(fontSize: 14, color: Color.fromARGB(255, 123, 123, 123)),
                             ),
                           ],
                         ),

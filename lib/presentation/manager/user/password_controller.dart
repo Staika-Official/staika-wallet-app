@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -14,12 +15,11 @@ class PasswordController extends GetxController {
       Container(
         padding: const EdgeInsets.symmetric(vertical: 20),
         decoration: const BoxDecoration(
-          color: Colors.white,
+            color: Colors.white,
             borderRadius: BorderRadius.only(
               topLeft: Radius.circular(20),
               topRight: Radius.circular(20),
-            )
-        ),
+            )),
         child: SafeArea(
           child: Column(
             children: [
@@ -34,9 +34,10 @@ class PasswordController extends GetxController {
                       width: 80,
                       height: 80,
                       clipBehavior: Clip.antiAlias,
-                      child: Image.network(
-                        "https://picsum.photos/80/80",
-                        fit: BoxFit.cover,
+                      child: CachedNetworkImage(
+                        imageUrl: "https://picsum.photos/80/80",
+                        placeholder: (context, url) => const CircularProgressIndicator(),
+                        errorWidget: (context, url, error) => const Icon(Icons.error),
                       ),
                     ),
                     const Text(

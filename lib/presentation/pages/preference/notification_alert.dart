@@ -6,7 +6,8 @@ import 'package:staika_app/presentation/manager/preference/notification_controll
 class NotificationAlert extends BaseViewWidget<NotificationController> {
   NotificationAlert({Key? key}) : super(key: key, controller: NotificationController());
 
-  Widget setAppBarTitleChildWidget(NotificationController? controller) {
+  @override
+  Widget setAppbarTitleChildWidget(NotificationController? controller) {
     return const Text(
       '알림',
       style: TextStyle(

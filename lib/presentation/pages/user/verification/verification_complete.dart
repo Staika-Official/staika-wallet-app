@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
@@ -26,9 +27,10 @@ class VerificationComplete extends StatelessWidget {
                             borderRadius: BorderRadius.circular(20),
                           ),
                           clipBehavior: Clip.antiAlias,
-                          child: Image.network(
-                            "https://picsum.photos/150/150",
-                            fit: BoxFit.cover,
+                          child: CachedNetworkImage(
+                            imageUrl: "https://picsum.photos/150/150",
+                            placeholder: (context, url) => const CircularProgressIndicator(),
+                            errorWidget: (context, url, error) => const Icon(Icons.error),
                           ),
                         ),
                         const Padding(

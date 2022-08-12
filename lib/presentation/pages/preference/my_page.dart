@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -26,6 +27,9 @@ class MyPage extends BaseViewWidget<MyPageController> {
         textAlign: TextAlign.center,
         style: TextStyle(
           color: Colors.black,
+          fontSize: 16,
+          fontWeight: FontWeight.w500,
+          height: 18 / 16,
         ),
       ),
     );
@@ -55,12 +59,12 @@ class MyPage extends BaseViewWidget<MyPageController> {
                             foregroundImage: controller!.pickedImage.value != null
                                 ? FileImage(
                                     File(controller.pickedImage.value!.path),
-                                  ) as ImageProvider
+                                  )
                                 : controller.user.value.profileImageUrl.isNotEmpty
-                                    ? NetworkImage(
+                                    ? CachedNetworkImageProvider(
                                         controller.user.value.profileImageUrl,
-                                      ) as ImageProvider
-                                    : AssetImage(
+                                      )
+                                    : const AssetImage(
                                         'assets/images/img_default_friends.png',
                                       ) as ImageProvider,
                           ),

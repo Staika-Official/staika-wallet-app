@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/data/models/send_model.dart';
@@ -82,7 +83,7 @@ mixin SendListTileMixin {
         radius: 36,
         backgroundColor: Colors.white,
         foregroundImage: imageName.isNotEmpty
-            ? NetworkImage(
+            ? CachedNetworkImageProvider(
                 imageName,
               )
             : const AssetImage(

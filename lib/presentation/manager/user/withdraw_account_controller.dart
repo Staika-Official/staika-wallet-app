@@ -12,6 +12,7 @@ class WithdrawAccountController extends BaseGetXController {
   final LocalSaveUseCase _localSaveUseCase = LocalSaveUseCase();
   final Rx<List<AccountInfoEntity>> accounts = Rx([]);
   final Rx<List<BoardPostsModel>> withdrawInfoList = Rx([]);
+  final RxBool isLoading = RxBool(true);
 
   RxBool get isWithdrawable {
     return accounts.value.every((account) => account.balance.amount == 0).obs;
@@ -31,6 +32,7 @@ class WithdrawAccountController extends BaseGetXController {
     super.onInit();
     accounts.value = await _withdrawUseCase.getAccountInfo();
     withdrawInfoList.value = await _withdrawUseCase.getWithdrawInfo();
+    isLoading.value = false;
   }
 
   void checkAllSteps() {
