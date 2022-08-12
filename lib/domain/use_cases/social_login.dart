@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:flutter/services.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:kakao_flutter_sdk/kakao_flutter_sdk.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
@@ -49,20 +52,41 @@ class GoogleLogin implements SocialLogin {
 class KakaoLogin implements SocialLogin {
   @override
   Future<String> getToken() async {
-    OAuthToken? token;
-    try {
-      token = await UserApi.instance.loginWithKakaoTalk();
-    } catch (e) {
-      try {
-        token = await UserApi.instance.loginWithKakaoAccount();
-      } catch (e) {
-        print('Kakao Login Failed');
-      }
+    Completer<String> completer = Completer();
+    if(await isKakaoTalkInstalled()){
+      UserApi.instance.loginWithKakaoTalk().then((value){
+        completer.complete(value.accessToken);
+      }, onError: (err){
+        if (err is PlatformException) {
+          if(err.code != 'CANCELED'){
+            UserApi.instance.loginWithKakaoAccount().then((value) {
+              completer.complete(value.accessToken);
+            }, onError: (err){
+              if (err is PlatformException) {
+                completer.completeError(err.message ?? 'PlatformException ${err.code}');
+              }else{
+                completer.completeError(err.toString());
+              }
+            });
+          }else{
+            completer.completeError(err.message ?? 'PlatformException ${err.code}');
+          }
+        }else{
+          completer.completeError(err.toString());
+        }
+      });
+    }else{
+      UserApi.instance.loginWithKakaoAccount().then((value) {
+        completer.complete(value.accessToken);
+      }, onError: (err){
+        if (err is PlatformException) {
+          completer.completeError(err.message ?? 'PlatformException ${err.code}');
+        }else{
+          completer.completeError(err.toString());
+        }
+      });
     }
-    if (token != null) {
-      return token.accessToken;
-    }
-    return '';
+    return completer.future;
   }
 }
 
