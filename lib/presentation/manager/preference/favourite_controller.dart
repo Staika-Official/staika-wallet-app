@@ -74,12 +74,7 @@ class FavouriteController extends BaseGetXController with KeyboardVisibilityMixi
       showSnackbar(contentText: '4자 이상 입력해주세요', bottom: 20);
       return;
     }
-    if (searchList.isEmpty) {
-      searchList.value = await _sendUseCase.searchMember(cursorAddress: cursorAddress, cursorNickname: cursorNickname, keyWord: searchKeyword.value);
-    } else {
-      List<SendModel> list = await _sendUseCase.searchMember(cursorAddress: cursorAddress, cursorNickname: cursorNickname, keyWord: searchKeyword.value);
-      searchList.addAll(list);
-    }
+    searchList.value = await _sendUseCase.searchMember(cursorAddress: cursorAddress, cursorNickname: cursorNickname, keyWord: searchKeyword.value);
   }
 
   updateText(String text, RxString target) {

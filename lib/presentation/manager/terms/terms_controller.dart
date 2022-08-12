@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:staika_app/data/models/member_user_model.dart';
 import 'package:staika_app/data/models/terms_history_model.dart';
 import 'package:staika_app/data/repositories/board_post_impl.dart';
-import 'package:staika_app/data/repositories/term_repo_impl.dart';
 import 'package:staika_app/domain/entity/board_posts_entity.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/member_usecase.dart';

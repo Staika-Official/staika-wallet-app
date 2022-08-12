@@ -77,7 +77,7 @@ class SendUseCase extends BaseUseCase {
 
   Future<List<SendModel>> searchMember({String cursorAddress = "", String cursorNickname = "", required String keyWord}) {
     final Completer<List<SendModel>> completer = Completer();
-    Map<String, dynamic> tempMap = {'cursor-address': cursorAddress, 'cursor-nickname': cursorNickname, "keyWord": keyWord, "size": 30};
+    Map<String, dynamic> tempMap = {'cursor-address': cursorAddress, 'cursor-nickname': cursorNickname, "keyword": keyWord, "size": 30};
     helper.execute<List<WalletMemberEntity>>((ct) => memberRepositoryImpl.searchMember(ct, tempMap), (item) {
       final List<SendModel> tempList = [];
       item.asMap().forEach((index, value) {
@@ -144,7 +144,8 @@ class SendUseCase extends BaseUseCase {
     final Completer<List<SendModel>> completer = Completer();
     final SendFavoriteModel model = SendFavoriteModel(address: address, favoritesName: favoritesName);
 
-    helper.syncExecute2<WalletMemberEntity, List<WalletMemberEntity>>((ct) => _favoriteRepositoryImpl.postFavorite(ct, model), (ct, a) => _favoriteRepositoryImpl.getFavoriteList(ct), (walletMember, walletMemberList) {
+    helper.syncExecute2<WalletMemberEntity, List<WalletMemberEntity>>((ct) => _favoriteRepositoryImpl.postFavorite(ct, model), (ct, a) => _favoriteRepositoryImpl.getFavoriteList(ct),
+        (walletMember, walletMemberList) {
       final List<SendModel> tempList = [];
 
       walletMemberList.asMap().forEach((index, value) {
