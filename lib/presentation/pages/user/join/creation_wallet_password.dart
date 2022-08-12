@@ -13,6 +13,14 @@ class CreationWalletPassword
       : super(key: key, controller: CreationWalletPasswordController());
 
   @override
+  bool setIsLeadingShow({bool isLeadingShow = true}) {
+    if (Get.previousRoute.isEmpty) {
+      return false;
+    }
+    return Get.previousRoute != Get.currentRoute;
+  }
+
+  @override
   Widget buildChildWidget(CreationWalletPasswordController? controller) {
     controller!.isOneTime.listen((p0) {
       if (p0) {

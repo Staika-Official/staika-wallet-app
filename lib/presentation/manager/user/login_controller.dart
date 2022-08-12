@@ -53,7 +53,7 @@ class LoginController extends BaseGetXController {
       case LoginStatus.successButNotWallet:
         localSaveUseCase.saveSocialType(type: socialType);
         localSaveUseCase.saveSignInStep(step: SignInStep.password);
-        Get.offAllNamed(Routes.walletPassword);
+        Get.offAllNamed(Routes.joinCreationWalletPassword);
         break;
     }
     return false;
