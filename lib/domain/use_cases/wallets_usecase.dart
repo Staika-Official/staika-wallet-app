@@ -79,7 +79,7 @@ class WalletsUseCase extends BaseUseCase {
               isUp: item2[index].priceInfo.isEmpty ? false : item2[index].priceInfo[priceIndex].percentChange1h >= 0,
               priceUI: NumberFormatUtil.getNumberToWon(item2[index].priceInfo[priceIndex].price, Currency.values.where((element) => element.index == priceIndex).first),
               percentChange1hUI: item2[index].priceInfo[priceIndex].percentChange1h.toStringAsFixed(2),
-              marketCapDateTimeUI: item2[index].priceInfo[priceIndex].lastUpdated == '' ? '' : localFormat.format(DateTime.parse(item2[index].priceInfo[priceIndex].lastUpdated).toLocal()).toString());
+              marketCapDateTimeUI: item2[index].priceInfo[priceIndex].lastUpdated == '' ? '' : localFormat.format(DateTime.parse(item2[index].priceInfo[priceIndex].lastUpdated).toLocal()));
           priceInfo.add(priceInfoModel);
         });
         tempList.add(WalletItemModel(
@@ -139,7 +139,7 @@ class WalletsUseCase extends BaseUseCase {
             confirmationStatus: e.confirmationStatus,
             err: e.err,
             solScanUrl: e.solscanUrl,
-            timestamp: localFormat.format(DateTime.parse(e.timestamp)),
+            timestamp: localFormat.format(DateTime.parse(e.timestamp).toLocal()),
             transactionType: tempType,
             transactionAmountUI: transactionAmount,
             transactionMonitorUrl: e.transactionMonitorUrl,

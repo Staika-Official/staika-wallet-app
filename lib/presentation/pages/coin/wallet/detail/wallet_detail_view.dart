@@ -81,6 +81,9 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                           ],
                         ),
                       ),
+                      const SizedBox(
+                        width: 44,
+                      )
                     ],
                   ),
                   flexibleSpace: FlexibleSpaceBar(
