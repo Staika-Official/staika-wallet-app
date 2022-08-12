@@ -49,7 +49,7 @@ class CoinComponentController extends BaseCoinGetXController {
     }, onError: (error) {
       if(error == '지갑 없음 에러'){
         _localSaveUseCase.saveSignInStep(step: SignInStep.password);
-        Get.offAllNamed(Routes.walletPassword);
+        Get.offAllNamed(Routes.joinCreationWalletPassword);
         return;
       }
       sendErrorMessage(error);
