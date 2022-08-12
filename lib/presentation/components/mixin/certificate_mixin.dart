@@ -30,14 +30,14 @@ mixin CertificateMixIn {
                     ),
                   ),
                   Container(
-                    margin: const EdgeInsets.only(top: 35),
+                    margin: const EdgeInsets.only(top: 20),
                     child: const Text(
                       '본인인증이 필요합니다',
                       style: TextStyle(color: Colors.black, fontSize: 26),
                     ),
                   ),
                   Container(
-                    margin: EdgeInsets.only(top: 20),
+                    margin: const EdgeInsets.only(top: 15),
                     child: const Text('코인을 보내기 위해서는\n 본인인증이 필요하여\n 인증페이지로 이동합니다.',
                         style: TextStyle(color: Colors.grey, fontSize: 16),
                         textAlign: TextAlign.center),

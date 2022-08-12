@@ -72,6 +72,7 @@ class SendMainView extends BaseTabViewWidget<SendMainController> {
               Tab(
                 child: AutoSizeText(
                   '즐겨찾기',
+                  minFontSize: 10,
                   maxLines: 1,
                   style: TextStyle(
                     fontSize: 16,

@@ -34,19 +34,21 @@ class CoinMainView extends StatelessWidget {
             ),
           ),
           actions: [
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Padding(
-                padding: const EdgeInsets.only(right: 20),
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(24),
+            Container(
+              width: 44,
+              height: 44,
+              margin: const EdgeInsets.only(right: 16),
+              child: InkWell(
+                child: Padding(
+                  padding: const EdgeInsets.all(8.0),
                   child: SvgPicture.asset(
                     'assets/images/icons/icon_menu.svg',
+                    fit: BoxFit.contain,
                     width: 24,
                     height: 24,
                   ),
-                  onTap: () => Get.toNamed(Routes.preferences),
                 ),
+                onTap: () => Get.toNamed(Routes.preferences),
               ),
             )
           ],

@@ -33,42 +33,44 @@ class DefaultContainer extends StatelessWidget {
         backgroundColor: backgroundColor,
         elevation: 0,
         titleSpacing: 0,
-        title: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 15),
-          child: SizedBox(
-            width: double.infinity,
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                Positioned(
-                  left: 0,
-                  child: SizedBox(
-                    width: 24,
-                    height: 24,
-                    child: Visibility(
-                      visible: isLeadingShow,
-                      child: InkWell(
-                        key: const Key(TestNameKey.backButton),
-                        borderRadius: BorderRadius.circular(24),
-                        onTap: () async {
-                          await backButtonCallback?.backCallBack();
-                          Get.back();
-                        },
+        title: SizedBox(
+          width: double.infinity,
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              Positioned(
+                left: 0,
+                child: SizedBox(
+                  width: 44,
+                  height: 44,
+                  child: Visibility(
+                    visible: isLeadingShow,
+                    child: InkWell(
+                      key: const Key(TestNameKey.backButton),
+                      borderRadius : const BorderRadius.all(Radius.circular(44)),
+                      onTap: () async {
+                        await backButtonCallback?.backCallBack();
+                        Get.back();
+                      },
+                      child: Padding(
+                        padding: const EdgeInsets.all(8.0),
                         child: SvgPicture.asset(
-                          fit: BoxFit.fitWidth,
+                          fit: BoxFit.contain,
                           'assets/images/icons/icon_chevron_left_black.svg',
+                          width: 22,
+                          height: 22,
                         ),
                       ),
                     ),
                   ),
                 ),
-                titleChild,
-                Positioned(
-                  right: 0,
-                  child: trailingChild ?? Container(),
-                )
-              ],
-            ),
+              ),
+              titleChild,
+              Positioned(
+                right: 15,
+                child: trailingChild ?? Container(),
+              )
+            ],
           ),
         ),
       ),
