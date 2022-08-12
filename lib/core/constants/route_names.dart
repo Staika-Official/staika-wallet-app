@@ -35,7 +35,6 @@ class Routes {
   static const String joinCreationWalletPassword = '/join/creation_wallet_password';
   static const String joinCreationWallet = '/join/creation_wallet';
   static const String joinFinish = '/join/finish_join';
-  static const String walletPassword = '/password';
   static const String webView = '/webview';
   static const String accountActivation = '/login/account_activation';
 }

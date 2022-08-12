@@ -43,7 +43,6 @@ import 'package:staika_app/presentation/pages/user/verification/verification_det
 import 'package:staika_app/presentation/pages/user/verification/verification_mobile.dart';
 import 'package:staika_app/presentation/pages/user/verification/verification_name.dart';
 import 'package:staika_app/presentation/pages/user/verification/verification_terms.dart';
-import 'package:staika_app/presentation/pages/user/wallet_password.dart';
 import 'package:staika_app/presentation/pages/user/withdrawal/withdraw_account.dart';
 import 'package:staika_app/presentation/pages/user/withdrawal/withdraw_complete.dart';
 import 'package:uuid/uuid.dart';
@@ -155,7 +154,6 @@ class MyApp extends StatelessWidget {
         GetPage(name: Routes.withdrawAccount, page: () => WithdrawAccount()),
         GetPage(name: Routes.withdrawComplete, page: () => WithdrawComplete()),
         GetPage(name: Routes.terms, page: () => Terms()),
-        GetPage(name: Routes.walletPassword, page: () => WalletPassword()),
         GetPage(name: Routes.webView, page: () => BasicWebView()),
         GetPage(name: Routes.accountActivation, page: () => AccountActivation()),
       ],
