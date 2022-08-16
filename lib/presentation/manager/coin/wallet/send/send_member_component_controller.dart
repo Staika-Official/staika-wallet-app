@@ -18,7 +18,7 @@ import 'package:staika_app/presentation/manager/common/base_get_controller.dart'
 /// Date: 2022/06/10
 /// Time: 11:16 오전
 ///
-class SendMemberComponentController extends BaseGetXController with ScrollControllerMixIn, BaseViewMixin implements SelectFavoriteImp<SendModel> {
+class SendMemberComponentController extends BaseGetXController with ScrollControllerMixIn implements SelectFavoriteImp<SendModel> {
   final RxList<SendModel> friends = List<SendModel>.empty().obs;
   final RxString searchKeyword = RxString('');
   final SendUseCase _sendUseCase = SendUseCase();
@@ -61,9 +61,11 @@ class SendMemberComponentController extends BaseGetXController with ScrollContro
     textEditingController.clear();
   }
 
-  searchMember({isDone = false, String cursorAddress = "", String cursorNickname = ""}) async {
-    if (searchKeyword.value.isEmpty || searchKeyword.value.length < 4) {
-      showSnackbar(contentText: '4자 이상 입력해주세요', bottom: 20);
+  searchMember({isDone = false, String cursorAddress = "", String cursorNickname = "", Function(String errorMsg)? error}) async {
+    if (searchKeyword.value.isEmpty || searchKeyword.value.length < 3) {
+      if(error != null) {
+        error('3자 이상 입력해주세요.');
+      }
       return;
     }
     if (isDone) {

@@ -73,9 +73,9 @@ class FavouriteController extends BaseGetXController with KeyboardVisibilityMixi
   }
 
   searchMember({String cursorAddress = "", String cursorNickname = "" ,  Function(String message)? errorMessage}) async {
-    if (searchKeyword.value.isEmpty || searchKeyword.value.length < 4) {
+    if (searchKeyword.value.isEmpty || searchKeyword.value.length < 3) {
       if (errorMessage != null) {
-        errorMessage( '4자 이상 입력해주세요');
+        errorMessage( '3자 이상 입력해주세요');
       }
       return;
     }

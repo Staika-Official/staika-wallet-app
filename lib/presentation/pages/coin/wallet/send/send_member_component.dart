@@ -29,7 +29,9 @@ class SendMemberComponent extends BaseViewWidget<SendMemberComponentController> 
               ),
               TextField(
                 textInputAction: TextInputAction.search,
-                onSubmitted: (value) => controller.searchMember(isDone: true),
+                onSubmitted: (value) => controller.searchMember(isDone: true, error: (errorMsg){
+                  showSnackbar(contentText: errorMsg, bottom: 20);
+                }),
                 controller: controller.textEditingController,
                 decoration: InputDecoration(
                   prefixIcon: const Icon(Icons.search, color: Color.fromARGB(255, 207, 207, 207)),
