@@ -1,4 +1,4 @@
-경import 'package:get/get.dart';
+import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 
