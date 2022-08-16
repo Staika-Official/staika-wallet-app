@@ -53,7 +53,7 @@ class Login extends BaseViewWidget<LoginController> {
                               ? () {
                                   controller!.login(SocialType.TEST);
                                 }
-                              : () => null,
+                              : null,
                           child: SvgPicture.asset('assets/images/icons/icon_staika_text.svg'),
                         ),
                       ),
