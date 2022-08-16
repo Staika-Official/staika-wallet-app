@@ -9,7 +9,7 @@ import 'package:staika_app/presentation/components/mixin/scroll_controller_mixin
 import 'package:staika_app/presentation/manager/coin/wallet/send/select_favorite_imp.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
-class FavouriteController extends BaseGetXController with KeyboardVisibilityMixin, ScrollControllerMixIn, GetSingleTickerProviderStateMixin, BaseViewMixin implements SelectFavoriteImp<SendModel> {
+class FavouriteController extends BaseGetXController with KeyboardVisibilityMixin, ScrollControllerMixIn, GetSingleTickerProviderStateMixin implements SelectFavoriteImp<SendModel> {
   final SendUseCase _sendUseCase = SendUseCase();
   final RxList<SendModel> friends = List<SendModel>.empty().obs;
   final RxList<SendModel> searchList = List<SendModel>.empty().obs;
@@ -72,9 +72,11 @@ class FavouriteController extends BaseGetXController with KeyboardVisibilityMixi
     friends.value = await _sendUseCase.getFavoriteList();
   }
 
-  searchMember({String cursorAddress = "", String cursorNickname = ""}) async {
+  searchMember({String cursorAddress = "", String cursorNickname = "" ,  Function(String message)? errorMessage}) async {
     if (searchKeyword.value.isEmpty || searchKeyword.value.length < 4) {
-      showSnackbar(contentText: '4자 이상 입력해주세요', bottom: 20);
+      if (errorMessage != null) {
+        errorMessage( '4자 이상 입력해주세요');
+      }
       return;
     }
     searchList.value = await _sendUseCase.searchMember(cursorAddress: cursorAddress, cursorNickname: cursorNickname, keyWord: searchKeyword.value);

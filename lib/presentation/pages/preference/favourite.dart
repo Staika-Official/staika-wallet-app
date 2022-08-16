@@ -140,7 +140,7 @@ class Favourite extends BaseViewWidget<FavouriteController> with SendListTileMix
                                       ),
                                       TextField(
                                         textInputAction: TextInputAction.search,
-                                        onSubmitted: (value) => controller.searchMember(),
+                                        onSubmitted: (value) => controller.searchMember(errorMessage: (message) =>  showSnackbar(contentText: message, bottom: 20)),
                                         controller: controller.searchEditingController,
                                         onChanged: (text) => controller.updateText(text, controller.searchKeyword),
                                         decoration: InputDecoration(
