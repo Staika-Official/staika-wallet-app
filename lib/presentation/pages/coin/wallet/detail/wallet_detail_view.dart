@@ -160,7 +160,7 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                                         }
                                         showBottom(
                                             height: getContext().size!.height * 0.5,
-                                            contentsWidget: certificateBottomWidget());
+                                            contentsWidget: certificateBottomWidget(controller));
                                       },
                                     );
                                   },

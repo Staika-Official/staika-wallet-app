@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
+import 'package:staika_app/presentation/components/certificate_callback.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/send/send_main_view.dart';
 
 /// app-flutter
@@ -10,7 +11,7 @@ import 'package:staika_app/presentation/pages/coin/wallet/send/send_main_view.da
 /// Time: 6:02 오후
 mixin CertificateMixIn {
 
-  Widget certificateBottomWidget() {
+  Widget certificateBottomWidget(CertificateCallBack callBack) {
     return Column(
       children: [
         Expanded(
@@ -62,8 +63,13 @@ mixin CertificateMixIn {
                     primary: Colors.black,
                   ),
                   onPressed: () {
-                    Get.back();
-                    Get.toNamed(Routes.coinSend);
+                    callBack.certificateCallBack().then((value)
+                    {
+                      Get.back();
+                      Get.toNamed(Routes.coinSend);
+                    }
+                    );
+
                   },
                   child: const Text(
                     '확인',
