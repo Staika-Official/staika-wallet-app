@@ -19,7 +19,7 @@ class SendRecentComponentController extends BaseGetXController implements Select
   final SendUseCase _sendUseCase = SendUseCase();
   final Rx<SendMainViewIndexEvent> _event = Rx(SendMainViewIndexEvent());
   late OnEventSendMainViewTabIndex _onEventSendMainViewTabIndex;
-  
+
   @override
   List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
     return list..add(_sendUseCase);
@@ -33,7 +33,7 @@ class SendRecentComponentController extends BaseGetXController implements Select
       _getRecentList();
     });
   }
-  
+
   @override
   void onReady() {
     super.onReady();
@@ -46,16 +46,16 @@ class SendRecentComponentController extends BaseGetXController implements Select
     _onEventSendMainViewTabIndex.unRegisterListener();
   }
 
-  _getRecentList() async{
+  _getRecentList() async {
     recentList.value = await _sendUseCase.getRecentMember();
   }
 
   @override
-  selectFavorite(SendModel item) {
-    recentList.value =_sendUseCase.selectFavorite(recentList, item);
+  selectFavorite(SendModel item) async {
+    recentList.value = await _sendUseCase.selectFavorite(recentList, item);
   }
 
-  selectSendMember(SendModel item){
+  selectSendMember(SendModel item) {
     RxEventBus.getInstance().postOneEvent(item);
     Get.toNamed(Routes.coinPrice);
   }
@@ -65,7 +65,4 @@ class SendRecentComponentController extends BaseGetXController implements Select
     RxEventBus.getInstance().postOneEvent(member);
     Get.toNamed(Routes.coinPrice);
   }
-
-
-
 }

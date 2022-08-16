@@ -160,22 +160,20 @@ class Favourite extends BaseViewWidget<FavouriteController> with SendListTileMix
                                   ),
                                 ),
                                 Expanded(
-                                  child: Obx(
-                                    () => Container(
-                                      margin: const EdgeInsets.symmetric(vertical: 20),
-                                      child: Scrollbar(
-                                        controller: controller.listScrollController,
-                                        child: ListView.builder(
-                                            controller: controller.listScrollController,
-                                            scrollDirection: Axis.vertical,
-                                            itemCount: controller.searchList.length,
-                                            itemBuilder: (context, index) => getRecentWidget(
-                                                  item: controller.searchList[index],
-                                                  imp: controller,
-                                                  onClick: () => controller.selectMember(controller.searchList[index]),
-                                                  hideTrailingWidget: true,
-                                                )),
-                                      ),
+                                  child: Container(
+                                    margin: const EdgeInsets.symmetric(vertical: 20),
+                                    child: Scrollbar(
+                                      controller: controller.listScrollController,
+                                      child: ListView.builder(
+                                          controller: controller.listScrollController,
+                                          scrollDirection: Axis.vertical,
+                                          itemCount: controller.searchList.length,
+                                          itemBuilder: (context, index) => getRecentWidget(
+                                                item: controller.searchList[index],
+                                                imp: controller,
+                                                onClick: () => controller.selectMember(controller.searchList[index]),
+                                                // onClickFavorite: () => controller.customFavouriteAction(controller.searchList[index], 'SEARCH'),
+                                              )),
                                     ),
                                   ),
                                 ),
@@ -374,7 +372,12 @@ class Favourite extends BaseViewWidget<FavouriteController> with SendListTileMix
               physics: const ClampingScrollPhysics(),
               scrollDirection: Axis.vertical,
               itemCount: controller!.friends.length,
-              itemBuilder: (context, index) => getRecentWidget(item: controller.friends[index], imp: controller, onClick: () => controller.selectMember(controller.friends[index])),
+              itemBuilder: (context, index) => getRecentWidget(
+                item: controller.friends[index],
+                imp: controller,
+                onClick: () => controller.selectMember(controller.friends[index]),
+                // onClickFavorite: () => controller.customFavouriteAction(controller.friends[index], 'FRIENDS'),
+              ),
             ),
             Visibility(
               visible: controller.friends.isEmpty,

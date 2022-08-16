@@ -73,8 +73,8 @@ class SendMemberComponentController extends BaseGetXController with ScrollContro
   }
 
   @override
-  selectFavorite(SendModel item) {
-    friends.value = _sendUseCase.selectFavorite(friends, item);
+  selectFavorite(SendModel item) async {
+    friends.value = await _sendUseCase.selectFavorite(friends, item);
   }
 
   @override

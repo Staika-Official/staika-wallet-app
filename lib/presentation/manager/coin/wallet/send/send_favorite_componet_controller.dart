@@ -51,8 +51,8 @@ class SendFavoriteComponentController extends BaseGetXController implements Sele
   }
 
   @override
-  selectFavorite(SendModel item) {
-    favoriteList.value = _sendUseCase.selectFavorite(favoriteList, item);
+  selectFavorite(SendModel item) async {
+    favoriteList.value = await _sendUseCase.selectFavorite(favoriteList, item);
   }
 
   @override

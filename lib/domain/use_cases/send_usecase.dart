@@ -103,9 +103,9 @@ class SendUseCase extends BaseUseCase {
     return completer.future;
   }
 
-  List<SendModel> selectFavorite(List<SendModel> lists, SendModel item) {
+  Future<List<SendModel>> selectFavorite(List<SendModel> lists, SendModel item) async {
     ///API 통신 데이터 전송
-    item.isFavorite ? _removeFavorite(item.favoritesId) : addFavorite(item.publicKey, _getFavoritesName(item));
+    item.isFavorite ? await _removeFavorite(item.favoritesId) : await addFavorite(item.publicKey, _getFavoritesName(item));
 
     /// UI data 갱신
     return lists.map((e) {
@@ -131,13 +131,21 @@ class SendUseCase extends BaseUseCase {
     }
   }
 
-  addFavorite(String address, String favoritesName) {
+  Future<void> addFavorite(String address, String favoritesName) {
+    final Completer completer = Completer();
     final SendFavoriteModel model = SendFavoriteModel(address: address, favoritesName: favoritesName);
-    helper.execute<WalletMemberEntity>((ct) => _favoriteRepositoryImpl.postFavorite(ct, model), (p0) {}, isShowProgress: false, isOverLapCheck: false);
+    helper.execute<WalletMemberEntity>((ct) => _favoriteRepositoryImpl.postFavorite(ct, model), (p0) {
+      completer.complete();
+    }, isShowProgress: false, isOverLapCheck: false);
+    return completer.future;
   }
 
-  _removeFavorite(int id) {
-    helper.execute((ct) => _favoriteRepositoryImpl.deleteFavorite(ct, id), (p0) => null, isShowProgress: false, isOverLapCheck: false);
+  Future<void> _removeFavorite(int id) {
+    final Completer completer = Completer();
+    helper.execute((ct) => _favoriteRepositoryImpl.deleteFavorite(ct, id), (p0) {
+      completer.complete();
+    }, isShowProgress: false, isOverLapCheck: false);
+    return completer.future;
   }
 
   Future<List<SendModel>> refreshFavouriteList(String address, String favoritesName) async {

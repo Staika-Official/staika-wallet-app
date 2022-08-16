@@ -13,14 +13,13 @@ mixin SendListTileMixin {
     required SendModel item,
     required SelectFavoriteImp imp,
     GestureTapCallback? onClick,
-    bool hideTrailingWidget = false,
   }) {
     switch (item.viewType) {
       case 1:
       case 2:
-        return _addressWidget(item, imp, onClick, hideTrailingWidget);
+        return _addressWidget(item, imp, onClick);
       case 3:
-        return _emailTypeWidget(item, imp, onClick, hideTrailingWidget);
+        return _emailTypeWidget(item, imp, onClick);
       default:
         return Container();
     }
@@ -30,7 +29,6 @@ mixin SendListTileMixin {
     SendModel item,
     SelectFavoriteImp imp,
     GestureTapCallback? onClick,
-    bool hideTrailingWidget,
   ) {
     return ListTile(
       leading: _getProfileImageAsset(item.profileImageUrl),
@@ -49,28 +47,22 @@ mixin SendListTileMixin {
           ],
         ),
       ),
-      trailing: hideTrailingWidget
-          ? const SizedBox(
-              width: 0,
-              height: 0,
-            )
-          : Container(
-              width: 20,
-              height: 20,
-              margin: const EdgeInsets.only(left: 20),
-              alignment: Alignment.centerRight,
-              decoration: BoxDecoration(
-                image: DecorationImage(
-                  image: AssetImage(
-                    item.isFavorite ? 'assets/images/ic_bookmark_on.png' : 'assets/images/ic_bookmark_off.png',
-                  ),
-                ),
-              ),
-              child: InkWell(
-                borderRadius: BorderRadius.circular(24),
-                onTap: () => imp.selectFavorite(item),
-              ),
+      trailing: Container(
+        width: 24,
+        height: 24,
+        margin: const EdgeInsets.only(left: 20),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(24),
+          onTap: () => imp.selectFavorite(item),
+          child: SizedBox(
+            width: 24,
+            height: 24,
+            child: Image.asset(
+              item.isFavorite ? 'assets/images/ic_bookmark_on.png' : 'assets/images/ic_bookmark_off.png',
             ),
+          ),
+        ),
+      ),
       onTap: onClick,
     );
   }
@@ -97,7 +89,6 @@ mixin SendListTileMixin {
     SendModel item,
     SelectFavoriteImp imp,
     GestureTapCallback? onClick,
-    bool hideTrailingWidget,
   ) {
     return ListTile(
       leading: _getProfileImageAsset(item.profileImageUrl),
@@ -105,28 +96,22 @@ mixin SendListTileMixin {
         item.publicKey,
         overflow: TextOverflow.ellipsis,
       ),
-      trailing: hideTrailingWidget
-          ? const SizedBox(
-              width: 0,
-              height: 0,
-            )
-          : Container(
-              width: 20,
-              height: 20,
-              margin: const EdgeInsets.only(left: 20),
-              alignment: Alignment.centerRight,
-              decoration: BoxDecoration(
-                image: DecorationImage(
-                  image: AssetImage(
-                    item.isFavorite ? 'assets/images/ic_bookmark_on.png' : 'assets/images/ic_bookmark_off.png',
-                  ),
-                ),
-              ),
-              child: InkWell(
-                borderRadius: BorderRadius.circular(24),
-                onTap: () => imp.selectFavorite(item),
-              ),
+      trailing: Container(
+        width: 24,
+        height: 24,
+        margin: const EdgeInsets.only(left: 20),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(24),
+          onTap: () => imp.selectFavorite(item),
+          child: SizedBox(
+            width: 24,
+            height: 24,
+            child: Image.asset(
+              item.isFavorite ? 'assets/images/ic_bookmark_on.png' : 'assets/images/ic_bookmark_off.png',
             ),
+          ),
+        ),
+      ),
       onTap: onClick,
     );
   }

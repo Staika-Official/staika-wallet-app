@@ -50,8 +50,11 @@ class FavouriteController extends BaseGetXController with KeyboardVisibilityMixi
   }
 
   @override
-  selectFavorite(SendModel item) {
-    friends.value = _sendUseCase.selectFavorite(friends, item);
+  selectFavorite(SendModel item) async {
+    friends.value = await _sendUseCase.selectFavorite(friends, item);
+    if (searchKeyword.value.isNotEmpty && searchKeyword.value.length > 3) {
+      searchMember();
+    }
     return;
   }
 
@@ -91,7 +94,7 @@ class FavouriteController extends BaseGetXController with KeyboardVisibilityMixi
     addressController.clear();
     tabController.index = 0;
     activeTabIndex.value = 0;
-    friends.value = [];
+    searchList.value = [];
   }
 
   void addToFavourite() async {

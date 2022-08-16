@@ -83,6 +83,7 @@ mixin BaseViewMixin {
   }
 
   void showProgressBarUI() {
+    if (Get.isDialogOpen ?? false) return;
     Get.dialog(const Center(child: CircularProgressIndicator()), useSafeArea: true, barrierDismissible: false);
   }
 
