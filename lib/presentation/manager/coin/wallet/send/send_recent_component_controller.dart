@@ -7,6 +7,7 @@ import 'package:staika_app/core/event/on_event/on_event_listener_impl.dart';
 import 'package:staika_app/data/models/send_model.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/send_usecase.dart';
+import 'package:staika_app/presentation/components/mixin/same_public_key_mixin.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/select_favorite_imp.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
@@ -14,7 +15,7 @@ import 'package:staika_app/presentation/manager/common/base_get_controller.dart'
 /// Created by Lim JaeHyo
 /// Date: 2022/06/10
 /// Time: 11:33 오전
-class SendRecentComponentController extends BaseGetXController implements SelectFavoriteImp<SendModel> {
+class SendRecentComponentController extends BaseGetXController with SamePublicKeyMixin implements SelectFavoriteImp<SendModel> {
   final RxList<SendModel> recentList = RxList();
   final SendUseCase _sendUseCase = SendUseCase();
   final Rx<SendMainViewIndexEvent> _event = Rx(SendMainViewIndexEvent());
@@ -55,14 +56,13 @@ class SendRecentComponentController extends BaseGetXController implements Select
     recentList.value = await _sendUseCase.selectFavorite(recentList, item);
   }
 
-  selectSendMember(SendModel item) {
-    RxEventBus.getInstance().postOneEvent(item);
-    Get.toNamed(Routes.coinPrice);
-  }
-
   @override
   selectMember(SendModel member) {
-    RxEventBus.getInstance().postOneEvent(member);
-    Get.toNamed(Routes.coinPrice);
+    isSamePublicKey(member).then((value) {
+      RxEventBus.getInstance().postOneEvent(member);
+      Get.toNamed(Routes.coinPrice);
+    },onError: (error) => sendErrorMessage(error));
+
+
   }
 }

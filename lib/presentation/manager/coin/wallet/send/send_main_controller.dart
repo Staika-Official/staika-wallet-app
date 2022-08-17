@@ -9,7 +9,7 @@ import 'package:staika_app/core/event/event_model.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
-class SendMainController extends BaseGetXController  with GetSingleTickerProviderStateMixin{
+class SendMainController extends BaseGetXController with GetSingleTickerProviderStateMixin{
   late TabController tabController ;
 
   @override

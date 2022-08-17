@@ -7,12 +7,15 @@ import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/core/event/event_model.dart';
 import 'package:staika_app/core/event/on_event/on_event_listener_impl.dart';
 import 'package:staika_app/data/models/send_model.dart';
+import 'package:staika_app/domain/use_cases/base_usecase.dart';
+import 'package:staika_app/presentation/components/mixin/same_public_key_mixin.dart';
+import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
 /// Date: 2022/06/10
 /// Time: 5:50 오후
-class SendAddressComponentController extends GetxController {
+class SendAddressComponentController extends BaseGetXController with SamePublicKeyMixin{
   final RxString address = RxString('');
   final Rx<QrEvent> qrEvent = Rx(QrEvent(''));
   final TextEditingController textEditingController = TextEditingController();
@@ -40,11 +43,13 @@ class SendAddressComponentController extends GetxController {
     });
   }
 
-  next() {
+  next() async{
     final SendModel model = SendModel(publicKey: address.value);
-    model.whereType = WhereFromSelectMemberType.address;
-    RxEventBus.getInstance().postOneEvent(model);
-    Get.toNamed(Routes.coinPrice);
+    isSamePublicKey(model).then((value) {
+      model.whereType = WhereFromSelectMemberType.address;
+      RxEventBus.getInstance().postOneEvent(model);
+      Get.toNamed(Routes.coinPrice);
+    },onError: (error) => sendErrorMessage(error));
   }
 
   getClipboardData() async {
@@ -54,5 +59,10 @@ class SendAddressComponentController extends GetxController {
       address.value = data.text!;
       textEditingController.text = address.value;
     }
+  }
+
+  @override
+  List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
+    return list;
   }
 }

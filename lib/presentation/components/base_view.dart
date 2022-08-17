@@ -1,13 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:staika_app/core/event/event_bus.dart';
-import 'package:staika_app/core/event/event_model.dart';
 import 'package:staika_app/presentation/components/back_callback.dart';
 import 'package:staika_app/presentation/components/default_container.dart';
 import 'package:staika_app/presentation/components/mixin/base_view_mixin.dart';
 import 'package:staika_app/presentation/components/mixin/network_data_helper.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
-import 'package:staika_app/core/services.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
@@ -75,7 +72,6 @@ abstract class BaseViewWidget<T extends GetxController> extends StatelessWidget 
     setIsLeadingShow();
     if (controller != null) {
       Get.put(controller);
-
       ///컨트롤러가 NetworkDataHelper 변환이 가능 하면 바인딩
       if (controller is NetworkState) {
         setNetworkDataHelper(controller as NetworkState);

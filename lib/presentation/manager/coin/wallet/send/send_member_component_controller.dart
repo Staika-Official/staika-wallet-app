@@ -8,7 +8,7 @@ import 'package:staika_app/core/event/on_event/on_event_listener_impl.dart';
 import 'package:staika_app/data/models/send_model.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/send_usecase.dart';
-import 'package:staika_app/presentation/components/mixin/base_view_mixin.dart';
+import 'package:staika_app/presentation/components/mixin/same_public_key_mixin.dart';
 import 'package:staika_app/presentation/components/mixin/scroll_controller_mixin.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/select_favorite_imp.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
@@ -18,7 +18,7 @@ import 'package:staika_app/presentation/manager/common/base_get_controller.dart'
 /// Date: 2022/06/10
 /// Time: 11:16 오전
 ///
-class SendMemberComponentController extends BaseGetXController with ScrollControllerMixIn implements SelectFavoriteImp<SendModel> {
+class SendMemberComponentController extends BaseGetXController with ScrollControllerMixIn, SamePublicKeyMixin implements SelectFavoriteImp<SendModel> {
   final RxList<SendModel> friends = List<SendModel>.empty().obs;
   final RxString searchKeyword = RxString('');
   final SendUseCase _sendUseCase = SendUseCase();
@@ -80,8 +80,11 @@ class SendMemberComponentController extends BaseGetXController with ScrollContro
   }
 
   @override
-  selectMember(SendModel model) {
-    RxEventBus.getInstance().postOneEvent(model);
-    Get.toNamed(Routes.coinPrice);
+  selectMember(SendModel model) async{
+    isSamePublicKey(model).then((value) {
+      RxEventBus.getInstance().postOneEvent(model);
+      Get.toNamed(Routes.coinPrice);
+    },onError: (error) => sendErrorMessage(error));
+
   }
 }

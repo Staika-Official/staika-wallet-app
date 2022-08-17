@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:logger/logger.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/event/event_model.dart';
 import 'package:staika_app/presentation/components/error_view_mixin.dart';
@@ -15,6 +18,8 @@ mixin BaseViewMixin {
   final RxBool _isErrorProgress = RxBool(false);
   final Rxn<BuildContext> _context = Rxn<BuildContext>();
   final ErrorView _errorView = ErrorView();
+  StreamSubscription? errorSubscription;
+  StreamSubscription? netWorkStateSubscription;
 
   baseViewMixinInit(BuildContext context, NetworkState state) {
     setContext(context);
@@ -39,7 +44,8 @@ mixin BaseViewMixin {
   }
 
   setEventMessage(BaseGetXController controller) {
-    controller.errorEvent.listen((event) {
+    errorSubscription?.cancel();
+    errorSubscription = controller.errorEvent.listen((event) {
       if (event.message.isNotEmpty) {
         showErrorMessage(event, _errorView);
       }
@@ -48,7 +54,8 @@ mixin BaseViewMixin {
 
   ///network progress 바인딩 메소드
   setNetworkDataHelper(NetworkState state) {
-    state.getNetWorkState().listen((state) {
+    netWorkStateSubscription?.cancel();
+    netWorkStateSubscription = state.getNetWorkState().listen((state) {
       switch (state) {
         case NetWorkState.Idle:
           _isErrorProgress.value = false;
@@ -100,6 +107,7 @@ mixin BaseViewMixin {
   }
 
   void showBottom({double? height, required Widget contentsWidget, bool isScrollControlled = true, bool isDismissible = false, bool enableDrag = true}) {
+    // dismissBottom();
     Get.bottomSheet(
         Container(
           height: height,
