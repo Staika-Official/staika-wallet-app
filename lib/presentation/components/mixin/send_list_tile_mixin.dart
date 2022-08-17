@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/data/models/send_model.dart';
+import 'package:staika_app/presentation/components/text_with_midellipsis.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/select_favorite_imp.dart';
 
 /// app-flutter
@@ -41,8 +42,9 @@ mixin SendListTileMixin {
               item.whereType == WhereFromSelectMemberType.favorite ? item.favoritesName : item.nickname,
               overflow: TextOverflow.ellipsis,
             ),
-            Text(
-              '${item.publicKey.substring(0, 6)}...${item.publicKey.substring(item.publicKey.length - 6)}',
+            TextWithMidEllipsis(
+              textAlign: TextAlign.start,
+              item.publicKey,
             ),
           ],
         ),

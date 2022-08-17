@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
+import 'package:staika_app/presentation/components/text_with_midellipsis.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/send_price_controller.dart';
 
 /// app-flutter
@@ -353,10 +354,11 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                     margin: const EdgeInsets.only(top: 10, left: 20, right: 20),
                     padding: const EdgeInsets.all(15),
                     decoration: BoxDecoration(color: const Color.fromARGB(255, 239, 239, 239), borderRadius: BorderRadius.circular(15.0)),
-                    child: Text(
+                    child: TextWithMidEllipsis(
+                      textAlign: TextAlign.start,
                       style: const TextStyle(fontSize: 16),
                       controller!.recipient.value,
-                      maxLines: 1,
+
                     ),
                   );
                 }),

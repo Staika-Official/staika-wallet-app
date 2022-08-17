@@ -7,6 +7,7 @@ import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/constants/test_name.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/components/mixin/certificate_mixin.dart';
+import 'package:staika_app/presentation/components/text_with_midellipsis.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/detail/wallet_detail_list_controller.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/receive/wallet_receive_view.dart';
 
@@ -277,12 +278,11 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                                       Expanded(
                                         child: Padding(
                                           padding: const EdgeInsets.only(right: 20),
-                                          child: Text(
+                                          child: TextWithMidEllipsis(
                                             controller.list[index].source.publicKey.length < 10 ?
                                               'UNKNOWN' :
-                                              '${controller.list[index].source.publicKey.substring(0, 10)}...${controller.list[index].source.publicKey.substring(controller.list[index].source.publicKey.length - 10)}'
-                                            ,
-                                            maxLines: 1,
+                                            controller.list[index].source.publicKey,
+                                            textAlign: TextAlign.start,
                                             style: const TextStyle(
                                                 color: Color.fromARGB(255, 165, 165, 165),
                                                 fontSize: 12),
