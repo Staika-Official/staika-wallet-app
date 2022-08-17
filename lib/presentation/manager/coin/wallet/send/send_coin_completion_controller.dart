@@ -54,7 +54,7 @@ class SendCoinCompletionController extends BaseCoinGetXController implements OnE
 
   String _isSol() {
     final String symbol = priceEvent.value.itemModel.tokenInfo.symbol;
-    return symbol == TokenType.sol.tokenName || symbol == TokenType.ezt.tokenName ? TokenType.sol.tokenName : symbol;
+    return symbol == TokenType.sol.tokenName || symbol == TokenType.ezt.tokenName || symbol == TokenType.stik.tokenName  ? TokenType.sol.tokenName : symbol;
   }
 
   _setUIData() {
@@ -72,6 +72,7 @@ class SendCoinCompletionController extends BaseCoinGetXController implements OnE
         remainBalance.value = '${remainBalD.toStringAsFixed(4)} ${tokenType.tokenName}';
         break;
       case TokenType.ezt:
+      case TokenType.stik:
         remainBalD = (double.parse(priceEvent.value.itemModel.balance.uiAmountString) - priceEvent.value.amount);
         remainBalance.value = '${remainBalD.toStringAsFixed(4)} ${tokenType.tokenName}';
 

@@ -1,5 +1,3 @@
-import 'package:staika_app/core/constants/response_status.dart';
-
 import 'route_names.dart';
 
 enum SocialType { EMPTY, KAKAO, GOOGLE, APPLE, TEST }
@@ -140,7 +138,7 @@ enum FeeState { available, notExist, notAvailable, unknown }
 
 enum ErrorViewType { normal, confirm }
 
-enum TokenType { sol, ezt }
+enum TokenType { sol, ezt, stik }
 
 enum Currency { krw, usd }
 
@@ -161,9 +159,7 @@ extension TransactionName on TransactionType {
         return "UNKNOWN";
     }
   }
-}
 
-extension TransactionImageName on TransactionType {
   String get imagePath {
     switch (this) {
       case TransactionType.IN:
@@ -185,6 +181,8 @@ extension TokenName on TokenType {
         return "SOL";
       case TokenType.ezt:
         return "EZT";
+      case TokenType.stik:
+        return "STIK";
     }
   }
 }
@@ -202,9 +200,6 @@ extension FeeStateName on FeeState {
         return "UNKNOWN";
     }
   }
-}
-
-extension FeeStateDescription on FeeState {
   String get description {
     switch (this) {
       case FeeState.available:

@@ -92,7 +92,7 @@ abstract class BaseCoinGetXController extends BaseGetXController {
   }
   bool _isEZT(WalletItemModel item){
     final String symbol = item.tokenInfo.symbol;
-    return symbol == TokenType.ezt.tokenName;
+    return symbol == TokenType.ezt.tokenName || symbol == TokenType.stik.tokenName;
   }
   String _getAmount(WalletItemModel item) {
     return item.balance.uiAmountString;

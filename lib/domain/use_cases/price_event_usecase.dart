@@ -75,7 +75,7 @@ class PriceEventUseCase extends BaseUseCase {
 
     if (symbol == TokenType.sol.tokenName) {
       setShortageType(SolShortage(feeEntity: feeEntity.value, priceEvent: priceEvent.value));
-    } else if (symbol == TokenType.ezt.tokenName) {
+    } else if (symbol == TokenType.ezt.tokenName || symbol == TokenType.stik.tokenName) {
       setShortageType(EZTShortage(feeEntity: feeEntity.value, priceEvent: priceEvent.value));
     }
 
@@ -89,7 +89,7 @@ class PriceEventUseCase extends BaseUseCase {
 
   bool isSol() {
     final String symbol = priceEvent.value.itemModel.tokenInfo.symbol;
-    return symbol == TokenType.sol.tokenName || symbol == TokenType.ezt.tokenName;
+    return symbol == TokenType.sol.tokenName || symbol == TokenType.ezt.tokenName || symbol == TokenType.stik.tokenName;
   }
 }
 

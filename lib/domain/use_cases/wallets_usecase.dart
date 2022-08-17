@@ -97,7 +97,7 @@ class WalletsUseCase extends BaseUseCase {
 
       final WalletModel walletModel = WalletModel(
           itemList: tempList.map((e) {
-        if (e.tokenInfo.symbol == TokenType.ezt.tokenName) {
+        if (e.tokenInfo.symbol == TokenType.ezt.tokenName || e.tokenInfo.symbol == TokenType.stik.tokenName) {
           e.solBalance = solItem;
           e.solPriceInfo = solPriceItem;
         }
