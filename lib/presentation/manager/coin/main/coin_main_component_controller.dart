@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
@@ -25,7 +27,7 @@ class CoinComponentController extends BaseCoinGetXController {
   final Rx<WalletModel> walletModelItems = Rx(WalletModel(itemList: []));
   final RxBool startAnimation = RxBool(false);
   final Rxn<AnimationController> switchAnimation = Rxn();
-
+  final Rxn<StreamSubscription> _walletModelItemsStream = Rxn<StreamSubscription>();
   RxBool get isKRW {
     return RxBool(currency.value.name == 'krw');
   }
@@ -59,7 +61,7 @@ class CoinComponentController extends BaseCoinGetXController {
   @override
   void onInit() async {
     super.onInit();
-    walletModelItems.listen((item) {
+    _walletModelItemsStream.value = walletModelItems.listen((item) {
       setCurrentSumPriceUI(item.itemList, currency.value);
     });
     _eventMemberUserModel = OnEventMemberUserModel(user);
@@ -74,6 +76,7 @@ class CoinComponentController extends BaseCoinGetXController {
   void onClose() {
     _eventMemberUserModel.unregisterListener();
     _eventCurrency.unregisterListener();
+    _walletModelItemsStream.close();
     super.onClose();
   }
 
@@ -97,8 +100,8 @@ class CoinComponentController extends BaseCoinGetXController {
   void setSwitchValue(bool value) {
     currency.value = value ? Currency.krw : Currency.usd;
     _localSaveUseCase.saveDisplayCurrency(currency: currency.value);
-    switchAnimation.value!.reset();
-    switchAnimation.value!.forward();
+    switchAnimation.value?.reset();
+    switchAnimation.value?.forward();
   }
 
   @override

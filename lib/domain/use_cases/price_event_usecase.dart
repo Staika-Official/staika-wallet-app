@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
@@ -23,6 +25,7 @@ class PriceEventUseCase extends BaseUseCase {
       Rx(PriceModel(itemModel: WalletItemModel(priceInfo: <PriceInfoModel>[], solPriceInfo: []), sendModel: SendModel()));
   final Rx<WalletFeeEntity> feeEntity = Rx(const WalletFeeEntity());
   final Rx<SecretKeyEvent> _secretKeyEvent = Rx(SecretKeyEvent(''));
+
   double maxCoin = 0.0;
   late ShortageType _shortageType;
   late OnEventSecretKey onEventSecretKey;
@@ -80,11 +83,6 @@ class PriceEventUseCase extends BaseUseCase {
     }
 
     return _shortageType.isShortage() ? '수수료 부족으로 진행할 수 없습니다.' : '';
-
-    if (_shortageType.isShortage()) {
-      return isSol() ? '수수료 부족으로 진행할 수 없습니다.' : '수수료가 부족합니다.';
-    }
-    return '';
   }
 
   bool isSol() {

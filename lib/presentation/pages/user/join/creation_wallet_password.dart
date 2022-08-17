@@ -22,7 +22,7 @@ class CreationWalletPassword
 
   @override
   Widget buildChildWidget(CreationWalletPasswordController? controller) {
-    controller!.isOneTime.listen((p0) {
+    controller!.isOneTimeStream.value = controller.isOneTime.listen((p0) {
       if (p0) {
         showOneTimeBottom2();
       }

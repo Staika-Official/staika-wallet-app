@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/send_address_component_controller.dart';
-import 'package:staika_app/presentation/pages/coin/wallet/send/send_price_view.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
