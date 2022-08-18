@@ -6,13 +6,19 @@ import 'package:staika_app/presentation/components/mixin/network_data_helper.dar
 /// Date: 2022/07/11
 /// Time: 1:42 오후
 abstract class BaseUseCase {
-  late NetworkDataHelper helper;
-  late Function(String message , {ErrorViewType type}) errorMessage;
+  late NetworkDataHelper _helper;
+  late Function(String message , {ErrorViewType type}) _errorMessage;
 
   setNetWorkDataHelper(NetworkDataHelper helper){
-    this.helper = helper;
+    _helper = helper;
   }
   setErrorMessage(Function(String message , {ErrorViewType type}) f ){
-    errorMessage = f;
+    _errorMessage = f;
+  }
+  NetworkDataHelper getNetWorkHelper(){
+    return _helper;
+  }
+  sendErrorMessage(String message , {ErrorViewType type = ErrorViewType.confirm}){
+    _errorMessage(message,type: type);
   }
 }

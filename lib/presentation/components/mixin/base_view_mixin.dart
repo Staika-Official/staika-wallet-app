@@ -43,7 +43,7 @@ mixin BaseViewMixin {
 
   setEventMessage(BaseGetXController controller) {
     _errorSubscription.value?.cancel();
-    _errorSubscription.value = controller.errorEvent.listen((event) {
+    _errorSubscription.value = controller.getErrorMessageEvent().listen((event) {
       if (event.message.isNotEmpty) {
         showErrorMessage(event, _errorView);
       }

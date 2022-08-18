@@ -22,11 +22,11 @@ class CreationWalletPassword
 
   @override
   Widget buildChildWidget(CreationWalletPasswordController? controller) {
-    controller!.isOneTimeStream.value = controller.isOneTime.listen((p0) {
+    controller!.addStreamSubscription('isOneTime',controller.isOneTime.listen((p0) {
       if (p0) {
         showOneTimeBottom2();
       }
-    });
+    }));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

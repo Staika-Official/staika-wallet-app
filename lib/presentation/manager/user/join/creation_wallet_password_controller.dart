@@ -16,9 +16,7 @@ class CreationWalletPasswordController extends BaseGetXController {
   final RxBool isEnableNext = false.obs;
   final Rx<ErrorStatus> errorMsg = Rx(ErrorStatus.basic);
   final RxBool isOneTime = false.obs;
-  final Rxn<StreamSubscription> _isEnableNextStepStream = Rxn<StreamSubscription>();
-  final Rxn<StreamSubscription> _getErrorStatusStream = Rxn<StreamSubscription>();
-  final Rxn<StreamSubscription> isOneTimeStream = Rxn<StreamSubscription>();
+
 
   @override
   List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
@@ -28,13 +26,12 @@ class CreationWalletPasswordController extends BaseGetXController {
   @override
   void onInit() {
     super.onInit();
-    _isEnableNextStepStream.value = _useCase.isEnableNextStep().listen((isEnableNext) {
+    addStreamSubscription('isEnableNextStep', _useCase.isEnableNextStep().listen((isEnableNext) {
       this.isEnableNext.value = isEnableNext;
-    });
-
-    _getErrorStatusStream.value = _useCase.getErrorStatusStream().listen((event) {
+    }));
+    addStreamSubscription('getErrorStatus', _useCase.getErrorStatusStream().listen((event) {
       errorMsg.value = event;
-    });
+    }));
   }
 
   @override
@@ -45,9 +42,6 @@ class CreationWalletPasswordController extends BaseGetXController {
   @override
   void onClose() {
     isOneTime.value = false;
-    _isEnableNextStepStream.close();
-    _getErrorStatusStream.close();
-    isOneTimeStream.close();
   }
 
   updatePassword(String password) {

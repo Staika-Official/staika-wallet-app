@@ -29,8 +29,6 @@ class CoinComponentController extends BaseCoinGetXController {
   final RxBool startAnimation = RxBool(false);
   final Rx<SendCoinCompletionEvent> _isReloading = Rx(SendCoinCompletionEvent());
   final Rxn<AnimationController> switchAnimation = Rxn();
-  final Rxn<StreamSubscription> _walletModelItemsStream = Rxn<StreamSubscription>();
-  final Rxn<StreamSubscription> _isReloadingStream = Rxn<StreamSubscription>();
 
 
   RxBool get isKRW {
@@ -67,9 +65,9 @@ class CoinComponentController extends BaseCoinGetXController {
   @override
   void onInit() async {
     super.onInit();
-    _walletModelItemsStream.value = walletModelItems.listen((item) {
+    addStreamSubscription('walletModelItems', walletModelItems.listen((item) {
       setCurrentSumPriceUI(item.itemList, currency.value);
-    });
+    }));
     _eventMemberUserModel = OnEventMemberUserModel(user);
     _eventCurrency = OnEventCurrency(currency);
     _onEventSendCompletion = OnEventSendCompletion(_isReloading);
@@ -78,9 +76,9 @@ class CoinComponentController extends BaseCoinGetXController {
       setCurrentSumPriceUI(walletModelItems.value.itemList, value as Currency);
     });
 
-    _isReloadingStream.value = _isReloading.listen((value) {
+    addStreamSubscription('_isReloading', _isReloading.listen((value) {
       getWallets();
-    });
+    }));
   }
 
   @override
@@ -88,8 +86,6 @@ class CoinComponentController extends BaseCoinGetXController {
     _eventMemberUserModel.unregisterListener();
     _eventCurrency.unregisterListener();
     _onEventSendCompletion.unregisterListener();
-    _walletModelItemsStream.close();
-    _isReloadingStream.close();
     super.onClose();
   }
 

@@ -19,7 +19,7 @@ class VerificationEmailUseCase extends BaseUseCase {
   Future<int> sendEmail(Function(String errMsg) errFunc) {
     Completer<int> completer = Completer();
     SignUpVerifyEmailModel signUpVerifyEmailModel = SignUpVerifyEmailModel(email: _email);
-    helper.execute<SignUpVerifyEmailEntity>((ct) => repository.postEmail(ct, signUpVerifyEmailModel), (signUpVerifyEmailEntity) {
+    getNetWorkHelper().execute<SignUpVerifyEmailEntity>((ct) => repository.postEmail(ct, signUpVerifyEmailModel), (signUpVerifyEmailEntity) {
       completer.complete(signUpVerifyEmailEntity.remainingSeconds);
     }, error: (err) {
       print('sendMail Error : $err');

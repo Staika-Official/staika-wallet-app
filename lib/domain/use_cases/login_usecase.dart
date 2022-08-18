@@ -43,7 +43,7 @@ class LoginUseCase extends BaseUseCase {
       if (type == SocialType.TEST) {
         localSaveUseCase.saveAccessToken(accessToken: SocialType.TEST.accessToken);
         localSaveUseCase.saveRefreshToken(refreshToken: SocialType.TEST.refreshToken);
-        helper.execute<UserEntity>((cancelToken) => _uaaAccountRepo.getUaaAccount(cancelToken), (value) {
+        getNetWorkHelper().execute<UserEntity>((cancelToken) => _uaaAccountRepo.getUaaAccount(cancelToken), (value) {
           localSaveUseCase.saveUaaID(id: value.id.toString());
           localSaveUseCase.saveNickname(nickname: value.nickname.toString());
           localSaveUseCase.saveProfileImage(profileImageUrl: value.profileImageUrl);
@@ -59,7 +59,7 @@ class LoginUseCase extends BaseUseCase {
       final SignInSocialModel signInSocialModel = SignInSocialModel(
           fcmToken: fcmToken ??= '', provider: type.name, token: token, deviceId: deviceId ?? 'deviceId', appVersion: info.version, platform: Platform.isAndroid ? 'Android' : 'iOS', forceLogin: forceLogin);
 
-      helper.syncExecute2<TokenEntity, UserEntity>((ct) => repository.sendToken(ct, signInSocialModel), (ct, tokenEntity) {
+      getNetWorkHelper().syncExecute2<TokenEntity, UserEntity>((ct) => repository.sendToken(ct, signInSocialModel), (ct, tokenEntity) {
         localSaveUseCase.saveAccessToken(accessToken: tokenEntity.accessToken);
         localSaveUseCase.saveRefreshToken(refreshToken: tokenEntity.refreshToken);
 
@@ -98,7 +98,7 @@ class LoginUseCase extends BaseUseCase {
           }
           // 이메일 인증 완료 상태
           else {
-            helper.execute<WalletEntity>((ct) => getWalletSecretKeyRepository.getWalletSecretKey(ct), (WalletEntity model) {
+            getNetWorkHelper().execute<WalletEntity>((ct) => getWalletSecretKeyRepository.getWalletSecretKey(ct), (WalletEntity model) {
               if (model.publicKey.isEmpty) {
                 completer.complete(LoginStatus.successButNotWallet);
               }
@@ -117,7 +117,7 @@ class LoginUseCase extends BaseUseCase {
         }
       }, error: (err) {
         completer.complete(LoginStatus.failed);
-        errorMessage(err);
+        sendErrorMessage(err);
       });
     }
     return completer.future;

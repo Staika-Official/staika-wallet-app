@@ -13,7 +13,7 @@ class TermsUseCase extends BaseUseCase {
 
   Future<List<BoardPostsModel>> getTermsList({required String boardTypes, Function(String)? error}) {
     final Completer<List<BoardPostsModel>> completer = Completer();
-    helper.execute<List<BoardPostsEntity>>((cancelToken) => _termGetRepositoryImpl.getFirstPosts(token: cancelToken, boardTypes: boardTypes), (list) {
+    getNetWorkHelper().execute<List<BoardPostsEntity>>((cancelToken) => _termGetRepositoryImpl.getFirstPosts(token: cancelToken, boardTypes: boardTypes), (list) {
       return completer.complete(list.map((e) {
         BoardPostsModel post = BoardPostsModel.fromJson(e.toJson());
         post.isRequired = e.meta != 'selection';
@@ -29,7 +29,7 @@ class TermsUseCase extends BaseUseCase {
     if (id == null) {
       completer.complete(false);
     } else {
-      helper.execute<TermsHistoryEntity>((ct) => _termPostRepositoryImpl.postTerms(cancelToken: ct, userId: id, termsHistoryList: list), (result) {
+      getNetWorkHelper().execute<TermsHistoryEntity>((ct) => _termPostRepositoryImpl.postTerms(cancelToken: ct, userId: id, termsHistoryList: list), (result) {
         completer.complete(result.effectedCount == list.length);
       }, error: error);
     }

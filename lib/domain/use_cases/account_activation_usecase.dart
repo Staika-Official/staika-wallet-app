@@ -22,7 +22,7 @@ class AccountActivationUseCase extends BaseUseCase {
   Future<bool> activationAccount() {
     final Completer<bool> completer = Completer();
 
-    helper.syncExecute3<void, WalletEntity, UserEntity>(
+    getNetWorkHelper().syncExecute3<void, WalletEntity, UserEntity>(
         (ct) => accountActivationRepository.activationAccount(ct),
         (ct, voidResult) => getWalletSecretKeyRepository.getWalletSecretKey(ct),
         (ct, voidResult, WalletEntity wallet) =>

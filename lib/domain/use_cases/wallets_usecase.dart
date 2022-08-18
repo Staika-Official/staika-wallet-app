@@ -49,7 +49,7 @@ class WalletsUseCase extends BaseUseCase {
       completer.completeError('지갑 없음 에러');
 
     }
-    helper.syncExecute2<List<AccountInfoEntity>, List<PriceInfoEntity>>((cancelToken) => _getInfo(cancelToken), (cancelToken, item) {
+    getNetWorkHelper().syncExecute2<List<AccountInfoEntity>, List<PriceInfoEntity>>((cancelToken) => _getInfo(cancelToken), (cancelToken, item) {
       final StringBuffer sb = StringBuffer();
       item.asMap().forEach((index, value) {
         sb.write(value.tokenInfo.publicKey.isEmpty ? '' : value.tokenInfo.publicKey);
@@ -121,7 +121,7 @@ class WalletsUseCase extends BaseUseCase {
       'size': 5,
     }..removeWhere((key, value) => value == '');
 
-    helper.execute<List<TransactionEntity>>((cancelToken) => _transaction.getTransactions(cancelToken, wallet!, account, tempMap), (value) {
+    getNetWorkHelper().execute<List<TransactionEntity>>((cancelToken) => _transaction.getTransactions(cancelToken, wallet!, account, tempMap), (value) {
       final localFormat = DateFormat("yyyy.MM.dd HH:mm:ss");
       final List<TransactionModel> tempList = [];
       for (var e in value) {
@@ -182,7 +182,7 @@ class WalletsUseCase extends BaseUseCase {
       }
     }
     final SendTransferModel model = SendTransferModel(amount: 0, destination: destination, secretKey: password);
-    helper.execute<WalletFeeEntity>((cancelToken) => _fee.getFee(cancelToken, wallet!, account, model), (value) {
+    getNetWorkHelper().execute<WalletFeeEntity>((cancelToken) => _fee.getFee(cancelToken, wallet!, account, model), (value) {
       final FeeState state = FeeState.values.where((element) => element.stateName.contains(value.destination.status)).first;
       switch (state) {
         case FeeState.notExist:
@@ -213,7 +213,7 @@ class WalletsUseCase extends BaseUseCase {
       completer.completeError('wallet 존재안함');
     }
     final SendTransferModel model = SendTransferModel(amount: amount, secretKey: password, destination: destination);
-    helper.execute<WalletTransferEntity>((ct) => _transfer.postTransfer(ct, wallet!, account, model), (value) => completer.complete(value), error: (error) {
+    getNetWorkHelper().execute<WalletTransferEntity>((ct) => _transfer.postTransfer(ct, wallet!, account, model), (value) => completer.complete(value), error: (error) {
       completer.completeError(error);
     });
     return completer.future;

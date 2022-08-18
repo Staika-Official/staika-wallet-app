@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:collection';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -15,7 +16,8 @@ abstract class BaseGetXController extends GetxController with NetworkState  {
   List<BaseUseCase> _useCases = [];
   StreamSubscription? keyboardSubscription;
   ScrollController? listScrollController;
-  Rx<ErrorMessageEvent> errorEvent = Rx(ErrorMessageEvent(''));
+  final Rx<ErrorMessageEvent> _errorEvent = Rx(ErrorMessageEvent(''));
+  final Map<String, StreamSubscription> _streamSubscriptionMap = HashMap();
 
   List<BaseUseCase> creationUseCase(List<BaseUseCase> list);
 
@@ -23,9 +25,18 @@ abstract class BaseGetXController extends GetxController with NetworkState  {
     return _useCases.elementAt(_useCases.indexOf(useCase));
   }
 
+  StreamSubscription addStreamSubscription(String registerKey, StreamSubscription subscription){
+    _streamSubscriptionMap[registerKey]?.cancel();
+    _streamSubscriptionMap[registerKey] = subscription;
+    return subscription;
+  }
+
   sendErrorMessage(String message , {ErrorViewType type = ErrorViewType.confirm, String title = ''}){
     final ErrorMessageEvent event = ErrorMessageEvent(message ,type: type, title: title);
-    errorEvent.value = event;
+    _errorEvent.value = event;
+  }
+  Rx<ErrorMessageEvent> getErrorMessageEvent(){
+    return _errorEvent;
   }
 
   @override
@@ -44,6 +55,7 @@ abstract class BaseGetXController extends GetxController with NetworkState  {
     keyboardSubscription?.cancel();
     listScrollController?.dispose();
     getNetworkDataHelper().cancelAll();
+    _streamSubscriptionMap.forEach((key, value) {value.cancel();});
 
   }
 

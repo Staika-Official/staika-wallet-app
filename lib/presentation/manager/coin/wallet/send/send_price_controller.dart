@@ -45,7 +45,6 @@ class SendPriceController extends BaseCoinGetXController {
   final RxBool isShortage = RxBool(false);
 
   final RxString resultMsg = RxString('');
-  final Rxn<StreamSubscription> isTriggerStream = Rxn<StreamSubscription>();
 
   @override
   List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
@@ -99,7 +98,6 @@ class SendPriceController extends BaseCoinGetXController {
   onClose() {
     super.onClose();
     _priceEventUseCase.onEventSecretKey.unregisterListener();
-    isTriggerStream.close();
   }
 
   void agreementCheck(bool agreement) {

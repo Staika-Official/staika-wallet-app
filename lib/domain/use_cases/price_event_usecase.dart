@@ -1,14 +1,11 @@
-import 'dart:async';
-
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:rxdart/rxdart.dart' as RxDart;
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/event/event_model.dart';
 import 'package:staika_app/core/event/on_event/on_event_listener_impl.dart';
 import 'package:staika_app/data/models/price_model.dart';
 import 'package:staika_app/data/models/send_model.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
-import 'package:rxdart/rxdart.dart' as RxDart;
 import 'package:staika_app/domain/entity/wallet_fee_entity.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/wallets_usecase.dart';
@@ -50,7 +47,7 @@ class PriceEventUseCase extends BaseUseCase {
   }
 
   void secretKeyEventListen(RxBool secretKeyRx) {
-    _walletsUseCase.setNetWorkDataHelper(helper);
+    _walletsUseCase.setNetWorkDataHelper(getNetWorkHelper());
 
     _secretKeyEvent.listen((secretKeyEvent) async {
       priceEvent.update((val) {
@@ -62,7 +59,7 @@ class PriceEventUseCase extends BaseUseCase {
           account: priceEvent.value.itemModel.publicKey,
           destination: priceEvent.value.sendModel.publicKey,
           password: priceEvent.value.secretKey,
-          func: (error) => {errorMessage(error)});
+          func: (error) => {sendErrorMessage(error)});
       // feeSubject.add(feeEntity.value);
       ///View -> bottom 호출 트리거
       secretKeyRx.value = !secretKeyRx.value;

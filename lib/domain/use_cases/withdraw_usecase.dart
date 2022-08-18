@@ -18,7 +18,7 @@ class WithdrawUseCase extends BaseUseCase {
     final Completer<List<AccountInfoEntity>> completer = Completer();
     final String? publicKey = await _localSaveUseCase.loadPublicKey();
 
-    helper.execute<List<AccountInfoEntity>>(
+    getNetWorkHelper().execute<List<AccountInfoEntity>>(
       (cancelToken) => _accountInfoRepositoryImpl.getAccountInfo(cancelToken, publicKey!),
       (value) => completer.complete(value),
     );
@@ -27,7 +27,7 @@ class WithdrawUseCase extends BaseUseCase {
 
   Future<List<BoardPostsModel>> getWithdrawInfo() async {
     final Completer<List<BoardPostsModel>> completer = Completer();
-    helper.execute<List<BoardPostsEntity>>((cancelToken) => _boardPostRepositoryImpl.getPosts(token: cancelToken, boardTypes: "WITHDRAW"), (terms) {
+    getNetWorkHelper().execute<List<BoardPostsEntity>>((cancelToken) => _boardPostRepositoryImpl.getPosts(token: cancelToken, boardTypes: "WITHDRAW"), (terms) {
       List<BoardPostsModel> withdrawInfoList = terms.map((term) {
         BoardPostsModel model = BoardPostsModel.fromJson(term.toJson());
         model.isRequired = term.meta != 'selection';
@@ -40,7 +40,7 @@ class WithdrawUseCase extends BaseUseCase {
 
   Future<void> withdrawAccount() async {
     final Completer<void> completer = Completer();
-    helper.execute((cancelToken) => _accountRepoImpl.withdrawAccount(cancelToken), (result) => completer.complete());
+    getNetWorkHelper().execute((cancelToken) => _accountRepoImpl.withdrawAccount(cancelToken), (result) => completer.complete());
     return completer.future;
   }
 }

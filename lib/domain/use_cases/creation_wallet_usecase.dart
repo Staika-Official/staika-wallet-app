@@ -20,7 +20,7 @@ class CreationWalletUseCase extends BaseUseCase {
   Future<bool> createWallet() {
     final LocalSaveUseCase useCase = LocalSaveUseCase();
     final Completer<bool> completer = Completer();
-    helper.syncExecute2<WalletEntity, void>((cancelToken) => _createWalletRepository.createWallet(cancelToken), (cancelToken, itemA) async {
+    getNetWorkHelper().syncExecute2<WalletEntity, void>((cancelToken) => _createWalletRepository.createWallet(cancelToken), (cancelToken, itemA) async {
       useCase.savePublicKey(value: itemA.publicKey);
 
       final String? email = await useCase.loadEmail();

@@ -66,7 +66,7 @@ class VerificationEmailConfirmUseCase extends BaseUseCase{
   Future<int> validate(String email, String code) async{
     Completer<int> completer = Completer();
     SignUpVerifyEmailModel signUpVerifyEmailModel = SignUpVerifyEmailModel(email: email, code: code);
-    helper.execute<TokenEntity>((ct) => signUpVerifyEmailConfirmRepository.verifyEmail(ct, signUpVerifyEmailModel),
+    getNetWorkHelper().execute<TokenEntity>((ct) => signUpVerifyEmailConfirmRepository.verifyEmail(ct, signUpVerifyEmailModel),
         (tokenEntity){
           final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
           localSaveUseCase.saveEmail(email: email);
@@ -74,7 +74,7 @@ class VerificationEmailConfirmUseCase extends BaseUseCase{
             case ResponseStatus.success:
               localSaveUseCase.saveAccessToken(accessToken: tokenEntity.accessToken);
               localSaveUseCase.saveRefreshToken(refreshToken: tokenEntity.refreshToken);
-              helper.multiExecute((ct) => [getWalletSecretKeyRepository.getWalletSecretKey(ct), _uaaAccountRepo.getUaaAccount(ct)],
+              getNetWorkHelper().multiExecute((ct) => [getWalletSecretKeyRepository.getWalletSecretKey(ct), _uaaAccountRepo.getUaaAccount(ct)],
                       (list){
                         WalletEntity walletEntity = (list[0] as WalletEntity);
                         localSaveUseCase.saveSecretKey(value: walletEntity.secretKey);
@@ -89,7 +89,7 @@ class VerificationEmailConfirmUseCase extends BaseUseCase{
                         completer.complete(tokenEntity.statusCode);
                       },
                   error: (err) {
-                    errorMessage(err, type: ErrorViewType.confirm);
+                    sendErrorMessage(err, type: ErrorViewType.confirm);
                   });
               break;
             case ResponseStatus.created:
@@ -98,7 +98,7 @@ class VerificationEmailConfirmUseCase extends BaseUseCase{
           }
         },
         error: (err){
-          errorMessage(err, type: ErrorViewType.confirm);
+          sendErrorMessage(err, type: ErrorViewType.confirm);
         }
     );
     return completer.future;

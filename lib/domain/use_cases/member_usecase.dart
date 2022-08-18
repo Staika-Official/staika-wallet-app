@@ -33,7 +33,7 @@ class MemberUseCase extends BaseUseCase {
   Future<MemberUserModel> getMemberUserInfo() async {
     final Completer<MemberUserModel> completer = Completer();
     String? id = await _localSaveUseCase.loadUaaId();
-    helper.execute<MemberUserEntity>((cancelToken) => _memberUserImpl.getMemberInfo(cancelToken, id ?? ""), (user) {
+    getNetWorkHelper().execute<MemberUserEntity>((cancelToken) => _memberUserImpl.getMemberInfo(cancelToken, id ?? ""), (user) {
       return completer.complete(MemberUserModel.fromJson(user.toJson()));
     });
     return completer.future;
@@ -41,7 +41,7 @@ class MemberUseCase extends BaseUseCase {
 
   Future<MemberUserEntity> updateMemberInfo(MemberUpdateModel user, {Function? errFunc}) async {
     final Completer<MemberUserEntity> completer = Completer();
-    helper.execute<MemberUserEntity>(
+    getNetWorkHelper().execute<MemberUserEntity>(
         (cancelToken) => _accountRepoImpl.updateMemberInfo(cancelToken, user.id.toString(), user),
         (user) {
           _localSaveUseCase.saveNickname(nickname: user.nickname);
@@ -57,7 +57,7 @@ class MemberUseCase extends BaseUseCase {
 
   Future<MemberUserEntity> postProfileImage(MemberUserModel user, FormData profileImage) async {
     final Completer<MemberUserEntity> completer = Completer();
-    helper.execute<MemberUserEntity>((cancelToken) => _accountRepoImpl.postProfileImage(cancelToken, user.id.toString(), profileImage), (user) {
+    getNetWorkHelper().execute<MemberUserEntity>((cancelToken) => _accountRepoImpl.postProfileImage(cancelToken, user.id.toString(), profileImage), (user) {
       completer.complete(user);
     });
     return completer.future;
@@ -70,7 +70,7 @@ class MemberUseCase extends BaseUseCase {
       completer.completeError('DeviceId가 없습니다');
     }
     SignOutSocialModel model = SignOutSocialModel(deviceId: deviceId!);
-    helper.execute<void>((cancelToken) => _accountRepoImpl.signOut(cancelToken, model), (isSuccess) => completer.complete());
+    getNetWorkHelper().execute<void>((cancelToken) => _accountRepoImpl.signOut(cancelToken, model), (isSuccess) => completer.complete());
     return completer.future;
   }
 }
