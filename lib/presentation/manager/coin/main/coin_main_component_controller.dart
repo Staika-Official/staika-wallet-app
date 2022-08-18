@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/event/event_bus.dart';
+import 'package:staika_app/core/event/event_model.dart';
 import 'package:staika_app/core/event/on_event/on_event_listener_impl.dart';
 import 'package:staika_app/data/models/member_user_model.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
@@ -26,8 +27,12 @@ class CoinComponentController extends BaseCoinGetXController {
   final Rx<MemberUserModel> user = Rx(MemberUserModel(id: 0));
   final Rx<WalletModel> walletModelItems = Rx(WalletModel(itemList: []));
   final RxBool startAnimation = RxBool(false);
+  final Rx<SendCoinCompletionEvent> _isReloading = Rx(SendCoinCompletionEvent());
   final Rxn<AnimationController> switchAnimation = Rxn();
   final Rxn<StreamSubscription> _walletModelItemsStream = Rxn<StreamSubscription>();
+  final Rxn<StreamSubscription> _isReloadingStream = Rxn<StreamSubscription>();
+
+
   RxBool get isKRW {
     return RxBool(currency.value.name == 'krw');
   }
@@ -35,6 +40,7 @@ class CoinComponentController extends BaseCoinGetXController {
   final RxString currentSumPriceUI = RxString('0');
   late OnEventMemberUserModel _eventMemberUserModel;
   late OnEventCurrency _eventCurrency;
+  late OnEventSendCompletion _onEventSendCompletion;
 
   @override
   List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
@@ -66,9 +72,14 @@ class CoinComponentController extends BaseCoinGetXController {
     });
     _eventMemberUserModel = OnEventMemberUserModel(user);
     _eventCurrency = OnEventCurrency(currency);
+    _onEventSendCompletion = OnEventSendCompletion(_isReloading);
     currency.value = await _localSaveUseCase.loadDisplayCurrency();
     ever(currency, (value) {
       setCurrentSumPriceUI(walletModelItems.value.itemList, value as Currency);
+    });
+
+    _isReloadingStream.value = _isReloading.listen((value) {
+      getWallets();
     });
   }
 
@@ -76,7 +87,9 @@ class CoinComponentController extends BaseCoinGetXController {
   void onClose() {
     _eventMemberUserModel.unregisterListener();
     _eventCurrency.unregisterListener();
+    _onEventSendCompletion.unregisterListener();
     _walletModelItemsStream.close();
+    _isReloadingStream.close();
     super.onClose();
   }
 

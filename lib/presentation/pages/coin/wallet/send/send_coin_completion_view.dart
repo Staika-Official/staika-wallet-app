@@ -2,8 +2,6 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
-import 'package:staika_app/core/constants/route_names.dart';
-
 import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/send_coin_completion_controller.dart';
 
@@ -222,7 +220,7 @@ class SendCoinCompletionView extends BaseViewWidget<SendCoinCompletionController
               ),
             ),
             onPressed: () {
-              Get.until((route) => Get.currentRoute == Routes.coinList);
+              controller.completionButtonClick();
             },
             child: const Text('확인'),
           ),

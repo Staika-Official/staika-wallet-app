@@ -66,3 +66,9 @@ class SendMainViewIndexEvent {
 
   SendMainViewIndexEvent({this.index = 0});
 }
+
+class SendCoinCompletionEvent{
+final bool reload;
+
+SendCoinCompletionEvent({this.reload = true});
+}

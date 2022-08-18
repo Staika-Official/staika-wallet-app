@@ -126,3 +126,22 @@ class OnEventCurrency implements OnEventListener<Currency> {
     RxEventBus.getInstance().unRegisterListener(runtimeType);
   }
 }
+class OnEventSendCompletion implements OnEventListener<SendCoinCompletionEvent> {
+  final Rx<SendCoinCompletionEvent> isReloading;
+
+  @override
+  void onEvent(SendCoinCompletionEvent isCompletion) {
+    isReloading.value = isCompletion;
+  }
+
+  OnEventSendCompletion(this.isReloading) {
+    RxEventBus.getInstance().registerListener<SendCoinCompletionEvent>(this);
+  }
+
+  unregisterListener() {
+    RxEventBus.getInstance().unRegisterListener(runtimeType);
+  }
+}
+
+
+

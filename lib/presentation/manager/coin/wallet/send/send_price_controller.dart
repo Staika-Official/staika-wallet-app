@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
@@ -39,10 +41,11 @@ class SendPriceController extends BaseCoinGetXController {
   final RxBool isNext = RxBool(true);
   final RxBool isFeeCheck = RxBool(false);
   final RxBool isAgreement = RxBool(false);
-  final RxBool _isNotExist = RxBool(false);
+  final RxBool isNotExist = RxBool(false);
   final RxBool isShortage = RxBool(false);
 
   final RxString resultMsg = RxString('');
+  final Rxn<StreamSubscription> isTriggerStream = Rxn<StreamSubscription>();
 
   @override
   List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
@@ -64,12 +67,12 @@ class SendPriceController extends BaseCoinGetXController {
     _priceEventUseCase.feeEntity.listen((value) {
       fee.value = '${value.fee.uiAmountString} ${_priceEventUseCase.isSol() ? TokenType.sol.tokenName : symbol.value}';
       totalWithdrawal.value = '${symbol.value == TokenType.sol.tokenName ? double.parse(resultRx.value) + double.parse(value.fee.uiAmountString) : double.parse(resultRx.value)} ${symbol.value}';
-      _isNotExist.value = value.destination.status == FeeState.notExist.stateName;
-      notExistMessage.value = _isNotExist.value ? '받는 분께서 토큰 계정을 가지고 있지 않아 계정 생성 비용이 발생하며, 이를 이해하고 진행을 원합니다.' : '';
+      isNotExist.value = value.destination.status == FeeState.notExist.stateName;
+      notExistMessage.value = isNotExist.value ? '받는 분께서 토큰 계정을 가지고 있지 않아 계정 생성 비용이 발생하며, 이를 이해하고 진행을 원합니다.' : '';
       creationDestinationFee.value = '${value.destination.uiAmountString} ${_priceEventUseCase.isSol() ? TokenType.sol.tokenName : symbol.value}';
       isShortage.value = _priceEventUseCase.isShortage();
       shortageMessage.value = isShortage.value ? _priceEventUseCase.getAmount() : "";
-      agreementCheck(false);
+      // agreementCheck(false);
     });
 
     resultRx.listen((value) {
@@ -96,13 +99,14 @@ class SendPriceController extends BaseCoinGetXController {
   onClose() {
     super.onClose();
     _priceEventUseCase.onEventSecretKey.unregisterListener();
+    isTriggerStream.close();
   }
 
   void agreementCheck(bool agreement) {
     isAgreement.value = agreement;
-    if (_isNotExist.value) {
-      isNext.value = agreement;
-    }
+    // if (_isNotExist.value) {
+    //   isNext.value = agreement;
+    // }
   }
 
   void percentCalculator(String percent) {

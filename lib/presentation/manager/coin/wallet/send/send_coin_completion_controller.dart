@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
+import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/core/event/event_model.dart';
 import 'package:staika_app/data/models/send_model.dart';
@@ -99,4 +100,11 @@ class SendCoinCompletionController extends BaseCoinGetXController implements OnE
 
     sendTransfer(account: priceEvent.value.itemModel.publicKey, destination: priceEvent.value.sendModel.publicKey, secretKey: priceEvent.value.secretKey, amount: priceEvent.value.amount);
   }
+
+  completionButtonClick(){
+    final SendCoinCompletionEvent event = SendCoinCompletionEvent();
+    RxEventBus.getInstance().postEvent(event);
+    Get.until((route) => Get.currentRoute == Routes.coinList);
+  }
+
 }
