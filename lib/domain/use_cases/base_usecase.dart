@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:collection';
 
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
@@ -11,7 +12,7 @@ import 'package:staika_app/presentation/components/mixin/network_data_helper.dar
 abstract class BaseUseCase {
   final Rxn<NetworkDataHelper> _helper = Rxn();
   final Rxn<Function(String message, {ErrorViewType type})> _errorMessage = Rxn();
-  late Map<String, StreamSubscription> _streamSubscription;
+  final Map<String, StreamSubscription> _streamSubscription = HashMap();
 
   setNetWorkDataHelper(NetworkDataHelper helper) {
     _helper.value = helper;
@@ -21,10 +22,6 @@ abstract class BaseUseCase {
     _errorMessage.value = f;
   }
 
-  setStreamSubscription(Map<String, StreamSubscription> streamSubscription){
-    _streamSubscription = streamSubscription;
-  }
-
   void addStreamSubscription(String registerKey, StreamSubscription subscription){
     if (_streamSubscription.containsKey(registerKey)) {
       _streamSubscription[registerKey]!.cancel();
@@ -32,9 +29,6 @@ abstract class BaseUseCase {
     _streamSubscription[registerKey] = subscription;
   }
 
-  Map<String, StreamSubscription> getSubscription(){
-    return _streamSubscription;
-  }
 
   NetworkDataHelper getNetWorkHelper() {
     if (_helper.value == null) {
@@ -50,8 +44,11 @@ abstract class BaseUseCase {
     _errorMessage.value!(message, type: type);
   }
 
-  helperAndErrorMessageFunctionClear() {
+  onClose() {
     _helper.close();
     _errorMessage.close();
+    for (var element in _streamSubscription.values) {
+      element.cancel();
+    }
   }
 }
