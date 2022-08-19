@@ -17,7 +17,7 @@ abstract class BaseGetXController extends GetxController with NetworkState  {
   StreamSubscription? keyboardSubscription;
   ScrollController? listScrollController;
   final Rx<ErrorMessageEvent> _errorEvent = Rx(ErrorMessageEvent(''));
-  final Map<String, StreamSubscription> _streamSubscriptionMap = HashMap();
+  final WeakReference<Map<String, StreamSubscription>> _streamSubscriptionMap = WeakReference(HashMap());
 
   List<BaseUseCase> creationUseCase(List<BaseUseCase> list);
 
@@ -26,8 +26,8 @@ abstract class BaseGetXController extends GetxController with NetworkState  {
   }
 
   StreamSubscription addStreamSubscription(String registerKey, StreamSubscription subscription){
-    _streamSubscriptionMap[registerKey]?.cancel();
-    _streamSubscriptionMap[registerKey] = subscription;
+    _streamSubscriptionMap.target?[registerKey]?.cancel();
+    _streamSubscriptionMap.target?[registerKey] = subscription;
     return subscription;
   }
 
@@ -55,7 +55,7 @@ abstract class BaseGetXController extends GetxController with NetworkState  {
     keyboardSubscription?.cancel();
     listScrollController?.dispose();
     getNetworkDataHelper().cancelAll();
-    _streamSubscriptionMap.forEach((key, value) {value.cancel();});
+    _streamSubscriptionMap.target?.forEach((key, value) {value.cancel();});
 
   }
 

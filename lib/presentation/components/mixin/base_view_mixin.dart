@@ -16,8 +16,8 @@ mixin BaseViewMixin {
   final RxBool _isErrorProgress = RxBool(false);
   final Rxn<BuildContext> _context = Rxn<BuildContext>();
   final ErrorView _errorView = ErrorView();
-  final Rxn<StreamSubscription> _errorSubscription = Rxn<StreamSubscription>();
-  final Rxn<StreamSubscription> _netWorkStateSubscription = Rxn<StreamSubscription>();
+  final WeakReference<Rxn<StreamSubscription>> _errorSubscription = WeakReference(Rxn<StreamSubscription>());
+  final WeakReference<Rxn<StreamSubscription>> _netWorkStateSubscription = WeakReference(Rxn<StreamSubscription>());
 
   baseViewMixinInit(BuildContext context, NetworkState state) {
     setContext(context);
@@ -42,8 +42,8 @@ mixin BaseViewMixin {
   }
 
   setEventMessage(BaseGetXController controller) {
-    _errorSubscription.value?.cancel();
-    _errorSubscription.value = controller.getErrorMessageEvent().listen((event) {
+    _errorSubscription.target?.value?.cancel();
+    _errorSubscription.target?.value = controller.getErrorMessageEvent().listen((event) {
       if (event.message.isNotEmpty) {
         showErrorMessage(event, _errorView);
       }
@@ -52,8 +52,8 @@ mixin BaseViewMixin {
 
   ///network progress 바인딩 메소드
   setNetworkDataHelper(NetworkState state) {
-    _netWorkStateSubscription.value?.cancel();
-    _netWorkStateSubscription.value = state.getNetWorkState().listen((state) {
+    _netWorkStateSubscription.target?.value?.cancel();
+    _netWorkStateSubscription.target?.value = state.getNetWorkState().listen((state) {
       switch (state) {
         case NetWorkState.Idle:
           _isErrorProgress.value = false;
