@@ -10,27 +10,28 @@ import 'package:staika_app/core/constants/enums.dart';
 /// Created by Lim JaeHyo
 /// Date: 2022/07/06
 /// Time: 10:47 오전
-abstract class SocialLogin {
+abstract class SocialLoginAndOut {
   Future<String> getToken();
+  logout();
 }
 
-class SocialLoginFactory {
-  SocialLogin getSocialObject(SocialType type) {
+class SocialLoginAndOutFactory {
+  SocialLoginAndOut getSocialObject(SocialType type) {
     switch (type) {
       case SocialType.EMPTY:
       case SocialType.TEST:
-        return TestLogin();
+        return TestLoginAndOut();
       case SocialType.KAKAO:
-        return KakaoLogin();
+        return KakaoLoginAndOut();
       case SocialType.GOOGLE:
-        return GoogleLogin();
+        return GoogleLoginAndOut();
       case SocialType.APPLE:
-        return AppleLogin();
+        return AppleLoginAndOut();
     }
   }
 }
 
-class GoogleLogin implements SocialLogin {
+class GoogleLoginAndOut implements SocialLoginAndOut {
   final GoogleSignIn _googleSignIn = GoogleSignIn(
     scopes: <String>[
       'email',
@@ -47,9 +48,16 @@ class GoogleLogin implements SocialLogin {
     String? idToken = authentication?.idToken;
     return idToken ??= '';
   }
+
+  @override
+  logout() async{
+    if(await _googleSignIn.isSignedIn()){
+      await _googleSignIn.signOut();
+    }
+  }
 }
 
-class KakaoLogin implements SocialLogin {
+class KakaoLoginAndOut implements SocialLoginAndOut {
   @override
   Future<String> getToken() async {
     Completer<String> completer = Completer();
@@ -88,16 +96,24 @@ class KakaoLogin implements SocialLogin {
     }
     return completer.future;
   }
+  @override
+  logout() async{
+    await UserApi.instance.logout();
+  }
 }
 
-class TestLogin implements SocialLogin {
+class TestLoginAndOut implements SocialLoginAndOut {
   @override
   Future<String> getToken() {
     return Future.value('test');
   }
+  @override
+  logout() {
+    return Future.value();
+  }
 }
 
-class AppleLogin implements SocialLogin {
+class AppleLoginAndOut implements SocialLoginAndOut {
   @override
   Future<String> getToken() async {
     final appleCredential = await SignInWithApple.getAppleIDCredential(
@@ -107,5 +123,9 @@ class AppleLogin implements SocialLogin {
       ],
     );
     return appleCredential.authorizationCode;
+  }
+  @override
+  logout() {
+    return Future.value();
   }
 }

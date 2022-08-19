@@ -31,7 +31,7 @@ class LoginUseCase extends BaseUseCase {
       token = savedToken!;
       savedToken = null;
     }else{
-      token = await SocialLoginFactory().getSocialObject(type).getToken();
+      token = await SocialLoginAndOutFactory().getSocialObject(type).getToken();
       savedToken = token;
     }
     final Completer<LoginStatus> completer = Completer();
