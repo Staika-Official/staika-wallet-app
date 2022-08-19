@@ -115,7 +115,7 @@ class APIClient {
              buffer.clear();
              buffer.write("dio 수행하지 못했던 API 요청 복사본 요청");
              buffer.write("\n--> ${error.requestOptions.method.toUpperCase()}");
-             buffer.write('\n${error.requestOptions.baseUrl} ${error.requestOptions.path}');
+             buffer.write('\n${error.requestOptions.baseUrl}${error.requestOptions.path}');
              buffer.write("\n headers -> ${error.requestOptions.headers}");
              buffer.write("\n queryParameters -> ${error.requestOptions.queryParameters}");
              buffer.write("\n params -> ${error.requestOptions.data}");

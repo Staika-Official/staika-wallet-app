@@ -33,10 +33,9 @@ abstract class BaseGetXController extends GetxController with NetworkState  {
     return _listScrollController.value;
   }
 
-  StreamSubscription addStreamSubscription(String registerKey, StreamSubscription subscription){
+  void addStreamSubscription(String registerKey, StreamSubscription subscription){
     _streamSubscriptionMap.target?[registerKey]?.cancel();
     _streamSubscriptionMap.target?[registerKey] = subscription;
-    return subscription;
   }
 
   sendErrorMessage(String message , {ErrorViewType type = ErrorViewType.confirm, String title = ''}){
