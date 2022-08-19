@@ -205,10 +205,10 @@ class Preferences extends BaseViewWidget<PreferenceController> {
                   onTap: () => Get.toNamed(Routes.verificationTerm),
                   description: "인증 완료",
                 ),
-                PreferenceItem(
-                  title: '알림',
-                  onTap: () => Get.toNamed(Routes.preferenceNotificationAlert),
-                ),
+                // PreferenceItem(
+                //   title: '알림',
+                //   onTap: () => Get.toNamed(Routes.preferenceNotificationAlert),
+                // ),
               ],
             ),
           ),
