@@ -30,11 +30,11 @@ class PriceEventUseCase extends BaseUseCase {
   PriceEventUseCase() {
     OnEventSelectWalletItemModel(_walletItem);
     OnEventSelectSendModel(_sendItem);
-    addStreamSubscription('zip2', RxDart.ZipStream.zip2<WalletItemModel, SendModel, PriceModel>(
+    RxDart.ZipStream.zip2<WalletItemModel, SendModel, PriceModel>(
         _walletItem.stream, _sendItem.stream, (wallet, send) => PriceModel(itemModel: wallet, sendModel: send)).listen((value) {
       priceEvent.value = value;
       maxCoin = double.parse(value.itemModel.balance.uiAmountString);
-    }));
+    });
 
     ///시크릿 키 입력후 입력받는 이벤트
     onEventSecretKey = OnEventSecretKey(_secretKeyEvent);

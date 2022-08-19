@@ -11,7 +11,7 @@ import 'package:staika_app/presentation/components/mixin/network_data_helper.dar
 abstract class BaseUseCase {
   final Rxn<NetworkDataHelper> _helper = Rxn();
   final Rxn<Function(String message, {ErrorViewType type})> _errorMessage = Rxn();
-  late WeakReference<Map<String, StreamSubscription>> _streamSubscription;
+  late Map<String, StreamSubscription> _streamSubscription;
 
   setNetWorkDataHelper(NetworkDataHelper helper) {
     _helper.value = helper;
@@ -21,21 +21,19 @@ abstract class BaseUseCase {
     _errorMessage.value = f;
   }
 
-  setStreamSubscription(WeakReference<Map<String, StreamSubscription>> streamSubscription){
+  setStreamSubscription(Map<String, StreamSubscription> streamSubscription){
     _streamSubscription = streamSubscription;
   }
 
-  StreamSubscription addStreamSubscription(String registerKey, StreamSubscription subscription){
-    _streamSubscription.target?[registerKey]?.cancel();
-    _streamSubscription.target?[registerKey] = subscription;
-    return subscription;
+  void addStreamSubscription(String registerKey, StreamSubscription subscription){
+    if (_streamSubscription.containsKey(registerKey)) {
+      _streamSubscription[registerKey]!.cancel();
+    }
+    _streamSubscription[registerKey] = subscription;
   }
 
   Map<String, StreamSubscription> getSubscription(){
-    if (_streamSubscription.target == null) {
-      throw Exception('StreamSubscription Not Setting');
-    }
-    return _streamSubscription.target!;
+    return _streamSubscription;
   }
 
   NetworkDataHelper getNetWorkHelper() {

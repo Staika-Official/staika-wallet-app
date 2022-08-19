@@ -17,7 +17,7 @@ abstract class BaseGetXController extends GetxController with NetworkState  {
   final Rxn<StreamSubscription> _keyboardSubscription = Rxn();
   final Rxn<ScrollController> _listScrollController = Rxn();
   final Rx<ErrorMessageEvent> _errorEvent = Rx(ErrorMessageEvent(''));
-  final WeakReference<Map<String, StreamSubscription>> _streamSubscriptionMap = WeakReference(HashMap());
+  final Map<String, StreamSubscription> _streamSubscriptionMap = HashMap();
 
   List<BaseUseCase> creationUseCase();
 
@@ -34,14 +34,17 @@ abstract class BaseGetXController extends GetxController with NetworkState  {
   }
 
   void addStreamSubscription(String registerKey, StreamSubscription subscription){
-    _streamSubscriptionMap.target?[registerKey]?.cancel();
-    _streamSubscriptionMap.target?[registerKey] = subscription;
+    if (_streamSubscriptionMap.containsKey(registerKey)) {
+      _streamSubscriptionMap[registerKey]!.cancel();
+    }
+    _streamSubscriptionMap[registerKey] = subscription;
   }
 
   sendErrorMessage(String message , {ErrorViewType type = ErrorViewType.confirm, String title = ''}){
     final ErrorMessageEvent event = ErrorMessageEvent(message ,type: type, title: title);
     _errorEvent.value = event;
   }
+
   Rx<ErrorMessageEvent> getErrorMessageEvent(){
     return _errorEvent;
   }
@@ -63,7 +66,9 @@ abstract class BaseGetXController extends GetxController with NetworkState  {
     _keyboardSubscription.value?.cancel();
     _listScrollController.value?.dispose();
     getNetworkDataHelper().cancelAll();
-    _streamSubscriptionMap.target?.forEach((key, value) {value.cancel();});
+    _streamSubscriptionMap.forEach((key, value) {
+      value.cancel();
+    });
     for (var element in _useCases) {element.helperAndErrorMessageFunctionClear();}
     _useCases.clear();
 
