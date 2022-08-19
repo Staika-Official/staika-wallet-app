@@ -40,10 +40,10 @@ class SendMemberComponentController extends BaseGetXController with ScrollContro
     });
     setListScrollController(getScrollController(), () => searchMember(cursorAddress: friends.last.publicKey, cursorNickname: friends.last.nickname));
     _onEventSendMainViewTabIndex = OnEventSendMainViewTabIndex(_event, WhereFromSelectMemberType.recent);
-    _event.stream.listen((index) {
+    addStreamSubscription('searchMember_index', _event.stream.listen((index) {
       friends.clear();
       clearText();
-    });
+    }));
   }
 
   @override

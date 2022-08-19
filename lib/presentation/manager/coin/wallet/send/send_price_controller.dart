@@ -55,13 +55,13 @@ class SendPriceController extends BaseCoinGetXController {
   void onInit() {
     super.onInit();
     _priceEventUseCase.secretKeyEventListen(isTrigger);
-    _priceEventUseCase.priceEvent.listen((value) {
+    addStreamSubscription('priceEvent', _priceEventUseCase.priceEvent.listen((value) {
       setCurrencyWalletItem(value.itemModel);
       recipient.value = getPriorityRecipientType(value.sendModel);
       recipientType.value = value.sendModel.favoritesName.isEmpty ? '주소 :  ' : '받는 사람 :  ';
-    });
+    }));
 
-    _priceEventUseCase.feeEntity.listen((value) {
+    addStreamSubscription('feeEntity',_priceEventUseCase.feeEntity.listen((value) {
       fee.value = '${value.fee.uiAmountString} ${_priceEventUseCase.isSol() ? TokenType.sol.tokenName : symbol.value}';
       totalWithdrawal.value = '${symbol.value == TokenType.sol.tokenName ? double.parse(resultRx.value) + double.parse(value.fee.uiAmountString) : double.parse(resultRx.value)} ${symbol.value}';
       isNotExist.value = value.destination.status == FeeState.notExist.stateName;
@@ -70,19 +70,19 @@ class SendPriceController extends BaseCoinGetXController {
       isShortage.value = _priceEventUseCase.isShortage();
       shortageMessage.value = isShortage.value ? _priceEventUseCase.getAmount() : "";
       // agreementCheck(false);
-    });
+    }));
 
-    resultRx.listen((value) {
+    addStreamSubscription('resultRx', resultRx.listen((value) {
       priceTransaction.value = _useCase.priceTransaction(currentValue: value, onePrice: price.value, fixed: currencyIndex.value == 0 ? 0 : 2);
 
       isFeeCheck.value = _isPriceZero(value);
-    });
-    isShortage.listen((isShortage) {
+    }));
+    addStreamSubscription('isShortage', isShortage.listen((isShortage) {
       isNext.value = !isShortage;
-    });
-    isNext.listen((isNext) {
+    }));
+    addStreamSubscription('isNext', isNext.listen((isNext) {
       resultMsg.value = isNext ? '코인을 송금하시겠습니까?' : '송금할수 없습니다';
-    });
+    }));
   }
   
   bool _isPriceZero(String value){

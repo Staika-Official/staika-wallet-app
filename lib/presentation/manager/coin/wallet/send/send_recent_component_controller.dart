@@ -30,9 +30,9 @@ class SendRecentComponentController extends BaseGetXController with SamePublicKe
   void onInit() {
     super.onInit();
     _onEventSendMainViewTabIndex = OnEventSendMainViewTabIndex(_event, WhereFromSelectMemberType.recent);
-    _event.stream.skip(1).listen((index) {
+    addStreamSubscription('recent_index', _event.stream.skip(1).listen((index) {
       _getRecentList();
-    });
+    }));
   }
 
   @override

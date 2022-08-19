@@ -54,6 +54,7 @@ abstract class BaseGetXController extends GetxController with NetworkState  {
     for (var element in _useCases) {
       element.setNetWorkDataHelper(getNetworkDataHelper());
       element.setErrorMessage(sendErrorMessage);
+      element.setStreamSubscription(_streamSubscriptionMap);
     }
   }
 

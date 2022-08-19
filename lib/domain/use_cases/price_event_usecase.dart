@@ -30,11 +30,11 @@ class PriceEventUseCase extends BaseUseCase {
   PriceEventUseCase() {
     OnEventSelectWalletItemModel(_walletItem);
     OnEventSelectSendModel(_sendItem);
-    RxDart.ZipStream.zip2<WalletItemModel, SendModel, PriceModel>(
+    addStreamSubscription('zip2', RxDart.ZipStream.zip2<WalletItemModel, SendModel, PriceModel>(
         _walletItem.stream, _sendItem.stream, (wallet, send) => PriceModel(itemModel: wallet, sendModel: send)).listen((value) {
       priceEvent.value = value;
       maxCoin = double.parse(value.itemModel.balance.uiAmountString);
-    });
+    }));
 
     ///시크릿 키 입력후 입력받는 이벤트
     onEventSecretKey = OnEventSecretKey(_secretKeyEvent);
@@ -49,7 +49,7 @@ class PriceEventUseCase extends BaseUseCase {
   void secretKeyEventListen(RxBool secretKeyRx) {
     _walletsUseCase.setNetWorkDataHelper(getNetWorkHelper());
 
-    _secretKeyEvent.listen((secretKeyEvent) async {
+    addStreamSubscription('secretKeyEvent', _secretKeyEvent.listen((secretKeyEvent) async {
       priceEvent.update((val) {
         val!.secretKey = secretKeyEvent.secretKey;
       });
@@ -63,7 +63,7 @@ class PriceEventUseCase extends BaseUseCase {
       // feeSubject.add(feeEntity.value);
       ///View -> bottom 호출 트리거
       secretKeyRx.value = !secretKeyRx.value;
-    });
+    }));
   }
 
   bool isShortage() {

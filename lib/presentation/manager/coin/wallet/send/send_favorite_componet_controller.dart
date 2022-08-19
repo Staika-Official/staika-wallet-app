@@ -32,9 +32,9 @@ class SendFavoriteComponentController extends BaseGetXController with SamePublic
     super.onInit();
     print('onInit');
     _onEventSendMainViewTabIndex = OnEventSendMainViewTabIndex(_event, WhereFromSelectMemberType.favorite);
-    _event.stream.skip(1).listen((index) {
+    addStreamSubscription('favorite_index',_event.stream.skip(1).listen((index) {
       _getFavoriteList();
-    });
+    }));
   }
 
   @override
