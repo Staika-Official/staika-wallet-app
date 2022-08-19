@@ -75,7 +75,7 @@ class JoinTermController extends BaseGetXController {
   }
 
   @override
-  List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
-    return list..add(_termsUseCase);
+  List<BaseUseCase> creationUseCase() {
+   return [_termsUseCase];
   }
 }

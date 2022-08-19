@@ -27,18 +27,18 @@ class SendMemberComponentController extends BaseGetXController with ScrollContro
   final TextEditingController textEditingController = TextEditingController();
 
   @override
-  List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
-    return list..add(_sendUseCase);
+  List<BaseUseCase> creationUseCase() {
+    return [_sendUseCase];
   }
 
   @override
   void onInit() {
     super.onInit();
-    listScrollController = ScrollController();
+    registerListScrollController(ScrollController());
     textEditingController.addListener(() {
       setEditText(textEditingController.text);
     });
-    setListScrollController(listScrollController!, () => searchMember(cursorAddress: friends.last.publicKey, cursorNickname: friends.last.nickname));
+    setListScrollController(getScrollController(), () => searchMember(cursorAddress: friends.last.publicKey, cursorNickname: friends.last.nickname));
     _onEventSendMainViewTabIndex = OnEventSendMainViewTabIndex(_event, WhereFromSelectMemberType.recent);
     _event.stream.listen((index) {
       friends.clear();

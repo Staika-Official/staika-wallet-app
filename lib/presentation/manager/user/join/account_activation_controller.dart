@@ -12,8 +12,8 @@ class AccountActivationController extends BaseGetXController{
   final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
 
   @override
-  List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
-    return list..add(accountActivationUseCase);
+  List<BaseUseCase> creationUseCase() {
+   return [accountActivationUseCase];
   }
 
   activationAccount() async{

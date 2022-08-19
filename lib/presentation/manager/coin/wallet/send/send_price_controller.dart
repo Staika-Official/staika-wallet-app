@@ -47,10 +47,8 @@ class SendPriceController extends BaseCoinGetXController {
   final RxString resultMsg = RxString('');
 
   @override
-  List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
-    return list
-      ..add(_walletsUseCase)
-      ..add(_priceEventUseCase);
+  List<BaseUseCase> creationUseCase() {
+    return [_walletsUseCase, _priceEventUseCase];
   }
 
   @override

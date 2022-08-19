@@ -1,11 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/domain/use_cases/login_usecase.dart';
-import 'package:staika_app/presentation/components/error_view_mixin.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
 class LoginController extends BaseGetXController {
@@ -13,8 +11,8 @@ class LoginController extends BaseGetXController {
   final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
 
   @override
-  List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
-    return list..add(useCase);
+  List<BaseUseCase> creationUseCase() {
+    return [useCase];
   }
 
   Future<bool> login(SocialType socialType, {bool forceLogin = false}) async {

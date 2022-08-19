@@ -13,8 +13,8 @@ class SendMainController extends BaseGetXController with GetSingleTickerProvider
   late TabController tabController ;
 
   @override
-  List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
-    return list;
+  List<BaseUseCase> creationUseCase() {
+    return List.empty();
   }
 
   @override

@@ -21,8 +21,8 @@ class EventMainController extends BaseGetXController {
   }
 
   @override
-  List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
-    return list;
+  List<BaseUseCase> creationUseCase() {
+    return List.empty();
   }
 
   void getPostList() async {

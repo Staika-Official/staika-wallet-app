@@ -18,10 +18,8 @@ class TermsController extends BaseGetXController {
   final RxBool agreeMarketing = false.obs;
 
   @override
-  List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
-    return list
-      ..add(_termsUseCase)
-      ..add(_memberUseCase);
+  List<BaseUseCase> creationUseCase() {
+    return [_termsUseCase, _memberUseCase];
   }
 
   @override

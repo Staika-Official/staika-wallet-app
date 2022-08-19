@@ -41,10 +41,8 @@ class CoinComponentController extends BaseCoinGetXController {
   late OnEventSendCompletion _onEventSendCompletion;
 
   @override
-  List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
-    return list
-      ..add(_walletsUseCase)
-      ..add(_memberUseCase);
+  List<BaseUseCase> creationUseCase() {
+    return [_walletsUseCase, _memberUseCase];
   }
 
   Future<void> getWallets() async {

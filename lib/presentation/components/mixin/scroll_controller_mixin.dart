@@ -9,7 +9,10 @@ mixin ScrollControllerMixIn {
   double _offset = 0.8;
   bool _isTriggered = false;
 
-  setListScrollController<T>(ScrollController controller,Function() func ,{RxBool? animated ,int animatedOffSet = 0}) {
+  setListScrollController<T>(ScrollController? controller,Function() func ,{RxBool? animated ,int animatedOffSet = 0}) {
+    if (controller == null) {
+      return;
+    }
     controller.addListener(() async {
       double trigger = _offset * controller.position.maxScrollExtent;
       if (animated != null) {

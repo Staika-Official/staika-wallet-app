@@ -36,8 +36,8 @@ class SendCoinCompletionController extends BaseCoinGetXController implements OnE
   }
 
   @override
-  List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
-    return list..add(_walletsUseCase);
+  List<BaseUseCase> creationUseCase() {
+    return [_walletsUseCase];
   }
 
   sendTransfer({required String account, required String destination, required String secretKey, required double amount}) async {

@@ -22,8 +22,8 @@ class SendRecentComponentController extends BaseGetXController with SamePublicKe
   late OnEventSendMainViewTabIndex _onEventSendMainViewTabIndex;
 
   @override
-  List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
-    return list..add(_sendUseCase);
+  List<BaseUseCase> creationUseCase() {
+    return [_sendUseCase];
   }
 
   @override

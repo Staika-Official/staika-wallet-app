@@ -17,8 +17,8 @@ class CreationWalletController extends BaseGetXController {
   final CreationWalletUseCase _useCase = CreationWalletUseCase();
 
   @override
-  List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
-    return list..add(_useCase);
+  List<BaseUseCase> creationUseCase() {
+    return [_useCase];
   }
 
   createWallet() {

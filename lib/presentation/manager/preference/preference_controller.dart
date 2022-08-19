@@ -18,8 +18,8 @@ class PreferenceController extends BaseGetXController {
   late OnEventMemberUserModel _eventMemberUserModel;
 
   @override
-  List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
-    return list..add(_memberUseCase);
+  List<BaseUseCase> creationUseCase() {
+    return [_memberUseCase];
   }
 
   @override

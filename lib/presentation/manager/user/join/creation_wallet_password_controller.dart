@@ -19,8 +19,8 @@ class CreationWalletPasswordController extends BaseGetXController {
 
 
   @override
-  List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
-    return list..add(_useCase);
+  List<BaseUseCase> creationUseCase() {
+    return [_useCase];
   }
 
   @override

@@ -21,8 +21,8 @@ class BoardController extends BaseGetXController {
   RxList<BoardPostsEntity> boardList = List<BoardPostsEntity>.empty().obs;
 
   @override
-  List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
-    return list;
+  List<BaseUseCase> creationUseCase() {
+    return List.empty();
   }
 
   @override

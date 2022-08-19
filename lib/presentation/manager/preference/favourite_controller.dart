@@ -25,16 +25,16 @@ class FavouriteController extends BaseGetXController with KeyboardVisibilityMixi
   final RxBool isSelected = RxBool(false);
 
   @override
-  List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
-    return list..add(_sendUseCase);
+  List<BaseUseCase> creationUseCase() {
+    return [_sendUseCase];
   }
 
   @override
   void onInit() {
-    keyboardSubscription = initKeyboardVisibilityListener(isKeyboardVisible);
+    registerKeyboardSubscription(initKeyboardVisibilityListener(isKeyboardVisible));
     super.onInit();
-    listScrollController = ScrollController();
-    setListScrollController(listScrollController!, () => searchMember(cursorAddress: friends.last.publicKey, cursorNickname: friends.last.nickname));
+    registerListScrollController(ScrollController());
+    setListScrollController(getScrollController(), () => searchMember(cursorAddress: friends.last.publicKey, cursorNickname: friends.last.nickname));
     getFavoriteList();
   }
 

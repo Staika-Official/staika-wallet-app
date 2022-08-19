@@ -10,8 +10,8 @@ class FinishJoinController extends BaseGetXController {
   final RxBool hasIntegration = RxBool(false);
 
   @override
-  List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
-    return list;
+  List<BaseUseCase> creationUseCase() {
+    return List.empty();
   }
 
   void next() {

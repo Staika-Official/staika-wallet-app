@@ -13,8 +13,8 @@ class VerificationTermsController extends BaseGetXController {
   final RxList<BoardPostsModel> terms = List<BoardPostsModel>.empty().obs;
 
   @override
-  List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
-    return list..add(_termsUseCase);
+  List<BaseUseCase> creationUseCase() {
+    return [_termsUseCase];
   }
 
   @override

@@ -12,8 +12,8 @@ class NotificationController extends BaseGetXController {
   final RxInt userId = (-1).obs;
 
   @override
-  List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
-    return list..add(_memberUseCase);
+  List<BaseUseCase> creationUseCase() {
+    return [_memberUseCase];
   }
 
   @override

@@ -163,9 +163,9 @@ class Favourite extends BaseViewWidget<FavouriteController> with SendListTileMix
                                   child: Container(
                                     margin: const EdgeInsets.symmetric(vertical: 20),
                                     child: Scrollbar(
-                                      controller: controller.listScrollController,
+                                      controller: controller.getScrollController(),
                                       child: ListView.builder(
-                                          controller: controller.listScrollController,
+                                          controller: controller.getScrollController(),
                                           scrollDirection: Axis.vertical,
                                           itemCount: controller.searchList.length,
                                           itemBuilder: (context, index) => getRecentWidget(

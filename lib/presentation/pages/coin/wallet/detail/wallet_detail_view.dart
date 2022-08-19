@@ -27,7 +27,7 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
         return Stack(
           children: [
             CustomScrollView(
-              controller: controller.listScrollController,
+              controller: controller.getScrollController(),
               slivers: <Widget>[
                 SliverAppBar(
                   expandedHeight: 260,

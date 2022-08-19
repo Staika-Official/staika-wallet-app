@@ -62,7 +62,7 @@ class SendAddressComponentController extends BaseGetXController with SamePublicK
   }
 
   @override
-  List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
-    return list;
+  List<BaseUseCase> creationUseCase() {
+    return List.empty();
   }
 }

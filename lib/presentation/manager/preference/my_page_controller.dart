@@ -32,14 +32,14 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin, 
   }
 
   @override
-  List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
-    return list..add(_memberUseCase);
+  List<BaseUseCase> creationUseCase() {
+    return [_memberUseCase];
   }
 
   @override
   void onInit() async {
     super.onInit();
-    keyboardSubscription = initKeyboardVisibilityListener(isKeyboardVisible);
+    registerKeyboardSubscription(initKeyboardVisibilityListener(isKeyboardVisible));
     _eventMemberUserModel = OnEventMemberUserModel(user);
     getMemberInfo();
     address.value = (await _localSaveUseCase.loadPublicKey())!;

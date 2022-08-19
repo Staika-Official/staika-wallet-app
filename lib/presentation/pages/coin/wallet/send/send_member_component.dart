@@ -54,9 +54,9 @@ class SendMemberComponent extends BaseViewWidget<SendMemberComponentController> 
             () => Container(
               margin: const EdgeInsets.symmetric(vertical: 20),
               child: Scrollbar(
-                controller: controller.listScrollController,
+                controller: controller.getScrollController(),
                 child: ListView.builder(
-                    controller: controller.listScrollController,
+                    controller: controller.getScrollController(),
                     scrollDirection: Axis.vertical,
                     itemCount: controller.friends.length,
                     itemBuilder: (context, index) => getRecentWidget(item: controller.friends[index], imp: controller, onClick: () => controller.selectMember(controller.friends[index]))),

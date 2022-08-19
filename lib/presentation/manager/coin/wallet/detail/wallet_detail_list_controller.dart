@@ -23,15 +23,15 @@ class WalletDetailListController extends BaseCoinGetXController with ScrollContr
   final RxBool showTopButton = RxBool(false);
 
   @override
-  List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
-    return list..add(_walletsUseCase);
+  List<BaseUseCase> creationUseCase() {
+    return [_walletsUseCase];
   }
 
   @override
   void onInit() {
     super.onInit();
-    listScrollController = ScrollController();
-    setListScrollController(listScrollController!, () => _getDetailList(cursor: list.last.signature), animated: showTopButton, animatedOffSet: 400);
+    registerListScrollController(ScrollController());
+    setListScrollController(getScrollController(), () => _getDetailList(cursor: list.last.signature), animated: showTopButton, animatedOffSet: 400);
     RxEventBus.getInstance().oneEventRegisterListener(this);
   }
 
@@ -63,7 +63,7 @@ class WalletDetailListController extends BaseCoinGetXController with ScrollContr
   }
 
   void topClickButton() {
-    listScrollController?.animateTo(0, duration: const Duration(milliseconds: 500), curve: Curves.linear);
+    getScrollController()?.animateTo(0, duration: const Duration(milliseconds: 500), curve: Curves.linear);
   }
 
   @override

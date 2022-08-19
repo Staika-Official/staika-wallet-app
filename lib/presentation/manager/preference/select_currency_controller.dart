@@ -12,8 +12,8 @@ class SelectCurrencyController extends BaseGetXController {
   final Rx<Currency> selectedCurrency = Rx(Currency.krw);
 
   @override
-  List<BaseUseCase> creationUseCase(List<BaseUseCase> list) {
-    return list;
+  List<BaseUseCase> creationUseCase() {
+    return List.empty();
   }
 
   @override
