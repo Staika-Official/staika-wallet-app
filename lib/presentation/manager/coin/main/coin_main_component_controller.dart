@@ -114,8 +114,9 @@ class CoinComponentController extends BaseCoinGetXController {
   @override
   void onReady() async {
     super.onReady();
-    getWallets();
-    user.value = await initMemberInfo();
+    getNetworkDataHelper().multiExecute((ct) => [getWallets(),initMemberInfo()], (resultList){
+      user.value = resultList[1];
+    },error: (error) => sendErrorMessage(error));
   }
 
   void next(WalletItemModel item) {
@@ -124,7 +125,9 @@ class CoinComponentController extends BaseCoinGetXController {
   }
 
   Future<MemberUserModel> initMemberInfo() async {
-    MemberUserModel user = await _memberUseCase.getMemberUserInfo();
-    return user;
+    final Completer<MemberUserModel> completer = Completer();
+    _memberUseCase.getMemberUserInfo().then((value) => completer.complete(value),
+    onError: (error) => sendErrorMessage(error));
+    return completer.future;
   }
 }

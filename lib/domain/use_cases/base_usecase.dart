@@ -42,6 +42,7 @@ abstract class BaseUseCase {
       throw Exception('errorMessageFunction Not Setting');
     }
     _errorMessage.value!(message, type: type);
+
   }
 
   onClose() {
@@ -50,5 +51,6 @@ abstract class BaseUseCase {
     for (var element in _streamSubscription.values) {
       element.cancel();
     }
+    _streamSubscription.clear();
   }
 }

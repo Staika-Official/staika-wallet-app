@@ -35,7 +35,7 @@ class MemberUseCase extends BaseUseCase {
     String? id = await _localSaveUseCase.loadUaaId();
     getNetWorkHelper().execute<MemberUserEntity>((cancelToken) => _memberUserImpl.getMemberInfo(cancelToken, id ?? ""), (user) {
       return completer.complete(MemberUserModel.fromJson(user.toJson()));
-    });
+    },error: (error) => completer.completeError(error));
     return completer.future;
   }
 

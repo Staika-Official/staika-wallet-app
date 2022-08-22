@@ -19,9 +19,10 @@ mixin BaseViewMixin {
   final Rxn<StreamSubscription> _errorSubscription = Rxn<StreamSubscription>();
   final Rxn<StreamSubscription> _netWorkStateSubscription = Rxn<StreamSubscription>();
 
-  baseViewMixinInit(BuildContext context, NetworkState state) {
+  baseViewMixinInit(BuildContext context, BaseGetXController controller) {
     setContext(context);
-    setNetworkDataHelper(state);
+    setNetworkDataHelper(controller);
+    setEventMessage(controller);
   }
 
   setContext(BuildContext context) {
