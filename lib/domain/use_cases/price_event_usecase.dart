@@ -18,28 +18,26 @@ class PriceEventUseCase extends BaseUseCase {
   final WalletsUseCase _walletsUseCase = WalletsUseCase();
   final Rx<WalletItemModel> _walletItem = Rx(WalletItemModel(priceInfo: <PriceInfoModel>[], solPriceInfo: []));
   final Rx<SendModel> _sendItem = Rx(SendModel());
-  final Rx<PriceModel> priceEvent =
+  final Rx<PriceModel> _priceEvent =
       Rx(PriceModel(itemModel: WalletItemModel(priceInfo: <PriceInfoModel>[], solPriceInfo: []), sendModel: SendModel()));
-  final Rx<WalletFeeEntity> feeEntity = Rx(const WalletFeeEntity());
+  final Rx<WalletFeeEntity> _feeEntity = Rx(const WalletFeeEntity());
   final Rx<SecretKeyEvent> _secretKeyEvent = Rx(SecretKeyEvent(''));
 
-  double maxCoin = 0.0;
   late ShortageType _shortageType;
-  late OnEventSecretKey onEventSecretKey;
+  late OnEventSecretKey _onEventSecretKey;
 
   PriceEventUseCase() {
     OnEventSelectWalletItemModel(_walletItem);
     OnEventSelectSendModel(_sendItem);
     RxDart.ZipStream.zip2<WalletItemModel, SendModel, PriceModel>(
         _walletItem.stream, _sendItem.stream, (wallet, send) => PriceModel(itemModel: wallet, sendModel: send)).listen((value) {
-      priceEvent.value = value;
-      maxCoin = double.parse(value.itemModel.balance.uiAmountString);
+      _priceEvent.value = value;
     });
 
     ///시크릿 키 입력후 입력받는 이벤트
-    onEventSecretKey = OnEventSecretKey(_secretKeyEvent);
+    _onEventSecretKey = OnEventSecretKey(_secretKeyEvent);
 
-    setShortageType(SolShortage(feeEntity: feeEntity.value, priceEvent: priceEvent.value));
+    setShortageType(SolShortage(feeEntity: _feeEntity.value, priceEvent: _priceEvent.value));
   }
 
   setShortageType(ShortageType shortageType) {
@@ -50,41 +48,55 @@ class PriceEventUseCase extends BaseUseCase {
     _walletsUseCase.setNetWorkDataHelper(getNetWorkHelper());
 
     addStreamSubscription('secretKeyEvent', _secretKeyEvent.listen((secretKeyEvent) async {
-      priceEvent.update((val) {
+      _priceEvent.update((val) {
         val!.secretKey = secretKeyEvent.secretKey;
       });
 
       ///예상 수수료 조회 api
-      feeEntity.value = await _walletsUseCase.getFee(
-          account: priceEvent.value.itemModel.publicKey,
-          destination: priceEvent.value.sendModel.publicKey,
-          password: priceEvent.value.secretKey,
+      _feeEntity.value = await _walletsUseCase.getFee(
+          account: _priceEvent.value.itemModel.publicKey,
+          destination: _priceEvent.value.sendModel.publicKey,
+          password: _priceEvent.value.secretKey,
           func: (error) => {sendErrorMessage(error)});
-      // feeSubject.add(feeEntity.value);
       ///View -> bottom 호출 트리거
       secretKeyRx.value = !secretKeyRx.value;
     }));
   }
-
+  Rx<WalletFeeEntity> getFeeEntity(){
+    return _feeEntity;
+  }
+  Rx<PriceModel> getPriceModel(){
+    return _priceEvent;
+  }
   bool isShortage() {
     return _shortageType.isShortage();
   }
 
   String getAmount() {
-    final String symbol = priceEvent.value.itemModel.tokenInfo.symbol;
+    final String symbol = _priceEvent.value.itemModel.tokenInfo.symbol;
 
     if (symbol == TokenType.sol.tokenName) {
-      setShortageType(SolShortage(feeEntity: feeEntity.value, priceEvent: priceEvent.value));
+      setShortageType(SolShortage(feeEntity: _feeEntity.value, priceEvent: _priceEvent.value));
     } else if (symbol == TokenType.ezt.tokenName || symbol == TokenType.stik.tokenName) {
-      setShortageType(EZTShortage(feeEntity: feeEntity.value, priceEvent: priceEvent.value));
+      setShortageType(EZTShortage(feeEntity: _feeEntity.value, priceEvent: _priceEvent.value));
     }
 
     return _shortageType.isShortage() ? '수수료 부족으로 진행할 수 없습니다.' : '';
   }
 
   bool isSol() {
-    final String symbol = priceEvent.value.itemModel.tokenInfo.symbol;
+    final String symbol = _priceEvent.value.itemModel.tokenInfo.symbol;
     return symbol == TokenType.sol.tokenName || symbol == TokenType.ezt.tokenName || symbol == TokenType.stik.tokenName;
+  }
+
+  @override
+  onClose() {
+    _onEventSecretKey.unregisterListener();
+    _feeEntity.close();
+    _walletItem.close();
+    _sendItem.close();
+    _priceEvent.close();
+    return super.onClose();
   }
 }
 

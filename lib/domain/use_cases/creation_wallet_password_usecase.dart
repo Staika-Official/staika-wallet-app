@@ -39,7 +39,7 @@ extension ErrorStatusExtension on ErrorStatus {
 }
 
 class CreationWalletPasswordUseCase extends BaseUseCase {
-  final RegExp regExp = RegExp(r'^(?=.*[A-Za-z])(?=.*\d)(?=.*[$@$!%*#?&])[A-Za-z\d$@$!%*#?&]{8,16}$');
+  final RegExp _regExp = RegExp(r'^(?=.*[A-Za-z])(?=.*\d)(?=.*[$@$!%*#?&])[A-Za-z\d$@$!%*#?&]{8,16}$');
   final RxString _password = ''.obs;
   final RxString _confirmPassword = ''.obs;
   final Rx<FormStatus> _passwordFormStatus = Rx(FormStatus.empty);
@@ -99,7 +99,7 @@ class CreationWalletPasswordUseCase extends BaseUseCase {
     if (password.isEmpty) {
       return FormStatus.empty;
     }
-    if (!regExp.hasMatch(password)) {
+    if (!_regExp.hasMatch(password)) {
       return FormStatus.insufficient;
     }
     return FormStatus.sufficient;

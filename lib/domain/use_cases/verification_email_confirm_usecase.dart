@@ -16,8 +16,8 @@ import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 typedef TimerCallback = void Function(String time, bool isValid);
 
 class VerificationEmailConfirmUseCase extends BaseUseCase{
-  final SignUpVerifyEmailConfirmRepository signUpVerifyEmailConfirmRepository = SignUpVerifyEmailConfirmRepositoryImpl();
-  final GetWalletSecretKeyRepository getWalletSecretKeyRepository = GetWalletSecretKeyRepositoryImpl();
+  final SignUpVerifyEmailConfirmRepository _signUpVerifyEmailConfirmRepository = SignUpVerifyEmailConfirmRepositoryImpl();
+  final GetWalletSecretKeyRepository _getWalletSecretKeyRepository = GetWalletSecretKeyRepositoryImpl();
   final UaaAccountRepoImpl _uaaAccountRepo = UaaAccountRepoImpl();
 
   late int _min, _sec;
@@ -66,7 +66,7 @@ class VerificationEmailConfirmUseCase extends BaseUseCase{
   Future<int> validate(String email, String code) async{
     Completer<int> completer = Completer();
     SignUpVerifyEmailModel signUpVerifyEmailModel = SignUpVerifyEmailModel(email: email, code: code);
-    getNetWorkHelper().execute<TokenEntity>((ct) => signUpVerifyEmailConfirmRepository.verifyEmail(ct, signUpVerifyEmailModel),
+    getNetWorkHelper().execute<TokenEntity>((ct) => _signUpVerifyEmailConfirmRepository.verifyEmail(ct, signUpVerifyEmailModel),
         (tokenEntity){
           final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
           localSaveUseCase.saveEmail(email: email);
@@ -74,7 +74,7 @@ class VerificationEmailConfirmUseCase extends BaseUseCase{
             case ResponseStatus.success:
               localSaveUseCase.saveAccessToken(accessToken: tokenEntity.accessToken);
               localSaveUseCase.saveRefreshToken(refreshToken: tokenEntity.refreshToken);
-              getNetWorkHelper().multiExecute((ct) => [getWalletSecretKeyRepository.getWalletSecretKey(ct), _uaaAccountRepo.getUaaAccount(ct)],
+              getNetWorkHelper().multiExecute((ct) => [_getWalletSecretKeyRepository.getWalletSecretKey(ct), _uaaAccountRepo.getUaaAccount(ct)],
                       (list){
                         WalletEntity walletEntity = (list[0] as WalletEntity);
                         localSaveUseCase.saveSecretKey(value: walletEntity.secretKey);

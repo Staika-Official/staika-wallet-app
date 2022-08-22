@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:staika_app/data/repositories/account_activation_repo_impl.dart';
-import 'package:staika_app/data/repositories/member_repo_impl.dart';
 import 'package:staika_app/data/repositories/uaa_repo_impl.dart';
 import 'package:staika_app/data/repositories/wallets_repo_impl.dart';
 import 'package:staika_app/domain/entity/uaa_user_entity.dart';
@@ -12,31 +11,31 @@ import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 
 class AccountActivationUseCase extends BaseUseCase {
-  final AccountActivationRepository accountActivationRepository =
+  final AccountActivationRepository _accountActivationRepository =
       AccountActivationRepositoryImpl();
-  final GetWalletSecretKeyRepository getWalletSecretKeyRepository =
+  final GetWalletSecretKeyRepository _getWalletSecretKeyRepository =
       GetWalletSecretKeyRepositoryImpl();
-  final UaaAccountRepoImpl uaaAccountRepoImpl = UaaAccountRepoImpl();
-  final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
+  final UaaAccountRepoImpl _uaaAccountRepoImpl = UaaAccountRepoImpl();
+  final LocalSaveUseCase _localSaveUseCase = LocalSaveUseCase();
 
   Future<bool> activationAccount() {
     final Completer<bool> completer = Completer();
 
     getNetWorkHelper().syncExecute3<void, WalletEntity, UserEntity>(
-        (ct) => accountActivationRepository.activationAccount(ct),
-        (ct, voidResult) => getWalletSecretKeyRepository.getWalletSecretKey(ct),
+        (ct) => _accountActivationRepository.activationAccount(ct),
+        (ct, voidResult) => _getWalletSecretKeyRepository.getWalletSecretKey(ct),
         (ct, voidResult, WalletEntity wallet) =>
-            uaaAccountRepoImpl.getUaaAccount(ct),
+            _uaaAccountRepoImpl.getUaaAccount(ct),
         (voidResult, WalletEntity model, UserEntity user) {
-      localSaveUseCase.saveSecretKey(value: model.secretKey);
-      localSaveUseCase.savePublicKey(value: model.publicKey);
+      _localSaveUseCase.saveSecretKey(value: model.secretKey);
+      _localSaveUseCase.savePublicKey(value: model.publicKey);
 
-      localSaveUseCase.saveUaaID(id: user.id.toString());
-      localSaveUseCase.saveNickname(nickname: user.nickname);
-      localSaveUseCase.saveProfileImage(profileImageUrl: user.profileImageUrl);
-      localSaveUseCase.saveEmail(email: user.email);
-      localSaveUseCase.saveIsCertified(authorities: user.authorities);
-      localSaveUseCase.saveProviders(providers: user.provider);
+      _localSaveUseCase.saveUaaID(id: user.id.toString());
+      _localSaveUseCase.saveNickname(nickname: user.nickname);
+      _localSaveUseCase.saveProfileImage(profileImageUrl: user.profileImageUrl);
+      _localSaveUseCase.saveEmail(email: user.email);
+      _localSaveUseCase.saveIsCertified(authorities: user.authorities);
+      _localSaveUseCase.saveProviders(providers: user.provider);
 
       completer.complete(true);
     }, error: (err) {

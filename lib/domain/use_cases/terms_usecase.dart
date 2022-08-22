@@ -13,6 +13,7 @@ class TermsUseCase extends BaseUseCase {
 
   Future<List<BoardPostsModel>> getTermsList({required String boardTypes, Function(String)? error}) {
     final Completer<List<BoardPostsModel>> completer = Completer();
+    
     getNetWorkHelper().execute<List<BoardPostsEntity>>((cancelToken) => _termGetRepositoryImpl.getFirstPosts(token: cancelToken, boardTypes: boardTypes), (list) {
       return completer.complete(list.map((e) {
         BoardPostsModel post = BoardPostsModel.fromJson(e.toJson());

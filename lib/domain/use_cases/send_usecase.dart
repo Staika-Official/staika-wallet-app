@@ -14,7 +14,7 @@ import 'package:staika_app/domain/use_cases/base_usecase.dart';
 /// Time: 4:38 오후
 class SendUseCase extends BaseUseCase {
   final RecentListImpl _impl = RecentListImpl();
-  final GetSearchMemberRepositoryImpl memberRepositoryImpl = GetSearchMemberRepositoryImpl();
+  final GetSearchMemberRepositoryImpl _memberRepositoryImpl = GetSearchMemberRepositoryImpl();
   final FavoriteRepository _favoriteRepositoryImpl = FavoriteListRepositoryImpl();
 
   Future<List<SendModel>> getFavoriteList() {
@@ -23,6 +23,7 @@ class SendUseCase extends BaseUseCase {
     getNetWorkHelper().execute<List<WalletMemberEntity>>((ct) => _favoriteRepositoryImpl.getFavoriteList(ct), (item) {
       final List<SendModel> tempList = [];
       item.asMap().forEach((index, value) {
+
         final SendModel model = SendModel(
           publicKey: value.publicKey,
           userId: value.userId,
@@ -78,7 +79,7 @@ class SendUseCase extends BaseUseCase {
   Future<List<SendModel>> searchMember({String cursorAddress = "", String cursorNickname = "", required String keyWord}) {
     final Completer<List<SendModel>> completer = Completer();
     Map<String, dynamic> tempMap = {'cursor-address': cursorAddress, 'cursor-nickname': cursorNickname, "keyword": keyWord, "size": 30};
-    getNetWorkHelper().execute<List<WalletMemberEntity>>((ct) => memberRepositoryImpl.searchMember(ct, tempMap), (item) {
+    getNetWorkHelper().execute<List<WalletMemberEntity>>((ct) => _memberRepositoryImpl.searchMember(ct, tempMap), (item) {
       final List<SendModel> tempList = [];
       item.asMap().forEach((index, value) {
         final SendModel model = SendModel(
