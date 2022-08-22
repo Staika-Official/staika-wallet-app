@@ -23,10 +23,13 @@ class NotificationController extends BaseGetXController {
   }
 
   void setNotificationSettings() async {
-    MemberUserModel userModel = await _memberUseCase.getMemberUserInfo();
-    userId.value = userModel.id;
-    transactionNotification.value = userModel.alarmTransaction;
-    eventNotification.value = userModel.alarmEvent;
+    MemberUserModel userModel;
+    _memberUseCase.getMemberUserInfo().then((value) {
+      userModel = value;
+      userId.value = userModel.id;
+      transactionNotification.value = userModel.alarmTransaction;
+      eventNotification.value = userModel.alarmEvent;
+    }, onError: (error) => sendErrorMessage(error));
   }
 
   void toggleSwitch(newValue, type) {

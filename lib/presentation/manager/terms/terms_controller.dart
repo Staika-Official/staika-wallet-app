@@ -36,9 +36,11 @@ class TermsController extends BaseGetXController {
       this.term.value = term;
     } else {
       CancelToken cancelToken = CancelToken();
-      _boardPostRepositoryImpl.getPosts(token: cancelToken, boardTypes: termType.value).then((term) => this.term.update((termContents) {
-            this.term.value = term.first;
-          }));
+      _boardPostRepositoryImpl.getPosts(token: cancelToken, boardTypes: termType.value).then(
+          (term) => this.term.update((termContents) {
+                this.term.value = term.first;
+              }),
+          onError: (error) => sendErrorMessage(error));
     }
   }
 

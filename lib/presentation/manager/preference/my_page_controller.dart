@@ -62,8 +62,8 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin, 
     });
   }
 
-  void getMemberInfo() async {
-    user.value = await _memberUseCase.getMemberUserInfo();
+  void getMemberInfo() {
+    _memberUseCase.getMemberUserInfo().then((value) => user.value = value, onError: (error) => sendErrorMessage(error));
   }
 
   void pickImage() async {
@@ -82,6 +82,12 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin, 
       showSnackbar(contentText: '닉네임은 3글자 이상 입력해 주세요.');
       return;
     }
+
+    if (user.value.nickname.length > 20) {
+      showSnackbar(contentText: '20글자 이하로 입력해 주세요.');
+      return;
+    }
+
     MemberUpdateModel updateUserModel = MemberUpdateModel(id: user.value.id);
 
     if (pickedImage.value != null) {

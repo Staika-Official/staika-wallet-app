@@ -41,7 +41,7 @@ class SendUseCase extends BaseUseCase {
         tempList.add(model);
       });
       completer.complete(tempList);
-    });
+    }, error: (error) => completer.completeError(error));
 
     return completer.future;
   }
@@ -70,7 +70,7 @@ class SendUseCase extends BaseUseCase {
         tempList.add(model);
       });
       completer.complete(tempList);
-    });
+    }, error: (error) => completer.completeError(error));
 
     return completer.future;
   }
@@ -99,7 +99,7 @@ class SendUseCase extends BaseUseCase {
         tempList.add(model);
       });
       completer.complete(tempList);
-    });
+    }, error: (error) => completer.completeError(error));
     return completer.future;
   }
 
@@ -176,7 +176,7 @@ class SendUseCase extends BaseUseCase {
       });
 
       completer.complete(tempList);
-    });
+    }, error: (error) => completer.completeError(error));
     return completer.future;
   }
 }

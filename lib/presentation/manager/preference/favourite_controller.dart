@@ -68,18 +68,20 @@ class FavouriteController extends BaseGetXController with KeyboardVisibilityMixi
     activeTabIndex.value = index;
   }
 
-  getFavoriteList() async {
-    friends.value = await _sendUseCase.getFavoriteList();
+  getFavoriteList() {
+    _sendUseCase.getFavoriteList().then((value) => friends.value = value, onError: (error) => sendErrorMessage(error));
   }
 
-  searchMember({String cursorAddress = "", String cursorNickname = "" ,  Function(String message)? errorMessage}) async {
+  searchMember({String cursorAddress = "", String cursorNickname = "", Function(String message)? errorMessage}) async {
     if (searchKeyword.value.isEmpty || searchKeyword.value.length < 3) {
       if (errorMessage != null) {
-        errorMessage( '3자 이상 입력해주세요');
+        errorMessage('3자 이상 입력해주세요');
       }
       return;
     }
-    searchList.value = await _sendUseCase.searchMember(cursorAddress: cursorAddress, cursorNickname: cursorNickname, keyWord: searchKeyword.value);
+    _sendUseCase
+        .searchMember(cursorAddress: cursorAddress, cursorNickname: cursorNickname, keyWord: searchKeyword.value)
+        .then((value) => searchList.value = value, onError: (error) => sendErrorMessage(error));
   }
 
   updateText(String text, RxString target) {
@@ -100,7 +102,7 @@ class FavouriteController extends BaseGetXController with KeyboardVisibilityMixi
   }
 
   void addToFavourite() async {
-    friends.value = await _sendUseCase.refreshFavouriteList(walletAddress.value, favouriteName.value);
+    _sendUseCase.refreshFavouriteList(walletAddress.value, favouriteName.value).then((value) => friends.value = value, onError: (error) => sendErrorMessage(error));
     Get.back();
   }
 }
