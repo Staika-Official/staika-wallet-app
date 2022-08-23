@@ -227,13 +227,13 @@ class NetworkDataHelper {
 }
 
 mixin NetworkState {
-  final NetworkDataHelper helper = NetworkDataHelper();
+  final NetworkDataHelper _helper = NetworkDataHelper();
 
   Rx<NetWorkState> getNetWorkState() {
-    return helper._networkState;
+    return _helper._networkState;
   }
 
   NetworkDataHelper getNetworkDataHelper() {
-    return helper;
+    return _helper;
   }
 }

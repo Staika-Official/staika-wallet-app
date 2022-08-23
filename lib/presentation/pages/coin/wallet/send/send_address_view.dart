@@ -1,19 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
+import 'package:staika_app/presentation/components/mixin/base_view_mixin.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/send_address_component_controller.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
 /// Date: 2022/06/10
 /// Time: 5:49 오후
-class SendAddressView extends StatelessWidget {
+class SendAddressView extends StatelessWidget with BaseViewMixin {
   final logic = Get.put(SendAddressComponentController());
 
   SendAddressView({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    baseViewMixinInit(context, logic);
     return Container(
       margin: const EdgeInsets.all(24),
       child: Column(
