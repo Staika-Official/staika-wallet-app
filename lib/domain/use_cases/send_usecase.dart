@@ -20,7 +20,8 @@ class SendUseCase extends BaseUseCase {
   Future<List<SendModel>> getFavoriteList() {
     final Completer<List<SendModel>> completer = Completer();
 
-    getNetWorkHelper().execute<List<WalletMemberEntity>>((ct) => _favoriteRepositoryImpl.getFavoriteList(ct), (item) {
+    getNetWorkHelper().execute<List<WalletMemberEntity>>(
+        (ct) => _favoriteRepositoryImpl.getFavoriteList(ct), (item) {
       final List<SendModel> tempList = [];
       item.asMap().forEach((index, value) {
         final SendModel model = SendModel(
@@ -75,10 +76,17 @@ class SendUseCase extends BaseUseCase {
     return completer.future;
   }
 
-  Future<List<SendModel>> searchMember({String cursorAddress = "", String cursorNickname = "", required String keyWord}) {
+  Future<List<SendModel>> searchMember(
+      {String cursorAddress = "", String cursorNickname = "", required String keyWord}) {
     final Completer<List<SendModel>> completer = Completer();
-    Map<String, dynamic> tempMap = {'cursor-address': cursorAddress, 'cursor-nickname': cursorNickname, "keyword": keyWord, "size": 30};
-    getNetWorkHelper().execute<List<WalletMemberEntity>>((ct) => memberRepositoryImpl.searchMember(ct, tempMap), (item) {
+    Map<String, dynamic> tempMap = {
+      'cursor-address': cursorAddress,
+      'cursor-nickname': cursorNickname,
+      "keyword": keyWord,
+      "size": 30
+    };
+    getNetWorkHelper().execute<List<WalletMemberEntity>>(
+        (ct) => memberRepositoryImpl.searchMember(ct, tempMap), (item) {
       final List<SendModel> tempList = [];
       item.asMap().forEach((index, value) {
         final SendModel model = SendModel(
@@ -104,10 +112,21 @@ class SendUseCase extends BaseUseCase {
   }
 
   Future<List<SendModel>> selectFavorite(List<SendModel> lists, SendModel item) async {
-    ///API 통신 데이터 전송
-    item.isFavorite ? await _removeFavorite(item.favoritesId) : await addFavorite(item.publicKey, _getFavoritesName(item));
+    final Completer<List<SendModel>> completer = Completer();
 
-    /// UI data 갱신
+    ///API 통신 데이터 전송
+    item.isFavorite
+        ? _removeFavorite(item.favoritesId).then((value) {
+            completer.complete(_chgFavoriteList(lists, item));
+          }, onError: (message) => sendErrorMessage(message))
+        : addFavorite(item.publicKey, _getFavoritesName(item)).then((value) {
+            completer.complete(_chgFavoriteList(lists, item));
+          }, onError: (message) => sendErrorMessage(message));
+
+    return completer.future;
+  }
+
+  List<SendModel> _chgFavoriteList(List<SendModel> lists, SendModel item) {
     return lists.map((e) {
       if (e.idx == item.idx) {
         e.isFavorite = !item.isFavorite;
@@ -133,10 +152,15 @@ class SendUseCase extends BaseUseCase {
 
   Future<void> addFavorite(String address, String favoritesName) {
     final Completer completer = Completer();
-    final SendFavoriteModel model = SendFavoriteModel(address: address, favoritesName: favoritesName);
-    getNetWorkHelper().execute<WalletMemberEntity>((ct) => _favoriteRepositoryImpl.postFavorite(ct, model), (p0) {
+    final SendFavoriteModel model =
+        SendFavoriteModel(address: address, favoritesName: favoritesName);
+    getNetWorkHelper()
+        .execute<WalletMemberEntity>((ct) => _favoriteRepositoryImpl.postFavorite(ct, model), (p0) {
       completer.complete();
-    }, isShowProgress: false, isOverLapCheck: false);
+    },
+            isShowProgress: false,
+            isOverLapCheck: false,
+            error: (error) => completer.completeError(error));
     return completer.future;
   }
 
@@ -144,16 +168,21 @@ class SendUseCase extends BaseUseCase {
     final Completer completer = Completer();
     getNetWorkHelper().execute((ct) => _favoriteRepositoryImpl.deleteFavorite(ct, id), (p0) {
       completer.complete();
-    }, isShowProgress: false, isOverLapCheck: false);
+    },
+        isShowProgress: false,
+        isOverLapCheck: false,
+        error: (error) => completer.completeError(error));
     return completer.future;
   }
 
   Future<List<SendModel>> refreshFavouriteList(String address, String favoritesName) async {
     final Completer<List<SendModel>> completer = Completer();
-    final SendFavoriteModel model = SendFavoriteModel(address: address, favoritesName: favoritesName);
+    final SendFavoriteModel model =
+        SendFavoriteModel(address: address, favoritesName: favoritesName);
 
-    getNetWorkHelper().syncExecute2<WalletMemberEntity, List<WalletMemberEntity>>((ct) => _favoriteRepositoryImpl.postFavorite(ct, model), (ct, a) => _favoriteRepositoryImpl.getFavoriteList(ct),
-        (walletMember, walletMemberList) {
+    getNetWorkHelper().syncExecute2<WalletMemberEntity, List<WalletMemberEntity>>(
+        (ct) => _favoriteRepositoryImpl.postFavorite(ct, model),
+        (ct, a) => _favoriteRepositoryImpl.getFavoriteList(ct), (walletMember, walletMemberList) {
       final List<SendModel> tempList = [];
 
       walletMemberList.asMap().forEach((index, value) {
