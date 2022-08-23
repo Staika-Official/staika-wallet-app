@@ -120,12 +120,19 @@ class SendUseCase extends BaseUseCase {
             completer.complete(_chgFavoriteList(lists, item));
           }, onError: (message) => sendErrorMessage(message))
         : addFavorite(item.publicKey, _getFavoritesName(item)).then((value) {
-            completer.complete(_chgFavoriteList(lists, item));
+            completer.complete(_chgFavoriteList(_chgFavoriteId(lists,value), item));
           }, onError: (message) => sendErrorMessage(message));
 
     return completer.future;
   }
-
+  List<SendModel> _chgFavoriteId(List<SendModel> lists, WalletMemberEntity item) {
+    return lists.map((e) {
+      if(e.email == item.email && e.publicKey == item.publicKey){
+        e.favoritesId = item.favoritesId;
+      }
+      return e;
+    }).toList();
+  }
   List<SendModel> _chgFavoriteList(List<SendModel> lists, SendModel item) {
     return lists.map((e) {
       if (e.idx == item.idx) {
@@ -150,13 +157,13 @@ class SendUseCase extends BaseUseCase {
     }
   }
 
-  Future<void> addFavorite(String address, String favoritesName) {
-    final Completer completer = Completer();
+  Future<WalletMemberEntity> addFavorite(String address, String favoritesName) {
+    final Completer<WalletMemberEntity> completer = Completer();
     final SendFavoriteModel model =
         SendFavoriteModel(address: address, favoritesName: favoritesName);
     getNetWorkHelper()
-        .execute<WalletMemberEntity>((ct) => _favoriteRepositoryImpl.postFavorite(ct, model), (p0) {
-      completer.complete();
+        .execute<WalletMemberEntity>((ct) => _favoriteRepositoryImpl.postFavorite(ct, model), (value) {
+      completer.complete(value);
     },
             isShowProgress: false,
             isOverLapCheck: false,
