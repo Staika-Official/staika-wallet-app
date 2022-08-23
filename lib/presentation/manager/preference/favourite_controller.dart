@@ -52,7 +52,7 @@ class FavouriteController extends BaseGetXController with KeyboardVisibilityMixi
   @override
   selectFavorite(SendModel item) async {
     friends.value = await _sendUseCase.selectFavorite(friends, item);
-    if (searchKeyword.value.isNotEmpty && searchKeyword.value.length > 3) {
+    if (searchKeyword.value.isNotEmpty && searchKeyword.value.length >= 3) {
       searchMember();
     }
     return;
