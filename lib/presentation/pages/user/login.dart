@@ -6,7 +6,6 @@ import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/constants/test_name.dart';
-import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/flavors.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/components/error_view_mixin.dart';

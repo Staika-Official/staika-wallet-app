@@ -238,7 +238,7 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
                         Text(
-                          item.balance.uiAmountString,
+                         controller.amountUI.value,
                           style: const TextStyle(fontSize: 20),
                         ),
                         const SizedBox(

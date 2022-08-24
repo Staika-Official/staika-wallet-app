@@ -81,7 +81,7 @@ class SendCoinCompletionController extends BaseCoinGetXController implements OnE
         final double tempPrice = priceEvent.value.itemModel.solPriceInfo.isNotEmpty ? priceEvent.value.itemModel.solPriceInfo[currencyIndex.value].price : 0;
 
         remainSolBalanceCurrency.value = '≈ ${currencyString.value} '
-            '${NumberFormatUtil.getNumberToWon(remainSolBalanceD * tempPrice, currency.value)}';
+            '${NumberFormatUtil.getNumberToCommaFromCurrency(remainSolBalanceD * tempPrice, currency.value)}';
 
         remainSolBalance.value = '$remainSolBalanceD ${TokenType.sol.tokenName}';
         break;
@@ -89,7 +89,7 @@ class SendCoinCompletionController extends BaseCoinGetXController implements OnE
     final double tempPrice = priceEvent.value.itemModel.priceInfo.isNotEmpty ? priceEvent.value.itemModel.priceInfo[currencyIndex.value].price : 0;
 
     remainBalanceCurrency.value = '≈ ${currencyString.value} '
-        '${NumberFormatUtil.getNumberToWon(remainBalD * tempPrice, currency.value)}';
+        '${NumberFormatUtil.getNumberToCommaFromCurrency(remainBalD * tempPrice, currency.value)}';
   }
 
   @override

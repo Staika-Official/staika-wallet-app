@@ -100,7 +100,7 @@ class CoinComponentController extends BaseCoinGetXController {
         .fold<String>(
             currentSumPriceUI.value,
             (previousValue, element) =>
-                NumberFormatUtil.getNumberToWon(double.parse(previousValue) + element.priceInfo[currencyIndex.value].price * double.parse(element.balance.uiAmountString), currency))
+                NumberFormatUtil.getNumberToCommaFromCurrency(double.parse(previousValue) + element.priceInfo[currencyIndex.value].price * double.parse(element.balance.uiAmountString), currency))
         .toString();
   }
 

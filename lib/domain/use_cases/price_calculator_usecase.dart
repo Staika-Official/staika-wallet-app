@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:staika_app/core/constants/enums.dart';
+import 'package:staika_app/presentation/common/number_format.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
@@ -57,10 +59,10 @@ class PriceCalculatorUseCase {
       return sumValue;
     }
   }
-  String priceTransaction({required String currentValue , required String onePrice, required int fixed}){
+  String priceTransaction({required String currentValue , required String onePrice, required Currency currency}){
     if(double.parse(currentValue) == 0) {
       return '0';
     }
-    return (double.parse(currentValue) * double.parse(onePrice)).toStringAsFixed(fixed);
+    return NumberFormatUtil.getNumberToCommaFromCurrency((double.parse(currentValue) * double.parse(onePrice)),currency);
   }
 }

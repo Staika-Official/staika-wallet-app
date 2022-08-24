@@ -73,7 +73,7 @@ class SendPriceController extends BaseCoinGetXController {
     }));
 
     addStreamSubscription('resultRx', resultRx.listen((value) {
-      priceTransaction.value = _useCase.priceTransaction(currentValue: value, onePrice: price.value, fixed: currencyIndex.value == 0 ? 0 : 2);
+      priceTransaction.value = _useCase.priceTransaction(currentValue: value, onePrice: price.value, currency: _priceEventUseCase.priceEvent.value.itemModel.currency);
 
       isFeeCheck.value = _isPriceZero(value);
     }));

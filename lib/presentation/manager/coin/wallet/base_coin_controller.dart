@@ -94,8 +94,12 @@ abstract class BaseCoinGetXController extends BaseGetXController {
     final String symbol = item.tokenInfo.symbol;
     return symbol == TokenType.ezt.tokenName || symbol == TokenType.stik.tokenName;
   }
+
   String _getAmount(WalletItemModel item) {
-    return item.balance.uiAmountString;
+    if (item.balance.amount == 0) {
+      return '0';
+    }
+    return NumberFormatUtil.getNumberToCommaFromDecimals(item.balance.amount, item.tokenInfo.decimals);
   }
 
   String _getLogoUrl(WalletItemModel item) {
@@ -133,7 +137,7 @@ abstract class BaseCoinGetXController extends BaseGetXController {
   }
 
   String _getPriceUI(WalletItemModel item) {
-    return _isPriceInfo(item) ? '${currencyString.value} ${NumberFormatUtil.getNumberToWon(item.priceInfo[currencyIndex.value].price * double.parse(amountUI.value), currency.value)}' : '${currencyString.value} 0';
+    return _isPriceInfo(item) ? '${currencyString.value} ${NumberFormatUtil.getNumberToCommaFromCurrency(item.priceInfo[currencyIndex.value].price * double.parse(NumberFormatUtil.getDecimalNumber(item.balance.amount, item.tokenInfo.decimals)), currency.value)}' : '${currencyString.value} 0';
   }
 
   String _getPrice(WalletItemModel item) {
