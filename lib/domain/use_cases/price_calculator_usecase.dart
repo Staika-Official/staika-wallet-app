@@ -71,6 +71,6 @@ class PriceCalculatorUseCase {
       return '0';
     }
     final result = (double.parse(amountTakeFee) - double.parse(currentValue));
-    return NumberFormatUtil.getNumberToCommaFromDecimalsDouble(result,decimals);
+    return NumberFormatUtil.getNumberToCommaFromDecimals(result.toString(),decimals);
   }
 }

@@ -52,7 +52,7 @@ abstract class BaseCoinGetXController extends BaseGetXController {
     increaseColor.value = _getIncreaseColor(model);
     priceUI.value = _getPriceUI(model);
     amountTakeFee.value = _getAmountTakeFee(model);
-    amountTakeFeeUI.value = NumberFormatUtil.getNumberToCommaFromDecimalsDouble(double.parse(_getAmountTakeFee(model)), model.tokenInfo.decimals);
+    amountTakeFeeUI.value = NumberFormatUtil.getNumberToCommaFromDecimals(_getAmountTakeFee(model), model.tokenInfo.decimals);
     price.value = _getPrice(model);
     marketCapDateTimeUI.value = _getMarketCapDateTime(model);
     symbol.value = _getSymbol(model);
@@ -101,7 +101,7 @@ abstract class BaseCoinGetXController extends BaseGetXController {
     if (item.balance.amount == 0) {
       return '0';
     }
-    return NumberFormatUtil.getNumberToCommaFromDecimals(item.balance.amount, item.tokenInfo.decimals);
+    return NumberFormatUtil.getNumberToCommaFromDecimals(item.balance.amount.toString(), item.tokenInfo.decimals);
   }
 
   String _getLogoUrl(WalletItemModel item) {

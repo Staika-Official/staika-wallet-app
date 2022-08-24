@@ -39,7 +39,7 @@ class NumberFormatUtil {
     return temp;
   }
 
-  static String getNumberToCommaFromDecimals(int value ,int decimals){
+  static String getNumberToCommaFromDecimals(String value ,int decimals){
     final StringBuffer sb = StringBuffer();
     sb.write('###,###,###,###.');
     for (int i = 0; i < decimals; i++) {
@@ -47,23 +47,12 @@ class NumberFormatUtil {
     }
     final NumberFormat format = NumberFormat(sb.toString());
 
-    if(value == 0){
+    if(double.parse(value) == 0){
       return '0';
     }
-    return format.format(double.parse(getDecimalNumber(value, decimals)));
-  }
-
-  static String getNumberToCommaFromDecimalsDouble(double value ,int decimals){
-    final StringBuffer sb = StringBuffer();
-    sb.write('###,###,###,###.');
-    for (int i = 0; i < decimals; i++) {
-      sb.write('#');
+    if (value.contains('.')) {
+      return format.format(double.parse(value));
     }
-    final NumberFormat format = NumberFormat(sb.toString());
-
-    if(value == 0){
-      return '0';
-    }
-    return format.format(value);
+    return format.format(double.parse(getDecimalNumber(int.parse(value), decimals)));
   }
 }
