@@ -65,4 +65,12 @@ class PriceCalculatorUseCase {
     }
     return NumberFormatUtil.getNumberToCommaFromCurrency((double.parse(currentValue) * double.parse(onePrice)),currency);
   }
+
+  String balanceTransaction({required String amountTakeFee , required String currentValue ,required int decimals}){
+    if(double.parse(currentValue) == 0) {
+      return '0';
+    }
+    final result = (double.parse(amountTakeFee) - double.parse(currentValue));
+    return NumberFormatUtil.getNumberToCommaFromDecimalsDouble(result,decimals);
+  }
 }

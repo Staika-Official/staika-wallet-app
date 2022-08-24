@@ -52,4 +52,18 @@ class NumberFormatUtil {
     }
     return format.format(double.parse(getDecimalNumber(value, decimals)));
   }
+
+  static String getNumberToCommaFromDecimalsDouble(double value ,int decimals){
+    final StringBuffer sb = StringBuffer();
+    sb.write('###,###,###,###.');
+    for (int i = 0; i < decimals; i++) {
+      sb.write('#');
+    }
+    final NumberFormat format = NumberFormat(sb.toString());
+
+    if(value == 0){
+      return '0';
+    }
+    return format.format(value);
+  }
 }

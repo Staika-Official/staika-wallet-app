@@ -22,6 +22,7 @@ class SendPriceController extends BaseCoinGetXController {
 
   final RxBool isTrigger = RxBool(false);
   final RxString priceTransaction = RxString('0');
+  final RxString balanceTransaction = RxString('0');
 
   ///에러 메세지용
   final RxString priceMessage = RxString('');
@@ -59,6 +60,7 @@ class SendPriceController extends BaseCoinGetXController {
       setCurrencyWalletItem(value.itemModel);
       recipient.value = getPriorityRecipientType(value.sendModel);
       recipientType.value = value.sendModel.favoritesName.isEmpty ? '주소 :  ' : '받는 사람 :  ';
+      balanceTransaction.value = amountUI();
     }));
 
     addStreamSubscription('feeEntity',_priceEventUseCase.feeEntity.listen((value) {
@@ -74,8 +76,8 @@ class SendPriceController extends BaseCoinGetXController {
 
     addStreamSubscription('resultRx', resultRx.listen((value) {
       priceTransaction.value = _useCase.priceTransaction(currentValue: value, onePrice: price.value, currency: _priceEventUseCase.priceEvent.value.itemModel.currency);
-
       isFeeCheck.value = _isPriceZero(value);
+      balanceTransaction.value = _useCase.balanceTransaction(amountTakeFee: amountTakeFee.value,decimals: _priceEventUseCase.priceEvent.value.itemModel.tokenInfo.decimals,currentValue: value);
     }));
     addStreamSubscription('isShortage', isShortage.listen((isShortage) {
       isNext.value = !isShortage;

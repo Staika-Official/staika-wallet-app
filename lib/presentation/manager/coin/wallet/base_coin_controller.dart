@@ -34,6 +34,7 @@ abstract class BaseCoinGetXController extends BaseGetXController {
   final RxString price = RxString('');
   final RxString amountUI = RxString('');
   final RxString amountTakeFee = RxString('');
+  final RxString amountTakeFeeUI = RxString('');
   final RxBool isPriceInfo = RxBool(false);
   final RxString onePriceUI = RxString('');
   final Rx<Color> increaseColor = Rx(Colors.blueAccent);
@@ -51,6 +52,7 @@ abstract class BaseCoinGetXController extends BaseGetXController {
     increaseColor.value = _getIncreaseColor(model);
     priceUI.value = _getPriceUI(model);
     amountTakeFee.value = _getAmountTakeFee(model);
+    amountTakeFeeUI.value = NumberFormatUtil.getNumberToCommaFromDecimalsDouble(double.parse(_getAmountTakeFee(model)), model.tokenInfo.decimals);
     price.value = _getPrice(model);
     marketCapDateTimeUI.value = _getMarketCapDateTime(model);
     symbol.value = _getSymbol(model);
@@ -88,7 +90,7 @@ abstract class BaseCoinGetXController extends BaseGetXController {
       return  item.balance.uiAmountString;
     }
     var  takeFee = _isEZT(item) ?  double.parse(item.balance.uiAmountString) :  double.parse(item.balance.uiAmountString) - 0.00005;
-    return takeFee.toStringAsFixed(8);
+    return takeFee.toStringAsFixed(item.tokenInfo.decimals);
   }
   bool _isEZT(WalletItemModel item){
     final String symbol = item.tokenInfo.symbol;

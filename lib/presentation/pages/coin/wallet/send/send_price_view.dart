@@ -78,7 +78,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                   Container(
                     padding: const EdgeInsets.all(15),
                     decoration: BoxDecoration(color: const Color.fromARGB(255, 251, 238, 218), borderRadius: BorderRadius.circular(15.0)),
-                    child: Text('전송 가능 수량 : ${controller.amountTakeFee.value}'),
+                    child: Text('전송 가능 수량 : ${controller.amountTakeFeeUI.value}'),
                   ),
                   Padding(
                     padding: const EdgeInsets.only(top: 5.0, bottom: 5.0),
@@ -129,7 +129,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                               color: Color.fromARGB(255, 142, 142, 142),
                             ),
                           ),
-                          Text(controller.amountUI.value),
+                          Text(controller.balanceTransaction.value),
                           const Text(
                             '수수료 | 0.00005 SOL',
                             style: TextStyle(
