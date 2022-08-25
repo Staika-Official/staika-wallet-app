@@ -82,7 +82,7 @@ class MyApp extends StatelessWidget {
       ],
       supportedLocales: Lang.delegate.supportedLocales,
       navigatorObservers: <NavigatorObserver>[observer],
-      initialRoute: Routes.joinFinish,
+      initialRoute: Routes.init,
       getPages: [...Routes.getPageItems],
     );
   }
