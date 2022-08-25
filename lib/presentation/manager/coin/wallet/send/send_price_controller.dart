@@ -59,7 +59,7 @@ class SendPriceController extends BaseCoinGetXController {
       setCurrencyWalletItem(value.itemModel);
       recipient.value = getPriorityRecipientType(value.sendModel);
       recipientType.value = value.sendModel.favoritesName.isEmpty ? '주소 :  ' : '받는 사람 :  ';
-      balanceTransaction.value = amountUI();
+      balanceTransaction.value = amountUI.value;
     }));
 
     addStreamSubscription('feeEntity',_priceEventUseCase.getFeeEntity().listen((value) {
@@ -76,7 +76,7 @@ class SendPriceController extends BaseCoinGetXController {
     addStreamSubscription('resultRx', resultRx.listen((value) {
       priceTransaction.value = _useCase.priceTransaction(currentValue: value, onePrice: price.value, currency: _priceEventUseCase.getPriceModel().value.itemModel.currency);
       isFeeCheck.value = _isPriceZero(value);
-      balanceTransaction.value = _useCase.balanceTransaction(amountTakeFee: amountTakeFee.value,decimals: _priceEventUseCase.getPriceModel().value.itemModel.tokenInfo.decimals,currentValue: value);
+      balanceTransaction.value = _useCase.balanceTransaction(amountTakeFee: amountTakeFee.value,initAmount: amountUI.value,decimals: _priceEventUseCase.getPriceModel().value.itemModel.tokenInfo.decimals,currentValue: value);
     }));
     addStreamSubscription('isShortage', isShortage.listen((isShortage) {
       isNext.value = !isShortage;

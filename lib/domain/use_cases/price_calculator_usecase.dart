@@ -66,9 +66,9 @@ class PriceCalculatorUseCase {
     return NumberFormatUtil.getNumberToCommaFromCurrency((double.parse(currentValue) * double.parse(onePrice)),currency);
   }
 
-  String balanceTransaction({required String amountTakeFee , required String currentValue ,required int decimals}){
+  String balanceTransaction({required String amountTakeFee , required String initAmount , required String currentValue ,required int decimals}){
     if(double.parse(currentValue) == 0) {
-      return '0';
+      return initAmount;
     }
     final result = (double.parse(amountTakeFee) - double.parse(currentValue));
     return NumberFormatUtil.getNumberToCommaFromDecimals(result.toString(),decimals);
