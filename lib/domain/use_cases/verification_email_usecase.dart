@@ -8,7 +8,7 @@ import 'package:staika_app/domain/repositories/sign_up_verify_email_repo.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 
 class VerificationEmailUseCase extends BaseUseCase {
-  final SignUpVerifyEmailRepository repository = SignUpVerifyEmailRepositoryImpl();
+  final SignUpVerifyEmailRepository _repository = SignUpVerifyEmailRepositoryImpl();
 
   late String _email;
   bool verification(String email) {
@@ -19,7 +19,7 @@ class VerificationEmailUseCase extends BaseUseCase {
   Future<int> sendEmail(Function(String errMsg) errFunc) {
     Completer<int> completer = Completer();
     SignUpVerifyEmailModel signUpVerifyEmailModel = SignUpVerifyEmailModel(email: _email);
-    getNetWorkHelper().execute<SignUpVerifyEmailEntity>((ct) => repository.postEmail(ct, signUpVerifyEmailModel), (signUpVerifyEmailEntity) {
+    getNetWorkHelper().execute<SignUpVerifyEmailEntity>((ct) => _repository.postEmail(ct, signUpVerifyEmailModel), (signUpVerifyEmailEntity) {
       completer.complete(signUpVerifyEmailEntity.remainingSeconds);
     }, error: (err) {
       print('sendMail Error : $err');

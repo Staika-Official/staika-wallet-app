@@ -1,10 +1,9 @@
-import 'dart:async';
-
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/core/event/event_model.dart';
+import 'package:staika_app/data/models/price_model.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/price_calculator_usecase.dart';
 import 'package:staika_app/domain/use_cases/price_event_usecase.dart';
@@ -56,14 +55,14 @@ class SendPriceController extends BaseCoinGetXController {
   void onInit() {
     super.onInit();
     _priceEventUseCase.secretKeyEventListen(isTrigger);
-    addStreamSubscription('priceEvent', _priceEventUseCase.priceEvent.listen((value) {
+    addStreamSubscription('priceEvent', _priceEventUseCase.getPriceModel().listen((value) {
       setCurrencyWalletItem(value.itemModel);
       recipient.value = getPriorityRecipientType(value.sendModel);
       recipientType.value = value.sendModel.favoritesName.isEmpty ? '주소 :  ' : '받는 사람 :  ';
       balanceTransaction.value = amountUI();
     }));
 
-    addStreamSubscription('feeEntity',_priceEventUseCase.feeEntity.listen((value) {
+    addStreamSubscription('feeEntity',_priceEventUseCase.getFeeEntity().listen((value) {
       fee.value = '${value.fee.uiAmountString} ${_priceEventUseCase.isSol() ? TokenType.sol.tokenName : symbol.value}';
       totalWithdrawal.value = '${symbol.value == TokenType.sol.tokenName ? double.parse(resultRx.value) + double.parse(value.fee.uiAmountString) : double.parse(resultRx.value)} ${symbol.value}';
       isNotExist.value = value.destination.status == FeeState.notExist.stateName;
@@ -94,12 +93,6 @@ class SendPriceController extends BaseCoinGetXController {
 
   }
 
-  @override
-  onClose() {
-    super.onClose();
-    _priceEventUseCase.onEventSecretKey.unregisterListener();
-  }
-
   void agreementCheck(bool agreement) {
     isAgreement.value = agreement;
     // if (_isNotExist.value) {
@@ -120,7 +113,7 @@ class SendPriceController extends BaseCoinGetXController {
   }
 
   void addStringNumber(String input) {
-    resultRx.value = _useCase.addStringNumber(maxValue: amountTakeFee.value, currentValue: resultRx.value, inputValue: input,decimals: _priceEventUseCase.priceEvent.value.itemModel.tokenInfo.decimals);
+    resultRx.value = _useCase.addStringNumber(maxValue: amountTakeFee.value, currentValue: resultRx.value, inputValue: input,decimals: _priceEventUseCase.getPriceModel().value.itemModel.tokenInfo.decimals);
   }
 
   void initResultString() {
@@ -128,18 +121,19 @@ class SendPriceController extends BaseCoinGetXController {
   }
 
   void inputPassword() {
-    _priceEventUseCase.priceEvent.update((val) {
+    _priceEventUseCase.getPriceModel().update((val) {
       val!.amount = double.parse(resultRx.value);
     });
     Get.toNamed(Routes.coinPassword);
   }
 
   void next() {
+    final PriceModel priceModel =  _priceEventUseCase.getPriceModel().value;
     final PriceEvent event = PriceEvent(
-        itemModel: _priceEventUseCase.priceEvent.value.itemModel,
-        sendModel: _priceEventUseCase.priceEvent.value.sendModel,
-        secretKey: _priceEventUseCase.priceEvent.value.secretKey,
-        feeEntity: _priceEventUseCase.feeEntity.value,
+        itemModel: priceModel.itemModel,
+        sendModel: priceModel.sendModel,
+        secretKey: priceModel.secretKey,
+        feeEntity: _priceEventUseCase.getFeeEntity().value,
         amount: double.parse(resultRx.value));
 
     RxEventBus.getInstance().postOneEvent(event);

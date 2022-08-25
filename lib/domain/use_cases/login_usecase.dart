@@ -23,16 +23,16 @@ class LoginUseCase extends BaseUseCase {
   final UaaAccountRepoImpl _uaaAccountRepo = UaaAccountRepoImpl();
   final GetWalletSecretKeyRepository getWalletSecretKeyRepository = GetWalletSecretKeyRepositoryImpl();
 
-  String? savedToken;
+  String? _savedToken;
 
   Future<LoginStatus> login(SocialType type, LocalSaveUseCase localSaveUseCase, bool forceLogin) async {
     String token;
-    if(savedToken != null && forceLogin){
-      token = savedToken!;
-      savedToken = null;
+    if(_savedToken != null && forceLogin){
+      token = _savedToken!;
+      _savedToken = null;
     }else{
       token = await SocialLoginAndOutFactory().getSocialObject(type).getToken();
-      savedToken = token;
+      _savedToken = token;
     }
     final Completer<LoginStatus> completer = Completer();
 
