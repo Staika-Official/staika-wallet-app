@@ -462,7 +462,7 @@
 				SUPPORTED_PLATFORMS = iphoneos;
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = "Profile-stage";
@@ -537,7 +537,7 @@
 				SDKROOT = iphoneos;
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = "Debug-stage";
 		};
@@ -587,7 +587,7 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Profile;
@@ -617,6 +617,7 @@
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Profile;
@@ -691,7 +692,7 @@
 				SDKROOT = iphoneos;
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = "Debug-prod";
 		};
@@ -747,7 +748,7 @@
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -799,7 +800,7 @@
 				SUPPORTED_PLATFORMS = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
@@ -830,6 +831,7 @@
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Debug;
@@ -859,6 +861,7 @@
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Release;
@@ -927,7 +930,7 @@
 				SUPPORTED_PLATFORMS = iphoneos;
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = "Profile-prod";
@@ -943,6 +946,7 @@
 				KAKAO_SDK = kakaoe8ea291eec9e97b48d48a97ef89d283e;
 				PRODUCT_BUNDLE_IDENTIFIER = "kr.co.eztechfin.staika-app.dev";
 				PRODUCT_NAME = Runner;
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = "Debug-dev";
 		};
@@ -958,6 +962,7 @@
 				KAKAO_SDK = kakaoe8ea291eec9e97b48d48a97ef89d283e;
 				PRODUCT_BUNDLE_IDENTIFIER = "kr.co.eztechfin.staika-app.dev";
 				PRODUCT_NAME = Runner;
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = "Profile-dev";
 		};
@@ -972,6 +977,7 @@
 				KAKAO_SDK = kakaoe8ea291eec9e97b48d48a97ef89d283e;
 				PRODUCT_BUNDLE_IDENTIFIER = "kr.co.eztechfin.staika-app.dev";
 				PRODUCT_NAME = Runner;
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = "Release-dev";
 		};
@@ -986,6 +992,7 @@
 				KAKAO_SDK = kakaoadf9c242ec0a70633855d3b2c29a56ba;
 				PRODUCT_BUNDLE_IDENTIFIER = "kr.co.eztechfin.staika-app";
 				PRODUCT_NAME = Runner;
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = "Debug-prod";
 		};
@@ -1000,6 +1007,7 @@
 				KAKAO_SDK = kakaoadf9c242ec0a70633855d3b2c29a56ba;
 				PRODUCT_BUNDLE_IDENTIFIER = "kr.co.eztechfin.staika-app";
 				PRODUCT_NAME = Runner;
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = "Profile-prod";
 		};
@@ -1014,6 +1022,7 @@
 				KAKAO_SDK = kakaoadf9c242ec0a70633855d3b2c29a56ba;
 				PRODUCT_BUNDLE_IDENTIFIER = "kr.co.eztechfin.staika-app";
 				PRODUCT_NAME = Runner;
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = "Release-prod";
 		};
@@ -1083,7 +1092,7 @@
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = "Release-prod";
@@ -1097,6 +1106,7 @@
 				GOOGLE_LOGIN = "com.googleusercontent.apps.725823838069-tdns3uvqnpk3m9tgsv2mgkinv2n5kslk";
 				KAKAO_SDK = kakaoe8ea291eec9e97b48d48a97ef89d283e;
 				PRODUCT_NAME = Runner;
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = "Debug-stage";
 		};
@@ -1109,6 +1119,7 @@
 				GOOGLE_LOGIN = "com.googleusercontent.apps.725823838069-tdns3uvqnpk3m9tgsv2mgkinv2n5kslk";
 				KAKAO_SDK = kakaoe8ea291eec9e97b48d48a97ef89d283e;
 				PRODUCT_NAME = Runner;
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = "Profile-stage";
 		};
@@ -1121,6 +1132,7 @@
 				GOOGLE_LOGIN = "com.googleusercontent.apps.725823838069-tdns3uvqnpk3m9tgsv2mgkinv2n5kslk";
 				KAKAO_SDK = kakaoe8ea291eec9e97b48d48a97ef89d283e;
 				PRODUCT_NAME = Runner;
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = "Release-stage";
 		};
@@ -1190,7 +1202,7 @@
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = "Release-dev";
@@ -1259,7 +1271,7 @@
 				SUPPORTED_PLATFORMS = iphoneos;
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = "Profile-dev";
@@ -1334,7 +1346,7 @@
 				SDKROOT = iphoneos;
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = "Debug-dev";
 		};
@@ -1404,7 +1416,7 @@
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = "Release-stage";
