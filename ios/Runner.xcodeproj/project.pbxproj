@@ -462,7 +462,7 @@
 				SUPPORTED_PLATFORMS = iphoneos;
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = "Profile-stage";
@@ -537,7 +537,7 @@
 				SDKROOT = iphoneos;
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = "Debug-stage";
 		};
@@ -587,7 +587,7 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Profile;
@@ -617,6 +617,7 @@
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Profile;
@@ -691,7 +692,7 @@
 				SDKROOT = iphoneos;
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = "Debug-prod";
 		};
@@ -747,7 +748,7 @@
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -799,7 +800,7 @@
 				SUPPORTED_PLATFORMS = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
@@ -830,6 +831,7 @@
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Debug;
@@ -859,6 +861,7 @@
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Release;
@@ -927,7 +930,7 @@
 				SUPPORTED_PLATFORMS = iphoneos;
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = "Profile-prod";
@@ -936,6 +939,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = F661B4978D8D7D43A09F2261 /* Pods-Runner.debug-dev.xcconfig */;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				DEVELOPMENT_TEAM = T726HG3M98;
 				DISPLAY_NAME = "Staika Dev-Debug";
@@ -943,6 +947,7 @@
 				KAKAO_SDK = kakaoe8ea291eec9e97b48d48a97ef89d283e;
 				PRODUCT_BUNDLE_IDENTIFIER = "kr.co.eztechfin.staika-app.dev";
 				PRODUCT_NAME = Runner;
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = "Debug-dev";
 		};
@@ -950,6 +955,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = A7342C4B42FBC8A1C978A601 /* Pods-Runner.profile-dev.xcconfig */;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				DEVELOPMENT_TEAM = T726HG3M98;
 				DISPLAY_NAME = "Staika Dev-Profile";
@@ -958,6 +964,7 @@
 				KAKAO_SDK = kakaoe8ea291eec9e97b48d48a97ef89d283e;
 				PRODUCT_BUNDLE_IDENTIFIER = "kr.co.eztechfin.staika-app.dev";
 				PRODUCT_NAME = Runner;
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = "Profile-dev";
 		};
@@ -965,6 +972,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 288D52CED8852D6176F166AC /* Pods-Runner.release-dev.xcconfig */;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				DEVELOPMENT_TEAM = T726HG3M98;
 				DISPLAY_NAME = "Staika Dev-Release";
@@ -972,6 +980,7 @@
 				KAKAO_SDK = kakaoe8ea291eec9e97b48d48a97ef89d283e;
 				PRODUCT_BUNDLE_IDENTIFIER = "kr.co.eztechfin.staika-app.dev";
 				PRODUCT_NAME = Runner;
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = "Release-dev";
 		};
@@ -979,6 +988,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = E28790D7FD7BC9E474A625BA /* Pods-Runner.debug-prod.xcconfig */;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				DEVELOPMENT_TEAM = T726HG3M98;
 				DISPLAY_NAME = "Staika Prod-Debug";
@@ -986,6 +996,7 @@
 				KAKAO_SDK = kakaoadf9c242ec0a70633855d3b2c29a56ba;
 				PRODUCT_BUNDLE_IDENTIFIER = "kr.co.eztechfin.staika-app";
 				PRODUCT_NAME = Runner;
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = "Debug-prod";
 		};
@@ -993,6 +1004,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 42EC9D6C59E0075E49E26AD9 /* Pods-Runner.profile-prod.xcconfig */;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				DEVELOPMENT_TEAM = T726HG3M98;
 				DISPLAY_NAME = "Staika Prod-Profile";
@@ -1000,6 +1012,7 @@
 				KAKAO_SDK = kakaoadf9c242ec0a70633855d3b2c29a56ba;
 				PRODUCT_BUNDLE_IDENTIFIER = "kr.co.eztechfin.staika-app";
 				PRODUCT_NAME = Runner;
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = "Profile-prod";
 		};
@@ -1007,6 +1020,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = CD95B28811B27873DC6EDB8C /* Pods-Runner.release-prod.xcconfig */;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				DEVELOPMENT_TEAM = T726HG3M98;
 				DISPLAY_NAME = "Staika Prod-Release";
@@ -1014,6 +1028,7 @@
 				KAKAO_SDK = kakaoadf9c242ec0a70633855d3b2c29a56ba;
 				PRODUCT_BUNDLE_IDENTIFIER = "kr.co.eztechfin.staika-app";
 				PRODUCT_NAME = Runner;
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = "Release-prod";
 		};
@@ -1083,7 +1098,7 @@
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = "Release-prod";
@@ -1092,11 +1107,13 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 9F08AF0347AB601CC8F6B101 /* Pods-Runner.debug-stage.xcconfig */;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				DEVELOPMENT_TEAM = T726HG3M98;
 				GOOGLE_LOGIN = "com.googleusercontent.apps.725823838069-tdns3uvqnpk3m9tgsv2mgkinv2n5kslk";
 				KAKAO_SDK = kakaoe8ea291eec9e97b48d48a97ef89d283e;
 				PRODUCT_NAME = Runner;
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = "Debug-stage";
 		};
@@ -1104,11 +1121,13 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 12E96DD3132FE26CCF8F1FC0 /* Pods-Runner.profile-stage.xcconfig */;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				DEVELOPMENT_TEAM = T726HG3M98;
 				GOOGLE_LOGIN = "com.googleusercontent.apps.725823838069-tdns3uvqnpk3m9tgsv2mgkinv2n5kslk";
 				KAKAO_SDK = kakaoe8ea291eec9e97b48d48a97ef89d283e;
 				PRODUCT_NAME = Runner;
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = "Profile-stage";
 		};
@@ -1116,11 +1135,13 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = CF0125080D51B6FAA8297CB8 /* Pods-Runner.release-stage.xcconfig */;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				DEVELOPMENT_TEAM = T726HG3M98;
 				GOOGLE_LOGIN = "com.googleusercontent.apps.725823838069-tdns3uvqnpk3m9tgsv2mgkinv2n5kslk";
 				KAKAO_SDK = kakaoe8ea291eec9e97b48d48a97ef89d283e;
 				PRODUCT_NAME = Runner;
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = "Release-stage";
 		};
@@ -1190,7 +1211,7 @@
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = "Release-dev";
@@ -1259,7 +1280,7 @@
 				SUPPORTED_PLATFORMS = iphoneos;
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = "Profile-dev";
@@ -1334,7 +1355,7 @@
 				SDKROOT = iphoneos;
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = "Debug-dev";
 		};
@@ -1404,7 +1425,7 @@
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = "Release-stage";

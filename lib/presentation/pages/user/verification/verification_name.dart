@@ -62,6 +62,10 @@ class VerificationName extends BaseViewWidget<VerificationNameController> {
                     hintText: "이름을 입력해주세요",
                     hintStyle: const TextStyle(
                       color: Color(0xffcfcfcf),
+                      fontSize: 20,
+                      fontWeight: FontWeight.w500,
+                      height: 1,
+                      letterSpacing: -0.5,
                     ),
                   ),
                   cursorColor: Colors.black,

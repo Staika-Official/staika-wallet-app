@@ -29,13 +29,26 @@ class SendAddressView extends StatelessWidget with BaseViewMixin {
                   style: TextStyle(fontSize: 12, color: Colors.grey),
                 ),
                 TextField(
+                  cursorColor: Colors.black,
                   decoration: InputDecoration(
-                    hintText: '받은 주소를 입력해주세요',
-                    border: UnderlineInputBorder(
+                    hintText: '받는 주소를 입력해주세요',
+                    hintStyle: const TextStyle(
+                      color: Color(0xffcfcfcf),
+                      fontSize: 20,
+                      fontWeight: FontWeight.w500,
+                      height: 1,
+                      letterSpacing: -0.5,
+                    ),
+                    border: const UnderlineInputBorder(
                       borderSide: BorderSide(
-                        color: Color(0xfff2f3f5),
+                        color: Color(0xffcfcfcf),
                         width: 2,
                         style: BorderStyle.solid,
+                      ),
+                    ),
+                    focusedBorder: const UnderlineInputBorder(
+                      borderSide: BorderSide(
+                        color: Color(0xff7b7b7b),
                       ),
                     ),
                     suffixIcon: Container(
@@ -96,6 +109,7 @@ class SendAddressView extends StatelessWidget with BaseViewMixin {
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),
+                    elevation: 0,
                   ),
                   onPressed: logic.address.value.isNotEmpty
                       ? () {

@@ -117,21 +117,25 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
                         mainAxisAlignment: MainAxisAlignment.end,
                         children: [
                           Spin(
-                              spins: 0.5,
-                              duration: const Duration(milliseconds: 500),
-                              animate: false,
-                              manualTrigger: true,
-                              controller: (con) {
-                                logic.switchAnimation.value = con;
-                              },
-                              child: Image.asset('assets/images/ic_switch.png')),
+                            spins: 0.5,
+                            duration: const Duration(milliseconds: 500),
+                            animate: false,
+                            manualTrigger: true,
+                            controller: (con) {
+                              logic.switchAnimation.value = con;
+                            },
+                            child: SizedBox(
+                              height: 14,
+                              child: Image.asset('assets/images/ic_switch.png'),
+                            ),
+                          ),
                           Obx(() {
-                            return SizedBox(
-                              width: 30,
+                            return Container(
+                              margin: const EdgeInsets.only(left: 3),
                               child: Text(
                                 logic.isKRW.value ? 'KRW' : 'USD',
                                 textAlign: TextAlign.end,
-                                style: const TextStyle(fontSize: 10, color: Color.fromARGB(255, 165, 165, 165)),
+                                style: const TextStyle(fontSize: 12, color: Color.fromARGB(255, 165, 165, 165), fontWeight: FontWeight.w500),
                               ),
                             );
                           }),
@@ -164,10 +168,15 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
     return FadeInUp(
       delay: Duration(milliseconds: 250 * (index + 1)),
       // opacity: controller.startAnimation.value ? 1.0 : 0.0,
-      child: Card(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        elevation: 4,
-        margin: const EdgeInsets.only(left: 15, right: 15, bottom: 12),
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(12),
+          boxShadow: const [
+            BoxShadow(color: Color.fromRGBO(0, 0, 0, 0.1), offset: Offset(0, 4), blurRadius: 12),
+          ],
+        ),
+        margin: const EdgeInsets.only(left: 20, right: 20, bottom: 12),
         child: ListTile(
           title: SizedBox(
             height: 90,

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -83,14 +85,14 @@ class CoinMainView extends StatelessWidget {
                   labelColor: Colors.black,
                   unselectedLabelColor: const Color(0xffA5A5A5),
                   labelStyle: const TextStyle(fontSize: 18),
-                  tabs: const [
+                  tabs: [
                     Tab(
                       child: Text(
                         '코인',
                         style: TextStyle(
                           fontWeight: FontWeight.w500,
-                          fontSize: 20,
-                          height: 1,
+                          fontSize: 18,
+                          height: Platform.isAndroid ? 1 : 1.5,
                           letterSpacing: -0.5,
                         ),
                       ),
@@ -100,8 +102,8 @@ class CoinMainView extends StatelessWidget {
                         '이벤트',
                         style: TextStyle(
                           fontWeight: FontWeight.w500,
-                          fontSize: 20,
-                          height: 1,
+                          fontSize: 18,
+                          height: Platform.isAndroid ? 1 : 1.5,
                           letterSpacing: -0.5,
                         ),
                       ),

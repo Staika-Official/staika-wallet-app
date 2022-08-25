@@ -59,6 +59,10 @@ class VerificationDetail extends BaseViewWidget<VerificationDetailController> {
                     hintText: "00000000",
                     hintStyle: const TextStyle(
                       color: Color(0xffcfcfcf),
+                      fontSize: 20,
+                      fontWeight: FontWeight.w500,
+                      height: 1,
+                      letterSpacing: -0.5,
                     ),
                     counterText: "",
                   ),

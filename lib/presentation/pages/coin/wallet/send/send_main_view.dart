@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
@@ -46,13 +48,13 @@ class SendMainView extends BaseTabViewWidget<SendMainController> {
             labelColor: Colors.black,
             unselectedLabelColor: Color(0xffA5A5A5),
             labelStyle: const TextStyle(fontSize: 12),
-            tabs: const [
+            tabs: [
               Tab(
                 child: Text(
                   '회원',
                   style: TextStyle(
                     fontSize: 16,
-                    height: 1,
+                    height: Platform.isAndroid ? 1 : 1.5,
                     fontWeight: FontWeight.w500,
                     letterSpacing: -0.5,
                   ),
@@ -63,7 +65,7 @@ class SendMainView extends BaseTabViewWidget<SendMainController> {
                   '최근',
                   style: TextStyle(
                     fontSize: 16,
-                    height: 1,
+                    height: Platform.isAndroid ? 1 : 1.5,
                     fontWeight: FontWeight.w500,
                     letterSpacing: -0.5,
                   ),
@@ -76,7 +78,7 @@ class SendMainView extends BaseTabViewWidget<SendMainController> {
                   maxLines: 1,
                   style: TextStyle(
                     fontSize: 16,
-                    height: 1,
+                    height: Platform.isAndroid ? 1 : 1.5,
                     fontWeight: FontWeight.w500,
                     letterSpacing: -0.5,
                   ),
@@ -87,7 +89,7 @@ class SendMainView extends BaseTabViewWidget<SendMainController> {
                   '주소',
                   style: TextStyle(
                     fontSize: 16,
-                    height: 1,
+                    height: Platform.isAndroid ? 1 : 1.5,
                     fontWeight: FontWeight.w500,
                     letterSpacing: -0.5,
                   ),

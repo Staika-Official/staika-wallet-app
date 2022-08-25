@@ -255,12 +255,13 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                   flex: 3,
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                        minimumSize: const Size(133, 50),
-                        primary: const Color.fromARGB(255, 240, 240, 240),
-                        elevation: 0,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        )),
+                      minimumSize: const Size(133, 50),
+                      primary: const Color.fromARGB(255, 240, 240, 240),
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
                     onPressed: () {
                       controller.initResultString();
                     },
@@ -278,11 +279,13 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                   child: Obx(() {
                     return ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                          minimumSize: const Size(133, 50),
-                          primary: Colors.black,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10),
-                          )),
+                        minimumSize: const Size(133, 50),
+                        primary: Colors.black,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        elevation: 0,
+                      ),
                       onPressed: controller.isFeeCheck.isTrue ? () => controller.inputPassword() : null,
                       child: const Text(
                         '보내기',
@@ -357,7 +360,6 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                       textAlign: TextAlign.start,
                       style: const TextStyle(fontSize: 16),
                       controller!.recipient.value,
-
                     ),
                   );
                 }),
@@ -380,7 +382,6 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                 Obx(() {
                   return _feeContainer();
                 }),
-
                 Obx(() {
                   return Visibility(
                     visible: controller!.isShortage.isTrue,
@@ -470,19 +471,20 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
       ],
     );
   }
-   sendButtonFunction(){
+
+  sendButtonFunction() {
     if (controller!.isNotExist.isTrue && controller!.isAgreement.isTrue) {
       controller?.next();
-
     }
-    if (controller!.isNotExist.isFalse){
+    if (controller!.isNotExist.isFalse) {
       controller?.next();
     }
     return null;
   }
-  Widget _feeContainer(){
-    if(controller!.notExistMessage.isNotEmpty && controller!.isShortage.isFalse){
-     return Container(
+
+  Widget _feeContainer() {
+    if (controller!.notExistMessage.isNotEmpty && controller!.isShortage.isFalse) {
+      return Container(
         decoration: BoxDecoration(border: Border.all(width: 1, color: const Color.fromARGB(255, 239, 239, 239)), borderRadius: const BorderRadius.all(Radius.circular(5.0))),
         margin: const EdgeInsets.all(20.0),
         child: Column(
@@ -517,9 +519,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                       margin: const EdgeInsets.only(right: 10.0, top: 10.0, bottom: 10.0),
                       child: Text(
                         controller!.notExistMessage.value,
-
-                        style: const TextStyle(color: Color.fromARGB(255, 38, 38, 38),fontSize: 10
-                        ),
+                        style: const TextStyle(color: Color.fromARGB(255, 38, 38, 38), fontSize: 10),
                       ),
                     ),
                   )
@@ -529,10 +529,11 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
           ],
         ),
       );
-    }else{
-      return const SizedBox(height: 70,);
+    } else {
+      return const SizedBox(
+        height: 70,
+      );
     }
-
   }
 }
 

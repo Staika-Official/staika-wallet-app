@@ -28,10 +28,13 @@ class SendMemberComponent extends BaseViewWidget<SendMemberComponentController> 
                 style: TextStyle(fontSize: 12, color: Colors.grey),
               ),
               TextField(
+                cursorColor: Colors.black,
                 textInputAction: TextInputAction.search,
-                onSubmitted: (value) => controller.searchMember(isDone: true, error: (errorMsg){
-                  showSnackbar(contentText: errorMsg, bottom: 20);
-                }),
+                onSubmitted: (value) => controller.searchMember(
+                    isDone: true,
+                    error: (errorMsg) {
+                      showSnackbar(contentText: errorMsg, bottom: 20);
+                    }),
                 controller: controller.textEditingController,
                 decoration: InputDecoration(
                   prefixIcon: const Icon(Icons.search, color: Color.fromARGB(255, 207, 207, 207)),
@@ -44,6 +47,25 @@ class SendMemberComponent extends BaseViewWidget<SendMemberComponentController> 
                     );
                   }),
                   hintText: '사용자를 입력해주세요',
+                  hintStyle: const TextStyle(
+                    color: Color(0xffcfcfcf),
+                    fontSize: 20,
+                    fontWeight: FontWeight.w500,
+                    height: 1,
+                    letterSpacing: -0.5,
+                  ),
+                  border: const UnderlineInputBorder(
+                    borderSide: BorderSide(
+                      color: Color(0xffcfcfcf),
+                      width: 2,
+                      style: BorderStyle.solid,
+                    ),
+                  ),
+                  focusedBorder: const UnderlineInputBorder(
+                    borderSide: BorderSide(
+                      color: Color(0xff7b7b7b),
+                    ),
+                  ),
                 ),
               ),
             ],
