@@ -82,6 +82,6 @@
 		<key>io.flutter.embedded_views_preview</key>
 		<true/>
         <key>ITSAppUsesNonExemptEncryption</key>
-        <No>
+        <false/>
 	</dict>
 </plist>
