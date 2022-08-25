@@ -939,6 +939,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = F661B4978D8D7D43A09F2261 /* Pods-Runner.debug-dev.xcconfig */;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				DEVELOPMENT_TEAM = T726HG3M98;
 				DISPLAY_NAME = "Staika Dev-Debug";
@@ -954,6 +955,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = A7342C4B42FBC8A1C978A601 /* Pods-Runner.profile-dev.xcconfig */;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				DEVELOPMENT_TEAM = T726HG3M98;
 				DISPLAY_NAME = "Staika Dev-Profile";
@@ -970,6 +972,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 288D52CED8852D6176F166AC /* Pods-Runner.release-dev.xcconfig */;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				DEVELOPMENT_TEAM = T726HG3M98;
 				DISPLAY_NAME = "Staika Dev-Release";
@@ -985,6 +988,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = E28790D7FD7BC9E474A625BA /* Pods-Runner.debug-prod.xcconfig */;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				DEVELOPMENT_TEAM = T726HG3M98;
 				DISPLAY_NAME = "Staika Prod-Debug";
@@ -1000,6 +1004,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 42EC9D6C59E0075E49E26AD9 /* Pods-Runner.profile-prod.xcconfig */;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				DEVELOPMENT_TEAM = T726HG3M98;
 				DISPLAY_NAME = "Staika Prod-Profile";
@@ -1015,6 +1020,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = CD95B28811B27873DC6EDB8C /* Pods-Runner.release-prod.xcconfig */;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				DEVELOPMENT_TEAM = T726HG3M98;
 				DISPLAY_NAME = "Staika Prod-Release";
@@ -1101,6 +1107,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 9F08AF0347AB601CC8F6B101 /* Pods-Runner.debug-stage.xcconfig */;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				DEVELOPMENT_TEAM = T726HG3M98;
 				GOOGLE_LOGIN = "com.googleusercontent.apps.725823838069-tdns3uvqnpk3m9tgsv2mgkinv2n5kslk";
@@ -1114,6 +1121,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 12E96DD3132FE26CCF8F1FC0 /* Pods-Runner.profile-stage.xcconfig */;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				DEVELOPMENT_TEAM = T726HG3M98;
 				GOOGLE_LOGIN = "com.googleusercontent.apps.725823838069-tdns3uvqnpk3m9tgsv2mgkinv2n5kslk";
@@ -1127,6 +1135,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = CF0125080D51B6FAA8297CB8 /* Pods-Runner.release-stage.xcconfig */;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				DEVELOPMENT_TEAM = T726HG3M98;
 				GOOGLE_LOGIN = "com.googleusercontent.apps.725823838069-tdns3uvqnpk3m9tgsv2mgkinv2n5kslk";
