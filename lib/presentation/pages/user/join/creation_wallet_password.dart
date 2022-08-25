@@ -7,10 +7,8 @@ import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/components/page_header_title.dart';
 import 'package:staika_app/presentation/manager/user/join/creation_wallet_password_controller.dart';
 
-class CreationWalletPassword
-    extends BaseViewWidget<CreationWalletPasswordController> {
-  CreationWalletPassword({Key? key})
-      : super(key: key, controller: CreationWalletPasswordController());
+class CreationWalletPassword extends BaseViewWidget<CreationWalletPasswordController> {
+  CreationWalletPassword({Key? key}) : super(key: key, controller: CreationWalletPasswordController());
 
   @override
   bool setIsLeadingShow({bool isLeadingShow = true}) {
@@ -22,7 +20,7 @@ class CreationWalletPassword
 
   @override
   Widget buildChildWidget(CreationWalletPasswordController? controller) {
-    controller!.addStreamSubscription('isOneTime',controller.isOneTime.listen((p0) {
+    controller!.addStreamSubscription('isOneTime', controller.isOneTime.listen((p0) {
       if (p0) {
         showOneTimeBottom2();
       }
@@ -50,20 +48,25 @@ class CreationWalletPassword
                     children: [
                       Expanded(
                         child: TextField(
+                          cursorColor: Colors.black,
                           key: const Key(TestNameKey.pwInput),
                           obscureText: true,
                           decoration: const InputDecoration(
                             border: InputBorder.none,
-                            contentPadding:
-                                EdgeInsets.symmetric(horizontal: 15),
+                            contentPadding: EdgeInsets.symmetric(horizontal: 15),
                             hintText: '비밀번호',
+                            hintStyle: TextStyle(
+                              color: Color(0xffcfcfcf),
+                              fontSize: 20,
+                              fontWeight: FontWeight.w500,
+                              height: 1,
+                              letterSpacing: -0.5,
+                            ),
                           ),
-                          onChanged: (password) =>
-                              controller.updatePassword(password),
+                          onChanged: (password) => controller.updatePassword(password),
                         ),
                       ),
-                      Obx(() => validatePassword(
-                          controller.passwordFormStatus.value)),
+                      Obx(() => validatePassword(controller.passwordFormStatus.value)),
                     ],
                   ),
                 ),
@@ -81,20 +84,25 @@ class CreationWalletPassword
                     children: [
                       Expanded(
                         child: TextField(
+                          cursorColor: Colors.black,
                           key: const Key(TestNameKey.pwReInput),
                           obscureText: true,
                           decoration: const InputDecoration(
                             border: InputBorder.none,
-                            contentPadding:
-                                EdgeInsets.symmetric(horizontal: 15),
+                            contentPadding: EdgeInsets.symmetric(horizontal: 15),
                             hintText: '비밀번호 확인',
+                            hintStyle: TextStyle(
+                              color: Color(0xffcfcfcf),
+                              fontSize: 20,
+                              fontWeight: FontWeight.w500,
+                              height: 1,
+                              letterSpacing: -0.5,
+                            ),
                           ),
-                          onChanged: (password) =>
-                              controller.updatePasswordConfirm(password),
+                          onChanged: (password) => controller.updatePasswordConfirm(password),
                         ),
                       ),
-                      Obx(() => validatePassword(
-                          controller.confirmPasswordFormStatus.value)),
+                      Obx(() => validatePassword(controller.confirmPasswordFormStatus.value)),
                     ],
                   ),
                 ),
@@ -135,9 +143,7 @@ class CreationWalletPassword
                   Radius.circular(13),
                 ),
               ),
-              onPressed: controller.isEnableNext.value
-                  ? () => {controller.nextStep()}
-                  : null,
+              onPressed: controller.isEnableNext.value ? () => {controller.nextStep()} : null,
               child: const Text(
                 '확인',
                 style: TextStyle(
@@ -211,8 +217,7 @@ class CreationWalletPassword
             Container(
               height: 60,
               width: double.infinity,
-              margin:
-                  const EdgeInsets.only(left: 20.0, right: 20.0, bottom: 35.0),
+              margin: const EdgeInsets.only(left: 20.0, right: 20.0, bottom: 35.0),
               child: ElevatedButton(
                 key: const Key(TestNameKey.certifiedButton),
                 style: ElevatedButton.styleFrom(
@@ -221,6 +226,7 @@ class CreationWalletPassword
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
                   ),
+                  elevation: 0,
                 ),
                 onPressed: () => Get.back(),
                 child: const Text('확인했습니다'),
@@ -243,12 +249,10 @@ class CreationWalletPassword
   }
 
   Widget confirmedSVG() {
-    return SvgPicture.asset(
-        'assets/images/icons/icon_password_text_confirmed.svg');
+    return SvgPicture.asset('assets/images/icons/icon_password_text_confirmed.svg');
   }
 
   Widget failedSVG() {
-    return SvgPicture.asset(
-        'assets/images/icons/icon_password_text_failed.svg');
+    return SvgPicture.asset('assets/images/icons/icon_password_text_failed.svg');
   }
 }

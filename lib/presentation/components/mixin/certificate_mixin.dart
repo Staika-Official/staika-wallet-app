@@ -10,7 +10,6 @@ import 'package:staika_app/presentation/pages/coin/wallet/send/send_main_view.da
 /// Date: 2022/06/09
 /// Time: 6:02 오후
 mixin CertificateMixIn {
-
   Widget certificateBottomWidget(CertificateCallBack callBack) {
     return Column(
       children: [
@@ -39,9 +38,7 @@ mixin CertificateMixIn {
                   ),
                   Container(
                     margin: const EdgeInsets.only(top: 15),
-                    child: const Text('코인을 보내기 위해서는\n 본인인증이 필요하여\n 인증페이지로 이동합니다.',
-                        style: TextStyle(color: Colors.grey, fontSize: 16),
-                        textAlign: TextAlign.center),
+                    child: const Text('코인을 보내기 위해서는\n 본인인증이 필요하여\n 인증페이지로 이동합니다.', style: TextStyle(color: Colors.grey, fontSize: 16), textAlign: TextAlign.center),
                   ),
                 ],
               ),
@@ -61,15 +58,13 @@ mixin CertificateMixIn {
                   style: ElevatedButton.styleFrom(
                     minimumSize: const Size(0, 55),
                     primary: Colors.black,
+                    elevation: 0,
                   ),
                   onPressed: () {
-                    callBack.certificateCallBack().then((value)
-                    {
+                    callBack.certificateCallBack().then((value) {
                       Get.back();
                       Get.toNamed(Routes.coinSend);
-                    }
-                    );
-
+                    });
                   },
                   child: const Text(
                     '확인',

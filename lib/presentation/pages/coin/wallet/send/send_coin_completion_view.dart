@@ -218,6 +218,7 @@ class SendCoinCompletionView extends BaseViewWidget<SendCoinCompletionController
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(10),
               ),
+              elevation: 0,
             ),
             onPressed: () {
               controller.completionButtonClick();

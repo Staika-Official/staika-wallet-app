@@ -33,6 +33,13 @@ class EventInvitation extends StatelessWidget {
                       TextField(
                         decoration: InputDecoration(
                           hintText: '초대코드 입력',
+                          hintStyle: const TextStyle(
+                            color: Color(0xffcfcfcf),
+                            fontSize: 20,
+                            fontWeight: FontWeight.w500,
+                            height: 1,
+                            letterSpacing: -0.5,
+                          ),
                           border: OutlineInputBorder(
                             borderSide: const BorderSide(
                               color: Color(0xffe7e7e7),

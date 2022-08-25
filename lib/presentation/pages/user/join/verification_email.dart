@@ -72,8 +72,12 @@ class VerificationEmail extends BaseViewWidget<VerificationEmailController> {
                         borderRadius: BorderRadius.circular(10),
                       ),
                       hintText: "이메일 주소",
-                      hintStyle: const TextStyle(
+                      hintStyle: TextStyle(
                         color: Color(0xffcfcfcf),
+                        fontSize: 20,
+                        fontWeight: FontWeight.w500,
+                        height: 1,
+                        letterSpacing: -0.5,
                       ),
                     ),
                     cursorColor: Colors.black,
@@ -96,6 +100,7 @@ class VerificationEmail extends BaseViewWidget<VerificationEmailController> {
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
                   ),
+                  elevation: 0,
                 ),
                 onPressed: controller!.isValidEmail.value
                     ? () {

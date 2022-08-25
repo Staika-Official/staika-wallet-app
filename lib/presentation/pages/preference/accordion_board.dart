@@ -72,7 +72,7 @@ class AccordionBoard extends BaseViewWidget<BoardController> {
                     decoration: const BoxDecoration(
                       border: Border(
                         top: BorderSide(
-                          color: Color(0xfff2f3f5),
+                          color: Color(0xffcfcfcf),
                           width: 2,
                           style: BorderStyle.solid,
                         ),

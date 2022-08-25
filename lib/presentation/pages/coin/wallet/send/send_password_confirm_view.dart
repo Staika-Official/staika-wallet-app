@@ -27,6 +27,7 @@ class SendPassWordConfirmView extends BaseViewWidget<SendPasswordConfirmControll
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: TextField(
+                    cursorColor: Colors.black,
                     textInputAction: TextInputAction.done,
                     onSubmitted: (value) => controller.isConfirmPassword(errorMessage),
                     obscureText: true,
@@ -35,6 +36,13 @@ class SendPassWordConfirmView extends BaseViewWidget<SendPasswordConfirmControll
                     onChanged: (value) => controller.setTextPassWord(value),
                     decoration: const InputDecoration(
                       hintText: '비밀번호를 입력해주세요',
+                      hintStyle: TextStyle(
+                        color: Color(0xffcfcfcf),
+                        fontSize: 20,
+                        fontWeight: FontWeight.w500,
+                        height: 1,
+                        letterSpacing: -0.5,
+                      ),
                     ),
                   ),
                 ),
@@ -55,6 +63,7 @@ class SendPassWordConfirmView extends BaseViewWidget<SendPasswordConfirmControll
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10),
                 ),
+                elevation: 0,
               ),
               onPressed: controller.password.isEmpty
                   ? null

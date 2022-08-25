@@ -171,6 +171,10 @@ class VerificationMobile extends BaseViewWidget<VerificationMobileController> {
                             hintText: '-없이 입력',
                             hintStyle: TextStyle(
                               color: Color(0xffcfcfcf),
+                              fontSize: 20,
+                              fontWeight: FontWeight.w500,
+                              height: 1,
+                              letterSpacing: -0.5,
                             ),
                             contentPadding: EdgeInsets.symmetric(
                               horizontal: 15,

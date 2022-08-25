@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -96,14 +98,14 @@ class Favourite extends BaseViewWidget<FavouriteController> with SendListTileMix
                             labelColor: Colors.black,
                             unselectedLabelColor: const Color(0xffA5A5A5),
                             labelStyle: const TextStyle(fontSize: 18),
-                            tabs: const [
+                            tabs: [
                               Tab(
                                 child: Text(
                                   '회원 검색',
                                   style: TextStyle(
                                     fontWeight: FontWeight.w500,
                                     fontSize: 16,
-                                    height: 1,
+                                    height: Platform.isAndroid ? 1 : 1.5,
                                     letterSpacing: -0.5,
                                   ),
                                 ),
@@ -114,7 +116,7 @@ class Favourite extends BaseViewWidget<FavouriteController> with SendListTileMix
                                   style: TextStyle(
                                     fontWeight: FontWeight.w500,
                                     fontSize: 16,
-                                    height: 1,
+                                    height: Platform.isAndroid ? 1 : 1.5,
                                     letterSpacing: -0.5,
                                   ),
                                 ),
@@ -139,8 +141,9 @@ class Favourite extends BaseViewWidget<FavouriteController> with SendListTileMix
                                         style: TextStyle(fontSize: 12, color: Colors.grey),
                                       ),
                                       TextField(
+                                        cursorColor: Colors.black,
                                         textInputAction: TextInputAction.search,
-                                        onSubmitted: (value) => controller.searchMember(errorMessage: (message) =>  showSnackbar(contentText: message, bottom: 20)),
+                                        onSubmitted: (value) => controller.searchMember(errorMessage: (message) => showSnackbar(contentText: message, bottom: 20)),
                                         controller: controller.searchEditingController,
                                         onChanged: (text) => controller.updateText(text, controller.searchKeyword),
                                         decoration: InputDecoration(
@@ -154,6 +157,25 @@ class Favourite extends BaseViewWidget<FavouriteController> with SendListTileMix
                                             );
                                           }),
                                           hintText: '사용자를 입력해주세요',
+                                          hintStyle: const TextStyle(
+                                            color: Color(0xffcfcfcf),
+                                            fontSize: 20,
+                                            fontWeight: FontWeight.w500,
+                                            height: 1,
+                                            letterSpacing: -0.5,
+                                          ),
+                                          border: const UnderlineInputBorder(
+                                            borderSide: BorderSide(
+                                              color: Color(0xffcfcfcf),
+                                              width: 2,
+                                              style: BorderStyle.solid,
+                                            ),
+                                          ),
+                                          focusedBorder: const UnderlineInputBorder(
+                                            borderSide: BorderSide(
+                                              color: Color(0xff7b7b7b),
+                                            ),
+                                          ),
                                         ),
                                       ),
                                     ],
@@ -200,6 +222,7 @@ class Favourite extends BaseViewWidget<FavouriteController> with SendListTileMix
                                 Padding(
                                   padding: const EdgeInsets.only(left: 20, top: 18, right: 20),
                                   child: TextField(
+                                    cursorColor: Colors.black,
                                     controller: controller.addressController,
                                     onChanged: (text) => controller.updateText(text, controller.walletAddress),
                                     maxLines: 2,
@@ -221,10 +244,11 @@ class Favourite extends BaseViewWidget<FavouriteController> with SendListTileMix
                                       ),
                                       hintText: "지갑주소",
                                       hintStyle: const TextStyle(
-                                        color: Color(0xffa6a6a6),
+                                        color: Color(0xffcfcfcf),
                                         fontSize: 20,
                                         fontWeight: FontWeight.w500,
                                         height: 1,
+                                        letterSpacing: -0.5,
                                       ),
                                       contentPadding: const EdgeInsets.symmetric(
                                         horizontal: 15,
@@ -242,6 +266,7 @@ class Favourite extends BaseViewWidget<FavouriteController> with SendListTileMix
                                 Padding(
                                   padding: const EdgeInsets.only(left: 20, right: 20, top: 10),
                                   child: TextField(
+                                    cursorColor: Colors.black,
                                     controller: controller.favouriteNameController,
                                     onChanged: (text) => controller.updateText(text, controller.favouriteName),
                                     decoration: InputDecoration(
@@ -261,10 +286,11 @@ class Favourite extends BaseViewWidget<FavouriteController> with SendListTileMix
                                       ),
                                       hintText: "즐겨찾기명",
                                       hintStyle: const TextStyle(
-                                        color: Color(0xffa6a6a6),
+                                        color: Color(0xffcfcfcf),
                                         fontSize: 20,
                                         fontWeight: FontWeight.w500,
                                         height: 1,
+                                        letterSpacing: -0.5,
                                       ),
                                       contentPadding: const EdgeInsets.symmetric(
                                         horizontal: 15,

@@ -251,7 +251,7 @@ class MyPage extends BaseViewWidget<MyPageController> {
                           const Divider(
                             height: 2,
                             thickness: 2,
-                            color: Color(0xffF2F3F5),
+                            color: Color(0xffcfcfcf),
                           ),
                           ListTile(
                             title: Padding(

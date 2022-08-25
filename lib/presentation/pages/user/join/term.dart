@@ -132,6 +132,7 @@ class JoinTerm extends BaseViewWidget<JoinTermController> {
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
                   ),
+                  elevation: 0,
                 ),
                 onPressed: controller!.isRequiredAgreed.value
                     ? () {

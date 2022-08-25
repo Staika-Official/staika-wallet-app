@@ -163,6 +163,7 @@ class OnBoarding extends StatelessWidget {
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10),
                         ),
+                        elevation: 0,
                       ),
                       child: const Text('스타이카 시작하기'),
                       onPressed: () {

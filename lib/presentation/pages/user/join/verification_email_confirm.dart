@@ -35,12 +35,10 @@ class VerificationEmailConfirm extends BaseViewWidget<VerificationEmailConfirmCo
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
                   Obx(() {
-                    return PageHeaderTitle(
-                        '${controller.email}\n입력하신 메일 주소로\n인증코드가 발송 되었습니다.');
+                    return PageHeaderTitle('${controller.email}\n입력하신 메일 주소로\n인증코드가 발송 되었습니다.');
                   }),
                   const Padding(
-                    padding: EdgeInsets.only(
-                        left: 32.0, right: 16.0, top: 24.0),
+                    padding: EdgeInsets.only(left: 32.0, right: 16.0, top: 24.0),
                     child: Text(
                       '인증코드',
                       style: TextStyle(
@@ -84,6 +82,10 @@ class VerificationEmailConfirm extends BaseViewWidget<VerificationEmailConfirmCo
                               hintText: "인증코드 입력",
                               hintStyle: const TextStyle(
                                 color: Color(0xffcfcfcf),
+                                fontSize: 20,
+                                fontWeight: FontWeight.w500,
+                                height: 1,
+                                letterSpacing: -0.5,
                               ),
                             ),
                             cursorColor: Colors.black,
@@ -93,17 +95,14 @@ class VerificationEmailConfirm extends BaseViewWidget<VerificationEmailConfirmCo
                             child: Obx(() {
                               return Text(
                                 controller.time.value,
-                                style: const TextStyle(fontSize: 14,
-                                    fontWeight: FontWeight.w500,
-                                    color: Color.fromARGB(255, 222, 0, 0)),
+                                style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: Color.fromARGB(255, 222, 0, 0)),
                               );
                             }),
                           ),
                         ],
                       )),
                   Padding(
-                    padding: const EdgeInsets.only(
-                        left: 16.0, right: 16.0, top: 16.0),
+                    padding: const EdgeInsets.only(left: 16.0, right: 16.0, top: 16.0),
                     child: Obx(() {
                       return Text(
                         controller.errorMsg.value,
@@ -128,9 +127,7 @@ class VerificationEmailConfirm extends BaseViewWidget<VerificationEmailConfirmCo
               child: const Text(
                 '이메일 다시 입력하기',
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 16,
-                    decoration: TextDecoration.underline,
-                    color: Color.fromARGB(255, 165, 165, 165)),
+                style: TextStyle(fontSize: 16, decoration: TextDecoration.underline, color: Color.fromARGB(255, 165, 165, 165)),
               ),
               onTap: () {
                 Get.back();
@@ -154,11 +151,13 @@ class VerificationEmailConfirm extends BaseViewWidget<VerificationEmailConfirmCo
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
                   ),
+                  elevation: 0,
                 ),
-                onPressed: controller.validConfirm.value ? () {
-                  FocusScope.of(getContext()).requestFocus(FocusNode());
-                  controller.confirmCode();
-                }
+                onPressed: controller.validConfirm.value
+                    ? () {
+                        FocusScope.of(getContext()).requestFocus(FocusNode());
+                        controller.confirmCode();
+                      }
                     : null,
                 child: const Text('확인'));
           }),
@@ -166,8 +165,9 @@ class VerificationEmailConfirm extends BaseViewWidget<VerificationEmailConfirmCo
       ],
     );
   }
+
   @override
-  void showErrorMessage(ErrorMessageEvent event, ErrorView view){
+  void showErrorMessage(ErrorMessageEvent event, ErrorView view) {
     view.singleErrorBottomWidget(event.message, () => Get.back());
   }
 }

@@ -19,7 +19,6 @@ import 'package:staika_app/core/services.dart';
 import 'package:uuid/uuid.dart';
 import 'flavors.dart';
 
-
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await initFirebase();
 
@@ -83,12 +82,8 @@ class MyApp extends StatelessWidget {
       ],
       supportedLocales: Lang.delegate.supportedLocales,
       navigatorObservers: <NavigatorObserver>[observer],
-      initialRoute: Routes.init,
-      getPages: [
-        ...Routes.getPageItems
-      ],
+      initialRoute: Routes.joinFinish,
+      getPages: [...Routes.getPageItems],
     );
   }
-
-
 }
