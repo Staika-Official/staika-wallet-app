@@ -75,9 +75,9 @@ class SendUseCase extends BaseUseCase {
     return completer.future;
   }
 
-  Future<List<SendModel>> searchMember({String cursorAddress = "", String cursorNickname = "", required String keyWord}) {
+  Future<List<SendModel>> searchMember({String cursorAddress = "", String cursorNickname = "", required String keyWord ,int size = 30}) {
     final Completer<List<SendModel>> completer = Completer();
-    Map<String, dynamic> tempMap = {'cursor-address': cursorAddress, 'cursor-nickname': cursorNickname, "keyword": keyWord, "size": 30};
+    Map<String, dynamic> tempMap = {'cursor-address': cursorAddress, 'cursor-nickname': cursorNickname, "keyword": keyWord, "size": size};
     getNetWorkHelper().execute<List<WalletMemberEntity>>((ct) => memberRepositoryImpl.searchMember(ct, tempMap), (item) {
       final List<SendModel> tempList = [];
       item.asMap().forEach((index, value) {
