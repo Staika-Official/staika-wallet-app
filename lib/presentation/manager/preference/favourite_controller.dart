@@ -80,7 +80,7 @@ class FavouriteController extends BaseGetXController with KeyboardVisibilityMixi
       return;
     }
     _sendUseCase
-        .searchMember(cursorAddress: cursorAddress, cursorNickname: cursorNickname, keyWord: searchKeyword.value)
+        .searchMember(cursorAddress: cursorAddress, cursorNickname: cursorNickname, keyWord: searchKeyword.value, isOverLapCheck: false)
         .then((value) => searchList.value = value, onError: (error) => sendErrorMessage(error));
   }
 

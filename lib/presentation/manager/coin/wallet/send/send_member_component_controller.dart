@@ -76,7 +76,7 @@ class SendMemberComponentController extends BaseGetXController with ScrollContro
       friends.clear();
     }
     const pageSize = 30;
-    final List<SendModel> tempList = await _sendUseCase.searchMember(cursorAddress: cursorAddress, cursorNickname: cursorNickname, keyWord: searchKeyword.value ,size: pageSize);
+    final List<SendModel> tempList = await _sendUseCase.searchMember(cursorAddress: cursorAddress, cursorNickname: cursorNickname, keyWord: searchKeyword.value ,size: pageSize, isOverLapCheck: true);
     isNextSearch.value =  tempList.length == pageSize;
     friends.addAll(tempList);
   }
