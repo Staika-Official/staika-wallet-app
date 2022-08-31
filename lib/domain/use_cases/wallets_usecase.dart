@@ -50,38 +50,31 @@ class WalletsUseCase extends BaseUseCase {
 
     }
     getNetWorkHelper().syncExecute2<List<AccountInfoEntity>, List<PriceInfoEntity>>((cancelToken) => _getInfo(cancelToken), (cancelToken, item) {
-      final StringBuffer sb = StringBuffer();
-      item.asMap().forEach((index, value) {
-        sb.write(value.tokenInfo.publicKey.isEmpty ? '' : value.tokenInfo.publicKey);
-        if (index < item.length - 1) {
-          sb.write(',');
-        }
-      });
-      return _getPriceInfo(cancelToken, sb.toString());
+      return _getPriceInfo(cancelToken, item.fold<String>('', (previousValue, element) => element.tokenInfo.publicKey.isNotEmpty ? "$previousValue,${element.tokenInfo.publicKey}" : element.tokenInfo.publicKey));
     }, (item, item2) {
       final List<WalletItemModel> tempList = [];
+
       item.asMap().forEach((index, value) {
-        final List<PriceInfoModel> priceInfo = [];
         final localFormat = DateFormat("MM.dd HH:mm");
-        item2[index].priceInfo.asMap().forEach((priceIndex, priceValue) {
-          final PriceInfoModel priceInfoModel = PriceInfoModel(
-              price: item2[index].priceInfo[priceIndex].price,
-              volume24h: item2[index].priceInfo[priceIndex].volume24h,
-              currency: item2[index].priceInfo[priceIndex].currency,
-              fullyDilutedMarketCap: item2[index].priceInfo[priceIndex].fullyDilutedMarketCap,
-              lastUpdated: item2[index].priceInfo[priceIndex].lastUpdated,
-              marketCap: item2[index].priceInfo[priceIndex].marketCap,
-              marketCapDominance: item2[index].priceInfo[priceIndex].marketCapDominance,
-              percentChange1h: item2[index].priceInfo[priceIndex].percentChange1h,
-              percentChange7d: item2[index].priceInfo[priceIndex].percentChange7d,
-              percentChange24h: item2[index].priceInfo[priceIndex].percentChange24h,
-              volumeChange24h: item2[index].priceInfo[priceIndex].volumeChange24h,
-              isUp: item2[index].priceInfo.isEmpty ? false : item2[index].priceInfo[priceIndex].percentChange1h >= 0,
-              priceUI: NumberFormatUtil.getNumberToCommaFromCurrency(item2[index].priceInfo[priceIndex].price, Currency.values.where((element) => element.index == priceIndex).first),
-              percentChange1hUI: item2[index].priceInfo[priceIndex].percentChange1h.toStringAsFixed(2),
-              marketCapDateTimeUI: item2[index].priceInfo[priceIndex].lastUpdated == '' ? '' : localFormat.format(DateTime.parse(item2[index].priceInfo[priceIndex].lastUpdated).toLocal()));
-          priceInfo.add(priceInfoModel);
-        });
+        final List<PriceInfoModel> priceInfo = item2[index].priceInfo.map<PriceInfoModel>((e) {
+          return PriceInfoModel(
+              price: e.price,
+              volume24h: e.volume24h,
+              currency: e.currency,
+              fullyDilutedMarketCap: e.fullyDilutedMarketCap,
+              lastUpdated: e.lastUpdated,
+              marketCap: e.marketCap,
+              marketCapDominance: e.marketCapDominance,
+              percentChange1h: e.percentChange1h,
+              percentChange7d: e.percentChange7d,
+              percentChange24h: e.percentChange24h,
+              volumeChange24h: e.volumeChange24h,
+              isUp: e.percentChange1h >= 0,
+              priceUI: NumberFormatUtil.getNumberToCommaFromCurrency(e.price, Currency.values.where((element) => element.name.toUpperCase() == e.currency).first),
+              percentChange1hUI: e.percentChange1h.toStringAsFixed(2),
+              marketCapDateTimeUI: e.lastUpdated == '' ? '' : localFormat.format(DateTime.parse(e.lastUpdated).toLocal()));
+        }).toList();
+
         tempList.add(WalletItemModel(
             publicKey: value.publicKey,
             tokenInfo: value.tokenInfo,
