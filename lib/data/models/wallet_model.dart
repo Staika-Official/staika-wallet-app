@@ -108,12 +108,17 @@ class TransactionModel {
   FeeInfoEntity fee;
   TransactionType transactionType;
   String transactionAmountUI;
+  String nickNameUI;
+  String publicKeyUI;
+
 
   TransactionModel(
       {this.signature = '',
       this.timestamp = '',
       this.confirmationStatus = '',
       this.err = '',
+      this.nickNameUI = '',
+      this.publicKeyUI = '',
       this.solScanUrl = '',
       this.transactionMonitorUrl = '',
       this.transactionAmountUI = '',

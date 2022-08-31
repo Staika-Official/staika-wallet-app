@@ -259,14 +259,14 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                                           width: 46,
                                         ),
                                         Visibility(
-                                          visible: controller.list[index].source.owner.nickname.isNotEmpty,
+                                          visible: controller.list[index].nickNameUI.isNotEmpty,
                                           child: Text(
-                                            controller.list[index].source.owner.nickname,
+                                            controller.list[index].nickNameUI,
                                             style: const TextStyle(color: Color.fromARGB(255, 165, 165, 165), fontSize: 12),
                                           ),
                                         ),
                                         Visibility(
-                                          visible: controller.list[index].source.owner.nickname.isNotEmpty,
+                                          visible: controller.list[index].nickNameUI.isNotEmpty,
                                           child: Container(
                                             height: 4,
                                             width: 4,
@@ -281,7 +281,7 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                                           child: Padding(
                                             padding: const EdgeInsets.only(right: 20),
                                             child: TextWithMidEllipsis(
-                                              controller.list[index].source.publicKey.length < 10 ? 'UNKNOWN' : controller.list[index].source.publicKey,
+                                              controller.list[index].publicKeyUI.length < 10 ? 'UNKNOWN' : controller.list[index].publicKeyUI,
                                               textAlign: TextAlign.start,
                                               style: const TextStyle(color: Color.fromARGB(255, 165, 165, 165), fontSize: 12),
                                             ),

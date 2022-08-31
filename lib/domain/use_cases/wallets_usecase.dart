@@ -128,6 +128,8 @@ class WalletsUseCase extends BaseUseCase {
         for (var e2 in e.type) {
           final TransactionType tempType = TransactionType.values.where((item) => item.name == e2).first;
           final String transactionAmount = _getTransactionAmount(tempType, e);
+          final String showNickName = _getShowNickName(tempType, e);
+          final String showPublicKey = _getShowPublicKey(tempType, e);
           final TransactionModel model = TransactionModel(
             type: e.type,
             amount: e.amount,
@@ -143,6 +145,8 @@ class WalletsUseCase extends BaseUseCase {
             transactionType: tempType,
             transactionAmountUI: transactionAmount,
             transactionMonitorUrl: e.transactionMonitorUrl,
+            nickNameUI: showNickName,
+            publicKeyUI: showPublicKey,
           );
           tempList.add(model);
         }
@@ -169,6 +173,41 @@ class WalletsUseCase extends BaseUseCase {
         break;
     }
     return transactionAmount;
+  }
+
+
+  String _getShowPublicKey(TransactionType tempType, TransactionEntity e){
+    String showPublicKey = '';
+    switch (tempType) {
+      case TransactionType.IN:
+        showPublicKey = e.source.publicKey;
+        break;
+      case TransactionType.FEE:
+      case TransactionType.OUT:
+      showPublicKey = e.destination.publicKey;
+        break;
+      case TransactionType.UNKNOWN:
+        showPublicKey = TransactionType.UNKNOWN.text;
+        break;
+    }
+    return showPublicKey;
+  }
+
+  String _getShowNickName(TransactionType tempType, TransactionEntity e){
+    String showNickName = '';
+    switch (tempType) {
+      case TransactionType.IN:
+        showNickName = e.source.owner.nickname;
+        break;
+      case TransactionType.FEE:
+      case TransactionType.OUT:
+        showNickName = e.destination.owner.nickname;
+        break;
+      case TransactionType.UNKNOWN:
+        showNickName = TransactionType.UNKNOWN.text;
+        break;
+    }
+    return showNickName;
   }
 
   Future<WalletFeeEntity> getFee({required String account, required String destination, required String password, Function(String errormessage)? func}) async {

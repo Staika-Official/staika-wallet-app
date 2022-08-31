@@ -63,7 +63,7 @@ mixin CertificateMixIn {
                   onPressed: () {
                     callBack.certificateCallBack().then((value) {
                       Get.back();
-                      Get.toNamed(Routes.coinSend);
+                      Get.toNamed(Routes.verificationTerm);
                     });
                   },
                   child: const Text(
