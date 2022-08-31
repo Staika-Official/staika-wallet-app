@@ -52,11 +52,9 @@ class WalletsUseCase extends BaseUseCase {
     getNetWorkHelper().syncExecute2<List<AccountInfoEntity>, List<PriceInfoEntity>>((cancelToken) => _getInfo(cancelToken), (cancelToken, item) {
       return _getPriceInfo(cancelToken, item.fold<String>('', (previousValue, element) => element.tokenInfo.publicKey.isNotEmpty ? "$previousValue,${element.tokenInfo.publicKey}" : element.tokenInfo.publicKey));
     }, (item, item2) {
-      final List<WalletItemModel> tempList = [];
-
-      item.asMap().forEach((index, value) {
+      final List<WalletItemModel> tempList = item.map<WalletItemModel>((e) {
         final localFormat = DateFormat("MM.dd HH:mm");
-        final List<PriceInfoModel> priceInfo = item2[index].priceInfo.map<PriceInfoModel>((e) {
+        final List<PriceInfoModel> priceInfo = item2.removeAt(0).priceInfo.map<PriceInfoModel>((e) {
           return PriceInfoModel(
               price: e.price,
               volume24h: e.volume24h,
@@ -74,19 +72,20 @@ class WalletsUseCase extends BaseUseCase {
               percentChange1hUI: e.percentChange1h.toStringAsFixed(2),
               marketCapDateTimeUI: e.lastUpdated == '' ? '' : localFormat.format(DateTime.parse(e.lastUpdated).toLocal()));
         }).toList();
-
-        tempList.add(WalletItemModel(
-            publicKey: value.publicKey,
-            tokenInfo: value.tokenInfo,
+        return WalletItemModel(
+            publicKey: e.publicKey,
+            tokenInfo: e.tokenInfo,
             priceInfo: priceInfo,
-            solBalance: value.balance,
-            balance: value.balance,
+            solBalance: e.balance,
+            balance: e.balance,
             isNew: false,
-            owner: value.owner,
-            solPriceInfo: priceInfo));
-      });
-      final AmountEntity solItem = tempList.where((element) => element.tokenInfo.symbol == TokenType.sol.tokenName).last.balance;
-      final List<PriceInfoModel> solPriceItem = tempList.where((element) => element.tokenInfo.symbol == TokenType.sol.tokenName).last.priceInfo;
+            owner: e.owner,
+            solPriceInfo: priceInfo);
+      }).toList();
+
+      final WalletItemModel walletItemModel = tempList.where((element) => element.tokenInfo.symbol == TokenType.sol.tokenName).last;
+      final AmountEntity solItem = walletItemModel.balance;
+      final List<PriceInfoModel> solPriceItem = walletItemModel.priceInfo;
 
       final WalletModel walletModel = WalletModel(
           itemList: tempList.map((e) {
