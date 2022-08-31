@@ -25,7 +25,7 @@ class SendMemberComponentController extends BaseGetXController with ScrollContro
   final Rx<SendMainViewIndexEvent> _event = Rx(SendMainViewIndexEvent());
   late OnEventSendMainViewTabIndex _onEventSendMainViewTabIndex;
   final TextEditingController textEditingController = TextEditingController();
-
+  final RxBool isNextSearch = RxBool(true);
   @override
   List<BaseUseCase> creationUseCase() {
     return [_sendUseCase];
@@ -38,7 +38,11 @@ class SendMemberComponentController extends BaseGetXController with ScrollContro
     textEditingController.addListener(() {
       setEditText(textEditingController.text);
     });
-    setListScrollController(getScrollController(), () => searchMember(cursorAddress: friends.last.publicKey, cursorNickname: friends.last.nickname));
+    setListScrollController(getScrollController(), () {
+      if(isNextSearch.value){
+        searchMember(cursorAddress: friends.last.publicKey, cursorNickname: friends.last.nickname);
+      }
+    });
     _onEventSendMainViewTabIndex = OnEventSendMainViewTabIndex(_event, WhereFromSelectMemberType.recent);
     addStreamSubscription('searchMember_index', _event.stream.listen((index) {
       friends.clear();
@@ -71,7 +75,10 @@ class SendMemberComponentController extends BaseGetXController with ScrollContro
     if (isDone) {
       friends.clear();
     }
-    friends.addAll(await _sendUseCase.searchMember(cursorAddress: cursorAddress, cursorNickname: cursorNickname, keyWord: searchKeyword.value));
+    const pageSize = 30;
+    final List<SendModel> tempList = await _sendUseCase.searchMember(cursorAddress: cursorAddress, cursorNickname: cursorNickname, keyWord: searchKeyword.value ,size: pageSize);
+    isNextSearch.value =  tempList.length == pageSize;
+    friends.addAll(tempList);
   }
 
   @override
