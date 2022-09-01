@@ -28,7 +28,7 @@ class SendPasswordConfirmController extends GetxController {
       f('비밀번호가 일치하지 않습니다.');
       return;
     }
-
+    
     RxEventBus.getInstance().postEvent(SecretKeyEvent(resultSecretKey));
     Get.back();
     // Get.toNamed (Routes.coinPrice);

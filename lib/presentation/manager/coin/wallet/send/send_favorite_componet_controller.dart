@@ -55,7 +55,10 @@ class SendFavoriteComponentController extends BaseGetXController with SamePublic
 
   @override
   selectFavorite(SendModel item) async {
-    favoriteList.value = await _sendUseCase.selectFavorite(favoriteList, item);
+    _sendUseCase.selectFavorite(favoriteList, item)
+    .then((value) {
+      favoriteList.value = value;
+    },onError: (error) => sendErrorMessage(error));
   }
 
   @override

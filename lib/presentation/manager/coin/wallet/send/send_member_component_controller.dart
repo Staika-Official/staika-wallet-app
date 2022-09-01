@@ -18,7 +18,9 @@ import 'package:staika_app/presentation/manager/common/base_get_controller.dart'
 /// Date: 2022/06/10
 /// Time: 11:16 오전
 ///
-class SendMemberComponentController extends BaseGetXController with ScrollControllerMixIn, SamePublicKeyMixin implements SelectFavoriteImp<SendModel> {
+class SendMemberComponentController extends BaseGetXController
+    with ScrollControllerMixIn, SamePublicKeyMixin
+    implements SelectFavoriteImp<SendModel> {
   final RxList<SendModel> friends = List<SendModel>.empty().obs;
   final RxString searchKeyword = RxString('');
   final SendUseCase _sendUseCase = SendUseCase();
@@ -26,6 +28,7 @@ class SendMemberComponentController extends BaseGetXController with ScrollContro
   late OnEventSendMainViewTabIndex _onEventSendMainViewTabIndex;
   final TextEditingController textEditingController = TextEditingController();
   final RxBool isNextSearch = RxBool(true);
+
   @override
   List<BaseUseCase> creationUseCase() {
     return [_sendUseCase];
@@ -39,11 +42,12 @@ class SendMemberComponentController extends BaseGetXController with ScrollContro
       setEditText(textEditingController.text);
     });
     setListScrollController(getScrollController(), () {
-      if(isNextSearch.value){
+      if (isNextSearch.value) {
         searchMember(cursorAddress: friends.last.publicKey, cursorNickname: friends.last.nickname);
       }
     });
-    _onEventSendMainViewTabIndex = OnEventSendMainViewTabIndex(_event, WhereFromSelectMemberType.recent);
+    _onEventSendMainViewTabIndex =
+        OnEventSendMainViewTabIndex(_event, WhereFromSelectMemberType.recent);
     addStreamSubscription('searchMember_index', _event.stream.listen((index) {
       friends.clear();
       clearText();
@@ -67,7 +71,7 @@ class SendMemberComponentController extends BaseGetXController with ScrollContro
 
   searchMember({isDone = false, String cursorAddress = "", String cursorNickname = "", Function(String errorMsg)? error}) async {
     if (searchKeyword.value.isEmpty || searchKeyword.value.length < 3) {
-      if(error != null) {
+      if (error != null) {
         error('3자 이상 입력해주세요.');
       }
       return;
@@ -83,15 +87,16 @@ class SendMemberComponentController extends BaseGetXController with ScrollContro
 
   @override
   selectFavorite(SendModel item) async {
-    friends.value = await _sendUseCase.selectFavorite(friends, item);
+    _sendUseCase.selectFavorite(friends, item).then((value) {
+      friends.value = value;
+    }, onError: (error) => sendErrorMessage(error));
   }
 
   @override
-  selectMember(SendModel model) async{
+  selectMember(SendModel model) async {
     isSamePublicKey(model).then((value) {
       RxEventBus.getInstance().postOneEvent(model);
       Get.toNamed(Routes.coinPrice);
-    },onError: (error) => sendErrorMessage(error));
-
+    }, onError: (error) => sendErrorMessage(error));
   }
 }

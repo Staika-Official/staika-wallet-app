@@ -39,7 +39,7 @@ class MemberUseCase extends BaseUseCase {
     return completer.future;
   }
 
-  Future<MemberUserEntity> updateMemberInfo(MemberUpdateModel user, {Function? errFunc}) async {
+  Future<MemberUserEntity> updateMemberInfo(MemberUpdateModel user) async {
     final Completer<MemberUserEntity> completer = Completer();
     getNetWorkHelper().execute<MemberUserEntity>(
         (cancelToken) => _accountRepoImpl.updateMemberInfo(cancelToken, user.id.toString(), user),
@@ -50,7 +50,7 @@ class MemberUseCase extends BaseUseCase {
         },
         isOverLapCheck: false,
         error: (errMsg) {
-          errFunc!(errMsg);
+          completer.completeError(errMsg);
         });
     return completer.future;
   }

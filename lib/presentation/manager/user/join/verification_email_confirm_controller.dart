@@ -49,13 +49,13 @@ class VerificationEmailConfirmController extends BaseGetXController implements O
   }
 
   confirmCode() async{
-    int statusCode = await _useCase.validate(_email.value, _code);
-
-    if(statusCode == ResponseStatus.created){
-      Get.offAndToNamed(Routes.joinCreationWalletPassword);
-    }else if(statusCode == ResponseStatus.success){
-      Get.offAndToNamed(Routes.joinFinish);
-    }
+    _useCase.validate(_email.value, _code).then((statusCode) {
+      if(statusCode == ResponseStatus.created){
+        Get.offAndToNamed(Routes.joinCreationWalletPassword);
+      }else if(statusCode == ResponseStatus.success){
+        Get.offAndToNamed(Routes.joinFinish);
+      }
+    },onError: (error) => sendErrorMessage(error));
   }
 
   @override

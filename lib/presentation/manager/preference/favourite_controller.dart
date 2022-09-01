@@ -9,7 +9,9 @@ import 'package:staika_app/presentation/components/mixin/scroll_controller_mixin
 import 'package:staika_app/presentation/manager/coin/wallet/send/select_favorite_imp.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
-class FavouriteController extends BaseGetXController with KeyboardVisibilityMixin, ScrollControllerMixIn, GetSingleTickerProviderStateMixin implements SelectFavoriteImp<SendModel> {
+class FavouriteController extends BaseGetXController
+    with KeyboardVisibilityMixin, ScrollControllerMixIn, GetSingleTickerProviderStateMixin
+    implements SelectFavoriteImp<SendModel> {
   final SendUseCase _sendUseCase = SendUseCase();
   final RxList<SendModel> friends = List<SendModel>.empty().obs;
   final RxList<SendModel> searchList = List<SendModel>.empty().obs;
@@ -34,7 +36,10 @@ class FavouriteController extends BaseGetXController with KeyboardVisibilityMixi
     registerKeyboardSubscription(initKeyboardVisibilityListener(isKeyboardVisible));
     super.onInit();
     registerListScrollController(ScrollController());
-    setListScrollController(getScrollController(), () => searchMember(cursorAddress: friends.last.publicKey, cursorNickname: friends.last.nickname));
+    setListScrollController(
+        getScrollController(),
+        () => searchMember(
+            cursorAddress: friends.last.publicKey, cursorNickname: friends.last.nickname));
     getFavoriteList();
   }
 
@@ -51,11 +56,12 @@ class FavouriteController extends BaseGetXController with KeyboardVisibilityMixi
 
   @override
   selectFavorite(SendModel item) async {
-    friends.value = await _sendUseCase.selectFavorite(friends, item);
-    if (searchKeyword.value.isNotEmpty && searchKeyword.value.length >= 3) {
-      searchMember();
-    }
-    return;
+    _sendUseCase.selectFavorite(friends, item).then((value) {
+      friends.value = value;
+      if (searchKeyword.value.isNotEmpty && searchKeyword.value.length >= 3) {
+        searchMember();
+      }
+    }, onError: (error) => sendErrorMessage(error));
   }
 
   void switchTab(index) {
@@ -69,7 +75,9 @@ class FavouriteController extends BaseGetXController with KeyboardVisibilityMixi
   }
 
   getFavoriteList() {
-    _sendUseCase.getFavoriteList().then((value) => friends.value = value, onError: (error) => sendErrorMessage(error));
+    _sendUseCase
+        .getFavoriteList()
+        .then((value) => friends.value = value, onError: (error) => sendErrorMessage(error));
   }
 
   searchMember({String cursorAddress = "", String cursorNickname = "", Function(String message)? errorMessage}) async {
@@ -80,7 +88,10 @@ class FavouriteController extends BaseGetXController with KeyboardVisibilityMixi
       return;
     }
     _sendUseCase
-        .searchMember(cursorAddress: cursorAddress, cursorNickname: cursorNickname, keyWord: searchKeyword.value)
+        .searchMember(
+            cursorAddress: cursorAddress,
+            cursorNickname: cursorNickname,
+            keyWord: searchKeyword.value)
         .then((value) => searchList.value = value, onError: (error) => sendErrorMessage(error));
   }
 

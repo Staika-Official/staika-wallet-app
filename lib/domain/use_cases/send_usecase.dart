@@ -110,10 +110,10 @@ class SendUseCase extends BaseUseCase {
     item.isFavorite
         ? _removeFavorite(item.favoritesId).then((value) {
             completer.complete(_chgFavoriteList(lists, item));
-          }, onError: (message) => sendErrorMessage(message))
+          }, onError: (message) => completer.completeError(message))
         : addFavorite(item.publicKey, _getFavoritesName(item)).then((value) {
             completer.complete(_chgFavoriteList(_chgFavoriteId(lists, value), item));
-          }, onError: (message) => sendErrorMessage(message));
+          }, onError: (message) => completer.completeError(message));
 
     return completer.future;
   }

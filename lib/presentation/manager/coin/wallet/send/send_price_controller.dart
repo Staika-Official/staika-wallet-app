@@ -54,7 +54,7 @@ class SendPriceController extends BaseCoinGetXController {
   @override
   void onInit() {
     super.onInit();
-    _priceEventUseCase.secretKeyEventListen(isTrigger);
+    _priceEventUseCase.secretKeyEventListen(isTrigger,(error) => sendErrorMessage(error));
     addStreamSubscription('priceEvent', _priceEventUseCase.getPriceModel().listen((value) {
       setCurrencyWalletItem(value.itemModel);
       recipient.value = getPriorityRecipientType(value.sendModel);

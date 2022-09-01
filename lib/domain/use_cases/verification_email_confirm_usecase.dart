@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/response_status.dart';
 import 'package:staika_app/data/models/sign_up_verify_email_model.dart';
 import 'package:staika_app/data/repositories/sign_up_verify_email_confirm_repo_impl.dart';
@@ -89,7 +88,7 @@ class VerificationEmailConfirmUseCase extends BaseUseCase{
                         completer.complete(tokenEntity.statusCode);
                       },
                   error: (err) {
-                    sendErrorMessage(err, type: ErrorViewType.confirm);
+                    completer.completeError(err);
                   });
               break;
             case ResponseStatus.created:
@@ -98,7 +97,7 @@ class VerificationEmailConfirmUseCase extends BaseUseCase{
           }
         },
         error: (err){
-          sendErrorMessage(err, type: ErrorViewType.confirm);
+          completer.completeError(err);
         }
     );
     return completer.future;

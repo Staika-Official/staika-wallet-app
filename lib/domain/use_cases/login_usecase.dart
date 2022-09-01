@@ -117,7 +117,7 @@ class LoginUseCase extends BaseUseCase {
         }
       }, error: (err) {
         completer.complete(LoginStatus.failed);
-        sendErrorMessage(err);
+        completer.completeError(err);
       });
     }
     return completer.future;

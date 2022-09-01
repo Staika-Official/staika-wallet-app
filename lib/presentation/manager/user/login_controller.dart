@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
@@ -16,43 +18,49 @@ class LoginController extends BaseGetXController {
   }
 
   Future<bool> login(SocialType socialType, {bool forceLogin = false}) async {
-    final LoginStatus loginStatus = await useCase.login(socialType, localSaveUseCase, forceLogin);
-    switch (loginStatus) {
-      case LoginStatus.created:
-        localSaveUseCase.saveSocialType(type: socialType);
-        localSaveUseCase.saveSignInStep(step: SignInStep.board);
-        Get.offAllNamed(Routes.joinOnboard);
-        break;
-      case LoginStatus.successButFakeEmail:
-        localSaveUseCase.saveSocialType(type: socialType);
-        localSaveUseCase.saveSignInStep(step: SignInStep.email);
-        Get.toNamed(Routes.joinVerificationEmail);
-        break;
-      case LoginStatus.terminationRequested:
-        Get.toNamed(Routes.accountActivation);
-        break;
-      case LoginStatus.terminationCompleted:
-        sendErrorMessage('탈퇴한 회원의 이메일 주소로는 신규 가입이 불가합니다. 다른 이메일 주소를 사용해 주세요.', title: '확인해주세요');
-        break;
-      case LoginStatus.failed:
-        break;
-      case LoginStatus.success:
-        localSaveUseCase.saveSocialType(type: socialType);
-        localSaveUseCase.saveSignInStep(step: SignInStep.complete);
-        if (!forceLogin) {
-          Get.offAllNamed(Routes.coinList);
-        }
-        return forceLogin;
-      case LoginStatus.alreadyConnectedDevice:
-        // sendErrorMessage('다른 기기에 로그인되어 있습니다. 해당 기기의 로그인을 해제 후 로그인 하시겠습니까?', type: ErrorViewType.customNormal, title: '확인해주세요');
-        // break;
-        return true;
-      case LoginStatus.successButNotWallet:
-        localSaveUseCase.saveSocialType(type: socialType);
-        localSaveUseCase.saveSignInStep(step: SignInStep.password);
-        Get.offAllNamed(Routes.joinCreationWalletPassword);
-        break;
-    }
-    return false;
+    final Completer<bool> completer = Completer();
+    useCase.login(socialType, localSaveUseCase, forceLogin).then((loginStatus) {
+      switch (loginStatus) {
+        case LoginStatus.created:
+          localSaveUseCase.saveSocialType(type: socialType);
+          localSaveUseCase.saveSignInStep(step: SignInStep.board);
+          Get.offAllNamed(Routes.joinOnboard);
+          break;
+        case LoginStatus.successButFakeEmail:
+          localSaveUseCase.saveSocialType(type: socialType);
+          localSaveUseCase.saveSignInStep(step: SignInStep.email);
+          Get.toNamed(Routes.joinVerificationEmail);
+          break;
+        case LoginStatus.terminationRequested:
+          Get.toNamed(Routes.accountActivation);
+          break;
+        case LoginStatus.terminationCompleted:
+          sendErrorMessage('탈퇴한 회원의 이메일 주소로는 신규 가입이 불가합니다. 다른 이메일 주소를 사용해 주세요.', title: '확인해주세요');
+          break;
+        case LoginStatus.failed:
+          break;
+        case LoginStatus.success:
+          localSaveUseCase.saveSocialType(type: socialType);
+          localSaveUseCase.saveSignInStep(step: SignInStep.complete);
+          if (!forceLogin) {
+            Get.offAllNamed(Routes.coinList);
+          }
+          completer.complete(forceLogin);
+          break;
+        case LoginStatus.alreadyConnectedDevice:
+          // sendErrorMessage('다른 기기에 로그인되어 있습니다. 해당 기기의 로그인을 해제 후 로그인 하시겠습니까?', type: ErrorViewType.customNormal, title: '확인해주세요');
+          // break;
+          completer.complete(true);
+          break;
+        case LoginStatus.successButNotWallet:
+          localSaveUseCase.saveSocialType(type: socialType);
+          localSaveUseCase.saveSignInStep(step: SignInStep.password);
+          Get.offAllNamed(Routes.joinCreationWalletPassword);
+          break;
+      }
+      completer.complete(false);
+    }, onError: (error) => sendErrorMessage(error));
+
+    return completer.future;
   }
 }

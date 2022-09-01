@@ -53,7 +53,9 @@ class SendRecentComponentController extends BaseGetXController with SamePublicKe
 
   @override
   selectFavorite(SendModel item) async {
-    recentList.value = await _sendUseCase.selectFavorite(recentList, item);
+    _sendUseCase.selectFavorite(recentList, item).then((value) {
+      recentList.value = value;
+    },onError: (error) => sendErrorMessage(error));
   }
 
   @override

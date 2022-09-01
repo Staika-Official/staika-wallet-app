@@ -44,7 +44,7 @@ class PriceEventUseCase extends BaseUseCase {
     _shortageType = shortageType;
   }
 
-  void secretKeyEventListen(RxBool secretKeyRx) {
+  void secretKeyEventListen(RxBool secretKeyRx, Function(String error) errorFunc) {
     _walletsUseCase.setNetWorkDataHelper(getNetWorkHelper());
 
     addStreamSubscription('secretKeyEvent', _secretKeyEvent.listen((secretKeyEvent) async {
@@ -53,13 +53,19 @@ class PriceEventUseCase extends BaseUseCase {
       });
 
       ///예상 수수료 조회 api
-      _feeEntity.value = await _walletsUseCase.getFee(
-          account: _priceEvent.value.itemModel.publicKey,
-          destination: _priceEvent.value.sendModel.publicKey,
-          password: _priceEvent.value.secretKey,
-          func: (error) => {sendErrorMessage(error)});
-      ///View -> bottom 호출 트리거
-      secretKeyRx.value = !secretKeyRx.value;
+      _walletsUseCase.getFee(
+              account: _priceEvent.value.itemModel.publicKey,
+              destination: _priceEvent.value.sendModel.publicKey,
+              password: _priceEvent.value.secretKey)
+          .then((value) {
+        _feeEntity.value = value;
+        ///View -> bottom 호출 트리거
+        secretKeyRx.value = !secretKeyRx.value;
+      }, onError: (error) {
+        errorFunc(error);
+      });
+
+
     }));
   }
   Rx<WalletFeeEntity> getFeeEntity(){

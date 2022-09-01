@@ -63,7 +63,9 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin, 
   }
 
   void getMemberInfo() {
-    _memberUseCase.getMemberUserInfo().then((value) => user.value = value, onError: (error) => sendErrorMessage(error));
+    _memberUseCase
+        .getMemberUserInfo()
+        .then((value) => user.value = value, onError: (error) => sendErrorMessage(error));
   }
 
   void pickImage() async {
@@ -100,11 +102,9 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin, 
       if (user.value.email != user.value.nickname) {
         updateUserModel.nickname = user.value.nickname;
       }
-      final MemberUserEntity updatedUser = await _memberUseCase.updateMemberInfo(updateUserModel, errFunc: (errMsg) {
-        showSnackbar(contentText: errMsg);
-        return;
-      });
-      RxEventBus.getInstance().postEvent(MemberUserModel.fromJson(updatedUser.toJson()));
+      _memberUseCase.updateMemberInfo(updateUserModel).then((value) {
+        RxEventBus.getInstance().postEvent(MemberUserModel.fromJson(value.toJson()));
+      }, onError: (errMsg) => showSnackbar(contentText: errMsg));
     }
     toggleEditMode();
   }
@@ -114,10 +114,11 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin, 
     dio.FormData formData = dio.FormData.fromMap({
       'profileImage': profileImage,
     });
-    final MemberUserEntity profileImageEntity = await _memberUseCase.postProfileImage(user.value, formData);
-    user.update((user) {
-      user!.profileImageUrl = profileImageEntity.profileImageUrl;
-    });
+    _memberUseCase.postProfileImage(user.value, formData).then((value) {
+      user.update((user) {
+        user!.profileImageUrl = value.profileImageUrl;
+      });
+    }, onError: (error) => sendErrorMessage(error));
   }
 
   String getSocialIcon(String provider) {
