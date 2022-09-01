@@ -36,8 +36,8 @@ class PriceEventUseCase extends BaseUseCase {
 
     ///시크릿 키 입력후 입력받는 이벤트
     _onEventSecretKey = OnEventSecretKey(_secretKeyEvent);
-
     setShortageType(SolShortage(feeEntity: _feeEntity.value, priceEvent: _priceEvent.value));
+    addRxItems([_walletItem ,_sendItem, _priceEvent,_feeEntity,_secretKeyEvent]);
   }
 
   setShortageType(ShortageType shortageType) {
@@ -96,13 +96,9 @@ class PriceEventUseCase extends BaseUseCase {
   }
 
   @override
-  onClose() {
+  void onClose() {
     _onEventSecretKey.unregisterListener();
-    _feeEntity.close();
-    _walletItem.close();
-    _sendItem.close();
-    _priceEvent.close();
-    return super.onClose();
+    super.onClose();
   }
 }
 

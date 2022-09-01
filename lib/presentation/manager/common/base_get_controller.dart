@@ -18,6 +18,7 @@ abstract class BaseGetXController extends GetxController with NetworkState  {
   final Rxn<ScrollController> _listScrollController = Rxn();
   final Rx<ErrorMessageEvent> _errorEvent = Rx(ErrorMessageEvent(''));
   final Map<String, StreamSubscription> _streamSubscriptionMap = HashMap();
+  final Queue<NotifyManager> _rxItems = Queue();
 
   List<BaseUseCase> creationUseCase();
 
@@ -27,6 +28,9 @@ abstract class BaseGetXController extends GetxController with NetworkState  {
 
   void registerListScrollController(ScrollController scrollController){
     _listScrollController.value = scrollController;
+  }
+  void addRxItems(List<NotifyManager> item){
+    item.map((e) => _rxItems.add(e));
   }
 
   ScrollController? getScrollController(){
@@ -68,6 +72,12 @@ abstract class BaseGetXController extends GetxController with NetworkState  {
       value.cancel();
     });
     for (var element in _useCases) {element.onClose();}
+    for (var element in _rxItems) {
+      if(!element.subject.isClosed){
+        element.close();
+      }
+    }
+    _rxItems.clear();
     _useCases.clear();
 
   }
