@@ -199,12 +199,12 @@ class Preferences extends BaseViewWidget<PreferenceController> {
                   title: '즐겨찾기',
                   onTap: () => Get.toNamed(Routes.preferenceFavourite),
                 ),
-                // PreferenceItem(
-                //   title: '본인인증',
-                //   type: controller!.isCertified.value ? ItemType.descriptive : ItemType.functional,
-                //   onTap: () => Get.toNamed(Routes.verificationTerm),
-                //   description: "인증 완료",
-                // ),
+                PreferenceItem(
+                  title: '본인인증',
+                  type: controller!.isCertified.value ? ItemType.descriptive : ItemType.functional,
+                  onTap: () => Get.toNamed(Routes.verificationTerm),
+                  description: "인증 완료",
+                ),
                 // PreferenceItem(
                 //   title: '알림',
                 //   onTap: () => Get.toNamed(Routes.preferenceNotificationAlert),

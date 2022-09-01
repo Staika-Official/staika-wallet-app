@@ -158,20 +158,18 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                                       elevation: 0,
                                     ),
                                     onPressed: () {
-                                      Get.toNamed(Routes.coinSend); //본인인증 개발 되기 전까지 임시로 전송페이지로 이동
-
-                                      // 본인인증 개발 되기 전까지 임시 주석 처리
-                                      // controller.isCertifiedCheck(
-                                      //   (isCertified) {
-                                      //     if (isCertified) {
-                                      //       Get.toNamed(Routes.coinSend);
-                                      //       return;
-                                      //     }
-                                      //     showBottom(
-                                      //         height: getContext().size!.height * 0.5,
-                                      //         contentsWidget: certificateBottomWidget(controller));
-                                      //   },
-                                      // );
+                                      controller.isCertifiedCheck(
+                                        (isCertified) {
+                                          // fixme 현재 서버에서 인증이 모두 된 상태로 전달 되므로 추후에 주석 해제
+                                          // if (isCertified) {
+                                          //   Get.toNamed(Routes.coinSend);
+                                          //   return;
+                                          // }
+                                          showBottom(
+                                              height: getContext().size!.height * 0.5,
+                                              contentsWidget: certificateBottomWidget(controller));
+                                        },
+                                      );
                                     },
                                     child: const Text(
                                       '보내기',

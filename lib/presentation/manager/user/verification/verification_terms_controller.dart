@@ -23,8 +23,8 @@ class VerificationTermsController extends BaseGetXController {
     super.onReady();
   }
 
-  void getTermsList() async {
-    terms.value = await _termsUseCase.getTermsList(boardTypes: 'IDENTITY');
+  void getTermsList() async{
+    terms.value = await _termsUseCase.getTermsList(boardTypes: 'IDENTITY_A,IDENTITY_B,IDENTITY_C,IDENTITY_D,IDENTITY_E');
   }
 
   void checkTerm(BoardPostsModel term) {

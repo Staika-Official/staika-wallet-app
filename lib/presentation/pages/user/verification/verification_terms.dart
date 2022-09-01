@@ -53,10 +53,10 @@ class VerificationTerms extends BaseViewWidget<VerificationTermsController> {
             child: Column(
               children: [
                 ListTile(
+                  onTap: controller!.checkAll,
                   contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 0),
                   leading: GestureDetector(
                     key: const Key(TestNameKey.checkAllButton),
-                    onTap: controller!.checkAll,
                     child: Container(
                       width: 26,
                       height: 26,
@@ -95,11 +95,11 @@ class VerificationTerms extends BaseViewWidget<VerificationTermsController> {
                   Radius.circular(13),
                 ),
               ),
-              onPressed: controller.allAgreed.value ? () => {controller.next()} : null,
+              onPressed: controller.isRequiredAgreed.value ? () => {controller.next()} : null,
               child: Text(
                 '다음',
                 style: TextStyle(
-                  color: controller.allAgreed.value ? Colors.white : const Color(0xff737373),
+                  color: controller.isRequiredAgreed.value ? Colors.white : const Color(0xff737373),
                   fontWeight: FontWeight.w500,
                   fontSize: 16,
                 ),

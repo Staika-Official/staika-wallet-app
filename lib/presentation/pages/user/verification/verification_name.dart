@@ -11,8 +11,6 @@ import 'package:staika_app/presentation/components/page_header_title.dart';
 class VerificationName extends BaseViewWidget<VerificationNameController> {
   VerificationName({Key? key}) : super(key: key, controller: VerificationNameController());
 
-  final TextEditingController nameController = TextEditingController();
-
   @override
   Widget buildChildWidget(VerificationNameController? controller) {
     return Column(
@@ -90,7 +88,10 @@ class VerificationName extends BaseViewWidget<VerificationNameController> {
                   Radius.circular(13),
                 ),
               ),
-              onPressed: controller!.userName.value.isNotEmpty ? () => {Get.toNamed(Routes.verificationDetail)} : null,
+              onPressed: controller!.userName.value.isNotEmpty ? (){
+                FocusScope.of(getContext()).requestFocus(FocusNode());
+                Get.toNamed(Routes.verificationDetail);
+              } : null,
               child: Text(
                 '다음',
                 style: TextStyle(
