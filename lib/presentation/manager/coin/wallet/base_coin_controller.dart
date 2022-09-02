@@ -56,6 +56,7 @@ abstract class BaseCoinGetXController extends BaseGetXController {
     price.value = _getPrice(model);
     marketCapDateTimeUI.value = _getMarketCapDateTime(model);
     symbol.value = _getSymbol(model);
+    addRxItems([walletItem, logoUrl, tokenName, isPriceInfo, onePriceUI, increaseValue, amountUI, increaseColor, priceUI, amountTakeFee, amountTakeFeeUI, price,marketCapDateTimeUI, symbol]);
   }
   void setCurrencyWalletItem(WalletItemModel model){
     currency.value = model.currency;
