@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/constants/test_name.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/l10n/l10n.dart';
@@ -88,14 +87,14 @@ class VerificationName extends BaseViewWidget<VerificationNameController> {
                   Radius.circular(13),
                 ),
               ),
-              onPressed: controller!.userName.value.isNotEmpty ? (){
+              onPressed: controller!.hasUserName.isTrue ? (){
                 FocusScope.of(getContext()).requestFocus(FocusNode());
-                Get.toNamed(Routes.verificationDetail);
+                controller.next();
               } : null,
               child: Text(
                 '다음',
                 style: TextStyle(
-                  color: controller.userName.value.isNotEmpty ? Colors.white : const Color(0xff737373),
+                  color: controller.hasUserName.isTrue ? Colors.white : const Color(0xff737373),
                   fontWeight: FontWeight.w500,
                   fontSize: 16,
                 ),

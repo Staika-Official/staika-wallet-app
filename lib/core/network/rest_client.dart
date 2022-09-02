@@ -7,10 +7,13 @@ import 'package:staika_app/data/models/sign_in_social_model.dart';
 import 'package:staika_app/data/models/sign_out_social_model.dart';
 import 'package:staika_app/data/models/sign_up_verify_email_model.dart';
 import 'package:staika_app/data/models/terms_history_model.dart';
+import 'package:staika_app/data/models/verification_sms_model.dart';
+import 'package:staika_app/data/models/verification_user_model.dart';
 import 'package:staika_app/data/models/wallet_secretkey_model.dart';
 import 'package:staika_app/domain/entity/favorites_entity.dart';
 import 'package:staika_app/domain/entity/account_info_entity.dart';
 import 'package:staika_app/domain/entity/board_posts_entity.dart';
+import 'package:staika_app/domain/entity/identity_entity.dart';
 import 'package:staika_app/domain/entity/member_user_entity.dart';
 import 'package:staika_app/domain/entity/price_Info_entity.dart';
 import 'package:staika_app/domain/entity/sign_up_verify_email_entity.dart';
@@ -143,4 +146,12 @@ abstract class RestClient {
   /// 1.2.5 인증코드 검증
   @POST("/api/sign-up/verify-email")
   Future<TokenEntity> verifyEmail(@CancelRequest() CancelToken cancelToken, @Body() SignUpVerifyEmailModel signUpVerifyEmailModel);
+
+  /// 1.6.1 본인인증 - 인증코드 발송
+  @POST("/api/identity/sms/send")
+  Future<IdentityEntity> sendMobile(@CancelRequest() CancelToken cancelToken, @Body() VerificationUserModel verificationUserModel);
+
+  /// 1.6.2 본인인증 - 인증코드 검증
+  @POST("/api/identity/sms/verify")
+  Future<IdentityEntity> verifyMobile(@CancelRequest() CancelToken cancelToken, @Body() VerificationSMSModel verificationSMSModel);
 }

@@ -1,52 +1,52 @@
-import 'dart:async';
+import 'dart:ffi';
 
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
+import 'package:staika_app/data/models/verification_user_model.dart';
 
 class VerificationDetailController extends GetxController {
-  final RxString userBirthday = ''.obs;
-  RxBool get isBirthdayValid {
-    return (userBirthday.value.isNotEmpty && userBirthday.value.length == 8).obs;
-  }
+  String _userBirthday = '';
+  final Rx<Gender> userGender = Gender.none.obs;
 
-  final RxString userGender = ''.obs;
-  RxBool get isGenderValid {
-    return userGender.value.isNotEmpty.obs;
-  }
+  TextEditingController textEditingController = TextEditingController();
 
-  RxBool get isFormValid {
-    return (isBirthdayValid.value && isGenderValid.value).obs;
-  }
+  RxBool isValidNext = false.obs;
 
-  late Worker _rxWorker;
+  late VerificationUserModel _model;
+
 
   @override
   void onInit() {
-    _rxWorker = streamEvent();
-
     super.onInit();
-  }
 
-  @override
-  void onClose() {
-    _rxWorker.dispose();
-
-    super.onClose();
-  }
-
-  Worker streamEvent() {
-    return everAll([userBirthday, userGender], (_) {
-      if (isFormValid.value) {
-        Timer(Duration(milliseconds: 300), () => Get.toNamed(Routes.verificationMobile));
-      }
-    });
+    _model = Get.arguments['model'];
+    _userBirthday = _model.birthday > 0 ? _model.birthday.toString() : '';
+    textEditingController.text = _userBirthday;
+    if(_model.gender.isNotEmpty) {
+      userGender.value = Gender.values.where((element) => element.genderValue == _model.gender).first;
+      _update();
+    }
   }
 
   void updateBirthday(String dob) {
-    userBirthday.value = dob;
+    _userBirthday = dob;
+    _update();
   }
 
-  void updateGender(String gender) {
+  void _update(){
+    isValidNext.value = (_userBirthday.length == 8) && (userGender.value != Gender.none);
+  }
+
+  void updateGender(Gender gender) {
     userGender.value = gender;
+    _update();
+  }
+
+  void next(){
+    _model.birthday = int.parse(_userBirthday);
+    _model.gender = userGender.value.genderValue;
+    Get.toNamed(Routes.verificationMobile, arguments: { 'model' : _model });
   }
 }

@@ -7,8 +7,10 @@ import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/user/verification/verification_cert_code_controller.dart';
 import 'package:staika_app/presentation/components/page_header_title.dart';
 
-class VerificationCertCode extends BaseViewWidget<VerificationCertCodeController> {
-  VerificationCertCode({Key? key}) : super(key: key, controller: VerificationCertCodeController());
+class VerificationCertCode
+    extends BaseViewWidget<VerificationCertCodeController> {
+  VerificationCertCode({Key? key})
+      : super(key: key, controller: VerificationCertCodeController());
 
   void showConfirmationSnackbar() {
     showSnackbar(
@@ -20,6 +22,7 @@ class VerificationCertCode extends BaseViewWidget<VerificationCertCodeController
     showSnackbar(
       contentText: '\u{1F389} 본인인증이 완료되었습니다. \u{1F389}',
     );
+    Get.offAllNamed(Routes.preferences);
   }
 
   @override
@@ -27,7 +30,9 @@ class VerificationCertCode extends BaseViewWidget<VerificationCertCodeController
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        PageHeaderTitle(Lang.of(getContext()).verification_cert_code_title),
+        PageHeaderTitle(Lang
+            .of(getContext())
+            .verification_cert_code_title),
         Expanded(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
@@ -49,7 +54,9 @@ class VerificationCertCode extends BaseViewWidget<VerificationCertCodeController
                   return Container(
                     decoration: BoxDecoration(
                       border: Border.all(
-                        color: controller!.countdownTime.value.inSeconds == 0 ? const Color(0xffEF0000) : const Color(0xffe7e7e7),
+                        color: controller!.countdownTime.value.inSeconds == 0
+                            ? const Color(0xffEF0000)
+                            : const Color(0xffe7e7e7),
                         style: BorderStyle.solid,
                         width: 2,
                       ),
@@ -85,7 +92,7 @@ class VerificationCertCode extends BaseViewWidget<VerificationCertCodeController
                             keyboardType: TextInputType.number,
                           ),
                         ),
-                        Container(
+                        SizedBox(
                           width: 40,
                           child: Text(
                             controller.countdownString.value,
@@ -98,53 +105,54 @@ class VerificationCertCode extends BaseViewWidget<VerificationCertCodeController
                         ),
                         Padding(
                           padding: const EdgeInsets.all(10),
-                          child: SizedBox(
-                            height: 35,
-                            width: 74,
-                            child: MaterialButton(
-                              color: const Color(0xff7b7b7b),
-                              elevation: 0,
-                              highlightElevation: 0,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(6),
-                              ),
-                              onPressed: () {
-                                showConfirmationSnackbar();
-                                controller.startTimer();
-                              },
-                              child: const Text(
-                                '재전송',
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w500,
-                                  height: 1,
+                          child: Obx(() {
+                            bool finished = controller.countdownTime.value.inSeconds == 0;
+                            return SizedBox(
+                              height: 35,
+                              width: 74,
+                              child: MaterialButton(
+                                color: finished ? const Color.fromARGB(255, 0, 0, 0) : const Color.fromARGB(255, 207, 207, 207),
+                                elevation: 0,
+                                highlightElevation: 0,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(6),
+                                ),
+                                onPressed: () {
+                                  if(finished){
+                                    showConfirmationSnackbar();
+                                    controller.resendIdentityCode();
+                                  }
+                                },
+                                child: Text(
+                                  '재전송',
+                                  style: TextStyle(
+                                    color: finished ? const Color.fromARGB(255, 255, 255, 255) : const Color.fromARGB(255, 255, 255, 255),
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w500,
+                                    height: 1,
+                                  ),
                                 ),
                               ),
-                            ),
-                          ),
+                            );
+                          }),
                         ),
                       ],
                     ),
                   );
                 }),
                 Obx(() {
-                  if (controller!.countdownTime.value.inSeconds == 0) {
-                    return const Padding(
-                      padding: EdgeInsets.only(top: 10),
-                      child: Text(
-                        '인증번호가 유효하지 않습니다.\n다시 시도해 주세요.',
-                        style: TextStyle(
-                          color: Color(0xffEB0000),
-                          fontSize: 14,
-                          fontWeight: FontWeight.w500,
-                          height: 20 / 14,
-                        ),
+                  return Padding(
+                    padding: const EdgeInsets.only(top: 10),
+                    child: Text(
+                      controller!.errorMsg.value,
+                      style: const TextStyle(
+                        color: Color(0xffEB0000),
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                        height: 20 / 14,
                       ),
-                    );
-                  } else {
-                    return Container();
-                  }
+                    ),
+                  );
                 }),
               ],
             ),
@@ -165,16 +173,13 @@ class VerificationCertCode extends BaseViewWidget<VerificationCertCodeController
                   Radius.circular(13),
                 ),
               ),
-              onPressed: controller!.certCode.value.isNotEmpty && controller.certCode.value.length == 6
-                  ? () {
-                      showVerificationResult();
-                      Get.offAllNamed(Routes.preferences);
-                    }
-                  : null,
+              onPressed: controller!.isFormValid.isTrue ? () {
+                controller.next(showVerificationResult);
+              } : null,
               child: Text(
                 '확인',
                 style: TextStyle(
-                  color: controller.certCode.value.isNotEmpty && controller.certCode.value.length == 6 ? Colors.white : const Color(0xff737373),
+                  color: controller.isFormValid.isTrue ? Colors.white : const Color(0xff737373),
                   fontWeight: FontWeight.w500,
                   fontSize: 16,
                 ),
