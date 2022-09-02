@@ -15,6 +15,7 @@ class FavoriteTabController extends BaseGetXController with GetSingleTickerProvi
   late TabController tabController;
   final Rx<PreferenceSearchMemberSelectEvent> selectEvent = Rx(PreferenceSearchMemberSelectEvent(SendModel()));
   late OnPreferenceSearchMemberSelect onPreferenceSearchMemberSelect;
+
   @override
   List<BaseUseCase> creationUseCase() {
     return List.empty();

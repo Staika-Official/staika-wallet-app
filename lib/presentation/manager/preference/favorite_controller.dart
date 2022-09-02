@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/core/event/event_model.dart';
 import 'package:staika_app/core/event/on_event/on_event_listener_impl.dart';
 import 'package:staika_app/data/models/send_model.dart';
@@ -9,6 +10,7 @@ import 'package:staika_app/presentation/components/mixin/keyboard_visibility_mix
 import 'package:staika_app/presentation/components/mixin/scroll_controller_mixin.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/select_favorite_imp.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
+import 'package:staika_app/presentation/pages/preference/favorite_edit_view.dart';
 import 'package:staika_app/presentation/pages/preference/favorite_tab_view.dart';
 
 class FavouriteController extends BaseGetXController
@@ -36,7 +38,7 @@ class FavouriteController extends BaseGetXController
 
   @override
   selectMember(SendModel member) {
-
+    Get.bottomSheet(isScrollControlled: true,FavoriteEditView(model: member));
   }
 
   @override

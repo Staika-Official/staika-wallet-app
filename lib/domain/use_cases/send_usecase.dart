@@ -167,36 +167,44 @@ class SendUseCase extends BaseUseCase {
     }, isShowProgress: false, isOverLapCheck: false, error: (error) => completer.completeError(error));
     return completer.future;
   }
-
-  Future<List<SendModel>> refreshFavouriteList(String address, String favoritesName) async {
-    final Completer<List<SendModel>> completer = Completer();
+  Future<WalletMemberEntity> editFavorite(int id, String address, String favoritesName){
+    final Completer<WalletMemberEntity> completer = Completer();
     final SendFavoriteModel model = SendFavoriteModel(address: address, favoritesName: favoritesName);
-
-    getNetWorkHelper().syncExecute2<WalletMemberEntity, List<WalletMemberEntity>>((ct) => _favoriteRepositoryImpl.postFavorite(ct, model), (ct, a) => _favoriteRepositoryImpl.getFavoriteList(ct),
-        (walletMember, walletMemberList) {
-      final List<SendModel> tempList = [];
-
-      walletMemberList.asMap().forEach((index, value) {
-        final SendModel model = SendModel(
-          publicKey: value.publicKey,
-          userId: value.userId,
-          favoritesName: value.favoritesName,
-          email: value.email,
-          favoritesId: value.favoritesId,
-          nickname: value.nickname,
-          profileImageUrl: value.profileImageUrl,
-          walletId: value.walletId,
-          walletName: value.walletName,
-          whereType: WhereFromSelectMemberType.favorite,
-          isFavorite: value.favoritesName.isNotEmpty,
-          viewType: value.email.isEmpty ? 2 : 3,
-          idx: index,
-        );
-        tempList.add(model);
-      });
-
-      completer.complete(tempList);
-    }, error: (error) => completer.completeError(error));
+    getNetWorkHelper().execute<WalletMemberEntity>((ct) => _favoriteRepositoryImpl.patchFavorite(ct, model, id), (value) => completer.complete(value)
+      ,error: (error) => completer.completeError(error));
     return completer.future;
   }
+
+
+  // Future<List<SendModel>> refreshFavouriteList(String address, String favoritesName) async {
+  //   final Completer<List<SendModel>> completer = Completer();
+  //   final SendFavoriteModel model = SendFavoriteModel(address: address, favoritesName: favoritesName);
+  //
+  //   getNetWorkHelper().syncExecute2<WalletMemberEntity, List<WalletMemberEntity>>((ct) => _favoriteRepositoryImpl.postFavorite(ct, model), (ct, a) => _favoriteRepositoryImpl.getFavoriteList(ct),
+  //       (walletMember, walletMemberList) {
+  //     final List<SendModel> tempList = [];
+  //
+  //     walletMemberList.asMap().forEach((index, value) {
+  //       final SendModel model = SendModel(
+  //         publicKey: value.publicKey,
+  //         userId: value.userId,
+  //         favoritesName: value.favoritesName,
+  //         email: value.email,
+  //         favoritesId: value.favoritesId,
+  //         nickname: value.nickname,
+  //         profileImageUrl: value.profileImageUrl,
+  //         walletId: value.walletId,
+  //         walletName: value.walletName,
+  //         whereType: WhereFromSelectMemberType.favorite,
+  //         isFavorite: value.favoritesName.isNotEmpty,
+  //         viewType: value.email.isEmpty ? 2 : 3,
+  //         idx: index,
+  //       );
+  //       tempList.add(model);
+  //     });
+  //
+  //     completer.complete(tempList);
+  //   }, error: (error) => completer.completeError(error));
+  //   return completer.future;
+  // }
 }
