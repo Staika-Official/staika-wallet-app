@@ -14,7 +14,7 @@ import 'package:staika_app/presentation/pages/coin/wallet/send/send_qr_scan_view
 import 'package:staika_app/presentation/pages/event/event_detail.dart';
 import 'package:staika_app/presentation/pages/event/event_invitation.dart';
 import 'package:staika_app/presentation/pages/preference/accordion_board.dart';
-import 'package:staika_app/presentation/pages/preference/favourite.dart';
+import 'package:staika_app/presentation/pages/preference/favorite.dart';
 import 'package:staika_app/presentation/pages/preference/index.dart';
 import 'package:staika_app/presentation/pages/preference/my_page.dart';
 import 'package:staika_app/presentation/pages/preference/notification_alert.dart';
@@ -60,6 +60,7 @@ class Routes {
   static const String preferences = '/preferences';
   static const String preferenceCurrency = '/preferences/currency';
   static const String preferenceFavourite = '/preferences/favourite';
+  static const String preferenceFavouriteTabView = '/preferences/favourite/tab_view';
   static const String preferenceNotificationAlert = '/preferences/notification';
   static const String preferenceBoard = '/preferences/board/:boardType';
   static const String myPage = '/my-page';

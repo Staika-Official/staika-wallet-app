@@ -33,6 +33,9 @@ class RxEventBus {
     }
 
     final lastCount = _replaySubject.values.whereType<E>().length - 1;
+    if(lastCount == -1){
+      return;
+    }
     final StreamSubscription listen = _replaySubject.whereType<E>().elementAt(lastCount).asStream().listen((event) {
       listener.onEvent(event);
       unRegisterListener(listener.runtimeType);

@@ -82,8 +82,8 @@ class CoinComponentController extends BaseCoinGetXController {
   @override
   void onClose() {
     _eventMemberUserModel.unregisterListener();
-    _eventCurrency.unregisterListener();
-    _onEventSendCompletion.unregisterListener();
+    _eventCurrency.unRegisterListener();
+    _onEventSendCompletion.unRegisterListener();
     super.onClose();
   }
 

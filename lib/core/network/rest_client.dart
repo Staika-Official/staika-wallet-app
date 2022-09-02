@@ -81,6 +81,9 @@ abstract class RestClient {
   @DELETE("/api/favorites/{id}")
   Future<void> deleteFavorite(@CancelRequest() CancelToken cancelToken, @Path() int id);
 
+  @PATCH("/api/favorites/{id}")
+  Future<WalletMemberEntity> patchFavorite(@CancelRequest() CancelToken cancelToken, @Body() SendFavoriteModel favorite, @Path() int id);
+
   ///즐겨찾기 조회
   @GET("/favorites")
   Future<FavoritesEntity> getFavoritesEntity();

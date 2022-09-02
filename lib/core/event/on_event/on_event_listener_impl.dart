@@ -122,7 +122,7 @@ class OnEventCurrency implements OnEventListener<Currency> {
     RxEventBus.getInstance().registerListener<Currency>(this);
   }
 
-  unregisterListener() {
+  unRegisterListener() {
     RxEventBus.getInstance().unRegisterListener(runtimeType);
   }
 }
@@ -138,10 +138,61 @@ class OnEventSendCompletion implements OnEventListener<SendCoinCompletionEvent> 
     RxEventBus.getInstance().registerListener<SendCoinCompletionEvent>(this);
   }
 
-  unregisterListener() {
+  unRegisterListener() {
+    RxEventBus.getInstance().unRegisterListener(runtimeType);
+
+  }
+}
+
+class OnPreferenceSearchMemberSelect implements OnEventListener<PreferenceSearchMemberSelectEvent>{
+  final Rx<PreferenceSearchMemberSelectEvent> selectEvent;
+
+  OnPreferenceSearchMemberSelect(this.selectEvent){
+    RxEventBus.getInstance().registerListener<PreferenceSearchMemberSelectEvent>(this);
+  }
+  @override
+  void onEvent(PreferenceSearchMemberSelectEvent e) {
+    selectEvent.value = e;
+  }
+
+  unRegisterListener() {
     RxEventBus.getInstance().unRegisterListener(runtimeType);
   }
 }
 
+class OnPreferenceAddToFavouriteCompletionEvent implements OnEventListener<AddToFavouriteCompletionEvent> {
+  final Rx<AddToFavouriteCompletionEvent> isReloading;
+
+  @override
+  void onEvent(AddToFavouriteCompletionEvent isCompletion) {
+    isReloading.value = isCompletion;
+  }
+
+  OnPreferenceAddToFavouriteCompletionEvent(this.isReloading) {
+    RxEventBus.getInstance().registerListener<AddToFavouriteCompletionEvent>(this);
+  }
+
+  unRegisterListener() {
+    RxEventBus.getInstance().unRegisterListener(runtimeType);
+
+  }
+}
+class OnPreferenceSearchMemberTabSelectEvent implements OnEventListener<PreferenceSearchMemberTabSelectEvent> {
+  final Rx<PreferenceSearchMemberTabSelectEvent> isSelect;
+
+  @override
+  void onEvent(PreferenceSearchMemberTabSelectEvent isCompletion) {
+    isSelect.value = isCompletion;
+  }
+
+  OnPreferenceSearchMemberTabSelectEvent(this.isSelect) {
+    RxEventBus.getInstance().registerListener<PreferenceSearchMemberTabSelectEvent>(this);
+  }
+
+  unRegisterListener() {
+    RxEventBus.getInstance().unRegisterListener(runtimeType);
+
+  }
+}
 
 

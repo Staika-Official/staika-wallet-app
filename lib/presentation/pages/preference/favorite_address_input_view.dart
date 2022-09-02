@@ -1,0 +1,150 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:staika_app/presentation/components/base_view.dart';
+import 'package:staika_app/presentation/manager/preference/favorite_address_input_controller.dart';
+
+/// app-flutter
+/// Created by Lim JaeHyo
+/// Date: 2022/09/02
+/// Time: 2:47 오후
+class FavoriteAddressInputView extends BaseViewWidget<FavoriteAddressInputController> {
+  FavoriteAddressInputView({Key? key})
+      : super(key: key, controller: FavoriteAddressInputController(), useDefaultContainer: false);
+
+  @override
+  Widget buildChildWidget(FavoriteAddressInputController? controller) {
+    return Obx(() {
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Padding(
+            padding: EdgeInsets.only(left: 20, right: 20, top: 30),
+            child: Text(
+              '주소와 즐겨찾기명을 입력해 주세요',
+              textAlign: TextAlign.start,
+              style: TextStyle(
+                color: Colors.black,
+                fontSize: 18,
+                fontWeight: FontWeight.w500,
+                height: 16 / 18,
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(left: 20, top: 18, right: 20),
+            child: TextField(
+              cursorColor: Colors.black,
+              controller: controller!.addressController,
+              onChanged: (text) => controller.addressUpdateText(text),
+              maxLines: 2,
+              minLines: 2,
+              decoration: InputDecoration(
+                focusedBorder: OutlineInputBorder(
+                  borderSide: const BorderSide(
+                    color: Color(0xffE7E7E7),
+                    width: 2,
+                  ),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderSide: const BorderSide(
+                    color: Color(0xffE7E7E7),
+                    width: 2,
+                  ),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                hintText: "지갑주소",
+                hintStyle: const TextStyle(
+                  color: Color(0xffcfcfcf),
+                  fontSize: 20,
+                  fontWeight: FontWeight.w500,
+                  height: 1,
+                  letterSpacing: -0.5,
+                ),
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 15,
+                  vertical: 18,
+                ),
+              ),
+              style: const TextStyle(
+                color: Colors.black,
+                fontSize: 20,
+                fontWeight: FontWeight.w500,
+                height: 1,
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(left: 20, right: 20, top: 10),
+            child: TextField(
+              cursorColor: Colors.black,
+              controller: controller.favoriteNameController,
+              onChanged: (text) => controller.favoriteNameUpdateText(text),
+              decoration: InputDecoration(
+                focusedBorder: OutlineInputBorder(
+                  borderSide: const BorderSide(
+                    color: Color(0xffE7E7E7),
+                    width: 2,
+                  ),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderSide: const BorderSide(
+                    color: Color(0xffE7E7E7),
+                    width: 2,
+                  ),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                hintText: "즐겨찾기명",
+                hintStyle: const TextStyle(
+                  color: Color(0xffcfcfcf),
+                  fontSize: 20,
+                  fontWeight: FontWeight.w500,
+                  height: 1,
+                  letterSpacing: -0.5,
+                ),
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 15,
+                  vertical: 18,
+                ),
+              ),
+              style: const TextStyle(
+                color: Colors.black,
+                fontSize: 20,
+                fontWeight: FontWeight.w500,
+                height: 1,
+              ),
+            ),
+          ),
+          Container(
+            width: double.infinity,
+            padding: controller.isKeyboardVisible.value ? EdgeInsets.zero : const EdgeInsets.all(
+                15),
+            child: MaterialButton(
+              height: 60,
+              elevation: 0,
+              color: Colors.black,
+              disabledColor: const Color(0xffe8e8e8),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(
+                  controller.isKeyboardVisible.value ? 0 : 15,
+                ),
+              ),
+              onPressed: controller.isValid.isTrue ? () {
+                controller.addToFavourite();
+              } : null,
+              child: const Text(
+                '확인',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w500,
+                  fontSize: 16,
+                ),
+              ),
+            ),
+          ),
+        ],
+      );
+    });
+  }
+}

@@ -72,3 +72,20 @@ final bool reload;
 
 SendCoinCompletionEvent({this.reload = true});
 }
+
+class PreferenceSearchMemberSelectEvent{
+  SendModel model;
+  PreferenceSearchMemberSelectEvent(this.model);
+}
+
+class AddToFavouriteCompletionEvent{
+  final bool reload;
+
+  AddToFavouriteCompletionEvent({this.reload = true});
+}
+
+class PreferenceSearchMemberTabSelectEvent{
+  final bool isSelect;
+
+  PreferenceSearchMemberTabSelectEvent({this.isSelect = true});
+}

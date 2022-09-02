@@ -117,6 +117,11 @@ class FavoriteListRepositoryImpl extends BaseRepository implements FavoriteRepos
   Future<WalletMemberEntity> postFavorite(CancelToken token, SendFavoriteModel favorite) {
     return getAPIClient().postFavorite(token, favorite);
   }
+
+  @override
+  Future<WalletMemberEntity> patchFavorite(CancelToken token, SendFavoriteModel favorite, int id) {
+    return getAPIClient().patchFavorite(token, favorite, id);
+  }
 }
 
 class GetFeeInfoRepositoryImpl extends BaseRepository implements GetFeeInfoRepository {

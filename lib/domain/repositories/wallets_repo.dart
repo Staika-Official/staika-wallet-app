@@ -58,4 +58,5 @@ abstract class FavoriteRepository{
   Future<List<WalletMemberEntity>> getFavoriteList(CancelToken token);
   Future<WalletMemberEntity> postFavorite(CancelToken token, SendFavoriteModel favorite);
   Future<void> deleteFavorite(CancelToken token, int id);
+  Future<WalletMemberEntity> patchFavorite(CancelToken cancelToken, SendFavoriteModel favorite, int id);
 }
