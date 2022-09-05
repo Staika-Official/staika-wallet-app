@@ -13,7 +13,9 @@ class FavoriteSearchMemberComponent extends BaseViewWidget<FavoriteSearchMemberC
 
   @override
   Widget buildChildWidget(FavoriteSearchMemberController? controller) {
-    return searchMemberUI(controller!, (errorMsg) => showSnackbar(contentText: errorMsg, bottom: 20),
+    setSnackBar(showSnackBar);
+    controller?.setFavoriteCallBack(showToast);
+    return searchMemberUI(controller!, (errorMsg) => showSnackBar(contentText: errorMsg, bottom: 20),
             (context, index) => getRecentWidget(item: controller.friends[index],
                 imp: controller, onClick: () => controller.selectMember(controller.friends[index])));
   }

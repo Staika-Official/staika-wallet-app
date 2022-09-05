@@ -28,6 +28,7 @@ class SendMemberComponentController extends BaseGetXController
   late OnEventSendMainViewTabIndex _onEventSendMainViewTabIndex;
   final TextEditingController textEditingController = TextEditingController();
   final RxBool isNextSearch = RxBool(true);
+  Function(bool isFavorite)? _favoriteCallBack;
 
   @override
   List<BaseUseCase> creationUseCase() {
@@ -88,6 +89,9 @@ class SendMemberComponentController extends BaseGetXController
   @override
   selectFavorite(SendModel item) async {
     _sendUseCase.selectFavorite(friends, item).then((value) {
+      if (_favoriteCallBack != null) {
+        _favoriteCallBack!(item.isFavorite);
+      }
       friends.value = value;
     }, onError: (error) => sendErrorMessage(error));
   }
@@ -98,5 +102,9 @@ class SendMemberComponentController extends BaseGetXController
       RxEventBus.getInstance().postOneEvent(model);
       Get.toNamed(Routes.coinPrice);
     }, onError: (error) => sendErrorMessage(error));
+  }
+
+  setFavoriteCallBack(Function(bool isFavorite) favoriteCallBack){
+    _favoriteCallBack = favoriteCallBack;
   }
 }

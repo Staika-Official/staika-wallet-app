@@ -11,13 +11,13 @@ class VerificationCertCode extends BaseViewWidget<VerificationCertCodeController
   VerificationCertCode({Key? key}) : super(key: key, controller: VerificationCertCodeController());
 
   void showConfirmationSnackbar() {
-    showSnackbar(
+    showSnackBar(
       contentText: '인증코드가 재전송 되었습니다.',
     );
   }
 
   void showVerificationResult() {
-    showSnackbar(
+    showSnackBar(
       contentText: '\u{1F389} 본인인증이 완료되었습니다. \u{1F389}',
     );
   }

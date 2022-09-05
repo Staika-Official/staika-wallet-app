@@ -127,9 +127,9 @@ mixin BaseViewMixin {
         enableDrag: enableDrag);
   }
 
-  void showSnackbar({
+  void showSnackBar({
     required String contentText,
-    Duration duration = const Duration(seconds: 3),
+    Duration duration = const Duration(seconds: 1),
     Duration animationDuration = const Duration(milliseconds: 200),
     double bottom = 100,
   }) {

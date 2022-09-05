@@ -18,7 +18,7 @@ class FavoriteAddressInputView extends BaseViewWidget<FavoriteAddressInputContro
         mainAxisSize: MainAxisSize.min,
         children: [
           const Padding(
-            padding: EdgeInsets.only(left: 20, right: 20, top: 30),
+            padding: EdgeInsets.only(left: 20, right: 20, top: 20),
             child: Text(
               '주소와 즐겨찾기명을 입력해 주세요',
               textAlign: TextAlign.start,
@@ -31,7 +31,7 @@ class FavoriteAddressInputView extends BaseViewWidget<FavoriteAddressInputContro
             ),
           ),
           Padding(
-            padding: const EdgeInsets.only(left: 20, top: 18, right: 20),
+            padding: const EdgeInsets.only(left: 20, top: 10, right: 20),
             child: TextField(
               cursorColor: Colors.black,
               controller: controller!.addressController,
@@ -75,7 +75,7 @@ class FavoriteAddressInputView extends BaseViewWidget<FavoriteAddressInputContro
             ),
           ),
           Padding(
-            padding: const EdgeInsets.only(left: 20, right: 20, top: 10),
+            padding: const EdgeInsets.only(left: 20, right: 20, top: 5),
             child: TextField(
               cursorColor: Colors.black,
               controller: controller.favoriteNameController,
@@ -118,8 +118,7 @@ class FavoriteAddressInputView extends BaseViewWidget<FavoriteAddressInputContro
           ),
           Container(
             width: double.infinity,
-            padding: controller.isKeyboardVisible.value ? EdgeInsets.zero : const EdgeInsets.all(
-                15),
+            padding: controller.isKeyboardVisible.value ? EdgeInsets.zero : const EdgeInsets.only(left: 15, right: 15,top: 10),
             child: MaterialButton(
               height: 60,
               elevation: 0,

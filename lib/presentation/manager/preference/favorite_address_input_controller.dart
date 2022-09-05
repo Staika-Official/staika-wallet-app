@@ -6,6 +6,7 @@ import 'package:staika_app/core/event/on_event/on_event_listener_impl.dart';
 import 'package:staika_app/data/models/send_model.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/send_usecase.dart';
+import 'package:staika_app/presentation/components/mixin/keyboard_visibility_mixin.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 import 'package:rxdart/rxdart.dart' as RX;
 
@@ -13,7 +14,7 @@ import 'package:rxdart/rxdart.dart' as RX;
 /// Created by Lim JaeHyo
 /// Date: 2022/09/02
 /// Time: 2:49 오후
-class FavoriteAddressInputController extends BaseGetXController implements OnEventListener<PreferenceSearchMemberSelectEvent>{
+class FavoriteAddressInputController extends BaseGetXController with KeyboardVisibilityMixin implements OnEventListener<PreferenceSearchMemberSelectEvent>{
   final TextEditingController addressController = TextEditingController();
   final TextEditingController favoriteNameController = TextEditingController();
   final RxString favoriteName = ''.obs;
@@ -39,6 +40,8 @@ class FavoriteAddressInputController extends BaseGetXController implements OnEve
     }));
     onPreferenceSearchMemberSelect = OnPreferenceSearchMemberSelect(selectEvent);
     onPreferenceSearchMemberTabSelectEvent = OnPreferenceSearchMemberTabSelectEvent(isSelect);
+    addStreamSubscription('keybord', initKeyboardVisibilityListener(isKeyboardVisible));
+
     addRxItems([isValid, favoriteName, walletAddress ,isKeyboardVisible]);
 
     isSelect.listen((value) {

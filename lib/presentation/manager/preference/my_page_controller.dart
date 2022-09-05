@@ -81,12 +81,12 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin, 
 
   void updateMemberInfo() async {
     if (user.value.nickname.length < 3) {
-      showSnackbar(contentText: '닉네임은 3글자 이상 입력해 주세요.');
+      showSnackBar(contentText: '닉네임은 3글자 이상 입력해 주세요.');
       return;
     }
 
     if (user.value.nickname.length > 20) {
-      showSnackbar(contentText: '20글자 이하로 입력해 주세요.');
+      showSnackBar(contentText: '20글자 이하로 입력해 주세요.');
       return;
     }
 
@@ -104,7 +104,7 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin, 
       }
       _memberUseCase.updateMemberInfo(updateUserModel).then((value) {
         RxEventBus.getInstance().postEvent(MemberUserModel.fromJson(value.toJson()));
-      }, onError: (errMsg) => showSnackbar(contentText: errMsg));
+      }, onError: (errMsg) => showSnackBar(contentText: errMsg));
     }
     toggleEditMode();
   }

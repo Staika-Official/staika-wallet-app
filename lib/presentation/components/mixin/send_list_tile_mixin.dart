@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/data/models/send_model.dart';
 import 'package:staika_app/presentation/components/text_with_midellipsis.dart';
@@ -10,6 +11,8 @@ import 'package:staika_app/presentation/manager/coin/wallet/send/select_favorite
 /// Date: 2022/06/23
 /// Time: 5:29 오후
 mixin SendListTileMixin {
+  final Rxn<Function({ required String contentText})> _showSnackBar = Rxn();
+
   Widget getRecentWidget({
     required SendModel item,
     required SelectFavoriteImp imp,
@@ -116,5 +119,15 @@ mixin SendListTileMixin {
       ),
       onTap: onClick,
     );
+  }
+
+  setSnackBar(Function({required String contentText}) snackBar){
+    _showSnackBar.value = snackBar;
+  }
+
+  void showToast(bool isFavorite){
+    if(_showSnackBar.value != null){
+      _showSnackBar.value!(contentText: isFavorite ? '즐겨찾기가 추가 되었습니다.' : '즐겨찾기가 해제 되었습니다.');
+    }
   }
 }

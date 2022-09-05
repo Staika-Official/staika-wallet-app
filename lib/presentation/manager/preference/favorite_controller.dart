@@ -13,16 +13,22 @@ import 'package:staika_app/presentation/manager/common/base_get_controller.dart'
 import 'package:staika_app/presentation/pages/preference/favorite_edit_view.dart';
 import 'package:staika_app/presentation/pages/preference/favorite_tab_view.dart';
 
-class FavouriteController extends BaseGetXController
-    with KeyboardVisibilityMixin, ScrollControllerMixIn, GetSingleTickerProviderStateMixin
+class FavoriteController extends BaseGetXController
+    with  ScrollControllerMixIn, GetSingleTickerProviderStateMixin
     implements SelectFavoriteImp<SendModel> {
   final SendUseCase _sendUseCase = SendUseCase();
   final RxList<SendModel> friends = List<SendModel>.empty().obs;
   final Rx<AddToFavouriteCompletionEvent> isReloading = Rx(AddToFavouriteCompletionEvent());
   late OnPreferenceAddToFavouriteCompletionEvent  onPreferenceAddToFavouriteCompletionEvent;
+  Function(bool isFavorite)? _favoriteCallBack;
+
   @override
   List<BaseUseCase> creationUseCase() {
     return [_sendUseCase];
+  }
+
+  setFavoriteCallBack(Function(bool isFavorite) favoriteCallBack){
+    _favoriteCallBack = favoriteCallBack;
   }
 
   @override
@@ -50,6 +56,9 @@ class FavouriteController extends BaseGetXController
   @override
   selectFavorite(SendModel item) async {
     _sendUseCase.selectFavorite(friends, item).then((value) {
+      if (_favoriteCallBack != null) {
+        _favoriteCallBack!(item.isFavorite);
+      }
       friends.value = value;
     }, onError: (error) => sendErrorMessage(error));
   }

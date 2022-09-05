@@ -30,8 +30,8 @@ class FavoriteTabController extends BaseGetXController with GetSingleTickerProvi
     addRxItems([selectEvent]);
     tabController.addListener(() {
       if(!tabController.indexIsChanging && tabController.index == 0){
-        final PreferenceSearchMemberTabSelectEvent selectEvent = PreferenceSearchMemberTabSelectEvent();
-        RxEventBus.getInstance().postEvent(selectEvent);
+        // final PreferenceSearchMemberTabSelectEvent selectEvent = PreferenceSearchMemberTabSelectEvent();
+        // RxEventBus.getInstance().postEvent(selectEvent);
       }
     });
     selectEvent.listen((sendModel) {

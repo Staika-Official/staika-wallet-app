@@ -57,7 +57,7 @@ class NetworkDataHelper {
   }
 
   execute<T>(Future<T> Function(CancelToken ct) item, Function(T) data, {bool isOverLapCheck = true, bool isShowProgress = true, Function(String err)? error}) {
-    _baseExecute(item, data: data, error: error, isOverLapCheck: isOverLapCheck);
+    _baseExecute(item, data: data, error: error, isShowProgress : isShowProgress, isOverLapCheck: isOverLapCheck);
   }
 
   /// ex) helper.syncExecute2<List<AccountInfoEntity>,List<PriceInfoEntity>,List<WalletModel>>((cancelToken) => _getInfo(), (cancelToken, item) {

@@ -46,7 +46,7 @@ dependencies:
   firebase_crashlytics: ^2.8.4
   firebase_performance: ^0.8.1+1
   logger: ^1.1.0
-  flutter_local_notifications: ^10.0.0-dev.1
+  flutter_local_notifications: ^9.9.1
   package_info_plus: ^1.4.2
   localizely_sdk: ^2.3.0
   intl_utils: ^2.6.1

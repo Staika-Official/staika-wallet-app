@@ -8,9 +8,9 @@ import 'package:staika_app/presentation/components/mixin/send_list_tile_mixin.da
 import 'package:staika_app/presentation/manager/preference/favorite_controller.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/send/send_member_component.dart';
 
-class Favourite extends BaseViewWidget<FavouriteController> with SendListTileMixin {
+class Favourite extends BaseViewWidget<FavoriteController> with SendListTileMixin {
 
-  Favourite({Key? key}) : super(key: key, controller: FavouriteController());
+  Favourite({Key? key}) : super(key: key, controller: FavoriteController());
 
   // void showAddFavourite(FavouriteController controller) {
   //   controller.resetForm();
@@ -348,7 +348,7 @@ class Favourite extends BaseViewWidget<FavouriteController> with SendListTileMix
   // }
 
   @override
-  Widget setAppbarTitleChildWidget(FavouriteController? controller) {
+  Widget setAppbarTitleChildWidget(FavoriteController? controller) {
     return const Text(
       '즐겨찾기',
       style: TextStyle(
@@ -361,7 +361,7 @@ class Favourite extends BaseViewWidget<FavouriteController> with SendListTileMix
   }
 
   @override
-  Widget setAppbarTrailingChildWidget(FavouriteController? controller) {
+  Widget setAppbarTrailingChildWidget(FavoriteController? controller) {
     return InkWell(
       // onTap: () => showAddFavourite(controller!),
       onTap: () => controller!.addFavoriteView(getContext()),
@@ -391,44 +391,44 @@ class Favourite extends BaseViewWidget<FavouriteController> with SendListTileMix
   }
 
   @override
-  Widget buildChildWidget(FavouriteController? controller) {
-    return Container(
-      child: Obx(
-        () => Stack(
-          children: <Widget>[
-            ListView.builder(
-              physics: const ClampingScrollPhysics(),
-              scrollDirection: Axis.vertical,
-              itemCount: controller!.friends.length,
-              itemBuilder: (context, index) => getRecentWidget(
-                item: controller.friends[index],
-                imp: controller,
-                onClick: () => controller.selectMember(controller.friends[index]),
-                // onClickFavorite: () => controller.customFavouriteAction(controller.friends[index], 'FRIENDS'),
-              ),
+  Widget buildChildWidget(FavoriteController? controller) {
+    setSnackBar(showSnackBar);
+    controller?.setFavoriteCallBack(showToast);
+    return Obx(
+      () => Stack(
+        children: <Widget>[
+          ListView.builder(
+            physics: const ClampingScrollPhysics(),
+            scrollDirection: Axis.vertical,
+            itemCount: controller!.friends.length,
+            itemBuilder: (context, index) => getRecentWidget(
+              item: controller.friends[index],
+              imp: controller,
+              onClick: () => controller.selectMember(controller.friends[index]),
+              // onClickFavorite: () => controller.customFavouriteAction(controller.friends[index], 'FRIENDS'),
             ),
-            Visibility(
-              visible: controller.friends.isEmpty,
-              child: Column(
-                children: <Widget>[
-                  Container(
-                    width: 90,
-                    height: 90,
-                    alignment: Alignment.center,
-                    margin: const EdgeInsets.only(top: 70),
-                    child: Image.asset('assets/images/ic_bookmark.png'),
+          ),
+          Visibility(
+            visible: controller.friends.isEmpty,
+            child: Column(
+              children: <Widget>[
+                Container(
+                  width: 90,
+                  height: 90,
+                  alignment: Alignment.center,
+                  margin: const EdgeInsets.only(top: 70),
+                  child: Image.asset('assets/images/ic_bookmark.png'),
+                ),
+                const Center(
+                  child: Text(
+                    '자주쓰는 주소를 즐겨찾기에 등록해보세요 ',
+                    style: TextStyle(fontSize: 18, color: Color.fromARGB(255, 165, 165, 165)),
                   ),
-                  const Center(
-                    child: Text(
-                      '자주쓰는 주소를 즐겨찾기에 등록해보세요 ',
-                      style: TextStyle(fontSize: 18, color: Color.fromARGB(255, 165, 165, 165)),
-                    ),
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

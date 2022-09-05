@@ -79,6 +79,6 @@ class SendPassWordConfirmView extends BaseViewWidget<SendPasswordConfirmControll
   }
 
   errorMessage(String msg) {
-    showSnackbar(contentText: msg);
+    showSnackBar(contentText: msg);
   }
 }
