@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/constants/test_name.dart';
@@ -13,15 +14,11 @@ class VerificationCertCode
       : super(key: key, controller: VerificationCertCodeController());
 
   void showConfirmationSnackbar() {
-    showSnackbar(
-      contentText: '인증코드가 재전송 되었습니다.',
-    );
+    Fluttertoast.showToast(msg: '인증코드가 재전송 되었습니다.');
   }
 
   void showVerificationResult() {
-    showSnackbar(
-      contentText: '\u{1F389} 본인인증이 완료되었습니다. \u{1F389}',
-    );
+    Fluttertoast.showToast(msg: '\u{1F389} 본인인증이 완료되었습니다. \u{1F389}', toastLength: Toast.LENGTH_LONG);
     Get.offAllNamed(Routes.preferences);
   }
 
