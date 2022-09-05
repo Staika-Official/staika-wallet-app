@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:dio/dio.dart';
+import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/data/models/send_transfer_model.dart';
@@ -117,7 +118,7 @@ class WalletsUseCase extends BaseUseCase {
 
       for (var e in value) {
         for (var e2 in e.type) {
-          final TransactionType tempType = TransactionType.values.where((item) => item.name == e2).first;
+          final TransactionType tempType =_getTransactionType(TransactionType.values.where((item) => item.name == e2).first,e) ;
           final String transactionAmount = _getTransactionAmount(tempType, e);
           final String showNickName = _getShowNickName(tempType, e);
           final String showPublicKey = _getShowPublicKey(tempType, e);
@@ -148,19 +149,54 @@ class WalletsUseCase extends BaseUseCase {
     return completer.future;
   }
 
+  TransactionType _getTransactionType(TransactionType tempType, TransactionEntity e){
+    if(e.err is String){
+      if ((e.err as String).isNotEmpty) {
+        return TransactionType.error;
+      }
+    }else{
+      if(e.err.isBlank ?? true){
+        return TransactionType.error;
+      }
+    }
+
+    switch (tempType) {
+      case TransactionType.IN:
+        if (e.confirmationStatus  != 'finalized') {
+          return  TransactionType.Ining;
+        }
+        return TransactionType.IN;
+      case TransactionType.OUT:
+        if (e.confirmationStatus  != 'finalized') {
+          return  TransactionType.outing;
+        }
+        return TransactionType.OUT;
+      case TransactionType.Ining:
+      case TransactionType.outing:
+      case TransactionType.FEE:
+      case TransactionType.UNKNOWN:
+      case TransactionType.error:
+      return tempType;
+
+    }
+  }
+
   String _getTransactionAmount(TransactionType tempType, TransactionEntity e) {
     String transactionAmount = '';
     switch (tempType) {
       case TransactionType.IN:
+      case TransactionType.Ining:
         transactionAmount = '+ ${e.amount.uiAmountString}';
         break;
       case TransactionType.OUT:
+      case TransactionType.outing:
         transactionAmount = '- ${e.amount.uiAmountString}';
         break;
       case TransactionType.FEE:
         transactionAmount = '- ${e.fee.uiAmountString}';
         break;
       case TransactionType.UNKNOWN:
+      case TransactionType.error:
         transactionAmount = TransactionType.UNKNOWN.text;
         break;
     }
@@ -172,13 +208,18 @@ class WalletsUseCase extends BaseUseCase {
     String showPublicKey = '';
     switch (tempType) {
       case TransactionType.IN:
+      case TransactionType.Ining:
         showPublicKey = e.source.publicKey;
         break;
       case TransactionType.FEE:
       case TransactionType.OUT:
+      case TransactionType.outing:
       showPublicKey = e.destination.publicKey;
         break;
       case TransactionType.UNKNOWN:
+        showPublicKey = TransactionType.UNKNOWN.text;
+        break;
+      case TransactionType.error:
         showPublicKey = TransactionType.UNKNOWN.text;
         break;
     }
@@ -189,13 +230,16 @@ class WalletsUseCase extends BaseUseCase {
     String showNickName = '';
     switch (tempType) {
       case TransactionType.IN:
+      case TransactionType.Ining:
         showNickName = e.source.owner.nickname;
         break;
       case TransactionType.FEE:
       case TransactionType.OUT:
+      case TransactionType.outing:
         showNickName = e.destination.owner.nickname;
         break;
       case TransactionType.UNKNOWN:
+      case TransactionType.error:
         showNickName = TransactionType.UNKNOWN.text;
         break;
     }

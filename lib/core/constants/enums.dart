@@ -142,7 +142,7 @@ enum TokenType { sol, ezt, stik }
 
 enum Currency { krw, usd }
 
-enum TransactionType { IN, OUT, FEE, UNKNOWN }
+enum TransactionType { IN,Ining, OUT,outing, FEE, UNKNOWN,error }
 
 enum WhereFromSelectMemberType { none, memberSearch, recent, favorite, address }
 
@@ -157,18 +157,27 @@ extension TransactionName on TransactionType {
         return "수수료 지불";
       case TransactionType.UNKNOWN:
         return "UNKNOWN";
+      case TransactionType.Ining:
+        return "받기(진행중)";
+      case TransactionType.outing:
+        return "보내기(진행중)";
+      case TransactionType.error:
+        return 'ERROR';
     }
   }
 
   String get imagePath {
     switch (this) {
       case TransactionType.IN:
+      case TransactionType.Ining:
         return "assets/images/wallet_detail_list_recive.png";
       case TransactionType.OUT:
+      case TransactionType.outing:
         return "assets/images/wallet_detail_list_send.png";
       case TransactionType.FEE:
         return "assets/images/ic_commission.png";
       case TransactionType.UNKNOWN:
+      case TransactionType.error:
         return "assets/images/ic_commission.png";
     }
   }

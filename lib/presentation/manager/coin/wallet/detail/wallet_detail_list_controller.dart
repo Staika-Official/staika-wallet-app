@@ -31,11 +31,11 @@ class WalletDetailListController extends BaseCoinGetXController with ScrollContr
   void onInit() {
     super.onInit();
     registerListScrollController(ScrollController());
-    setListScrollController(getScrollController(), () => _getDetailList(cursor: list.last.signature), animated: showTopButton, animatedOffSet: 400);
+    setListScrollController(getScrollController(), () => getDetailList(cursor: list.last.signature), animated: showTopButton, animatedOffSet: 400);
     RxEventBus.getInstance().oneEventRegisterListener(this);
   }
 
-  _getDetailList({String cursor = ''}) async {
+  getDetailList({String cursor = ''}) async {
     if (walletItem.value.publicKey.isNotEmpty) {
       final String account = walletItem.value.publicKey;
 
@@ -53,7 +53,7 @@ class WalletDetailListController extends BaseCoinGetXController with ScrollContr
   void onEvent(WalletItemModel e) {
     walletItem.value = e;
     setCurrencyWalletItem(e);
-    _getDetailList();
+    getDetailList();
   }
 
   void isCertifiedCheck(Function(bool isCertified) item) async {
