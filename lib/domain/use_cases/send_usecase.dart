@@ -75,7 +75,7 @@ class SendUseCase extends BaseUseCase {
     return completer.future;
   }
 
-  Future<List<SendModel>> searchMember({String cursorAddress = "", String cursorNickname = "", required String keyWord ,int size = 30}) {
+  Future<List<SendModel>> searchMember({String cursorAddress = "", String cursorNickname = "", required String keyWord ,int size = 30, required bool isOverLapCheck}) {
     final Completer<List<SendModel>> completer = Completer();
     Map<String, dynamic> tempMap = {'cursor-address': cursorAddress, 'cursor-nickname': cursorNickname, "keyword": keyWord, "size": size};
     getNetWorkHelper().execute<List<WalletMemberEntity>>((ct) => _memberRepositoryImpl.searchMember(ct, tempMap), (item) {
@@ -99,7 +99,7 @@ class SendUseCase extends BaseUseCase {
         tempList.add(model);
       });
       completer.complete(tempList);
-    }, error: (error) => completer.completeError(error), isOverLapCheck: false);
+    }, error: (error) => completer.completeError(error), isOverLapCheck: isOverLapCheck);
     return completer.future;
   }
 
