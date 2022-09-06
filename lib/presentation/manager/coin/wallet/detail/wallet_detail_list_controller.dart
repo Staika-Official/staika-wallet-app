@@ -5,7 +5,6 @@ import 'package:staika_app/data/models/wallet_model.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/domain/use_cases/wallets_usecase.dart';
-import 'package:staika_app/presentation/components/certificate_callback.dart';
 import 'package:staika_app/presentation/components/mixin/scroll_controller_mixin.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/base_coin_controller.dart';
 
