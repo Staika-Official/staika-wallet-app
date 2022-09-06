@@ -39,43 +39,54 @@ class VerificationMobile extends BaseViewWidget<VerificationMobileController> {
         .toList();
   }
 
-  void showTelecomList() {
-    showBottom(
-      height: null,
-      isScrollControlled: false,
-      contentsWidget: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(top: 12, bottom: 32),
-            child: Container(
-              width: 40,
-              height: 4,
-              decoration: BoxDecoration(
-                color: const Color(0xffd9d9d9),
-                borderRadius: BorderRadius.circular(50),
-              ),
+  void showTelecomList(){
+    showModalBottomSheet(context: getContext(), backgroundColor: Colors.transparent, builder: (_){
+      return FractionallySizedBox(
+        heightFactor: 1.2,
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 20),
+          decoration: const BoxDecoration(
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(20),
+              topRight: Radius.circular(20),
             ),
+            color: Colors.white,
           ),
-          const Padding(
-            padding: EdgeInsets.only(bottom: 20),
-            child: Text(
-              '통신사 선택',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
-            ),
-          ),
-          Expanded(
-            child: SingleChildScrollView(
-              physics: const ClampingScrollPhysics(),
-              child: Column(
-                children: [
-                  ...renderTelecomList(),
-                ],
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(top: 12, bottom: 32),
+                child: Container(
+                  width: 40,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: const Color(0xffd9d9d9),
+                    borderRadius: BorderRadius.circular(50),
+                  ),
+                ),
               ),
-            ),
-          )
-        ],
-      ),
-    );
+              const Padding(
+                padding: EdgeInsets.only(bottom: 20),
+                child: Text(
+                  '통신사 선택',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
+                ),
+              ),
+              Expanded(
+                child: SingleChildScrollView(
+                  physics: const ClampingScrollPhysics(),
+                  child: Column(
+                    children: [
+                      ...renderTelecomList(),
+                    ],
+                  ),
+                ),
+              )
+            ],
+          ),
+        ),
+      );
+    });
   }
 
   @override
@@ -116,6 +127,7 @@ class VerificationMobile extends BaseViewWidget<VerificationMobileController> {
                       children: [
                         GestureDetector(
                           key: const Key(TestNameKey.MobileButton),
+                          behavior: HitTestBehavior.translucent,
                           onTap: showTelecomList,
                           child: Container(
                             width: 120,
