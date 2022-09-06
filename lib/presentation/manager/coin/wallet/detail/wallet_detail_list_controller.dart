@@ -13,7 +13,7 @@ import 'package:staika_app/presentation/manager/coin/wallet/base_coin_controller
 /// Created by Lim JaeHyo
 /// Date: 2022/06/16
 /// Time: 11:19 오전
-class WalletDetailListController extends BaseCoinGetXController with ScrollControllerMixIn ,CertificateCallBack implements OnEventListener<WalletItemModel> {
+class WalletDetailListController extends BaseCoinGetXController with ScrollControllerMixIn implements OnEventListener<WalletItemModel> {
   final WalletsUseCase _walletsUseCase = WalletsUseCase();
   final RxList<TransactionModel> list = RxList<TransactionModel>();
   final RxString solScanUrl = RxString('');
@@ -64,11 +64,5 @@ class WalletDetailListController extends BaseCoinGetXController with ScrollContr
 
   void topClickButton() {
     getScrollController()?.animateTo(0, duration: const Duration(milliseconds: 500), curve: Curves.linear);
-  }
-
-  @override
-  Future<void> certificateCallBack() async {
-    final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
-    localSaveUseCase.saveIsCertified(authorities: ['ROLE_CERTIFIED_USER']);
   }
 }

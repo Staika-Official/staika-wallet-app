@@ -46,7 +46,7 @@ class PreferenceController extends BaseGetXController {
 
   logout() async {
     _memberUseCase.signOut().then((value) async{
-      _localSaveUseCase.removeTokens();
+      _localSaveUseCase.removeData();
       String? socialTypeStr = await _localSaveUseCase.loadSocialType();
       if(socialTypeStr != null && socialTypeStr.isNotEmpty){
         SocialType socialType = SocialType.values.where((element) => element.name == socialTypeStr).first;

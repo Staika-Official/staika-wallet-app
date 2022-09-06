@@ -160,14 +160,13 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                                     onPressed: () {
                                       controller.isCertifiedCheck(
                                         (isCertified) {
-                                          // fixme 현재 서버에서 인증이 모두 된 상태로 전달 되므로 추후에 주석 해제
-                                          // if (isCertified) {
-                                          //   Get.toNamed(Routes.coinSend);
-                                          //   return;
-                                          // }
+                                          if (isCertified) {
+                                            Get.toNamed(Routes.coinSend);
+                                            return;
+                                          }
                                           showBottom(
                                               height: getContext().size!.height * 0.5,
-                                              contentsWidget: certificateBottomWidget(controller));
+                                              contentsWidget: certificateBottomWidget());
                                         },
                                       );
                                     },

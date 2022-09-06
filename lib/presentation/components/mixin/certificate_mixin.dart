@@ -10,7 +10,7 @@ import 'package:staika_app/presentation/pages/coin/wallet/send/send_main_view.da
 /// Date: 2022/06/09
 /// Time: 6:02 오후
 mixin CertificateMixIn {
-  Widget certificateBottomWidget(CertificateCallBack callBack) {
+  Widget certificateBottomWidget() {
     return Column(
       children: [
         Expanded(
@@ -61,10 +61,8 @@ mixin CertificateMixIn {
                     elevation: 0,
                   ),
                   onPressed: () {
-                    callBack.certificateCallBack().then((value) {
-                      Get.back();
-                      Get.toNamed(Routes.verificationTerm);
-                    });
+                    Get.back();
+                    Get.toNamed(Routes.verificationTerm);
                   },
                   child: const Text(
                     '확인',

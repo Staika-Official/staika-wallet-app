@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:get/get.dart';
 import 'package:rxdart/rxdart.dart' as RX;
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
+import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/domain/use_cases/verification_cert_code_usecase.dart';
 import 'package:staika_app/domain/use_cases/verification_mobile_usecase.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
@@ -9,6 +10,7 @@ import 'package:staika_app/presentation/manager/common/base_get_controller.dart'
 class VerificationCertCodeController extends BaseGetXController {
   final VerificationCertCodeUseCase _verificationCertCodeUseCase = VerificationCertCodeUseCase();
   final VerificationMobileUseCase _verificationMobileUseCase = VerificationMobileUseCase();
+  final LocalSaveUseCase _localSaveUseCase = LocalSaveUseCase();
 
   final RxString errorMsg = ''.obs;
   final RxString _certCode = ''.obs;
@@ -64,6 +66,7 @@ class VerificationCertCodeController extends BaseGetXController {
     isFormValid.value = false;
 
     _verificationCertCodeUseCase.verifyIdentityCode(requestId: _requestId, code: _certCode.value).then((value) {
+      _localSaveUseCase.saveIsCertified(authorities: ['ROLE_CERTIFIED_USER']);
       successCallback();
     }, onError: (err) {
       sendErrorMessage(err);

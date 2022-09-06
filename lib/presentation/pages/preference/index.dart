@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
+import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/manager/preference/preference_controller.dart';
 
@@ -128,13 +129,14 @@ class Preferences extends BaseViewWidget<PreferenceController> {
                     return CircleAvatar(
                       radius: 22.5,
                       backgroundColor: Colors.white,
-                      foregroundImage: controller!.user.value.profileImageUrl.isNotEmpty
+                      foregroundImage: controller!.user.value.profileImageUrl
+                          .isNotEmpty
                           ? CachedNetworkImageProvider(
-                              controller.user.value.profileImageUrl,
-                            )
+                        controller.user.value.profileImageUrl,
+                      )
                           : const AssetImage(
-                              'assets/images/img_default_friends.png',
-                            ) as ImageProvider,
+                        'assets/images/img_default_friends.png',
+                      ) as ImageProvider,
                     );
                   }),
                   Expanded(
@@ -172,7 +174,8 @@ class Preferences extends BaseViewWidget<PreferenceController> {
                       ),
                     ),
                   ),
-                  SvgPicture.asset('assets/images/icons/icon_chevron_right_black.svg')
+                  SvgPicture.asset(
+                      'assets/images/icons/icon_chevron_right_black.svg')
                 ],
               ),
             ),
@@ -199,12 +202,16 @@ class Preferences extends BaseViewWidget<PreferenceController> {
                   title: '즐겨찾기',
                   onTap: () => Get.toNamed(Routes.preferenceFavourite),
                 ),
-                PreferenceItem(
-                  title: '본인인증',
-                  type: controller!.isCertified.value ? ItemType.descriptive : ItemType.functional,
-                  onTap: () => Get.toNamed(Routes.verificationTerm),
-                  description: "인증 완료",
-                ),
+                Obx(() {
+                  return PreferenceItem(
+                    title: '본인인증',
+                    type: controller!.isCertified.value
+                        ? ItemType.descriptive
+                        : ItemType.functional,
+                    onTap: () => Get.toNamed(Routes.verificationTerm),
+                    description: "인증 완료",
+                  );
+                }),
                 // PreferenceItem(
                 //   title: '알림',
                 //   onTap: () => Get.toNamed(Routes.preferenceNotificationAlert),
@@ -217,23 +224,33 @@ class Preferences extends BaseViewWidget<PreferenceController> {
               children: [
                 PreferenceItem(
                   title: '공지사항',
-                  onTap: () => Get.toNamed(Routes.preferenceBoard, arguments: {'boardType': 'NOTICE'}),
+                  onTap: () =>
+                      Get.toNamed(Routes.preferenceBoard,
+                          arguments: {'boardType': 'NOTICE'}),
                 ),
                 PreferenceItem(
                   title: 'FAQ',
-                  onTap: () => Get.toNamed(Routes.preferenceBoard, arguments: {'boardType': 'FAQ'}),
+                  onTap: () =>
+                      Get.toNamed(Routes.preferenceBoard,
+                          arguments: {'boardType': 'FAQ'}),
                 ),
                 PreferenceItem(
                   title: '이용약관',
-                  onTap: () => Get.toNamed(Routes.terms, arguments: {'termType': 'TERMS'}),
+                  onTap: () =>
+                      Get.toNamed(
+                          Routes.terms, arguments: {'termType': 'TERMS'}),
                 ),
                 PreferenceItem(
                   title: '개인정보 처리방침',
-                  onTap: () => Get.toNamed(Routes.terms, arguments: {'termType': 'PRIVACY'}),
+                  onTap: () =>
+                      Get.toNamed(
+                          Routes.terms, arguments: {'termType': 'PRIVACY'}),
                 ),
                 PreferenceItem(
                   title: '마케팅 동의',
-                  onTap: () => Get.toNamed(Routes.terms, arguments: {'termType': 'MARKETING'}),
+                  onTap: () =>
+                      Get.toNamed(
+                          Routes.terms, arguments: {'termType': 'MARKETING'}),
                 ),
               ],
             ),
@@ -285,7 +302,8 @@ class PreferenceItem extends StatelessWidget {
   final VoidCallback? onTap;
   final String? description;
 
-  const PreferenceItem({Key? key, required this.title, this.type = ItemType.functional, this.onTap, this.description}) : super(key: key);
+  const PreferenceItem({Key? key, required this.title, this.type = ItemType
+      .functional, this.onTap, this.description}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -309,19 +327,20 @@ class PreferenceItem extends StatelessWidget {
                 ),
               ),
               type == ItemType.functional
-                  ? SvgPicture.asset('assets/images/icons/icon_chevron_right_grey.svg')
+                  ? SvgPicture.asset(
+                  'assets/images/icons/icon_chevron_right_grey.svg')
                   : Padding(
-                      padding: const EdgeInsets.only(right: 5),
-                      child: Text(
-                        description!,
-                        style: const TextStyle(
-                          color: Color(0xff878787),
-                          fontSize: 12,
-                          fontWeight: FontWeight.w500,
-                          height: 10 / 12,
-                        ),
-                      ),
-                    ),
+                padding: const EdgeInsets.only(right: 5),
+                child: Text(
+                  description!,
+                  style: const TextStyle(
+                    color: Color(0xff878787),
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                    height: 10 / 12,
+                  ),
+                ),
+              ),
             ],
           ),
         ),
