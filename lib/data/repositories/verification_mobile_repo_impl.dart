@@ -10,8 +10,8 @@ class SendMobileRepositoryImpl extends BaseRepository implements SendMobileRepos
   BaseUrl baseUrl = BaseUrl.uaa;
 
   @override
-  Future<IdentityEntity> postMobileInfo(CancelToken cancelToken, VerificationUserModel verificationUserModel) {
-    return getAPIClient().sendMobile(cancelToken, verificationUserModel);
+  Future<IdentityEntity> postMobileInfo(CancelToken cancelToken, String userId, VerificationUserModel verificationUserModel) {
+    return getAPIClient().sendMobile(cancelToken, userId, verificationUserModel);
   }
 }
 
@@ -20,7 +20,7 @@ class VerificationMobileRepositoryImpl extends BaseRepository implements Verific
   BaseUrl baseUrl = BaseUrl.uaa;
 
   @override
-  Future<IdentityEntity> verifyMobileInfo(CancelToken cancelToken, VerificationSMSModel verificationSMSModel) {
-    return getAPIClient().verifyMobile(cancelToken, verificationSMSModel);
+  Future<IdentityEntity> verifyMobileInfo(CancelToken cancelToken, String userId, VerificationSMSModel verificationSMSModel) {
+    return getAPIClient().verifyMobile(cancelToken, userId, verificationSMSModel);
   }
 }

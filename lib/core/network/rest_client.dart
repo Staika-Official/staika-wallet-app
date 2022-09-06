@@ -148,10 +148,10 @@ abstract class RestClient {
   Future<TokenEntity> verifyEmail(@CancelRequest() CancelToken cancelToken, @Body() SignUpVerifyEmailModel signUpVerifyEmailModel);
 
   /// 1.6.1 본인인증 - 인증코드 발송
-  @POST("/api/identity/sms/send")
-  Future<IdentityEntity> sendMobile(@CancelRequest() CancelToken cancelToken, @Body() VerificationUserModel verificationUserModel);
+  @POST("/api/user-identities/users/{userId}/sms")
+  Future<IdentityEntity> sendMobile(@CancelRequest() CancelToken cancelToken, @Path() String userId, @Body() VerificationUserModel verificationUserModel);
 
   /// 1.6.2 본인인증 - 인증코드 검증
-  @POST("/api/identity/sms/verify")
-  Future<IdentityEntity> verifyMobile(@CancelRequest() CancelToken cancelToken, @Body() VerificationSMSModel verificationSMSModel);
+  @POST("/api/user-identities/users/{userId}/sms/verify")
+  Future<IdentityEntity> verifyMobile(@CancelRequest() CancelToken cancelToken, @Path() String userId, @Body() VerificationSMSModel verificationSMSModel);
 }

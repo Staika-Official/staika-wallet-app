@@ -19,7 +19,8 @@ class VerificationCertCode
 
   void showVerificationResult() {
     Fluttertoast.showToast(msg: '\u{1F389} 본인인증이 완료되었습니다. \u{1F389}', toastLength: Toast.LENGTH_LONG);
-    Get.offAllNamed(Routes.preferences);
+    Get.until((route) => Get.currentRoute == Routes.preferences);
+    // Get.offAllNamed(Routes.preferences);
   }
 
   @override
@@ -171,6 +172,7 @@ class VerificationCertCode
                 ),
               ),
               onPressed: controller!.isFormValid.isTrue ? () {
+                FocusScope.of(getContext()).requestFocus(FocusNode());
                 controller.next(showVerificationResult);
               } : null,
               child: Text(

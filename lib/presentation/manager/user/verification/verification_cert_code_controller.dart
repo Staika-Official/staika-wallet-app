@@ -63,18 +63,10 @@ class VerificationCertCodeController extends BaseGetXController {
   void next(successCallback){
     isFormValid.value = false;
 
-    // fixme api 동작 후 삭제
-    if(_certCode.value != '111111'){
-      errorMsg.value = '인증번호가 유효하지않습니다. 다시 시도해주세요.';
-      return;
-    }
-
     _verificationCertCodeUseCase.verifyIdentityCode(requestId: _requestId, code: _certCode.value).then((value) {
-
-    }, onError: (err) {
-      // fixme api 동작 후 해제
-      // sendErrorMessage(err);
       successCallback();
+    }, onError: (err) {
+      sendErrorMessage(err);
     });
   }
 
@@ -83,16 +75,14 @@ class VerificationCertCodeController extends BaseGetXController {
       _requestId = Get.arguments['requestId'];
       _startTimer();
     }, onError: (err){
-      // fixme api 동작 후 해제 및 변경
-      // sendErrorMessage(err);
-      _startTimer();
+      sendErrorMessage(err);
     });
   }
 
   void _startTimer() {
     _timer.cancel();
     errorMsg.value = '';
-    countdownTime.value = const Duration(seconds: 5);
+    countdownTime.value = const Duration(minutes: 10);
 
     _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
       countdownTime.value = countdownTime.value - const Duration(seconds: 1);

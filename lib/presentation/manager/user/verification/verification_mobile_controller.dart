@@ -39,7 +39,7 @@ class VerificationMobileController extends BaseGetXController {
     userMobileNumber.value = _model.mobileNumber;
     textEditingController.text = userMobileNumber.value;
     if (_model.mobileCompany.isNotEmpty) {
-      mobileCompany.value = MobileCompany.values.where((element) => element.mobileCompanyName == _model.mobileCompany).first;
+      mobileCompany.value = MobileCompany.values.where((element) => element.name.toUpperCase() == _model.mobileCompany).first;
     }
   }
 
@@ -53,19 +53,13 @@ class VerificationMobileController extends BaseGetXController {
   }
 
   sendIdentityCode(invalidInformationCallback){
-    _model.mobileCompany = mobileCompany.value!.mobileCompanyName;
+    _model.mobileCompany = mobileCompany.value!.name.toUpperCase();
     _model.mobileNumber = userMobileNumber.value;
 
     _useCase.sendIdentityCode(_model).then((value){
-      print('success : $value');
+      Get.toNamed(Routes.verificationCertCode, arguments: { 'requestId': value.requestId, 'model': _model});
     }, onError: (err) {
-      // fixme api 동작 후 해제 및 변경
-      // sendErrorMessage(err);
-      if(userMobileNumber.value == '11111111111'){
-        invalidInformationCallback();
-      }else {
-        Get.toNamed(Routes.verificationCertCode, arguments: { 'requestId': 1, 'model': _model});
-      }
+      invalidInformationCallback(err.toString());
     });
   }
 }

@@ -237,7 +237,7 @@ class VerificationMobile extends BaseViewWidget<VerificationMobileController> {
     );
   }
 
-  void showInvalidInformationBS(){
+  void showInvalidInformationBS(String msg){
     showBottom(
       height: 280,
       isScrollControlled: false,
@@ -253,9 +253,15 @@ class VerificationMobile extends BaseViewWidget<VerificationMobileController> {
                   ),
                   child: SvgPicture.asset('assets/images/icons/icon_warning.svg'),
                 ),
-                const Text(
-                  '잘못된 개인정보 입니다.\n입력하신 정보가 맞는지 확인해주세요.',
-                  textAlign: TextAlign.center,
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 30),
+                  child: Text(
+                    msg,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 16,
+                    ),
+                  ),
                 )
               ],
             ),

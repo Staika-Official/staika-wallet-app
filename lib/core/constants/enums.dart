@@ -148,7 +148,7 @@ enum WhereFromSelectMemberType { none, memberSearch, recent, favorite, address }
 
 enum Gender { male, female, none }
 
-enum MobileCompany { sk, kt, lg, skCheap, ktCheap, lgCheap }
+enum MobileCompany { sk, kt, lg, sk_cheap, kt_cheap, lg_cheap }
 
 extension TransactionName on TransactionType {
   String get text {
@@ -240,14 +240,12 @@ extension MobileCompanyName on MobileCompany{
         return 'KT';
       case MobileCompany.lg:
         return 'LG U+';
-      case MobileCompany.skCheap:
+      case MobileCompany.sk_cheap:
         return 'SKT 알뜰폰';
-      case MobileCompany.ktCheap:
+      case MobileCompany.kt_cheap:
         return 'KT 알뜰폰';
-      case MobileCompany.lgCheap:
+      case MobileCompany.lg_cheap:
         return 'LG U+ 알뜰폰';
-      // case MobileCompany.none:
-      //   return '';
     }
   }
 }
