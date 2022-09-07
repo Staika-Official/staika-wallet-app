@@ -7,23 +7,25 @@ import 'package:staika_app/core/constants/enums.dart';
 /// Time: 3:47 오후
 class NumberFormatUtil {
   static String getNumberToCommaFromCurrency(double value , Currency currency){
+    if(value == 0){
+      return '0';
+    }
     late NumberFormat format;
-
     switch(currency){
       case Currency.krw:
-        format =  NumberFormat('###,###,###,###');
+        format = NumberFormat('###,###,###,###');
         break;
 
       case Currency.usd:
-        format =  NumberFormat('###,###,###,###.##');
+        format = NumberFormat('###,###,###,###.##');
         break;
-    }
-    if(value == 0){
-      return '0';
     }
     return format.format(value);
   }
   static String getDecimalNumber(int value, int decimals){
+    if (value == 0) {
+      return '0';
+    }
     final StringBuffer stringBuffer = StringBuffer();
     final int index  = ((value.toString().characters.length) - decimals);
     stringBuffer.write(value.toString().substring(0, index));
@@ -40,16 +42,15 @@ class NumberFormatUtil {
   }
 
   static String getNumberToCommaFromDecimals(String value ,int decimals){
+    if(double.parse(value) == 0){
+      return '0';
+    }
     final StringBuffer sb = StringBuffer();
     sb.write('###,###,###,###.');
     for (int i = 0; i < decimals; i++) {
       sb.write('#');
     }
     final NumberFormat format = NumberFormat(sb.toString());
-
-    if(double.parse(value) == 0){
-      return '0';
-    }
     if (value.contains('.')) {
       return format.format(double.parse(value));
     }
