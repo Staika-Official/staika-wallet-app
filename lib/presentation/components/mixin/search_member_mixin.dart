@@ -3,11 +3,12 @@ import 'package:get/get.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/send_member_component_controller.dart';
 
 /// app-flutter
-/// Created by Lim JaeHyo 
+/// Created by Lim JaeHyo
 /// Date: 2022/09/02
 /// Time: 1:44 오후
 mixin SearchMemberMixin {
-  Widget searchMemberUI(SendMemberComponentController controller ,Function(String errorMsg) errorFunc , IndexedWidgetBuilder indexedWidgetBuilder){
+  Widget searchMemberUI(SendMemberComponentController controller,
+      Function(String errorMsg) errorFunc, IndexedWidgetBuilder indexedWidgetBuilder) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -67,30 +68,60 @@ mixin SearchMemberMixin {
         ),
         Expanded(
           child: Obx(
-                () => Container(
-              margin: const EdgeInsets.symmetric(vertical: 20),
-              child: Scrollbar(
-                controller: controller.getScrollController(),
-                child: ListView.builder(
+            () => Stack(
+              children: [
+                Container(
+                  margin: const EdgeInsets.symmetric(vertical: 20),
+                  child: Scrollbar(
                     controller: controller.getScrollController(),
-                    scrollDirection: Axis.vertical,
-                    itemCount: controller.friends.length,
-                    itemBuilder: indexedWidgetBuilder),
-              ),
+                    child: ListView.builder(
+                        controller: controller.getScrollController(),
+                        scrollDirection: Axis.vertical,
+                        itemCount: controller.friends.length,
+                        itemBuilder: indexedWidgetBuilder),
+                  ),
+                ),
+                Visibility(
+                  visible: controller.friends.isEmpty && controller.textEditingController.text.isNotEmpty,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: <Widget>[
+                      Container(
+                        width: 58,
+                        height: 58,
+                        alignment: Alignment.center,
+                        margin: const EdgeInsets.only(top: 100),
+                        child: Image.asset('assets/images/ic_exclamation.png'),
+                      ),
+                       Center(
+                        child: Container(
+                          margin: const EdgeInsets.only(top: 10),
+                          child: const Text(
+                            '검색결과가 없습니다.',
+                            style: TextStyle(fontSize: 18, color: Color.fromARGB(255, 165, 165, 165)),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
           ),
         ),
       ],
     );
   }
-
 }
+
 class CircleIconButton extends StatelessWidget {
   final double size;
   final GestureTapCallback onPressed;
   final IconData icon;
 
-  const CircleIconButton({Key? key, this.size = 20.0, this.icon = Icons.clear, required this.onPressed}) : super(key: key);
+  const CircleIconButton(
+      {Key? key, this.size = 20.0, this.icon = Icons.clear, required this.onPressed})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
