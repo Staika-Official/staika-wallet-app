@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/event/event_model.dart';
@@ -18,6 +19,7 @@ mixin BaseViewMixin {
   final ErrorView _errorView = ErrorView();
   final Rxn<StreamSubscription> _errorSubscription = Rxn<StreamSubscription>();
   final Rxn<StreamSubscription> _netWorkStateSubscription = Rxn<StreamSubscription>();
+  final Rxn<FToast> _fToast = Rxn<FToast>();
 
   baseViewMixinInit(BuildContext context, BaseGetXController controller) {
     setContext(context);
@@ -27,6 +29,9 @@ mixin BaseViewMixin {
 
   setContext(BuildContext context) {
     _context.value = context;
+
+    _fToast.value = FToast();
+    _fToast.value!.init(context);
 
     ///프로그래스바 설정
     _isProgress.listen((value) {
@@ -103,6 +108,20 @@ mixin BaseViewMixin {
     if (Get.isBottomSheetOpen ?? false) {
       Get.back();
     }
+  }
+  void toast({required String msg}){
+    _fToast.value?.showToast(child: _showToast(msg));
+  }
+
+  Widget _showToast(String msg) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 12.0),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(25.0),
+        color: Colors.black,
+      ),
+      child: Text(msg,style: const TextStyle(color: Colors.white),),
+    );
   }
 
   void showBottom({double? height, required Widget contentsWidget, bool isScrollControlled = true, bool isDismissible = false, bool enableDrag = true}) {

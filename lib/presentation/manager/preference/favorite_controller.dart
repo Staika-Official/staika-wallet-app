@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/core/event/event_model.dart';
@@ -27,7 +28,8 @@ class FavoriteController extends BaseGetXController
     return [_sendUseCase];
   }
 
-  setFavoriteCallBack(Function(bool isFavorite) favoriteCallBack){
+  setFavoriteCallBack(Function(bool isFavorite ) favoriteCallBack){
+
     _favoriteCallBack = favoriteCallBack;
   }
 

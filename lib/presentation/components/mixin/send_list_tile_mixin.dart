@@ -11,13 +11,17 @@ import 'package:staika_app/presentation/manager/coin/wallet/send/select_favorite
 /// Date: 2022/06/23
 /// Time: 5:29 오후
 mixin SendListTileMixin {
-  final Rxn<Function({ required String contentText})> _showSnackBar = Rxn();
+  final Rxn<Function({required String msg})> _showToast = Rxn();
 
   Widget getRecentWidget({
     required SendModel item,
     required SelectFavoriteImp imp,
     GestureTapCallback? onClick,
+    Function({required String msg})? toastFunc,
   }) {
+    if (toastFunc !=null) {
+      _showToast.value = toastFunc;
+    }
     switch (item.viewType) {
       case 1:
       case 2:
@@ -121,13 +125,10 @@ mixin SendListTileMixin {
     );
   }
 
-  setSnackBar(Function({required String contentText}) snackBar){
-    _showSnackBar.value = snackBar;
-  }
 
-  void showToast(bool isFavorite){
-    if(_showSnackBar.value != null){
-      _showSnackBar.value!(contentText: isFavorite ? '즐겨찾기가 추가 되었습니다.' : '즐겨찾기가 해제 되었습니다.');
+  void popUpToast(bool isFavorite){
+    if(_showToast.value != null){
+      _showToast.value!(msg: isFavorite ? '즐겨찾기가 추가 되었습니다.' : '즐겨찾기가 해제 되었습니다.');
     }
   }
 }

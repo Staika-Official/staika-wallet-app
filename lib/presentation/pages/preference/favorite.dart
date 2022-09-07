@@ -392,8 +392,7 @@ class Favourite extends BaseViewWidget<FavoriteController> with SendListTileMixi
 
   @override
   Widget buildChildWidget(FavoriteController? controller) {
-    setSnackBar(showSnackBar);
-    controller?.setFavoriteCallBack(showToast);
+    controller?.setFavoriteCallBack(popUpToast);
     return Obx(
       () => Stack(
         children: <Widget>[
@@ -404,6 +403,7 @@ class Favourite extends BaseViewWidget<FavoriteController> with SendListTileMixi
             itemBuilder: (context, index) => getRecentWidget(
               item: controller.friends[index],
               imp: controller,
+              toastFunc: toast,
               onClick: () => controller.selectMember(controller.friends[index]),
               // onClickFavorite: () => controller.customFavouriteAction(controller.friends[index], 'FRIENDS'),
             ),
