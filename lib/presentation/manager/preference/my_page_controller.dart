@@ -15,7 +15,7 @@ import 'package:staika_app/presentation/components/mixin/base_view_mixin.dart';
 import 'package:staika_app/presentation/components/mixin/keyboard_visibility_mixin.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
-class MyPageController extends BaseGetXController with KeyboardVisibilityMixin, BaseViewMixin {
+class MyPageController extends BaseGetXController with KeyboardVisibilityMixin {
   final ImagePicker _picker = ImagePicker();
   final MemberUseCase _memberUseCase = MemberUseCase();
   final LocalSaveUseCase _localSaveUseCase = LocalSaveUseCase();
@@ -26,6 +26,7 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin, 
   final RxBool isEditMode = false.obs;
   final RxBool isKeyboardVisible = false.obs;
   late OnEventMemberUserModel _eventMemberUserModel;
+  final Rx<String> initNickName = RxString('');
 
   RxList<String> get providerList {
     return user.value.provider.split(',').obs;
@@ -65,7 +66,10 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin, 
   void getMemberInfo() {
     _memberUseCase
         .getMemberUserInfo()
-        .then((value) => user.value = value, onError: (error) => sendErrorMessage(error));
+        .then((value) {
+          user.value = value;
+          initNickName.value = value.nickname;
+      }, onError: (error) => sendErrorMessage(error));
   }
 
   void pickImage() async {
@@ -79,14 +83,19 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin, 
     Clipboard.setData(ClipboardData(text: address.value));
   }
 
-  void updateMemberInfo() async {
+  void updateMemberInfo(Function(String msg) errorFunc) async {
     if (user.value.nickname.length < 3) {
-      showSnackBar(contentText: '닉네임은 3글자 이상 입력해 주세요.');
+      errorFunc('닉네임은 3글자 이상 입력해 주세요.');
       return;
     }
 
     if (user.value.nickname.length > 20) {
-      showSnackBar(contentText: '20글자 이하로 입력해 주세요.');
+      errorFunc('20글자 이하로 입력해 주세요.');
+      return;
+    }
+    final RegExp specialChar = RegExp(r'[!@#$%^&*(),.?":{}|<>]');
+    if (user.value.nickname.contains(specialChar)) {
+      errorFunc('특수문자 제거해 주세요.');
       return;
     }
 
@@ -103,8 +112,12 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin, 
         updateUserModel.nickname = user.value.nickname;
       }
       _memberUseCase.updateMemberInfo(updateUserModel).then((value) {
+        initNickName.value = value.nickname;
         RxEventBus.getInstance().postEvent(MemberUserModel.fromJson(value.toJson()));
-      }, onError: (errMsg) => showSnackBar(contentText: errMsg));
+      }, onError: (errMsg) {
+        updateNickName(initNickName.value);
+        errorFunc(errMsg);
+      });
     }
     toggleEditMode();
   }

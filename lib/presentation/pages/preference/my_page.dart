@@ -188,7 +188,7 @@ class MyPage extends BaseViewWidget<MyPageController> {
                                         Radius.circular(13),
                                       ),
                               ),
-                              onPressed: () => controller.updateMemberInfo(),
+                              onPressed: () => controller.updateMemberInfo((error) => toast(msg: error)),
                               child: const Text(
                                 '확인',
                                 style: TextStyle(

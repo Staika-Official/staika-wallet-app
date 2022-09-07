@@ -76,12 +76,12 @@ class NetworkDataHelper {
   syncExecute2<A, B>(Future<A> Function(CancelToken ct) item, Future<B> Function(CancelToken ct, A a) item2, Function(A a, B b) data2,
       {bool isOverLapCheck = true, bool isShowProgress = true, Function(String err)? error}) async {
     ///중복 호출 방지용
-    _baseExecute(item, item2: item2, data2: data2, error: error);
+    _baseExecute(item, item2: item2, data2: data2, error: error, isShowProgress: isOverLapCheck, isOverLapCheck: isOverLapCheck);
   }
 
   syncExecute3<A, B, C>(Future<A> Function(CancelToken ct) item, Future<B> Function(CancelToken ct, A a) item2, Future<C> Function(CancelToken ct, A a, B b) item3, Function(A a, B b, C c) data3,
       {bool isOverLapCheck = true, bool isShowProgress = true, Function(String err)? error}) {
-    _baseExecute(item, item2: item2, item3: item3, data3: data3, error: error);
+    _baseExecute(item, item2: item2, item3: item3, data3: data3, error: error, isShowProgress: isOverLapCheck, isOverLapCheck: isOverLapCheck);
   }
 
   /// ex)  helper.multiExecute((cancelToken) {
@@ -94,9 +94,10 @@ class NetworkDataHelper {
   ///     },);
   multiExecute(List<Future<dynamic>> Function(CancelToken ct) item, Function(List<dynamic>) data, {bool isOverLapCheck = true, bool isShowProgress = true, Function(String err)? error}) async {
     ///중복 호출 방지용
-
-    if (_hasCancelTokenRegister(item.runtimeType.toString())) {
-      return;
+    if (isOverLapCheck) {
+      if (_hasCancelTokenRegister(item.runtimeType.toString())) {
+        return;
+      }
     }
     if (isShowProgress) {
       _setState(NetWorkState.Idle);
