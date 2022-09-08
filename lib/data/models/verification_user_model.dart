@@ -9,8 +9,9 @@ class VerificationUserModel {
   String name;
   String mobileCompany;
   String mobileNumber;
+  bool isForeigner;
 
-  VerificationUserModel({this.name = '', this.birthday = '', this.gender = '', this.mobileNumber = '', this.mobileCompany = ''});
+  VerificationUserModel({this.name = '', this.birthday = '', this.gender = '', this.mobileNumber = '', this.mobileCompany = '', this.isForeigner = true});
 
   Map<String, dynamic> toJson() => _$VerificationUserModelToJson(this);
 }

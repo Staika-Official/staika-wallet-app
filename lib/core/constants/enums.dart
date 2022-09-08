@@ -146,6 +146,8 @@ enum TransactionType { IN, OUT, FEE, UNKNOWN }
 
 enum WhereFromSelectMemberType { none, memberSearch, recent, favorite, address }
 
+enum Nationality { local, foreigner, none }
+
 enum Gender { male, female, none }
 
 enum MobileCompany { sk, kt, lg, sk_cheap, kt_cheap, lg_cheap }
@@ -227,6 +229,18 @@ extension GenderName on Gender {
         return 'FEMALE';
       case Gender.none:
         return '';
+    }
+  }
+}
+
+extension NationalityName on Nationality {
+  bool get isForeigner {
+    switch(this){
+      case Nationality.local:
+      case Nationality.none:
+        return false;
+      case Nationality.foreigner:
+        return true;
     }
   }
 }
