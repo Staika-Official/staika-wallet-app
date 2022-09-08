@@ -72,3 +72,5 @@ final bool reload;
 
 SendCoinCompletionEvent({this.reload = true});
 }
+
+class SelfAuthenticationEvent {}
