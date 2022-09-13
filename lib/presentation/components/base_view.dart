@@ -27,7 +27,7 @@ abstract class BaseViewWidget<T extends GetxController> extends StatelessWidget 
 
   Widget buildChildWidget(T? controller);
 
-  //todo: 앱바 타이틀 필요시 오버로딩 필요.
+  //todo: 앱바 타이틀 필요시 오버라이딩 필요.
   @protected
   Widget buildAppbarTitleChild() {
     return const SizedBox();

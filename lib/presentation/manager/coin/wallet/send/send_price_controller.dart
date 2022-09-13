@@ -59,7 +59,11 @@ class SendPriceController extends BaseCoinGetXController {
       setCurrencyWalletItem(value.itemModel);
       recipient.value = getPriorityRecipientType(value.sendModel);
       recipientType.value = value.sendModel.favoritesName.isEmpty ? '주소 :  ' : '받는 사람 :  ';
-      balanceTransaction.value = amountUI.value;
+      if (resultRx.value == '0') {
+        balanceTransaction.value = amountUI.value ;
+      }
+
+      // _priceEventUseCase.setInitShortageType();
     }));
 
     addStreamSubscription('feeEntity',_priceEventUseCase.getFeeEntity().listen((value) {
@@ -68,8 +72,9 @@ class SendPriceController extends BaseCoinGetXController {
       isNotExist.value = value.destination.status == FeeState.notExist.stateName;
       notExistMessage.value = isNotExist.value ? '받는 분께서 토큰 계정을 가지고 있지 않아 계정 생성 비용이 발생하며, 이를 이해하고 진행을 원합니다.' : '';
       creationDestinationFee.value = '${value.destination.uiAmountString} ${_priceEventUseCase.isSol() ? TokenType.sol.tokenName : symbol.value}';
-      isShortage.value = _priceEventUseCase.isShortage();
-      shortageMessage.value = isShortage.value ? _priceEventUseCase.getAmount() : "";
+
+      shortageMessage.value = _priceEventUseCase.getAmount();
+      isShortage.value = shortageMessage.isNotEmpty;
       // agreementCheck(false);
     }));
 

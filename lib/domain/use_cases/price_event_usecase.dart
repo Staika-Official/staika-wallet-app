@@ -36,6 +36,7 @@ class PriceEventUseCase extends BaseUseCase {
 
     ///시크릿 키 입력후 입력받는 이벤트
     _onEventSecretKey = OnEventSecretKey(_secretKeyEvent);
+
     setShortageType(SolShortage(feeEntity: _feeEntity.value, priceEvent: _priceEvent.value));
     addRxItems([_walletItem ,_sendItem, _priceEvent,_feeEntity,_secretKeyEvent]);
   }
@@ -79,15 +80,19 @@ class PriceEventUseCase extends BaseUseCase {
   }
 
   String getAmount() {
-    final String symbol = _priceEvent.value.itemModel.tokenInfo.symbol;
+    setInitShortageType();
+
+    return _shortageType.isShortage() ? '수수료 부족으로 진행할 수 없습니다.' : '';
+  }
+
+  void setInitShortageType() {
+     final String symbol = _priceEvent.value.itemModel.tokenInfo.symbol;
 
     if (symbol == TokenType.sol.tokenName) {
       setShortageType(SolShortage(feeEntity: _feeEntity.value, priceEvent: _priceEvent.value));
     } else if (symbol == TokenType.ezt.tokenName || symbol == TokenType.stik.tokenName) {
       setShortageType(EZTShortage(feeEntity: _feeEntity.value, priceEvent: _priceEvent.value));
     }
-
-    return _shortageType.isShortage() ? '수수료 부족으로 진행할 수 없습니다.' : '';
   }
 
   bool isSol() {

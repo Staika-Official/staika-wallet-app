@@ -28,6 +28,9 @@ class NumberFormatUtil {
     }
     final StringBuffer stringBuffer = StringBuffer();
     final int index  = ((value.toString().characters.length) - decimals);
+    if (index < 0) {
+      return value.toString();
+    }
     stringBuffer.write(value.toString().substring(0, index));
     stringBuffer.write('.');
     stringBuffer.write(value.toString().substring(index,value.toString().length-1));
