@@ -118,8 +118,9 @@ class WalletsUseCase extends BaseUseCase {
 
       for (var e in value) {
         for (var e2 in e.type) {
-          final TransactionType tempType =_getTransactionType(TransactionType.values.where((item) => item.name == e2).first,e) ;
+          final TransactionType tempType = TransactionType.values.where((item) => item.name == e2).first ;
           final String transactionAmount = _getTransactionAmount(tempType, e);
+          final String transactionTypeUI = _getTransactionTypeUI(tempType, e);
           final String showNickName = _getShowNickName(tempType, e);
           final String showPublicKey = _getShowPublicKey(tempType, e);
 
@@ -137,6 +138,7 @@ class WalletsUseCase extends BaseUseCase {
             timestamp: localFormat.format(DateTime.parse(e.timestamp).toLocal()),
             transactionType: tempType,
             transactionAmountUI: transactionAmount,
+            transactionTypeUI : transactionTypeUI,
             transactionMonitorUrl: e.transactionMonitorUrl,
             nickNameUI: showNickName,
             publicKeyUI: showPublicKey,
@@ -149,34 +151,30 @@ class WalletsUseCase extends BaseUseCase {
     return completer.future;
   }
 
-  TransactionType _getTransactionType(TransactionType tempType, TransactionEntity e){
+  String _getTransactionTypeUI(TransactionType tempType, TransactionEntity e){
     if(e.err is String){
       if ((e.err as String).isNotEmpty) {
-        return TransactionType.error;
+        return TransactionType.error.text;
       }
     }else{
       if(e.err.isBlank ?? true){
-        return TransactionType.error;
+        return TransactionType.error.text;
       }
     }
 
     switch (tempType) {
       case TransactionType.IN:
-        if (e.confirmationStatus  != 'finalized') {
-          return  TransactionType.Ining;
-        }
-        return TransactionType.IN;
       case TransactionType.OUT:
+      case TransactionType.FEE:
         if (e.confirmationStatus  != 'finalized') {
-          return  TransactionType.outing;
+          return  TransactionType.Ining.text;
         }
-        return TransactionType.OUT;
+        return '완료';
       case TransactionType.Ining:
       case TransactionType.outing:
-      case TransactionType.FEE:
       case TransactionType.UNKNOWN:
       case TransactionType.error:
-      return tempType;
+        return tempType.text;
 
     }
   }
