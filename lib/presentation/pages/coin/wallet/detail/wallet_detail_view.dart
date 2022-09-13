@@ -239,6 +239,7 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                                     Padding(
                                       padding: const EdgeInsets.only(top: 5),
                                       child: Row(
+                                        
                                         children: [
                                           const SizedBox(
                                             width: 46,
@@ -246,6 +247,32 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                                           Text(
                                             controller.list[index].timestamp,
                                             style: const TextStyle(color: Color.fromARGB(255, 165, 165, 165), fontSize: 12),
+                                          ),
+                                          Expanded(
+                                            child: Padding(
+                                              padding: const EdgeInsets.only(right: 20),
+                                              child: Row(
+                                                mainAxisAlignment: MainAxisAlignment.end,
+                                                children: [
+                                                  Visibility(
+                                                    visible: controller.isTransactionIng(controller.list[index].transactionTypeUI),
+                                                    child: Container(
+                                                      height: 4,
+                                                      width: 4,
+                                                      margin: const EdgeInsets.only(left: 2, right: 2),
+                                                      decoration: BoxDecoration(
+                                                        color: const Color.fromARGB(255, 241, 0, 0),
+                                                        borderRadius: BorderRadius.circular(25.0),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  Text(
+                                                    controller.list[index].transactionTypeUI,
+                                                    style: TextStyle(color: controller.transactionColor(controller.list[index].transactionTypeUI), fontSize: 12),
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
                                           ),
                                         ],
                                       ),
