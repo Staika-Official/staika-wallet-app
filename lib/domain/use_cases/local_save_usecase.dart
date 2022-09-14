@@ -145,7 +145,8 @@ class LocalSaveUseCase {
     _localRepository.hiveRemove();
   }
 
-  void removeTokens() {
+  void removeData() {
+    _localRepository.removeEntry(PrefKey.certified);
     _localRepository.removeEntry(PrefKey.accessToken);
     _localRepository.removeEntry(PrefKey.refreshToken);
   }

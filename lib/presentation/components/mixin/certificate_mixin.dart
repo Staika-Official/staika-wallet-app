@@ -1,16 +1,13 @@
-// ignore_for_file: avoid_unnecessary_containers
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
-import 'package:staika_app/presentation/components/certificate_callback.dart';
-import 'package:staika_app/presentation/pages/coin/wallet/send/send_main_view.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
 /// Date: 2022/06/09
 /// Time: 6:02 오후
 mixin CertificateMixIn {
-  Widget certificateBottomWidget(CertificateCallBack callBack) {
+  Widget certificateBottomWidget() {
     return Column(
       children: [
         Expanded(
@@ -61,10 +58,8 @@ mixin CertificateMixIn {
                     elevation: 0,
                   ),
                   onPressed: () {
-                    callBack.certificateCallBack().then((value) {
-                      Get.back();
-                      Get.toNamed(Routes.verificationTerm);
-                    });
+                    Get.back();
+                    Get.toNamed(Routes.verificationTerm);
                   },
                   child: const Text(
                     '확인',

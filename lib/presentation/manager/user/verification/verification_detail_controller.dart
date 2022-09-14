@@ -1,52 +1,51 @@
-import 'dart:async';
-
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
+import 'package:rxdart/rxdart.dart' as RX;
+import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
+import 'package:staika_app/data/models/verification_user_model.dart';
 
 class VerificationDetailController extends GetxController {
-  final RxString userBirthday = ''.obs;
-  RxBool get isBirthdayValid {
-    return (userBirthday.value.isNotEmpty && userBirthday.value.length == 8).obs;
-  }
+  final RxString _userBirthday = ''.obs;
+  final Rx<Gender> userGender = Gender.none.obs;
+  RxBool isValidNext = false.obs;
 
-  final RxString userGender = ''.obs;
-  RxBool get isGenderValid {
-    return userGender.value.isNotEmpty.obs;
-  }
+  TextEditingController textEditingController = TextEditingController();
+  late VerificationUserModel _model;
 
-  RxBool get isFormValid {
-    return (isBirthdayValid.value && isGenderValid.value).obs;
-  }
-
-  late Worker _rxWorker;
 
   @override
   void onInit() {
-    _rxWorker = streamEvent();
-
     super.onInit();
-  }
 
-  @override
-  void onClose() {
-    _rxWorker.dispose();
+    isValidNext.bindStream(RX.CombineLatestStream.combine2<Gender, String, bool>(
+        userGender.stream,
+        _userBirthday.stream,
+        (gender, birthDay) => (gender != Gender.none) && (_userBirthday.value.length == 8)
+    ));
 
-    super.onClose();
-  }
-
-  Worker streamEvent() {
-    return everAll([userBirthday, userGender], (_) {
-      if (isFormValid.value) {
-        Timer(Duration(milliseconds: 300), () => Get.toNamed(Routes.verificationMobile));
-      }
-    });
+    _model = Get.arguments['model'];
+    _userBirthday.value = _model.birthday.isNotEmpty ? _model.birthday.replaceAll('-', '') : '';
+    textEditingController.text = _userBirthday.value;
+    if(_model.gender.isNotEmpty) {
+      userGender.value = Gender.values.where((element) => element.genderValue == _model.gender).first;
+    }
   }
 
   void updateBirthday(String dob) {
-    userBirthday.value = dob;
+    _userBirthday.value = dob;
   }
 
-  void updateGender(String gender) {
+  void updateGender(Gender gender) {
     userGender.value = gender;
+  }
+
+  void next(){
+    // RegExp regExp = RegExp(r'[12]\d{3}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])');
+    final String birth = _userBirthday.value;
+    _model.birthday = '${birth.substring(0, 4)}-${birth.substring(4, 6)}-${birth.substring(6, 8)}';
+    _model.gender = userGender.value.genderValue;
+    Get.toNamed(Routes.verificationMobile, arguments: { 'model' : _model });
   }
 }

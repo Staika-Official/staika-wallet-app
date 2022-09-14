@@ -146,6 +146,12 @@ enum TransactionType { IN,Ining, OUT,outing, FEE, UNKNOWN,error }
 
 enum WhereFromSelectMemberType { none, memberSearch, recent, favorite, address }
 
+enum Nationality { local, foreigner, none }
+
+enum Gender { male, female, none }
+
+enum MobileCompany { sk, kt, lg, sk_cheap, kt_cheap, lg_cheap }
+
 extension TransactionName on TransactionType {
   String get text {
     switch (this) {
@@ -219,6 +225,50 @@ extension FeeStateName on FeeState {
         return "받는 분 주소에 오류가 있어 진행할 수 없습니다.";
       case FeeState.unknown:
         return "UNKNOWN";
+    }
+  }
+}
+
+extension GenderName on Gender {
+  String get genderValue {
+    switch(this){
+      case Gender.male:
+        return 'MALE';
+      case Gender.female:
+        return 'FEMALE';
+      case Gender.none:
+        return '';
+    }
+  }
+}
+
+extension NationalityName on Nationality {
+  bool get isForeigner {
+    switch(this){
+      case Nationality.local:
+      case Nationality.none:
+        return false;
+      case Nationality.foreigner:
+        return true;
+    }
+  }
+}
+
+extension MobileCompanyName on MobileCompany{
+  String get mobileCompanyName {
+    switch(this){
+      case MobileCompany.sk:
+        return 'SKT';
+      case MobileCompany.kt:
+        return 'KT';
+      case MobileCompany.lg:
+        return 'LG U+';
+      case MobileCompany.sk_cheap:
+        return 'SKT 알뜰폰';
+      case MobileCompany.kt_cheap:
+        return 'KT 알뜰폰';
+      case MobileCompany.lg_cheap:
+        return 'LG U+ 알뜰폰';
     }
   }
 }

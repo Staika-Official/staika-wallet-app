@@ -1,124 +1,65 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:rxdart/rxdart.dart';
+import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
-import 'package:staika_app/core/constants/test_name.dart';
-import 'package:staika_app/presentation/components/mixin/base_view_mixin.dart';
+import 'package:staika_app/data/models/verification_user_model.dart';
+import 'package:staika_app/domain/use_cases/base_usecase.dart';
+import 'package:staika_app/domain/use_cases/verification_mobile_usecase.dart';
+import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
-class VerificationMobileController extends GetxController with BaseViewMixin {
+class VerificationMobileController extends BaseGetXController {
+  final Rxn<MobileCompany> mobileCompany = Rxn();
   final RxString userMobileNumber = ''.obs;
-  RxBool get isMobileNumberValid {
-    return (userMobileNumber.value.isNotEmpty && userMobileNumber.value.length == 11).obs;
-  }
+  final RxBool isFormValid = false.obs;
 
-  final RxString telecom = ''.obs;
-  RxBool get isTelecomValid {
-    return telecom.value.isNotEmpty.obs;
-  }
+  TextEditingController textEditingController = TextEditingController();
 
-  RxBool get isFormValid {
-    return (isMobileNumberValid.value && isTelecomValid.value).obs;
-  }
+  final VerificationMobileUseCase _useCase = VerificationMobileUseCase();
 
-  late Worker _rxWorker;
-  late Timer _timer;
+  late VerificationUserModel _model;
+
+  @override
+  List<BaseUseCase> creationUseCase() {
+    return [_useCase];
+  }
 
   @override
   void onInit() {
-    _rxWorker = streamEvent();
-
     super.onInit();
-  }
 
-  @override
-  void onClose() {
-    _rxWorker.dispose();
+    _model = Get.arguments['model'];
 
-    super.onClose();
-  }
+    isFormValid.bindStream(CombineLatestStream.combine2<MobileCompany?, String, bool>(
+      mobileCompany.stream,
+      userMobileNumber.stream,
+      (mobileCompany, number) => (userMobileNumber.value.length == 11) && (mobileCompany != null)
+    ));
 
-  Worker streamEvent() {
-    return everAll([userMobileNumber, telecom], (_) {
-      if (isFormValid.value) {
-        submitForm();
-      }
-    });
+    userMobileNumber.value = _model.mobileNumber;
+    textEditingController.text = userMobileNumber.value;
+    if (_model.mobileCompany.isNotEmpty) {
+      mobileCompany.value = MobileCompany.values.where((element) => element.name.toUpperCase() == _model.mobileCompany).first;
+    }
   }
 
   void updateMobileNumber(String mobileNumber) {
     userMobileNumber.value = mobileNumber;
   }
 
-  void updateTelecom(String telecom) {
+  void updateTelecom(MobileCompany mobileCompany) {
+    this.mobileCompany.value = mobileCompany;
     Get.back();
-    this.telecom.value = telecom;
   }
 
-  void submitForm() {
-    showError();
-    _timer = Timer(Duration(seconds: 3), () {
-      Get.back();
-      Get.toNamed(Routes.verificationCertCode);
+  sendIdentityCode(invalidInformationCallback){
+    _model.mobileCompany = mobileCompany.value!.name.toUpperCase();
+    _model.mobileNumber = userMobileNumber.value;
+
+    _useCase.sendIdentityCode(_model).then((value){
+      Get.toNamed(Routes.verificationCertCode, arguments: { 'requestId': value.requestId, 'model': _model});
+    }, onError: (err) {
+      invalidInformationCallback(err.toString());
     });
-  }
-
-  void showError() {
-    showBottom(
-      height: 280,
-      isScrollControlled: false,
-      contentsWidget: Column(
-        children: [
-          Expanded(
-            child: Column(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.only(
-                    top: 32,
-                    bottom: 28,
-                  ),
-                  child: SvgPicture.asset('assets/images/icons/icon_warning.svg'),
-                ),
-                const Text(
-                  '잘못된 개인정보 입니다.\n입력하신 정보가 맞는지 확인해주세요.',
-                  textAlign: TextAlign.center,
-                )
-              ],
-            ),
-          ),
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.symmetric(
-              horizontal: 15,
-            ),
-            child: MaterialButton(
-              height: 60,
-              key: const Key(TestNameKey.certifiedButton),
-              onPressed: () {
-                _timer.cancel();
-                Get.offAllNamed(Routes.verificationName);
-              },
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
-                side: const BorderSide(
-                  color: Color(0xffe7e7e7),
-                  width: 1,
-                ),
-              ),
-              textColor: const Color(0xffE80000),
-              child: const Text(
-                '확인',
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w500,
-                  height: 1,
-                ),
-              ),
-            ),
-          )
-        ],
-      ),
-    );
   }
 }

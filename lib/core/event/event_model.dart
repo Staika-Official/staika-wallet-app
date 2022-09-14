@@ -89,3 +89,4 @@ class PreferenceSearchMemberTabSelectEvent{
 
   PreferenceSearchMemberTabSelectEvent({this.isSelect = true});
 }
+class SelfAuthenticationEvent {}

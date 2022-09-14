@@ -1,13 +1,28 @@
 import 'dart:async';
-
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:rxdart/rxdart.dart' as RX;
+import 'package:staika_app/core/constants/route_names.dart';
+import 'package:staika_app/core/event/event_bus.dart';
+import 'package:staika_app/core/event/event_model.dart';
+import 'package:staika_app/domain/use_cases/base_usecase.dart';
+import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
+import 'package:staika_app/domain/use_cases/verification_cert_code_usecase.dart';
+import 'package:staika_app/domain/use_cases/verification_mobile_usecase.dart';
+import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
-class VerificationCertCodeController extends GetxController {
-  final TextEditingController certCodeController = TextEditingController();
-  final RxString certCode = ''.obs;
-  Timer _timer = Timer.periodic(const Duration(seconds: 1), (timer) {});
+class VerificationCertCodeController extends BaseGetXController {
+  final VerificationCertCodeUseCase _verificationCertCodeUseCase = VerificationCertCodeUseCase();
+  final VerificationMobileUseCase _verificationMobileUseCase = VerificationMobileUseCase();
+  final LocalSaveUseCase _localSaveUseCase = LocalSaveUseCase();
+
+  final RxString errorMsg = ''.obs;
+  final RxString _certCode = ''.obs;
+  final RxBool isFormValid = false.obs;
   final Rx<Duration> countdownTime = const Duration().obs;
+
+  int _requestId = -1;
+  Timer _timer = Timer.periodic(const Duration(seconds: 1), (timer) {});
+
   RxString get countdownString {
     String formatCounter(counterString) => counterString.toString().padLeft(2, '0');
     String minutes = formatCounter(countdownTime.value.inMinutes);
@@ -16,8 +31,27 @@ class VerificationCertCodeController extends GetxController {
   }
 
   @override
+  List<BaseUseCase> creationUseCase() {
+    return [_verificationCertCodeUseCase, _verificationMobileUseCase];
+  }
+
+  @override
+  void onInit() {
+    super.onInit();
+
+    isFormValid.bindStream(RX.CombineLatestStream.combine2<String, Duration, bool>(
+        _certCode.stream,
+        countdownTime.stream,
+        (code, count) => (code.length == 6) && (count.inSeconds != 0)
+      )
+    );
+
+    _requestId = Get.arguments['requestId'];
+  }
+
+  @override
   void onReady() {
-    startTimer();
+    _startTimer();
     super.onReady();
   }
 
@@ -28,17 +62,41 @@ class VerificationCertCodeController extends GetxController {
   }
 
   void updateCertCode(String code) {
-    certCode.value = code;
+    _certCode.value = code;
   }
 
-  void startTimer() {
+  void next(successCallback){
+    isFormValid.value = false;
+
+    _verificationCertCodeUseCase.verifyIdentityCode(requestId: _requestId, code: _certCode.value).then((value) {
+      _localSaveUseCase.saveIsCertified(authorities: ['ROLE_CERTIFIED_USER']);
+      successCallback();
+      Get.until((route) => Get.currentRoute == Routes.verificationTerm);
+      RxEventBus.getInstance().postEvent(SelfAuthenticationEvent());
+    }, onError: (err) {
+      sendErrorMessage(err);
+    });
+  }
+
+  void resendIdentityCode(){
+    _verificationMobileUseCase.sendIdentityCode(Get.arguments['model']).then((value) {
+      _requestId = Get.arguments['requestId'];
+      _startTimer();
+    }, onError: (err){
+      sendErrorMessage(err);
+    });
+  }
+
+  void _startTimer() {
     _timer.cancel();
-    countdownTime.value = const Duration(minutes: 3);
+    errorMsg.value = '';
+    countdownTime.value = const Duration(minutes: 10);
+
     _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
       countdownTime.value = countdownTime.value - const Duration(seconds: 1);
-
       if (countdownTime.value.inSeconds == 0) {
         timer.cancel();
+        errorMsg.value = '인증번호가 만료 되었습니다. 다시 시도해주세요.';
       }
     });
   }
