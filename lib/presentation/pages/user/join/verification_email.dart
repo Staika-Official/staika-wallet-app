@@ -105,9 +105,7 @@ class VerificationEmail extends BaseViewWidget<VerificationEmailController> {
                 onPressed: controller!.isValidEmail.value
                     ? () {
                         FocusScope.of(getContext()).requestFocus(FocusNode());
-                        controller.sendEmail((errMsg) {
-                          showSnackBar(contentText: errMsg);
-                        });
+                        controller.sendEmail();
                       }
                     : null,
                 child: const Text('인증 코드 발송'));

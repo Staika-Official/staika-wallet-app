@@ -16,14 +16,13 @@ class VerificationEmailUseCase extends BaseUseCase {
     return EmailValidator.validate(email);
   }
 
-  Future<int> sendEmail(Function(String errMsg) errFunc) {
+  Future<int> sendEmail() {
     Completer<int> completer = Completer();
     SignUpVerifyEmailModel signUpVerifyEmailModel = SignUpVerifyEmailModel(email: _email);
     getNetWorkHelper().execute<SignUpVerifyEmailEntity>((ct) => _repository.postEmail(ct, signUpVerifyEmailModel), (signUpVerifyEmailEntity) {
       completer.complete(signUpVerifyEmailEntity.remainingSeconds);
     }, error: (err) {
-      print('sendMail Error : $err');
-      errFunc(err);
+      completer.completeError(err);
     });
 
     return completer.future;
