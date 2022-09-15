@@ -75,14 +75,14 @@ dependencies:
   shared_preferences: ^2.0.15
   hive: ^2.2.3
   hive_flutter: ^1.1.0
-  mobile_scanner: ^2.0.0
   encrypt: ^5.0.1
-  qr_code_scanner: ^1.0.0
+  qr_code_scanner: ^1.0.1
   auto_size_text: ^3.0.0
   uuid: ^3.0.6
   animate_do: ^2.1.0
   cached_network_image: ^3.2.1
   fluttertoast: ^8.0.9
+  permission_handler: ^10.0.0
 
 dev_dependencies:
   flutter_test:
