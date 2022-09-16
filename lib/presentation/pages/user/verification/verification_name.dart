@@ -136,7 +136,7 @@ class VerificationName extends BaseViewWidget<VerificationNameController> {
                               borderRadius: const BorderRadius.all(
                                 Radius.circular(10),
                               ),
-                              side: controller.nationality.value == Nationality.local
+                              side: controller.nationality.value == Nationality.foreigner
                                   ? BorderSide.none
                                   : const BorderSide(
                                 color: Color(0xffe7e7e7),
