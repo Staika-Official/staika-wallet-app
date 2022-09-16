@@ -48,7 +48,7 @@ class PriceCalculatorUseCase {
 
     ///현재 값이 최대값 보다 클때
     final String sumValue = '$currentValue$inputValue';
-    var decimalCount = maxValue.indexOf('.') + decimals;
+    var decimalCount = (maxValue.indexOf('.') + decimals) +1;
     if (double.parse(maxValue) <= (double.parse(sumValue))) {
         return maxValue;
     }

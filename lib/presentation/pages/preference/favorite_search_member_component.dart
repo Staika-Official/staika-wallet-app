@@ -13,13 +13,13 @@ class FavoriteSearchMemberComponent extends BaseViewWidget<FavoriteSearchMemberC
 
   @override
   void popUpToast(bool isFavorite) {
-    super.popUpToast(isFavorite);
+    // super.popUpToast(isFavorite);
     controller!.favoriteReLoading();
   }
 
   @override
   Widget buildChildWidget(FavoriteSearchMemberController? controller) {
-    // controller?.setFavoriteCallBack(popUpToast);
+    controller?.setFavoriteCallBack(popUpToast);
     return searchMemberUI(controller!, (errorMsg) => showSnackBar(contentText: errorMsg, bottom: 20),
             (context, index) => getRecentWidget(item: controller.friends[index],
                 toastFunc: toast,

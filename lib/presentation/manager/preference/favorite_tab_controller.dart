@@ -15,6 +15,7 @@ class FavoriteTabController extends BaseGetXController with GetSingleTickerProvi
   late TabController tabController;
   final Rx<PreferenceSearchMemberSelectEvent> selectEvent = Rx(PreferenceSearchMemberSelectEvent(SendModel()));
   late OnPreferenceSearchMemberSelect onPreferenceSearchMemberSelect;
+  // final RxInt searchSelect = RxInt(0);
 
   @override
   List<BaseUseCase> creationUseCase() {
@@ -25,7 +26,6 @@ class FavoriteTabController extends BaseGetXController with GetSingleTickerProvi
   void onInit() {
     super.onInit();
     tabController = TabController(length: 2, vsync: this);
-
     onPreferenceSearchMemberSelect = OnPreferenceSearchMemberSelect(selectEvent);
     addRxItems([selectEvent]);
     tabController.addListener(() {
@@ -34,7 +34,9 @@ class FavoriteTabController extends BaseGetXController with GetSingleTickerProvi
         // RxEventBus.getInstance().postEvent(selectEvent);
       }
     });
+
     selectEvent.listen((sendModel) {
+      // searchSelect.value = 1;
       tabController.animateTo(1);
     });
   }

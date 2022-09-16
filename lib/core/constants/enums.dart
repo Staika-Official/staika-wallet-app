@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'route_names.dart';
 
 enum SocialType { EMPTY, KAKAO, GOOGLE, APPLE, TEST }
@@ -167,11 +169,11 @@ extension TransactionName on TransactionType {
       case TransactionType.UNKNOWN:
         return "UNKNOWN";
       case TransactionType.Ining:
-        return "받기(진행중)";
+        return "진행중";
       case TransactionType.outing:
-        return "보내기(진행중)";
+        return "진행중";
       case TransactionType.error:
-        return 'ERROR';
+        return '실패';
     }
   }
 

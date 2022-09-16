@@ -108,6 +108,7 @@ class TransactionModel {
   FeeInfoEntity fee;
   TransactionType transactionType;
   String transactionAmountUI;
+  String transactionTypeUI;
   String nickNameUI;
   String publicKeyUI;
 
@@ -122,6 +123,7 @@ class TransactionModel {
       this.solScanUrl = '',
       this.transactionMonitorUrl = '',
       this.transactionAmountUI = '',
+      this.transactionTypeUI = '',
       this.source = const AccountEntity(),
       this.destination = const AccountEntity(),
       this.type = const [],

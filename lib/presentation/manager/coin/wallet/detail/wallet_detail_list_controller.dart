@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
@@ -55,6 +56,41 @@ class WalletDetailListController extends BaseCoinGetXController with ScrollContr
     getDetailList();
   }
 
+  bool isTransactionIng(String itemName){
+    if (itemName == '완료') {
+      return false;
+    }
+    final  TransactionType type = TransactionType.values.where((element) => element.text == itemName).first;
+    switch (type) {
+      case TransactionType.IN:
+      case TransactionType.OUT:
+      case TransactionType.FEE:
+      case TransactionType.UNKNOWN:
+      case TransactionType.error:
+        return false;
+      case TransactionType.Ining:
+      case TransactionType.outing:
+        return true;
+    }
+  }
+  Color transactionColor(String itemName){
+    if (itemName == '완료') {
+      return  const Color.fromARGB(255, 165, 165, 165);
+    }
+    final  TransactionType type = TransactionType.values.where((element) => element.text == itemName).first;
+    switch (type) {
+      case TransactionType.IN:
+      case TransactionType.OUT:
+      case TransactionType.FEE:
+      return const Color.fromARGB(255, 165, 165, 165);
+      case TransactionType.Ining:
+      case TransactionType.outing:
+      return const Color.fromARGB(255, 92, 92, 92);
+      case TransactionType.UNKNOWN:
+      case TransactionType.error:
+      return const Color.fromARGB(255, 241, 0, 0);
+    }
+  }
   void isCertifiedCheck(Function(bool isCertified) item) async {
     final LocalSaveUseCase useCase = LocalSaveUseCase();
     var isCertified = await useCase.loadIsCertified();
