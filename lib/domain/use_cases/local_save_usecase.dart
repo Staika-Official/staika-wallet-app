@@ -54,6 +54,10 @@ class LocalSaveUseCase {
     AuthService.to.socialType.value = type;
   }
 
+  void saveAccessedPermissionOfCamera(){
+    _localRepository.sharedPrefSave(key: PrefKey.permissionCamera, value: 'TRUE');
+  }
+
   void saveDisplayCurrency({required Currency currency}) {
     _localRepository.sharedPrefSave(key: PrefKey.currency, value: currency.name);
   }
@@ -122,6 +126,11 @@ class LocalSaveUseCase {
 
   Future<Currency> loadDisplayCurrency() async {
     return Currency.values.byName((await _localRepository.sharedPrefLoad(key: PrefKey.currency)) ?? Currency.krw.name);
+  }
+
+  Future<bool> loadAlreadyAccessedPermissionOfCamera() async{
+    String? value = await _localRepository.sharedPrefLoad(key: PrefKey.permissionCamera);
+    return (value != null) && (value == 'TRUE');
   }
 
   Future<String?> loadUuid() {

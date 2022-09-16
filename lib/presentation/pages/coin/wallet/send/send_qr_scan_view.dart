@@ -2,8 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/src/widgets/framework.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:mobile_scanner/mobile_scanner.dart';
+import 'package:permission_handler/permission_handler.dart';
+import 'package:qr_code_scanner/qr_code_scanner.dart';
+import 'package:staika_app/core/constants/enums.dart';
+import 'package:staika_app/core/event/event_model.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
+import 'package:staika_app/presentation/components/error_view_mixin.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/send_qr_code_controller.dart';
 
 /// app-flutter
@@ -11,14 +15,16 @@ import 'package:staika_app/presentation/manager/coin/wallet/send/send_qr_code_co
 /// Date: 2022/07/27
 /// Time: 11:38 오전
 class SendQRScanView extends BaseViewWidget<SendQrCodeController> {
-  SendQRScanView({Key? key}) : super(key: key, useDefaultContainer: false, controller: SendQrCodeController());
+  SendQRScanView({Key? key}) : super(
+      key: key, useDefaultContainer: false, controller: SendQrCodeController());
 
   @override
   Widget buildChildWidget(SendQrCodeController? controller) {
+    controller!;
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        backgroundColor: Colors.black,
+        backgroundColor: Colors.transparent,
         elevation: 0,
         titleSpacing: 0,
         title: Padding(
@@ -45,45 +51,43 @@ class SendQRScanView extends BaseViewWidget<SendQrCodeController> {
           ),
         ),
       ),
-      body: SafeArea(
-        child: Stack(
+      extendBodyBehindAppBar: true,
+      body: Obx(() {
+        return
+        controller.hasCameraPermission.isFalse ?
+        const SizedBox(width: double.infinity, height: double.infinity) :
+        Stack(
           children: [
-            MobileScanner(
-              onDetect: (value, arg) {
-                controller!.postAddress(value.rawValue);
+            QRView(
+              key: controller.key,
+              overlay: QrScannerOverlayShape(
+                  cutOutSize: 270
+              ),
+              onQRViewCreated: (con) {
+                controller.setQRViewController(con);
               },
             ),
             Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Container(
-                    width: 270,
-                    height: 270,
-                    decoration: BoxDecoration(
-                      color: Colors.transparent,
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(
-                        color: const Color(
-                          0xffacebff,
-                        ),
-                        style: BorderStyle.solid,
-                        width: 2,
-                      ),
+              child: Container(
+                width: 270,
+                height: 270,
+                decoration: BoxDecoration(
+                  color: Colors.transparent,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: const Color(
+                      0xffacebff,
                     ),
+                    style: BorderStyle.solid,
+                    width: 2,
                   ),
-                  Obx(() {
-                    return SizedBox(
-                      height: controller!.qrInfoContainerHeight.value,
-                    );
-                  }),
-                ],
+                ),
               ),
             ),
             Positioned.fill(
               child: ColorFiltered(
                 colorFilter: const ColorFilter.mode(
-                  Colors.black,
+                  Color.fromARGB(77, 0, 0, 0),
                   BlendMode.srcOut,
                 ),
                 child: Stack(
@@ -115,11 +119,6 @@ class SendQRScanView extends BaseViewWidget<SendQrCodeController> {
                               ),
                             ),
                           ),
-                          Obx(() {
-                            return SizedBox(
-                              height: controller!.qrInfoContainerHeight.value,
-                            );
-                          }),
                         ],
                       ),
                     ),
@@ -141,9 +140,13 @@ class SendQRScanView extends BaseViewWidget<SendQrCodeController> {
                       ),
                       PositionedTransition(
                         rect: RelativeRectTween(
-                          begin: const RelativeRect.fromLTRB(-15, 30, -15, (270 - 37)),
-                          end: const RelativeRect.fromLTRB(-15, (270 - 37), -15, 30),
-                        ).animate(CurvedAnimation(parent: controller!.animationController, curve: Curves.easeInOut)),
+                          begin: const RelativeRect.fromLTRB(
+                              -15, 30, -15, (270 - 37)),
+                          end: const RelativeRect.fromLTRB(
+                              -15, (270 - 37), -15, 30),
+                        ).animate(CurvedAnimation(
+                            parent: controller.animationController,
+                            curve: Curves.easeInOut)),
                         child: Container(
                           height: 7,
                           decoration: BoxDecoration(
@@ -162,42 +165,71 @@ class SendQRScanView extends BaseViewWidget<SendQrCodeController> {
                       ),
                     ],
                   ),
-                  Padding(
-                    key: controller.qrInfoContainer,
-                    padding: const EdgeInsets.only(
-                      top: 50,
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        SizedBox(
-                          width: 16,
-                          height: 16,
-                          child: SvgPicture.asset(
-                            'assets/images/icons/icon_qr.svg',
-                          ),
-                        ),
-                        const Padding(
-                          padding: EdgeInsets.only(left: 7),
-                          child: Text(
-                            'QR코드를 스캔하세요',
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontWeight: FontWeight.w600,
-                              fontSize: 20,
-                              height: 28 / 20,
-                            ),
-                          ),
-                        )
-                      ],
-                    ),
-                  ),
                 ],
               ),
-            )
+            ),
+            Center(
+              child: Padding(
+                padding: const EdgeInsets.only(
+                  top: 330,
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    SizedBox(
+                      width: 16,
+                      height: 16,
+                      child: SvgPicture.asset(
+                        'assets/images/icons/icon_qr.svg',
+                      ),
+                    ),
+                    const Padding(
+                      padding: EdgeInsets.only(left: 7),
+                      child: Text(
+                        'QR코드를 스캔하세요',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w600,
+                          fontSize: 20,
+                          height: 28 / 20,
+                        ),
+                      ),
+                    )
+                  ],
+                ),
+              ),
+            ),
           ],
-        ),
-      ),
+        );
+      }),
     );
+  }
+
+  @override
+  void showErrorMessage(ErrorMessageEvent event, ErrorView view) {
+    switch(event.type){
+      case ErrorViewType.normal:
+        super.showErrorMessage(event, view);
+        break;
+      case ErrorViewType.confirm:
+        showBottom(height : getContext().height * 0.35, contentsWidget: view.defaultErrorBottomWidget(event.message,
+                () {
+                    if(Get.isOverlaysOpen){
+                      Get.back();
+                    }
+                    Get.back();
+                    openAppSettings();
+                  },
+                () {
+                    if(Get.isOverlaysOpen){
+                      Get.back();
+                    }
+                    Get.back();
+                  },
+                  title: event.title
+              )
+        );
+        break;
+    }
   }
 }

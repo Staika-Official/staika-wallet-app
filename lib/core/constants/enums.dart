@@ -81,6 +81,7 @@ enum PrefKey {
   provider,
   certified,
   currency,
+  permissionCamera
 }
 
 extension PrefKeyName on PrefKey {
@@ -110,6 +111,8 @@ extension PrefKeyName on PrefKey {
         return 'CERTIFIED';
       case PrefKey.currency:
         return 'CURRENCY';
+      case PrefKey.permissionCamera:
+        return 'PERMISSION_CAMERA';
     }
   }
 }

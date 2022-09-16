@@ -34,26 +34,6 @@ class ErrorView {
               Expanded(
                 flex: 133,
                 child: MaterialButton(
-                  onPressed: confirm,
-                  height: 55,
-                  elevation: 0,
-                  color: Colors.black,
-                  shape: const RoundedRectangleBorder(
-                    borderRadius: BorderRadius.all(
-                      Radius.circular(15),
-                    ),
-                  ),
-                  child: const Text('확인',
-                      style: TextStyle(color: Colors.white)
-                  ),
-                ),
-              ),
-              const Spacer(
-                flex: 10,
-              ),
-              Expanded(
-                flex: 202,
-                child: MaterialButton(
                   onPressed: cancel,
                   height: 55,
                   elevation: 0,
@@ -65,6 +45,27 @@ class ErrorView {
                   ),
                   child: const Text('취소',
                       style: TextStyle(color: Color.fromARGB(255, 115, 115, 115),)
+                  ),
+                ),
+              ),
+              const Spacer(
+                flex: 10,
+              ),
+              Expanded(
+                flex: 202,
+                child:
+                MaterialButton(
+                  onPressed: confirm,
+                  height: 55,
+                  elevation: 0,
+                  color: Colors.black,
+                  shape: const RoundedRectangleBorder(
+                    borderRadius: BorderRadius.all(
+                      Radius.circular(15),
+                    ),
+                  ),
+                  child: const Text('확인',
+                      style: TextStyle(color: Colors.white)
                   ),
                 ),
               ),
