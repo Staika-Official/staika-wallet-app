@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+
+import 'dart:math';
 import 'package:intl/intl.dart';
 import 'package:staika_app/core/constants/enums.dart';
 /// app-flutter
@@ -26,27 +27,7 @@ class NumberFormatUtil {
     if (value == 0) {
       return '0';
     }
-    String tempValue  = value.toString();
-    if (tempValue.length != decimals) {
-      final int count = decimals - tempValue.length;
-      for (int i = 0; i < count; i++) {
-        tempValue += '0';
-      }
-    }
-    final StringBuffer stringBuffer = StringBuffer();
-    final int index  = ((tempValue.length) - decimals);
-
-    stringBuffer.write(tempValue.substring(0, index));
-    stringBuffer.write('.');
-    stringBuffer.write(tempValue.substring(index,tempValue.length-1));
-    String temp = stringBuffer.toString();
-    while(temp.endsWith('0')){
-      temp = temp.substring(0,temp.length-1);
-    }
-    if (temp.endsWith('.')) {
-      temp = temp.substring(0, temp.length-1);
-    }
-    return temp;
+    return (value / pow(10, decimals)).toString();
   }
 
   static String getNumberToCommaFromDecimals(String value ,int decimals){
