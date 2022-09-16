@@ -26,14 +26,19 @@ class NumberFormatUtil {
     if (value == 0) {
       return '0';
     }
-    final StringBuffer stringBuffer = StringBuffer();
-    final int index  = ((value.toString().characters.length) - decimals);
-    if (index < 0) {
-      return value.toString();
+    String tempValue  = value.toString();
+    if (tempValue.length != decimals) {
+      final int count = decimals - tempValue.length;
+      for (int i = 0; i < count; i++) {
+        tempValue += '0';
+      }
     }
-    stringBuffer.write(value.toString().substring(0, index));
+    final StringBuffer stringBuffer = StringBuffer();
+    final int index  = ((tempValue.length) - decimals);
+
+    stringBuffer.write(tempValue.substring(0, index));
     stringBuffer.write('.');
-    stringBuffer.write(value.toString().substring(index,value.toString().length-1));
+    stringBuffer.write(tempValue.substring(index,tempValue.length-1));
     String temp = stringBuffer.toString();
     while(temp.endsWith('0')){
       temp = temp.substring(0,temp.length-1);

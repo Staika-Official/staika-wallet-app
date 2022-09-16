@@ -11,9 +11,9 @@ class FavoriteSearchMemberController extends SendMemberComponentController{
 
   @override
   selectMember(SendModel model) async {
-    final PreferenceSearchMemberSelectEvent event = PreferenceSearchMemberSelectEvent(model);
-    RxEventBus.getInstance().postEvent(event);
-    RxEventBus.getInstance().postOneEvent(event);
+    // final PreferenceSearchMemberSelectEvent event = PreferenceSearchMemberSelectEvent(model);
+    // RxEventBus.getInstance().postEvent(event);
+    // RxEventBus.getInstance().postOneEvent(event);
   }
   void favoriteReLoading(){
     RxEventBus.getInstance().postEvent(AddToFavouriteCompletionEvent());
