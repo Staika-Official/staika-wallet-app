@@ -358,6 +358,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                     decoration: BoxDecoration(color: const Color.fromARGB(255, 239, 239, 239), borderRadius: BorderRadius.circular(15.0)),
                     child: TextWithMidEllipsis(
                       textAlign: TextAlign.start,
+                      isFirstAndLastBold: true,
                       style: const TextStyle(fontSize: 16),
                       controller!.recipient.value,
                     ),
