@@ -65,36 +65,36 @@ class KakaoLoginAndOut implements SocialLoginAndOut {
       UserApi.instance.loginWithKakaoTalk().then((value){
         completer.complete(value.accessToken);
       }, onError: (err){
-        if (err is PlatformException) {
-          if(err.code != 'CANCELED'){
-            UserApi.instance.loginWithKakaoAccount().then((value) {
-              completer.complete(value.accessToken);
-            }, onError: (err){
-              if (err is PlatformException) {
-                completer.completeError(err.message ?? 'PlatformException ${err.code}');
-              }else{
-                completer.completeError(err.toString());
-              }
-            });
-          }else{
-            completer.completeError(err.message ?? 'PlatformException ${err.code}');
-          }
-        }else{
-          completer.completeError(err.toString());
-        }
+        _handleError(err, completer, cb : (){
+          UserApi.instance.loginWithKakaoAccount().then((value) {
+            completer.complete(value.accessToken);
+          }, onError: (err){
+            _handleError(err, completer);
+          });
+        });
       });
     }else{
       UserApi.instance.loginWithKakaoAccount().then((value) {
         completer.complete(value.accessToken);
       }, onError: (err){
-        if (err is PlatformException) {
-          completer.completeError(err.message ?? 'PlatformException ${err.code}');
-        }else{
-          completer.completeError(err.toString());
-        }
+        _handleError(err, completer);
       });
     }
     return completer.future;
+  }
+  _handleError(err, completer, {Function()? cb}){
+    if (err is PlatformException) {
+      if(err.code == 'CANCELED'){
+        return;
+      }
+      if(cb != null){
+        cb();
+        return;
+      }
+      completer.completeError(err.message ?? 'PlatformException ${err.code}');
+    }else{
+      completer.completeError(err.toString());
+    }
   }
   @override
   logout() async{
