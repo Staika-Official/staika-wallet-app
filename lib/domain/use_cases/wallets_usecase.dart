@@ -100,7 +100,7 @@ class WalletsUseCase extends BaseUseCase {
     return completer.future;
   }
 
-  Future<List<TransactionModel>> getTransactions({required String account, String cursor = '', Function(String err)? error}) async {
+  Future<List<TransactionModel>> getTransactions({required String account, String cursor = '',required int size, Function(String err)? error}) async {
     final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
     final String? wallet = await localSaveUseCase.loadPublicKey();
     final Completer<List<TransactionModel>> completer = Completer();
@@ -109,7 +109,7 @@ class WalletsUseCase extends BaseUseCase {
     }
     final Map<String, dynamic> tempMap = {
       'cursor': cursor,
-      'size': 5,
+      'size': size,
     }..removeWhere((key, value) => value == '');
 
     getNetWorkHelper().execute<List<TransactionEntity>>((cancelToken) => _transaction.getTransactions(cancelToken, wallet!, account, tempMap), (value) {

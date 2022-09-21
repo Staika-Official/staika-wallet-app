@@ -21,6 +21,7 @@ class WalletDetailListController extends BaseCoinGetXController with ScrollContr
   final RxString nickName = RxString('');
   final RxString publicKey = RxString('');
   final RxBool showTopButton = RxBool(false);
+  final RxBool isNextSearch = RxBool(true);
 
   @override
   List<BaseUseCase> creationUseCase() {
@@ -31,21 +32,30 @@ class WalletDetailListController extends BaseCoinGetXController with ScrollContr
   void onInit() {
     super.onInit();
     registerListScrollController(ScrollController());
-    setListScrollController(getScrollController(), () => getDetailList(cursor: list.last.signature), animated: showTopButton, animatedOffSet: 400);
+    setListScrollController(getScrollController(), () {
+      if (isNextSearch.value) {
+        getDetailList(cursor: list.last.signature);
+      }
+    } , animated: showTopButton, animatedOffSet: 400);
     RxEventBus.getInstance().oneEventRegisterListener(this);
   }
 
   getDetailList({String cursor = ''}) async {
     if (walletItem.value.publicKey.isNotEmpty) {
       final String account = walletItem.value.publicKey;
-
-      list.addAll(await _walletsUseCase.getTransactions(
+      if(cursor.isEmpty){
+        list.clear();
+      }
+      const pageSize = 5;
+      final List<TransactionModel> tempList = await _walletsUseCase.getTransactions(
           account: account,
+          size: pageSize,
           cursor: cursor,
           error: (error) {
             sendErrorMessage(error);
-          }));
-
+          });
+      isNextSearch.value = tempList.isNotEmpty;
+      list.addAll(tempList);
     }
   }
 
