@@ -87,16 +87,13 @@ class Login extends BaseViewWidget<LoginController> {
                     ),
                     Padding(
                       padding: const EdgeInsets.only(top: 16, bottom: 20),
-                      child: Visibility(
-                        visible: Platform.isAndroid,
-                        child: LoginButton(
-                            key: const Key(TestNameKey.googleLogin),
-                            filename: 'social_login_google',
-                            onTap: () {
-                              _login(SocialType.GOOGLE);
-                              // controller!.login(SocialType.GOOGLE);
-                            }),
-                      ),
+                      child: LoginButton(
+                          key: const Key(TestNameKey.googleLogin),
+                          filename: 'social_login_google',
+                          onTap: () {
+                            _login(SocialType.GOOGLE);
+                            // controller!.login(SocialType.GOOGLE);
+                          }),
                     ),
                   ],
                 ),
