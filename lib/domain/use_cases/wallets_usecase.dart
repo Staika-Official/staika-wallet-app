@@ -267,7 +267,7 @@ class WalletsUseCase extends BaseUseCase {
           break;
       }
       completer.complete(value);
-    });
+    },error: (error) => completer.completeError(error));
     return completer.future;
   }
 
