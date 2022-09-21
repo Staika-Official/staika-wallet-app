@@ -54,7 +54,7 @@ class WalletDetailListController extends BaseCoinGetXController with ScrollContr
           error: (error) {
             sendErrorMessage(error);
           });
-      isNextSearch.value = tempList.isNotEmpty;
+      isNextSearch.value = pageSize <= tempList.length;
       list.addAll(tempList);
     }
   }
