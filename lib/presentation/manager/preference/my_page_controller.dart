@@ -73,10 +73,26 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin {
   }
 
   void pickImage() async {
-    pickedImage.value = await _picker.pickImage(
+    XFile? image = await _picker.pickImage(
       source: ImageSource.gallery,
-      imageQuality: 50,
+      maxHeight: 1080,
+      maxWidth: 1920,
+      imageQuality: 100,
     );
+
+    if(image == null){
+      sendErrorMessage('지원되지 않는 파일이거나, 파일의 용량이 너무 큽니다.');
+      return;
+    }
+
+    Uint8List size = await image.readAsBytes();
+    double mb = size.lengthInBytes / (1024 * 1024);
+    if(mb > 2){
+      sendErrorMessage('해당 파일은 업로드 제한 용량을 초과하였습니다.');
+      return;
+    }
+
+    pickedImage.value = image;
   }
 
   void copyWalletAddress() {
@@ -102,6 +118,43 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin {
     MemberUpdateModel updateUserModel = MemberUpdateModel(id: user.value.id);
 
     if (pickedImage.value != null) {
+      dio.MultipartFile profileImage = await dio.MultipartFile.fromFile(pickedImage.value!.path);
+      dio.FormData formData = dio.FormData.fromMap({
+        'profileImage': profileImage,
+      });
+      _memberUseCase.postProfileImage(user.value, formData).then((value) {
+        user.update((user) {
+          user!.profileImageUrl = value.profileImageUrl;
+        });
+        updateUserModel.profileImageUrl = user.value.profileImageUrl;
+
+        if (user.value.email != user.value.nickname) {
+          updateUserModel.nickname = user.value.nickname;
+        }
+        _memberUseCase.updateMemberInfo(updateUserModel).then((value) {
+          initNickName.value = value.nickname;
+          RxEventBus.getInstance().postEvent(MemberUserModel.fromJson(value.toJson()));
+        }, onError: (errMsg) {
+          updateNickName(initNickName.value);
+          errorFunc(errMsg);
+        });
+        toggleEditMode();
+        }, onError: (error) => sendErrorMessage(error));
+    }else if(user.value.email != user.value.nickname){
+      updateUserModel.nickname = user.value.nickname;
+      _memberUseCase.updateMemberInfo(updateUserModel).then((value) {
+        initNickName.value = value.nickname;
+        RxEventBus.getInstance().postEvent(MemberUserModel.fromJson(value.toJson()));
+      }, onError: (errMsg) {
+        updateNickName(initNickName.value);
+        errorFunc(errMsg);
+      });
+      toggleEditMode();
+    }
+
+    /////////////////////////////////////////////////////////////
+    /*
+    if (pickedImage.value != null) {
       await postProfileImage();
       updateUserModel.profileImageUrl = user.value.profileImageUrl;
       await Future.delayed(const Duration(seconds: 1));
@@ -120,6 +173,7 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin {
       });
     }
     toggleEditMode();
+    */
   }
 
   Future<void> postProfileImage() async {
