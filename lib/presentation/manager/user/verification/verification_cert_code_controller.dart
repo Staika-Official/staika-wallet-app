@@ -90,7 +90,7 @@ class VerificationCertCodeController extends BaseGetXController {
   void _startTimer() {
     _timer.cancel();
     errorMsg.value = '';
-    countdownTime.value = const Duration(minutes: 10);
+    countdownTime.value = const Duration(minutes: 3);
 
     _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
       countdownTime.value = countdownTime.value - const Duration(seconds: 1);
