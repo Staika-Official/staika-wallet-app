@@ -59,7 +59,7 @@ class LoginController extends BaseGetXController {
           break;
       }
       completer.complete(false);
-    }, onError: (error) => sendErrorMessage(error));
+    }, onError: (error) => sendErrorMessage(error.toString()));
 
     return completer.future;
   }

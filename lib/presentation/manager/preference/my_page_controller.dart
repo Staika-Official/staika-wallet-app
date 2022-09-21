@@ -81,7 +81,7 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin {
     );
 
     if(image == null){
-      sendErrorMessage('지원되지 않는 파일이거나, 파일의 용량이 너무 큽니다.');
+      sendErrorMessage('지원되지 않는 파일이거나, 업로드 제한 용량을 초과하였습니다.');
       return;
     }
 
@@ -151,29 +151,6 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin {
       });
       toggleEditMode();
     }
-
-    /////////////////////////////////////////////////////////////
-    /*
-    if (pickedImage.value != null) {
-      await postProfileImage();
-      updateUserModel.profileImageUrl = user.value.profileImageUrl;
-      await Future.delayed(const Duration(seconds: 1));
-    }
-
-    if ((user.value.email != user.value.nickname) || pickedImage.value != null) {
-      if (user.value.email != user.value.nickname) {
-        updateUserModel.nickname = user.value.nickname;
-      }
-      _memberUseCase.updateMemberInfo(updateUserModel).then((value) {
-        initNickName.value = value.nickname;
-        RxEventBus.getInstance().postEvent(MemberUserModel.fromJson(value.toJson()));
-      }, onError: (errMsg) {
-        updateNickName(initNickName.value);
-        errorFunc(errMsg);
-      });
-    }
-    toggleEditMode();
-    */
   }
 
   Future<void> postProfileImage() async {

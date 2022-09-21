@@ -30,6 +30,7 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
               child: RefreshIndicator(
                 onRefresh: () => controller.getDetailList(),
                 child: CustomScrollView(
+                  physics: const AlwaysScrollableScrollPhysics(),
                   controller: controller.getScrollController(),
                   slivers: <Widget>[
                     SliverAppBar(
