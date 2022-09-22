@@ -80,8 +80,8 @@ class PreferenceSearchMemberSelectEvent{
 
 class AddToFavouriteCompletionEvent{
   final SendModel item;
-
-  AddToFavouriteCompletionEvent({required this.item });
+  final bool isEdit;
+  AddToFavouriteCompletionEvent({required this.item , this.isEdit = false });
 }
 
 class PreferenceSearchMemberTabSelectEvent{

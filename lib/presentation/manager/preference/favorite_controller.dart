@@ -42,6 +42,13 @@ class FavoriteController extends BaseGetXController
     isReloading.listen((event) {
       try {
         final item = friends.where((p0) => p0.publicKey == event.item.publicKey).first;
+        if(event.isEdit){
+          final index = friends.indexOf(item);
+          friends.removeAt(index);
+          friends.insert(index, event.item);
+          friends.refresh();
+          return;
+        }
         friends.remove(item);
         friends.refresh();
       } catch (e) {

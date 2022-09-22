@@ -74,7 +74,7 @@ class FavoriteAddressEditController extends BaseGetXController {
         walletName: value.walletName,
         viewType: value.email.isEmpty ? 2 : 3,
       );
-      final AddToFavouriteCompletionEvent event = AddToFavouriteCompletionEvent(item: model);
+      final AddToFavouriteCompletionEvent event = AddToFavouriteCompletionEvent(item: model,isEdit: true);
       RxEventBus.getInstance().postEvent(event);
     }, onError: (error) => {sendErrorMessage(error)});
   }
