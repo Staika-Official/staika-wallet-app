@@ -42,8 +42,8 @@ mixin SendListTileMixin {
       leading: _getProfileImageAsset(item.profileImageUrl),
       horizontalTitleGap: 0,
       visualDensity: const VisualDensity(horizontal: 0),
-      title: Container(
-        margin: const EdgeInsets.only(left: 10),
+      title: Padding(
+        padding: const EdgeInsets.only(left: 10),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -105,9 +105,12 @@ mixin SendListTileMixin {
       leading: _getProfileImageAsset(item.profileImageUrl),
       horizontalTitleGap: 0,
       visualDensity: const VisualDensity(horizontal: 0),
-      title: Text(
-        item.publicKey,
-        overflow: TextOverflow.ellipsis,
+      title: Padding(
+        padding: const EdgeInsets.only(left: 10),
+        child: Text(
+          item.publicKey,
+          overflow: TextOverflow.ellipsis,
+        ),
       ),
       trailing: Container(
         width: 30,

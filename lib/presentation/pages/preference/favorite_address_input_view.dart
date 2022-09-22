@@ -130,8 +130,9 @@ class FavoriteAddressInputView extends BaseViewWidget<FavoriteAddressInputContro
                     15,
                   ),
                 ),
-                onPressed: controller.isValid.isTrue ? () {
+                onPressed: controller.isValid.isTrue ? () async{
                   FocusScope.of(getContext()).requestFocus(FocusNode());
+                  await Future.delayed(const Duration(milliseconds: 100));
                   controller.addToFavourite();
                 } : null,
                 child: const Text(
