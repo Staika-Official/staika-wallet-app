@@ -46,7 +46,7 @@ class FavoriteTabView extends BaseViewWidget<FavoriteTabController> {
                           Get.back();
                         },
                         child: SizedBox(
-                          child: SvgPicture.asset('assets/images/icons/icon_close_white.svg'),
+                          child: SvgPicture.asset('assets/images/icons/icon_close_white.svg', width: 30, height: 30),
                         ),
                       ),
                     ),
