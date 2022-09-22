@@ -198,10 +198,10 @@ class Preferences extends BaseViewWidget<PreferenceController> {
                   title: '표시 통화 선택',
                   onTap: () => Get.toNamed(Routes.preferenceCurrency),
                 ),
-                PreferenceItem(
+                /*PreferenceItem(
                   title: '즐겨찾기',
                   onTap: () => Get.toNamed(Routes.preferenceFavourite),
-                ),
+                ),*/
                 Obx(() {
                   return PreferenceItem(
                     title: '본인인증',
