@@ -28,7 +28,7 @@ class SendCoinCompletionController extends BaseCoinGetXController implements OnE
   RxString remainBalanceCurrency = RxString('');
   RxString remainSolBalance = RxString('');
   RxString remainSolBalanceCurrency = RxString('');
-
+  RxString sendCoin = RxString('');
   @override
   onInit() {
     super.onInit();
@@ -96,7 +96,11 @@ class SendCoinCompletionController extends BaseCoinGetXController implements OnE
   void onEvent(PriceEvent e) {
     setCurrencyWalletItem(e.itemModel);
     priceEvent.value = e;
+    sendCoin.value = priceEvent.value.amount.toString();
     _setUIData();
+    if (priceEvent.value.amount.toString().contains('e')) {
+      sendCoin.value = priceEvent.value.amount.toStringAsFixed(int.parse(priceEvent.value.amount.toString().characters.last));
+    }
 
     sendTransfer(account: priceEvent.value.itemModel.publicKey, destination: priceEvent.value.sendModel.publicKey, secretKey: priceEvent.value.secretKey, amount: priceEvent.value.amount);
   }

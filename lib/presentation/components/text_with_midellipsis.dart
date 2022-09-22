@@ -68,7 +68,7 @@ class TextWithMidEllipsis extends StatelessWidget {
             ],
           );
         }
-        return isFirstAndLastBold ? Row(children: [
+        return isFirstAndLastBold && data.length >= 20 ? Row(children: [
           Text(tempFirstText,style: tempStyle,),
           Text(tempCenterText, style: style,),
           Text(tempLastText,style: tempStyle,),
