@@ -188,7 +188,10 @@ class MyPage extends BaseViewWidget<MyPageController> {
                                         Radius.circular(13),
                                       ),
                               ),
-                              onPressed: () => controller.updateMemberInfo((error) => toast(msg: error)),
+                              onPressed: () => controller.updateMemberInfo((error) {
+                                FocusScope.of(getContext()).requestFocus(FocusNode());
+                                toast(msg: error);
+                              } ),
                               child: const Text(
                                 '확인',
                                 style: TextStyle(

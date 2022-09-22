@@ -133,9 +133,9 @@ mixin SendListTileMixin {
   }
 
 
-  void popUpToast(bool isFavorite){
-    if(_showToast.value != null){
-      _showToast.value!(msg: isFavorite ? '즐겨찾기가 추가 되었습니다.' : '즐겨찾기가 해제 되었습니다.');
+  void popUpToast(SendModel item) {
+    if (_showToast.value != null) {
+      _showToast.value!(msg: item.isFavorite ? '즐겨찾기가 추가 되었습니다.' : '즐겨찾기가 해제 되었습니다.');
     }
   }
 }

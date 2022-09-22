@@ -79,9 +79,9 @@ class PreferenceSearchMemberSelectEvent{
 }
 
 class AddToFavouriteCompletionEvent{
-  final bool reload;
+  final SendModel item;
 
-  AddToFavouriteCompletionEvent({this.reload = true});
+  AddToFavouriteCompletionEvent({required this.item });
 }
 
 class PreferenceSearchMemberTabSelectEvent{

@@ -1,4 +1,5 @@
 import 'package:flutter/src/widgets/framework.dart';
+import 'package:staika_app/data/models/send_model.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/components/mixin/search_member_mixin.dart';
 import 'package:staika_app/presentation/components/mixin/send_list_tile_mixin.dart';
@@ -12,9 +13,9 @@ class FavoriteSearchMemberComponent extends BaseViewWidget<FavoriteSearchMemberC
   FavoriteSearchMemberComponent({Key? key}) : super(key: key, controller: FavoriteSearchMemberController(), useDefaultContainer: false);
 
   @override
-  void popUpToast(bool isFavorite) {
+  void popUpToast(SendModel item) {
     // super.popUpToast(isFavorite);
-    controller!.favoriteReLoading();
+    controller!.favoriteChangItem(item);
   }
 
   @override

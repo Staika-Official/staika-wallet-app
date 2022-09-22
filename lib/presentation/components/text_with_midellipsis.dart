@@ -39,7 +39,7 @@ class TextWithMidEllipsis extends StatelessWidget {
               isFirstAndLastBold ? Text(firstText ,style: tempStyle,) : const SizedBox(),
               Flexible(
                 child:  Text(
-                  nextText,
+                  isFirstAndLastBold ?  nextText : data.fixOverflowEllipsis,
                   style: style,
                   textAlign: textAlign,
                   overflow: TextOverflow.ellipsis,

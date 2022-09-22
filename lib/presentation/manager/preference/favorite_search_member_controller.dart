@@ -15,8 +15,8 @@ class FavoriteSearchMemberController extends SendMemberComponentController{
     // RxEventBus.getInstance().postEvent(event);
     // RxEventBus.getInstance().postOneEvent(event);
   }
-  void favoriteReLoading(){
-    RxEventBus.getInstance().postEvent(AddToFavouriteCompletionEvent());
+  void favoriteChangItem(SendModel item){
+    RxEventBus.getInstance().postEvent(AddToFavouriteCompletionEvent(item: item));
   }
 
 }

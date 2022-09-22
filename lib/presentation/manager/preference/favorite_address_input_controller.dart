@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/core/event/event_model.dart';
 import 'package:staika_app/core/event/on_event/on_event_listener_impl.dart';
@@ -67,7 +68,21 @@ class FavoriteAddressInputController extends BaseGetXController with KeyboardVis
       final PreferenceSearchMemberSelectEvent selectEvent = PreferenceSearchMemberSelectEvent(SendModel());
       RxEventBus.getInstance().postOneEvent(selectEvent);
       Get.back();
-      final AddToFavouriteCompletionEvent event = AddToFavouriteCompletionEvent();
+      final SendModel model = SendModel(
+        publicKey: value.publicKey,
+        userId: value.userId,
+        favoritesName: value.favoritesName,
+        email: value.email,
+        favoritesId: value.favoritesId,
+        nickname: value.nickname,
+        profileImageUrl: value.profileImageUrl,
+        walletId: value.walletId,
+        isFavorite: value.favoritesName.isNotEmpty,
+        whereType: WhereFromSelectMemberType.favorite,
+        walletName: value.walletName,
+        viewType: value.email.isEmpty ? 2 : 3,
+      );
+      final AddToFavouriteCompletionEvent event = AddToFavouriteCompletionEvent(item: model);
       RxEventBus.getInstance().postEvent(event);
     }, onError: (error) => {sendErrorMessage(error)});
   }

@@ -19,16 +19,16 @@ class FavoriteController extends BaseGetXController
     implements SelectFavoriteImp<SendModel> {
   final SendUseCase _sendUseCase = SendUseCase();
   final RxList<SendModel> friends = List<SendModel>.empty().obs;
-  final Rx<AddToFavouriteCompletionEvent> isReloading = Rx(AddToFavouriteCompletionEvent());
+  final Rx<AddToFavouriteCompletionEvent> isReloading = Rx(AddToFavouriteCompletionEvent(item: SendModel()));
   late OnPreferenceAddToFavouriteCompletionEvent  onPreferenceAddToFavouriteCompletionEvent;
-  Function(bool isFavorite)? _favoriteCallBack;
+  Function(SendModel item)? _favoriteCallBack;
 
   @override
   List<BaseUseCase> creationUseCase() {
     return [_sendUseCase];
   }
 
-  setFavoriteCallBack(Function(bool isFavorite ) favoriteCallBack){
+  setFavoriteCallBack(Function(SendModel item) favoriteCallBack){
 
     _favoriteCallBack = favoriteCallBack;
   }
@@ -40,7 +40,24 @@ class FavoriteController extends BaseGetXController
     getFavoriteList();
     onPreferenceAddToFavouriteCompletionEvent = OnPreferenceAddToFavouriteCompletionEvent(isReloading);
     isReloading.listen((event) {
-      getFavoriteList();
+      try {
+        final item = friends.where((p0) => p0.publicKey == event.item.publicKey).first;
+        friends.remove(item);
+        friends.refresh();
+      } catch (e) {
+        if(friends.isNotEmpty){
+          final lastItem = friends.last;
+          event.item.idx = lastItem.idx++;
+        }else{
+          event.item.idx = 0;
+        }
+        event.item.isFavorite = true;
+        friends.add(event.item);
+        friends.refresh();
+      }
+
+
+      // friends.add(event.item);
     });
   }
 
@@ -59,7 +76,7 @@ class FavoriteController extends BaseGetXController
   selectFavorite(SendModel item) async {
     _sendUseCase.selectFavorite(friends, item).then((value) {
       if (_favoriteCallBack != null) {
-        _favoriteCallBack!(item.isFavorite);
+        _favoriteCallBack!(item);
       }
       friends.value = value;
     }, onError: (error) => sendErrorMessage(error));

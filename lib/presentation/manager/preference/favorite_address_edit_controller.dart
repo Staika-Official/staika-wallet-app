@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/core/event/event_model.dart';
-import 'package:staika_app/core/event/on_event/on_event_listener_impl.dart';
 import 'package:staika_app/data/models/send_model.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/send_usecase.dart';
@@ -60,7 +60,21 @@ class FavoriteAddressEditController extends BaseGetXController {
   void editToFavourite() {
     _sendUseCase.editFavorite(_sendModel.favoritesId, walletAddress.value, favoriteName.value).then((value) {
       Get.back();
-      final AddToFavouriteCompletionEvent event = AddToFavouriteCompletionEvent();
+      final SendModel model = SendModel(
+        publicKey: value.publicKey,
+        userId: value.userId,
+        favoritesName: value.favoritesName,
+        email: value.email,
+        favoritesId: value.favoritesId,
+        nickname: value.nickname,
+        profileImageUrl: value.profileImageUrl,
+        walletId: value.walletId,
+        isFavorite: value.favoritesName.isNotEmpty,
+        whereType: WhereFromSelectMemberType.favorite,
+        walletName: value.walletName,
+        viewType: value.email.isEmpty ? 2 : 3,
+      );
+      final AddToFavouriteCompletionEvent event = AddToFavouriteCompletionEvent(item: model);
       RxEventBus.getInstance().postEvent(event);
     }, onError: (error) => {sendErrorMessage(error)});
   }
