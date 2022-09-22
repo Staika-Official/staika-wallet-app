@@ -23,7 +23,6 @@ class FavoriteSearchMemberComponent extends BaseViewWidget<FavoriteSearchMemberC
     controller?.setFavoriteCallBack(popUpToast);
     return searchMemberUI(controller!, (errorMsg) => showSnackBar(contentText: errorMsg, bottom: 20),
             (context, index) => getRecentWidget(item: controller.friends[index],
-                toastFunc: toast,
                 imp: controller, onClick: () => controller.selectMember(controller.friends[index])));
   }
 

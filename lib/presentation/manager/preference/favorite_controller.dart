@@ -27,11 +27,11 @@ class FavoriteController extends BaseGetXController
   List<BaseUseCase> creationUseCase() {
     return [_sendUseCase];
   }
-
-  setFavoriteCallBack(Function(SendModel item) favoriteCallBack){
-
-    _favoriteCallBack = favoriteCallBack;
-  }
+  //
+  // setFavoriteCallBack(Function(SendModel item) favoriteCallBack){
+  //
+  //   _favoriteCallBack = favoriteCallBack;
+  // }
 
   @override
   void onInit() {
