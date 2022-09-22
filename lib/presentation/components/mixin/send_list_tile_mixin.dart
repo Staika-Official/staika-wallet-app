@@ -40,6 +40,8 @@ mixin SendListTileMixin {
   ) {
     return ListTile(
       leading: _getProfileImageAsset(item.profileImageUrl),
+      horizontalTitleGap: 0,
+      visualDensity: const VisualDensity(horizontal: 0),
       title: Container(
         margin: const EdgeInsets.only(left: 10),
         child: Column(
@@ -57,15 +59,15 @@ mixin SendListTileMixin {
         ),
       ),
       trailing: Container(
-        width: 24,
-        height: 24,
-        margin: const EdgeInsets.only(left: 20),
+        width: 30,
+        height: 30,
+        // margin: const EdgeInsets.only(left: 20),
         child: InkWell(
           borderRadius: BorderRadius.circular(24),
           onTap: () => imp.selectFavorite(item),
           child: SizedBox(
-            width: 24,
-            height: 24,
+            width: 30,
+            height: 30,
             child: Image.asset(
               item.isFavorite ? 'assets/images/ic_bookmark_on.png' : 'assets/images/ic_bookmark_off.png',
             ),
@@ -101,20 +103,22 @@ mixin SendListTileMixin {
   ) {
     return ListTile(
       leading: _getProfileImageAsset(item.profileImageUrl),
+      horizontalTitleGap: 0,
+      visualDensity: const VisualDensity(horizontal: 0),
       title: Text(
         item.publicKey,
         overflow: TextOverflow.ellipsis,
       ),
       trailing: Container(
-        width: 24,
-        height: 24,
-        margin: const EdgeInsets.only(left: 20),
+        width: 30,
+        height: 30,
+        // margin: const EdgeInsets.only(left: 20),
         child: InkWell(
           borderRadius: BorderRadius.circular(24),
           onTap: () => imp.selectFavorite(item),
           child: SizedBox(
-            width: 24,
-            height: 24,
+            width: 30,
+            height: 30,
             child: Image.asset(
               item.isFavorite ? 'assets/images/ic_bookmark_on.png' : 'assets/images/ic_bookmark_off.png',
             ),
