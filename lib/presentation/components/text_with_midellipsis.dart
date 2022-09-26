@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 /// app-flutter
-/// Created by Lim JaeHyo 
+/// Created by Lim JaeHyo
 /// Date: 2022/08/17
 /// Time: 10:48 오전
 
@@ -15,17 +15,18 @@ class TextWithMidEllipsis extends StatelessWidget {
         Key? key,
         this.textAlign,
         this.style = const TextStyle(),
-        this.isFirstAndLastBold = false,
+        this.isFirstAndLastBold = true,
       }) : super(key: key);
 
   final textDirection = TextDirection.ltr;
+
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraint) {
-        final String tempFirstText = data.substring(0,3);
-        final String tempCenterText = data.substring(3,data.length-3);
-        final String tempLastText = data.substring(data.length-3,data.length);
+        final String tempFirstText = data.length <10 ? data : data.substring(0,3) ;
+        final String tempCenterText = data.length <10 ? data : data.substring(3,data.length-3)  ;
+        final String tempLastText = data.length <10 ? data : data.substring(data.length-3,data.length);
         final TextStyle tempStyle =  TextStyle(fontWeight: FontWeight.bold ,fontSize: style.fontSize );
         if (constraint.maxWidth <= _textSize(data, style).width) {
           var singleSize =  _textSize('A', style).width;
@@ -69,6 +70,7 @@ class TextWithMidEllipsis extends StatelessWidget {
           );
         }
         return isFirstAndLastBold && data.length >= 20 ? Row(children: [
+
           Text(tempFirstText,style: tempStyle,),
           Text(tempCenterText, style: style,),
           Text(tempLastText,style: tempStyle,),

@@ -1,17 +1,15 @@
+import 'package:dio/dio.dart' as dio;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:dio/dio.dart' as dio;
 import 'package:image_picker/image_picker.dart';
 import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/core/event/on_event/on_event_listener_impl.dart';
 import 'package:staika_app/data/models/member_update_model.dart';
 import 'package:staika_app/data/models/member_user_model.dart';
-import 'package:staika_app/domain/entity/member_user_entity.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/domain/use_cases/member_usecase.dart';
-import 'package:staika_app/presentation/components/mixin/base_view_mixin.dart';
 import 'package:staika_app/presentation/components/mixin/keyboard_visibility_mixin.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 

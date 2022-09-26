@@ -80,7 +80,7 @@ mixin SendListTileMixin {
       child: CircleAvatar(
         radius: 36,
         backgroundColor: Colors.white,
-        foregroundImage: imageName.isNotEmpty
+        foregroundImage: imageName.isNotEmpty && imageName.startsWith('http')
             ? CachedNetworkImageProvider(
                 imageName,
               )

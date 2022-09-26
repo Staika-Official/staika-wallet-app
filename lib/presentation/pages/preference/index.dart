@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
-import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/manager/preference/preference_controller.dart';
 
@@ -198,10 +197,10 @@ class Preferences extends BaseViewWidget<PreferenceController> {
                   title: '표시 통화 선택',
                   onTap: () => Get.toNamed(Routes.preferenceCurrency),
                 ),
-                /*PreferenceItem(
+                PreferenceItem(
                   title: '즐겨찾기',
                   onTap: () => Get.toNamed(Routes.preferenceFavourite),
-                ),*/
+                ),
                 Obx(() {
                   return PreferenceItem(
                     title: '본인인증',

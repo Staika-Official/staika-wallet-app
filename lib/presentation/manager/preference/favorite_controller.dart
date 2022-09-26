@@ -5,6 +5,7 @@ import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/core/event/event_model.dart';
 import 'package:staika_app/core/event/on_event/on_event_listener_impl.dart';
 import 'package:staika_app/data/models/send_model.dart';
+import 'package:staika_app/data/repositories/local_repository.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/send_usecase.dart';
 import 'package:staika_app/presentation/components/mixin/keyboard_visibility_mixin.dart';
@@ -70,7 +71,8 @@ class FavoriteController extends BaseGetXController
 
   @override
   selectMember(SendModel member) {
-    Get.bottomSheet(isScrollControlled: true,FavoriteEditView(model: member));
+    Get.to(()=> FavoriteEditView(model: member),opaque: false,transition: Transition.downToUp,fullscreenDialog: true);
+    // Get.bottomSheet(isScrollControlled: true,FavoriteEditView(model: member));
   }
 
   @override
@@ -90,6 +92,7 @@ class FavoriteController extends BaseGetXController
   }
 
 
+
   getFavoriteList() {
     _sendUseCase
         .getFavoriteList()
@@ -102,8 +105,12 @@ class FavoriteController extends BaseGetXController
   }
 
   void addFavoriteView(BuildContext context) {
-    Get.bottomSheet(isScrollControlled: true,
-        FavoriteTabView()
-    );
+    Get.to(()=> FavoriteTabView(),opaque: false,transition: Transition.downToUp,fullscreenDialog: true);
+    // Get.bottomSheet(isScrollControlled: true,
+    //     FavoriteTabView()
+    // );
   }
+
+
+
 }
