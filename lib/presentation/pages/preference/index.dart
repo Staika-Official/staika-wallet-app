@@ -262,11 +262,13 @@ class Preferences extends BaseViewWidget<PreferenceController> {
                   title: '로그아웃',
                   onTap: () => showLogoutConfirmation(),
                 ),
-                const PreferenceItem(
-                  title: '버전정보',
-                  type: ItemType.descriptive,
-                  description: 'v1.0.0',
-                ),
+                Obx(() {
+                  return PreferenceItem(
+                    title: '버전정보',
+                    type: ItemType.descriptive,
+                    description: controller!.version.value,
+                  );
+                }),
               ],
             ),
           ),
