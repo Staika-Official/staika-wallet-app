@@ -193,11 +193,11 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
                           width: 36,
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(20),
-                            child: CachedNetworkImage(
+                            child: controller.logoUrl.value.isNotEmpty && controller.logoUrl.value.startsWith('http') ?CachedNetworkImage(
                               imageUrl: controller.logoUrl.value,
                               placeholder: (context, url) => const CircularProgressIndicator(),
                               errorWidget: (context, url, error) => const Icon(Icons.error),
-                            ),
+                            ) : const SizedBox(),
                           ),
                         ),
                         Visibility(

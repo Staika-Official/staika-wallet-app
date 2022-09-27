@@ -36,7 +36,7 @@ class SendCoinCompletionView extends BaseViewWidget<SendCoinCompletionController
                       margin: const EdgeInsets.only(top: 20),
                       width: 90,
                       height: 90,
-                      child: controller.finishNetwork.isTrue ? Lottie.asset(controller.animationSrc.value, repeat: false) : const Spacer(),
+                      child: controller.finishNetwork.isTrue ? Lottie.asset(controller.animationSrc.value, repeat: false) : const SizedBox(),
                     );
                   }),
                   Container(
