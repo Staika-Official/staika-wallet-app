@@ -1,5 +1,8 @@
 import 'package:get/get.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:staika_app/core/constants/enums.dart';
+import 'package:staika_app/core/firebase/remote_config.dart';
+import 'package:staika_app/core/helpers.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 
 /// app-flutter
@@ -13,11 +16,45 @@ class AuthService extends GetxService {
   final Rx<SocialType> socialType = Rx(SocialType.EMPTY);
   final Rx<SignInStep> signInStep = Rx(SignInStep.init);
   final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
+  bool _isForceUpdate = false;
+  get isForceUpdate => _isForceUpdate;
+  bool _hasUpdate = false;
+  get hasUpdate => _hasUpdate;
 
   AuthService() {
     _checkHasToken().then((value) => hasToken.value = value);
     _socialType().then((value) => socialType.value = value);
     _signInStep().then((value) => signInStep.value = value);
+    _updateCheck('latest_app_version').then((value) => _hasUpdate = value);
+    _updateCheck('minimum_app_version').then((value) => _isForceUpdate = value);
+  }
+
+  postponeUpdate(){
+    _hasUpdate = false;
+  }
+
+  Future<bool> _updateCheck(String key) async{
+    dynamic remoteAppVersion = getConfig(dataType: ConfigType.string, configKey: key);
+    PackageInfo packageInfo = await PackageInfo.fromPlatform();
+
+    List<int> splitVersionString(String versionString) {
+      return versionString.split('.').map((element) => int.parse(element)).toList();
+    }
+
+    List<int> minAppVersion = splitVersionString(remoteAppVersion);
+    List<int> deviceAppVersion = splitVersionString(packageInfo.version);
+
+    bool isUnderMinVersion = false;
+
+    for (int i = 0; i < minAppVersion.length; i++) {
+      if (minAppVersion[i] > deviceAppVersion[i]) {
+        isUnderMinVersion = true;
+        break;
+      } else if (minAppVersion[i] < deviceAppVersion[i]) {
+        break;
+      }
+    }
+    return isUnderMinVersion;
   }
 
   Future<bool> _checkHasToken() async {
