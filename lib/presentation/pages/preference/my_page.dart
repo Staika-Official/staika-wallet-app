@@ -155,7 +155,7 @@ class MyPage extends BaseViewWidget<MyPageController> {
                               ),
                               InkWell(
                                 borderRadius: BorderRadius.circular(50),
-                                onTap: () => controller.toggleEditMode(textController: _nickname_controller),
+                                onTap: () => controller.modify(),
                                 child: SvgPicture.asset('assets/images/icons/icon_edit.svg'),
                               ),
                             ],

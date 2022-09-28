@@ -17,6 +17,7 @@ import 'package:staika_app/presentation/pages/preference/accordion_board.dart';
 import 'package:staika_app/presentation/pages/preference/favorite.dart';
 import 'package:staika_app/presentation/pages/preference/index.dart';
 import 'package:staika_app/presentation/pages/preference/my_page.dart';
+import 'package:staika_app/presentation/pages/preference/my_page_edit.dart';
 import 'package:staika_app/presentation/pages/preference/notification_alert.dart';
 import 'package:staika_app/presentation/pages/preference/select_currency.dart';
 import 'package:staika_app/presentation/pages/terms/index.dart';
@@ -64,6 +65,7 @@ class Routes {
   static const String preferenceNotificationAlert = '/preferences/notification';
   static const String preferenceBoard = '/preferences/board/:boardType';
   static const String myPage = '/my-page';
+  static const String myPageEdit = '/my-page/edit';
   static const String withdrawAccount = '/withdraw';
   static const String withdrawComplete = '/withdraw-complete';
   static const String terms = '/terms/:termType';
@@ -115,6 +117,7 @@ class Routes {
     GetPage(name: Routes.preferenceBoard, page: () => _flavorBanner(child:AccordionBoard(), show: F.appFlavor!.name == Flavor.DEV.name || F.appFlavor!.name == Flavor.STAGE.name)),
     GetPage(name: Routes.preferenceNotificationAlert, page: () => _flavorBanner(child:NotificationAlert(), show: F.appFlavor!.name == Flavor.DEV.name || F.appFlavor!.name == Flavor.STAGE.name)),
     GetPage(name: Routes.myPage, page: () => _flavorBanner(child:MyPage(), show: F.appFlavor!.name == Flavor.DEV.name || F.appFlavor!.name == Flavor.STAGE.name)),
+    GetPage(name: Routes.myPageEdit, page: () => _flavorBanner(child:MyPageEdit(), show: F.appFlavor!.name == Flavor.DEV.name || F.appFlavor!.name == Flavor.STAGE.name)),
     GetPage(name: Routes.withdrawAccount, page: () => _flavorBanner(child:WithdrawAccount(), show: F.appFlavor!.name == Flavor.DEV.name || F.appFlavor!.name == Flavor.STAGE.name)),
     GetPage(name: Routes.withdrawComplete, page: () => _flavorBanner(child:const WithdrawComplete(), show: F.appFlavor!.name == Flavor.DEV.name || F.appFlavor!.name == Flavor.STAGE.name)),
     GetPage(name: Routes.terms, page: () => _flavorBanner(child:Terms(), show: F.appFlavor!.name == Flavor.DEV.name || F.appFlavor!.name == Flavor.STAGE.name)),
