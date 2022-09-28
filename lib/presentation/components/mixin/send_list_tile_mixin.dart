@@ -16,13 +16,14 @@ mixin SendListTileMixin {
     required SendModel item,
     required SelectFavoriteImp imp,
     GestureTapCallback? onClick,
+    Function({required String msg})? toast,
   }) {
     switch (item.viewType) {
       case 1:
       case 2:
-        return _addressWidget(item, imp, onClick);
+        return _addressWidget(item, imp, onClick, toast);
       case 3:
-        return _emailTypeWidget(item, imp, onClick);
+        return _emailTypeWidget(item, imp, onClick, toast);
       default:
         return Container();
     }
@@ -32,6 +33,7 @@ mixin SendListTileMixin {
     SendModel item,
     SelectFavoriteImp imp,
     GestureTapCallback? onClick,
+    Function({required String msg})? toast,
   ) {
     return ListTile(
       leading: _getProfileImageAsset(item.profileImageUrl),
@@ -53,13 +55,13 @@ mixin SendListTileMixin {
           ],
         ),
       ),
-      trailing: Container(
+      trailing: SizedBox(
         width: 30,
         height: 30,
         // margin: const EdgeInsets.only(left: 20),
         child: InkWell(
           borderRadius: BorderRadius.circular(24),
-          onTap: () => imp.selectFavorite(item),
+          onTap: () => imp.selectFavorite(item, toast: toast),
           child: SizedBox(
             width: 30,
             height: 30,
@@ -95,6 +97,7 @@ mixin SendListTileMixin {
     SendModel item,
     SelectFavoriteImp imp,
     GestureTapCallback? onClick,
+    Function({required String msg})? toast,
   ) {
     return ListTile(
       leading: _getProfileImageAsset(item.profileImageUrl),
@@ -113,7 +116,7 @@ mixin SendListTileMixin {
         // margin: const EdgeInsets.only(left: 20),
         child: InkWell(
           borderRadius: BorderRadius.circular(24),
-          onTap: () => imp.selectFavorite(item),
+          onTap: () =>  imp.selectFavorite(item, toast: toast),
           child: SizedBox(
             width: 30,
             height: 30,
@@ -127,10 +130,4 @@ mixin SendListTileMixin {
     );
   }
 
-
-  // void popUpToast(SendModel item) {
-  //   if (_showToast.value != null) {
-  //     _showToast.value!(msg: item.isFavorite ? '즐겨찾기가 추가 되었습니다.' : '즐겨찾기가 해제 되었습니다.');
-  //   }
-  // }
 }

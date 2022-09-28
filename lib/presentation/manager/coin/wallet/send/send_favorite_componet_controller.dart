@@ -10,7 +10,6 @@ import 'package:staika_app/core/event/event_model.dart';
 import 'package:staika_app/core/event/on_event/on_event_listener_impl.dart';
 import 'package:staika_app/data/models/send_model.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
-import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/domain/use_cases/send_usecase.dart';
 import 'package:staika_app/presentation/components/mixin/same_public_key_mixin.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/select_favorite_imp.dart';
@@ -54,7 +53,7 @@ class SendFavoriteComponentController extends BaseGetXController with SamePublic
   }
 
   @override
-  selectFavorite(SendModel item) async {
+  selectFavorite(SendModel item, {Function({required String msg})? toast}) {
     _sendUseCase.selectFavorite(favoriteList, item)
     .then((value) {
       favoriteList.value = value;

@@ -109,11 +109,7 @@ mixin BaseViewMixin {
     }
   }
   void toast({required String msg}){
-
-      try {
-        _fToast.value?.showToast(child: _showToast(msg));
-      } catch (e) {}
-
+   _fToast.value?.showToast(child: _showToast(msg));
   }
 
   Widget _showToast(String msg) {
