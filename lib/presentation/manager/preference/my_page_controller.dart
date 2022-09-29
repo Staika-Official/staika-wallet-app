@@ -181,7 +181,7 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin {
   }
 
   void modify(){
-    RxEventBus.getInstance().postOneEvent(OnEventMemberUserModel(user));
+    RxEventBus.getInstance().postOneEvent(MemberUserModel.fromJson(user.value.toJson()));
     Get.toNamed(Routes.myPageEdit);
   }
 }

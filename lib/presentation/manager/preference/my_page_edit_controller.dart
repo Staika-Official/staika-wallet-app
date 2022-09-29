@@ -14,7 +14,7 @@ import 'package:staika_app/presentation/components/mixin/keyboard_visibility_mix
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
 
-class MyPageEditController extends BaseGetXController with KeyboardVisibilityMixin implements OnEventListener<OnEventMemberUserModel>{
+class MyPageEditController extends BaseGetXController with KeyboardVisibilityMixin implements OnEventListener<MemberUserModel>{
   final ImagePicker _picker = ImagePicker();
   final Rx<XFile?> pickedImage = Rx(null);
   final Rx<MemberUserModel> user = Rx(MemberUserModel(id: -1));
@@ -38,6 +38,12 @@ class MyPageEditController extends BaseGetXController with KeyboardVisibilityMix
     registerKeyboardSubscription(initKeyboardVisibilityListener(isKeyboardVisible));
     address.value = (await _localSaveUseCase.loadPublicKey())!;
     RxEventBus.getInstance().oneEventRegisterListener(this);
+  }
+
+  @override
+  void onClose() {
+    nicknameController.dispose();
+    super.onClose();
   }
 
 
@@ -66,6 +72,7 @@ class MyPageEditController extends BaseGetXController with KeyboardVisibilityMix
   void updateNickName(nickname) {
     user.update((user) {
       user!.nickname = nickname;
+      print(user.nickname);
     });
   }
   void uploadImage(errorFunc) async{
@@ -79,13 +86,11 @@ class MyPageEditController extends BaseGetXController with KeyboardVisibilityMix
   void updateMember(errorFunc){
     MemberUpdateModel updateUserModel = MemberUpdateModel.fromJson(user.value.toJson());
 
-    if(user.value.email != user.value.nickname){
-      updateUserModel.nickname = user.value.nickname;
-      _memberUseCase.updateMemberInfo(updateUserModel).then((value) {
-        RxEventBus.getInstance().postEvent(MemberUserModel.fromJson(value.toJson()));
-        Get.back();
-      }, onError: (errMsg) => errorFunc(errMsg));
-    }
+    updateUserModel.nickname = user.value.nickname;
+    _memberUseCase.updateMemberInfo(updateUserModel).then((value) {
+      RxEventBus.getInstance().postEvent(MemberUserModel.fromJson(value.toJson()));
+      Get.back();
+    }, onError: (errMsg) => errorFunc(errMsg));
   }
   void updateMemberInfo(Function(String msg) errorFunc) async {
     if (user.value.nickname.length < 3) {
@@ -149,8 +154,8 @@ class MyPageEditController extends BaseGetXController with KeyboardVisibilityMix
   }
 
   @override
-  void onEvent(OnEventMemberUserModel e) {
-    user.value = e.user.value;
+  void onEvent(MemberUserModel e) {
+    user.value = e;
     nicknameController.text = user.value.nickname;
   }
 }

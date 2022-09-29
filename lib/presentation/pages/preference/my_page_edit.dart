@@ -8,7 +8,7 @@ import 'package:staika_app/presentation/manager/preference/my_page_edit_controll
 
 
 class MyPageEdit extends BaseViewWidget<MyPageEditController>{
-  MyPageEdit({super.key}) : super(controller: MyPageEditController(), disableSafeArea: false, backgroundColor: const Color(0xffF6F7F7));
+  MyPageEdit({Key? key}) : super(key: key, controller: MyPageEditController(), disableSafeArea: false, backgroundColor: const Color(0xffF6F7F7));
 
   @override
   Widget buildChildWidget(MyPageEditController? controller) {
@@ -141,10 +141,10 @@ class MyPageEdit extends BaseViewWidget<MyPageEditController>{
                           Radius.circular(13),
                         ),
                       ),
-                      onPressed: () => controller.updateMemberInfo((error) {
+                      onPressed: () {
                         FocusScope.of(getContext()).requestFocus(FocusNode());
-                        showSnackBar(contentText: error);
-                      } ),
+                        controller.updateMemberInfo((msg) => showSnackBar(contentText: msg));
+                      },
                       child: const Text(
                         '확인',
                         style: TextStyle(
