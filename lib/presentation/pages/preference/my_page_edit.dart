@@ -8,6 +8,8 @@ import 'package:staika_app/presentation/manager/preference/my_page_edit_controll
 
 
 class MyPageEdit extends BaseViewWidget<MyPageEditController>{
+  static const maxNicknameLength = 20;
+
   MyPageEdit({Key? key}) : super(key: key, controller: MyPageEditController(), disableSafeArea: false, backgroundColor: const Color(0xffF6F7F7));
 
   @override
@@ -108,13 +110,13 @@ class MyPageEdit extends BaseViewWidget<MyPageEditController>{
                               const TextSpan(
                                 text: ' / ',
                               ),
-                              TextSpan(text: controller.maxNickNameLength.toString()),
+                              TextSpan(text: maxNicknameLength.toString()),
                             ],
                           ),
                         ),
                       ),
                     ),
-                    maxLength: controller.maxNickNameLength,
+                    maxLength: maxNicknameLength,
                   ),
                 );
               }),
