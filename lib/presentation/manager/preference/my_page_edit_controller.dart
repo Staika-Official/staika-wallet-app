@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:typed_data';
 import 'package:dio/dio.dart' as dio;
 import 'package:flutter/material.dart';
@@ -19,6 +20,7 @@ class MyPageEditController extends BaseGetXController with KeyboardVisibilityMix
   final RxBool isKeyboardVisible = false.obs;
   final MemberUseCase _memberUseCase = MemberUseCase();
   final TextEditingController nicknameController = TextEditingController();
+  bool _isModified = false;
 
   @override
   List<BaseUseCase> creationUseCase() {
@@ -63,13 +65,13 @@ class MyPageEditController extends BaseGetXController with KeyboardVisibilityMix
   }
   void updateNickName(nickname) {
     user.update((user) {
+      _isModified = true;
       user!.nickname = nickname;
     });
   }
-  void _uploadImage() async{
-    dio.MultipartFile profileImage = await dio.MultipartFile.fromFile(pickedImage.value!.path);
-    dio.FormData formData = dio.FormData.fromMap({'profileImage': profileImage});
-    _memberUseCase.postProfileImage(user.value, formData).then((value) {
+  void _uploadImage(){
+    File file = File(pickedImage.value!.path);
+    _memberUseCase.postProfileImage(user.value, file).then((value) {
       user.value.profileImageUrl = value.profileImageUrl;
       _updateMember();
     }, onError: (error) => sendErrorMessage(error));
@@ -91,8 +93,11 @@ class MyPageEditController extends BaseGetXController with KeyboardVisibilityMix
 
     if(pickedImage.value != null){
       _uploadImage();
-    }else{
+    }else if(_isModified){
       _updateMember();
+    }else{
+      print('변경점 없음');
+      Get.back();
     }
   }
 

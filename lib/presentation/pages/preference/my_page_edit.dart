@@ -38,7 +38,7 @@ class MyPageEdit extends BaseViewWidget<MyPageEditController>{
                             foregroundImage: controller.pickedImage.value != null ? FileImage(
                               File(controller.pickedImage.value!.path),
                             )
-                                : controller.user.value.profileImageUrl.isNotEmpty
+                                : controller.user.value.profileImageUrl.isNotEmpty && controller.user.value.profileImageUrl.startsWith('http')
                                 ? CachedNetworkImageProvider(
                               controller.user.value.profileImageUrl,
                             )
