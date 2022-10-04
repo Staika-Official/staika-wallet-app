@@ -129,7 +129,7 @@ class SendUseCase extends BaseUseCase {
 
   List<SendModel> _chgFavoriteList(List<SendModel> lists, SendModel item) {
     return lists.map((e) {
-      if (e.idx == item.idx) {
+      if ( e.publicKey == item.publicKey) {
         e.isFavorite = !item.isFavorite;
       }
       return e;
@@ -156,7 +156,7 @@ class SendUseCase extends BaseUseCase {
     final SendFavoriteModel model = SendFavoriteModel(address: address, favoritesName: favoritesName);
     getNetWorkHelper().execute<WalletMemberEntity>((ct) => _favoriteRepositoryImpl.postFavorite(ct, model), (value) {
       completer.complete(value);
-    }, isShowProgress: false, isOverLapCheck: false, error: (error) => completer.completeError(error));
+    }, isShowProgress: true, isOverLapCheck: false, error: (error) => completer.completeError(error));
     return completer.future;
   }
 
@@ -164,7 +164,7 @@ class SendUseCase extends BaseUseCase {
     final Completer completer = Completer();
     getNetWorkHelper().execute((ct) => _favoriteRepositoryImpl.deleteFavorite(ct, id), (p0) {
       completer.complete();
-    }, isShowProgress: false, isOverLapCheck: false, error: (error) => completer.completeError(error));
+    }, isShowProgress: true, isOverLapCheck: false, error: (error) => completer.completeError(error));
     return completer.future;
   }
   Future<WalletMemberEntity> editFavorite(int id, String address, String favoritesName){

@@ -358,7 +358,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                     decoration: BoxDecoration(color: const Color.fromARGB(255, 239, 239, 239), borderRadius: BorderRadius.circular(15.0)),
                     child: TextWithMidEllipsis(
                       textAlign: TextAlign.start,
-                      isFirstAndLastBold: true,
+                      isFirstAndLastBold: controller!.recipient.value.length > 10,
                       style: const TextStyle(fontSize: 16),
                       controller!.recipient.value,
                     ),
@@ -402,17 +402,18 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                     ),
                   );
                 }),
-                Container(
-                    margin: const EdgeInsets.only(left: 20, right: 20, top: 20),
-                    child: const Text(
-                      '· 송금이 완료되면 취소할 수 없습니다.\n· 위 자산을 지원하지 않는 서비스로 보내거나 솔라나 외 다른 블록체인\n  주소로 보낼 시 자산을 복구할 수 없습니다.',
-                      style: TextStyle(fontSize: 12, color: Color.fromARGB(255, 163, 163, 163)),
-                      textAlign: TextAlign.start,
-                    )),
+
               ],
             ),
           ),
         ),
+        Container(
+            margin: const EdgeInsets.only(left: 20, right: 20, top: 20),
+            child: const Text(
+              '· 송금이 완료되면 취소할 수 없습니다.\n· 위 자산을 지원하지 않는 서비스로 보내거나 솔라나 외 다른 블록체인\n  주소로 보낼 시 자산을 복구할 수 없습니다.',
+              style: TextStyle(fontSize: 12, color: Color.fromARGB(255, 163, 163, 163)),
+              textAlign: TextAlign.start,
+            )),
         SizedBox(
           height: 70,
           child: Column(

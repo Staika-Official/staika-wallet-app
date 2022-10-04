@@ -14,7 +14,6 @@ class SendMemberComponent extends BaseViewWidget<SendMemberComponentController> 
   @override
   Widget buildChildWidget(SendMemberComponentController? controller) {
 
-    controller?.setFavoriteCallBack(popUpToast);
     return searchMemberUI(controller!, (errorMsg) => showSnackBar(contentText: errorMsg, bottom: 20),
             (context, index) => getRecentWidget(item: controller.friends[index],
             imp: controller, onClick: () => controller.selectMember(controller.friends[index])));

@@ -30,8 +30,7 @@ mixin BaseViewMixin {
   setContext(BuildContext context) {
     _context.value = context;
 
-    _fToast.value = FToast();
-    _fToast.value!.init(context);
+    _fToast.value = FToast().init(context);
 
     ///프로그래스바 설정
     _isProgress.listen((value) {
@@ -110,11 +109,7 @@ mixin BaseViewMixin {
     }
   }
   void toast({required String msg}){
-
-      try {
-        _fToast.value?.showToast(child: _showToast(msg));
-      } catch (e) {}
-
+   _fToast.value?.showToast(child: _showToast(msg));
   }
 
   Widget _showToast(String msg) {

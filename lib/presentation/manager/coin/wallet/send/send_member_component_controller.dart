@@ -28,13 +28,16 @@ class SendMemberComponentController extends BaseGetXController
   late OnEventSendMainViewTabIndex _onEventSendMainViewTabIndex;
   final TextEditingController textEditingController = TextEditingController();
   final RxBool isNextSearch = RxBool(true);
-  Function(SendModel item)? _favoriteCallBack;
 
   @override
   List<BaseUseCase> creationUseCase() {
     return [_sendUseCase];
   }
 
+
+  SendUseCase getSendIseCase(){
+   return _sendUseCase;
+  }
   @override
   void onInit() {
     super.onInit();
@@ -87,11 +90,8 @@ class SendMemberComponentController extends BaseGetXController
   }
 
   @override
-  selectFavorite(SendModel item) async {
+  selectFavorite(SendModel item, {Function({required String msg})? toast}) {
     _sendUseCase.selectFavorite(friends, item).then((value) {
-      if (_favoriteCallBack != null) {
-        _favoriteCallBack!(item);
-      }
       friends.value = value;
     }, onError: (error) => sendErrorMessage(error));
   }
@@ -104,7 +104,4 @@ class SendMemberComponentController extends BaseGetXController
     }, onError: (error) => sendErrorMessage(error));
   }
 
-  setFavoriteCallBack(Function(SendModel item) favoriteCallBack){
-    _favoriteCallBack = favoriteCallBack;
-  }
 }
