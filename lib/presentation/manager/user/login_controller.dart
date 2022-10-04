@@ -1,5 +1,4 @@
 import 'dart:async';
-
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
@@ -38,6 +37,7 @@ class LoginController extends BaseGetXController {
           sendErrorMessage('탈퇴한 회원의 이메일 주소로는 신규 가입이 불가합니다. 다른 이메일 주소를 사용해 주세요.', title: '확인해주세요');
           break;
         case LoginStatus.failed:
+          sendErrorMessage('로그인에 실패하였습니다.');
           break;
         case LoginStatus.success:
           localSaveUseCase.saveSocialType(type: socialType);
@@ -59,7 +59,10 @@ class LoginController extends BaseGetXController {
           break;
       }
       completer.complete(false);
-    }, onError: (error) => sendErrorMessage(error.toString()));
+    }, onError: (error) {
+        print(error);
+      }
+    );
 
     return completer.future;
   }
