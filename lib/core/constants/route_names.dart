@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:staika_app/flavors.dart';
 import 'package:staika_app/presentation/components/auth_middleware.dart';
 import 'package:staika_app/presentation/components/basic_webview.dart';
+import 'package:staika_app/presentation/components/update_middleware.dart';
 import 'package:staika_app/presentation/pages/coin/main/coin_main_view.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/detail/wallet_detail_view.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/receive/wallet_receive_view.dart';
@@ -119,6 +120,7 @@ class Routes {
     GetPage(name: Routes.preferenceBoard, page: () => _flavorBanner(child:AccordionBoard(), show: getShowPage())),
     GetPage(name: Routes.preferenceNotificationAlert, page: () => _flavorBanner(child:NotificationAlert(), show: getShowPage())),
     GetPage(name: Routes.myPage, page: () => _flavorBanner(child:MyPage(), show: getShowPage())),
+    GetPage(name: Routes.myPageEdit, page: () => _flavorBanner(child:MyPageEdit(), show: getShowPage())),
     GetPage(name: Routes.withdrawAccount, page: () => _flavorBanner(child:WithdrawAccount(), show: getShowPage())),
     GetPage(name: Routes.withdrawComplete, page: () => _flavorBanner(child:const WithdrawComplete(), show: getShowPage())),
     GetPage(name: Routes.terms, page: () => _flavorBanner(child:Terms(), show: getShowPage())),
