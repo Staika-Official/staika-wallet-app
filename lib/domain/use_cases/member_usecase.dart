@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:staika_app/data/models/member_update_model.dart';
@@ -55,9 +56,9 @@ class MemberUseCase extends BaseUseCase {
     return completer.future;
   }
 
-  Future<MemberUserEntity> postProfileImage(MemberUserModel user, FormData profileImage) async {
+  Future<MemberUserEntity> postProfileImage(MemberUserModel user, File file) async {
     final Completer<MemberUserEntity> completer = Completer();
-    getNetWorkHelper().execute<MemberUserEntity>((cancelToken) => _accountRepoImpl.postProfileImage(cancelToken, user.id.toString(), profileImage), (user) {
+    getNetWorkHelper().execute<MemberUserEntity>((cancelToken) => _accountRepoImpl.postProfileImage(cancelToken, user.id.toString(), file), (user) {
       completer.complete(user);
     }, error: (error) => completer.completeError(error));
     return completer.future;

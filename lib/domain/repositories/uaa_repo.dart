@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dio/dio.dart';
 import 'package:staika_app/data/models/member_update_model.dart';
 import 'package:staika_app/data/models/sign_out_social_model.dart';
@@ -13,7 +15,7 @@ abstract class UaaAccountRepository {
 
   Future<MemberUserEntity> updateMemberInfo(CancelToken token, String id, MemberUpdateModel memberUpdateModel);
 
-  Future<MemberUserEntity> postProfileImage(CancelToken token, String id, FormData profileImageForm);
+  Future<MemberUserEntity> postProfileImage(CancelToken token, String id, File file);
 
   Future<void> signOut(CancelToken token, SignOutSocialModel signOutSocialModel);
 

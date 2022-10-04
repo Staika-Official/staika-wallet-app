@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:retrofit/retrofit.dart';
 import 'package:dio/dio.dart';
 import 'package:staika_app/data/models/member_update_model.dart';
@@ -119,8 +121,7 @@ abstract class RestClient {
   ///accessToken 만료
   @POST("/api/users/{id}/upload-profile-image")
   @MultiPart()
-  Future<MemberUserEntity> postProfileImage(@CancelRequest() CancelToken cancelToken, @Path() String id, @Body() FormData profileImageForm,
-      {@Header('Content-Type') String contentType = 'multipart/form-data'});
+  Future<MemberUserEntity> postProfileImage(@CancelRequest() CancelToken cancelToken, @Path() String id, @Part() File profileImage);
 
   /// 1.4 회원 탈퇴
   @PUT("/api/account/termination")

@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:staika_app/flavors.dart';
 import 'package:staika_app/presentation/components/auth_middleware.dart';
 import 'package:staika_app/presentation/components/basic_webview.dart';
-import 'package:staika_app/presentation/components/update_middleware.dart';
 import 'package:staika_app/presentation/pages/coin/main/coin_main_view.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/detail/wallet_detail_view.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/receive/wallet_receive_view.dart';
@@ -18,6 +17,7 @@ import 'package:staika_app/presentation/pages/preference/accordion_board.dart';
 import 'package:staika_app/presentation/pages/preference/favorite.dart';
 import 'package:staika_app/presentation/pages/preference/index.dart';
 import 'package:staika_app/presentation/pages/preference/my_page.dart';
+import 'package:staika_app/presentation/pages/preference/my_page_edit.dart';
 import 'package:staika_app/presentation/pages/preference/notification_alert.dart';
 import 'package:staika_app/presentation/pages/preference/select_currency.dart';
 import 'package:staika_app/presentation/pages/terms/index.dart';
@@ -66,6 +66,7 @@ class Routes {
   static const String preferenceNotificationAlert = '/preferences/notification';
   static const String preferenceBoard = '/preferences/board/:boardType';
   static const String myPage = '/my-page';
+  static const String myPageEdit = '/my-page/edit';
   static const String withdrawAccount = '/withdraw';
   static const String withdrawComplete = '/withdraw-complete';
   static const String terms = '/terms/:termType';
@@ -125,7 +126,7 @@ class Routes {
     GetPage(name: Routes.accountActivation, page: () => _flavorBanner(child:AccountActivation(), show: getShowPage())),
     GetPage(name: Routes.updateApp, page: () => _flavorBanner(child:const AppUpdate(), show: getShowPage())),
   ];
-  
+
   static bool getShowPage(){
     return F.appFlavor!.name == Flavor.DEV.name || F.appFlavor!.name == Flavor.STAGE.name;
   }
