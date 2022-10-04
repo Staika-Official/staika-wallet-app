@@ -40,7 +40,14 @@ class FavoriteController extends BaseGetXController
           friends.refresh();
           return;
         }
-        friends.remove(item);
+        if(item.isFavorite) {
+          friends.remove(item);
+        }else{
+          final index = friends.indexOf(item);
+          friends.elementAt(index).isFavorite =!friends.elementAt(index).isFavorite;
+
+        }
+
         friends.refresh();
       } catch (e) {
         if(friends.isNotEmpty){

@@ -122,6 +122,7 @@ class SendUseCase extends BaseUseCase {
     return lists.map((e) {
       if (e.email == item.email && e.publicKey == item.publicKey) {
         e.favoritesId = item.favoritesId;
+        e.favoritesName = item.favoritesName;
       }
       return e;
     }).toList();
