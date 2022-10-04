@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/event/event_bus.dart';
@@ -18,6 +19,7 @@ class PreferenceController extends BaseGetXController implements OnEventListener
   final RxBool isCertified = false.obs;
   final Rx<MemberUserModel> user = Rx(MemberUserModel(id: -1));
   late OnEventMemberUserModel _eventMemberUserModel;
+  final RxString version = RxString('v1.0.0');
 
   @override
   List<BaseUseCase> creationUseCase() {
@@ -28,6 +30,7 @@ class PreferenceController extends BaseGetXController implements OnEventListener
   void onInit() {
     _eventMemberUserModel = OnEventMemberUserModel(user);
     RxEventBus.getInstance().registerListener(this);
+    _getVersion();
     super.onInit();
   }
 
@@ -36,6 +39,11 @@ class PreferenceController extends BaseGetXController implements OnEventListener
     _eventMemberUserModel.unregisterListener();
     RxEventBus.getInstance().unRegisterListener(runtimeType);
     super.onClose();
+  }
+
+  _getVersion() async{
+    PackageInfo info = await PackageInfo.fromPlatform();
+    version.value = 'v${info.version}';
   }
 
   @override
