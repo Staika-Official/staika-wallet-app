@@ -80,7 +80,7 @@ class FavoriteAddressInputController extends BaseGetXController with KeyboardVis
         isFavorite: value.favoritesName.isNotEmpty,
         whereType: WhereFromSelectMemberType.favorite,
         walletName: value.walletName,
-        viewType: value.email.isEmpty ? 2 : 3,
+        viewType: 3,
       );
       final AddToFavouriteCompletionEvent event = AddToFavouriteCompletionEvent(item: model);
       RxEventBus.getInstance().postEvent(event);
