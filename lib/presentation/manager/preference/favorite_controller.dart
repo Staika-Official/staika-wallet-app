@@ -31,36 +31,38 @@ class FavoriteController extends BaseGetXController
     getFavoriteList();
     onPreferenceAddToFavouriteCompletionEvent = OnPreferenceAddToFavouriteCompletionEvent(isReloading);
     isReloading.listen((event) {
-      try {
-        if(event.isEdit){
-          final index = friends.indexOf(event.item);
-          friends.removeAt(index);
-          friends.insert(index, event.item);
-          friends.refresh();
-          return;
-        }
-        final item = friends.where((p0) => p0.publicKey == event.item.publicKey).first;
-        if(item.isFavorite) {
-          friends.remove(item);
-        }else{
-          final index = friends.indexOf(item);
-          friends.elementAt(index).isFavorite =!friends.elementAt(index).isFavorite;
-
-        }
-
-        friends.refresh();
-      } catch (e) {
-        if(friends.isNotEmpty){
-          final lastItem = friends.last;
-          event.item.idx = lastItem.idx++;
-        }else{
-          event.item.idx = 0;
-        }
-        event.item.isFavorite = true;
-        friends.insert(0, event.item);
-        // friends.add(event.item);
-        friends.refresh();
-      }
+      getFavoriteList();
+      // try {
+      //   if(event.isEdit){
+      //     final item = friends.where((p0) => p0.idx == event.item.idx).first;
+      //     final index = friends.indexOf(item);
+      //     friends.removeAt(index);
+      //     friends.insert(index, event.item);
+      //     friends.refresh();
+      //     return;
+      //   }
+      //   final item = friends.where((p0) => p0.publicKey == event.item.publicKey).first;
+      //   if(item.isFavorite) {
+      //     friends.remove(item);
+      //   }else{
+      //     final index = friends.indexOf(item);
+      //     friends.elementAt(index).isFavorite =!friends.elementAt(index).isFavorite;
+      //
+      //   }
+      //
+      //   friends.refresh();
+      // } catch (e) {
+      //   if(friends.isNotEmpty){
+      //     final lastItem = friends.last;
+      //     event.item.idx = lastItem.idx++;
+      //   }else{
+      //     event.item.idx = 0;
+      //   }
+      //   event.item.isFavorite = true;
+      //   friends.insert(0, event.item);
+      //   // friends.add(event.item);
+      //   friends.refresh();
+      // }
 
 
       // friends.add(event.item);

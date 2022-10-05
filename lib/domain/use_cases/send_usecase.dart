@@ -41,7 +41,7 @@ class SendUseCase extends BaseUseCase {
         tempList.add(model);
       });
       completer.complete(tempList);
-    }, error: (error) => completer.completeError(error));
+    }, error: (error) => completer.completeError(error),isOverLapCheck: false);
 
     return completer.future;
   }
