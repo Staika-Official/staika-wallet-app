@@ -32,14 +32,14 @@ class FavoriteController extends BaseGetXController
     onPreferenceAddToFavouriteCompletionEvent = OnPreferenceAddToFavouriteCompletionEvent(isReloading);
     isReloading.listen((event) {
       try {
-        final item = friends.where((p0) => p0.publicKey == event.item.publicKey).first;
         if(event.isEdit){
-          final index = friends.indexOf(item);
+          final index = friends.indexOf(event.item);
           friends.removeAt(index);
           friends.insert(index, event.item);
           friends.refresh();
           return;
         }
+        final item = friends.where((p0) => p0.publicKey == event.item.publicKey).first;
         if(item.isFavorite) {
           friends.remove(item);
         }else{
@@ -57,7 +57,8 @@ class FavoriteController extends BaseGetXController
           event.item.idx = 0;
         }
         event.item.isFavorite = true;
-        friends.add(event.item);
+        friends.insert(0, event.item);
+        // friends.add(event.item);
         friends.refresh();
       }
 
