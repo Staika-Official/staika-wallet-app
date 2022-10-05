@@ -79,6 +79,7 @@ class LoginUseCase extends BaseUseCase {
         }else{
           completer.complete(LoginStatus.failed);
         }
+        completer.future;
         return Future.delayed(const Duration());
       }, (tokenEntity, userEntity) async {
         // 아이디, 이메일, 프로바이더, 인증여부 저장

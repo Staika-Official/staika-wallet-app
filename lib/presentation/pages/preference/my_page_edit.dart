@@ -3,7 +3,11 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:permission_handler/permission_handler.dart';
+import 'package:staika_app/core/constants/enums.dart';
+import 'package:staika_app/core/event/event_model.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
+import 'package:staika_app/presentation/components/error_view_mixin.dart';
 import 'package:staika_app/presentation/manager/preference/my_page_edit_controller.dart';
 
 
@@ -179,5 +183,16 @@ class MyPageEdit extends BaseViewWidget<MyPageEditController>{
           child: SvgPicture.asset('assets/images/icons/icon_close.svg'),
       ),
     );
+  }
+  @override
+  void showErrorMessage(ErrorMessageEvent event, ErrorView view) {
+    switch(event.type){
+      case ErrorViewType.normal:
+        super.showErrorMessage(event, view);
+        break;
+      case ErrorViewType.confirm:
+        showBottom(height : getContext().height * 0.35, contentsWidget: view.defaultErrorBottomWidget(event.message, () => openAppSettings(), () => Get.back(), title: event.title));
+        break;
+    }
   }
 }
