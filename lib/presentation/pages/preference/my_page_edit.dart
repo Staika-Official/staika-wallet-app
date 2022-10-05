@@ -188,10 +188,10 @@ class MyPageEdit extends BaseViewWidget<MyPageEditController>{
   void showErrorMessage(ErrorMessageEvent event, ErrorView view) {
     switch(event.type){
       case ErrorViewType.normal:
-        super.showErrorMessage(event, view);
+        showBottom(height : getContext().height * 0.35, contentsWidget: view.defaultErrorBottomWidget(event.message, () => openAppSettings(), () => Get.back(), title: event.title));
         break;
       case ErrorViewType.confirm:
-        showBottom(height : getContext().height * 0.35, contentsWidget: view.defaultErrorBottomWidget(event.message, () => openAppSettings(), () => Get.back(), title: event.title));
+        super.showErrorMessage(event, view);
         break;
     }
   }

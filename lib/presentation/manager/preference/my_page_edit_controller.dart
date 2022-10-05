@@ -66,7 +66,7 @@ class MyPageEditController extends BaseGetXController with KeyboardVisibilityMix
       pickedImage.value = image;
     }catch(e){
       if(e is PlatformException && e.code == 'photo_access_denied'){
-        sendErrorMessage('사진을 변경하시려면 사진 접근을 허용해주세요.\n지금 설정 하시겠습니까?', type: ErrorViewType.confirm, title: '사진 액세스');
+        sendErrorMessage('사진을 변경하시려면 사진 접근을 허용해주세요.\n지금 설정 하시겠습니까?', type: ErrorViewType.normal, title: '사진 액세스');
       }
     }
   }
