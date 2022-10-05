@@ -1,9 +1,10 @@
 import 'dart:io';
 import 'dart:typed_data';
-import 'package:dio/dio.dart' as dio;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/data/models/member_update_model.dart';
 import 'package:staika_app/data/models/member_user_model.dart';
@@ -42,26 +43,32 @@ class MyPageEditController extends BaseGetXController with KeyboardVisibilityMix
 
 
   void pickImage(Function(String msg) noImageCallback) async {
-    XFile? image = await _picker.pickImage(
-      source: ImageSource.gallery,
-      maxHeight: 1080,
-      maxWidth: 1920,
-      imageQuality: 100,
-    );
+    try {
+      XFile? image = await _picker.pickImage(
+        source: ImageSource.gallery,
+        maxHeight: 1080,
+        maxWidth: 1920,
+        imageQuality: 100,
+      );
 
-    if(image == null){
-      noImageCallback('선택 된 사진이 없습니다.');
-      return;
+      if(image == null){
+        noImageCallback('선택 된 사진이 없습니다.');
+        return;
+      }
+
+      Uint8List size = await image.readAsBytes();
+      double mb = size.lengthInBytes / (1024 * 1024);
+      if(mb > 2){
+        sendErrorMessage('해당 파일은 업로드 제한 용량을 초과하였습니다.');
+        return;
+      }
+
+      pickedImage.value = image;
+    }catch(e){
+      if(e is PlatformException && e.code == 'photo_access_denied'){
+        sendErrorMessage('사진을 변경하시려면 사진 접근을 허용해주세요.\n지금 설정 하시겠습니까?', type: ErrorViewType.confirm, title: '사진 액세스');
+      }
     }
-
-    Uint8List size = await image.readAsBytes();
-    double mb = size.lengthInBytes / (1024 * 1024);
-    if(mb > 2){
-      sendErrorMessage('해당 파일은 업로드 제한 용량을 초과하였습니다.');
-      return;
-    }
-
-    pickedImage.value = image;
   }
   void updateNickName(nickname) {
     user.update((user) {
