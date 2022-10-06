@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/core/event/event_model.dart';
 import 'package:staika_app/core/event/on_event/on_event_listener_impl.dart';
 import 'package:staika_app/data/models/send_model.dart';
@@ -28,23 +27,23 @@ class FavoriteTabController extends BaseGetXController with GetSingleTickerProvi
     tabController = TabController(length: 2, vsync: this);
     onPreferenceSearchMemberSelect = OnPreferenceSearchMemberSelect(selectEvent);
     addRxItems([selectEvent]);
-    tabController.addListener(() {
-      if(!tabController.indexIsChanging && tabController.index == 0){
+    // tabController.addListener(() {
+    //   if(!tabController.indexIsChanging && tabController.index == 0){
         // final PreferenceSearchMemberTabSelectEvent selectEvent = PreferenceSearchMemberTabSelectEvent();
         // RxEventBus.getInstance().postEvent(selectEvent);
-      }
-    });
+      // }
+    // });
 
     selectEvent.listen((sendModel) {
       // searchSelect.value = 1;
-      tabController.animateTo(1);
+      // tabController.animateTo(1);
     });
   }
 
   @override
   void onClose() {
+    super.onClose();
     tabController.dispose();
     onPreferenceSearchMemberSelect.unRegisterListener();
-    super.onClose();
   }
 }
