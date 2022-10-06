@@ -105,9 +105,8 @@ mixin SendListTileMixin {
       visualDensity: const VisualDensity(horizontal: 0),
       title: Padding(
         padding: const EdgeInsets.only(left: 10),
-        child: Text(
+        child: TextWithMidEllipsis(
           item.publicKey,
-          overflow: TextOverflow.ellipsis,
         ),
       ),
       trailing: Container(

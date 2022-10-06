@@ -35,7 +35,7 @@ class SendUseCase extends BaseUseCase {
           walletName: value.walletName,
           whereType: WhereFromSelectMemberType.favorite,
           isFavorite: value.favoritesName.isNotEmpty,
-          viewType: value.email.isEmpty ? 2 : 3,
+          viewType: value.email.isEmpty && value.favoritesName.isEmpty ? 2 : 3,
           idx: index,
         );
         tempList.add(model);
