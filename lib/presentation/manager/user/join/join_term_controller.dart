@@ -42,24 +42,18 @@ class JoinTermController extends BaseGetXController {
   }
 
   void next() async {
-    SignInStep step = SignInStep.email;
+    SignInStep step = SignInStep.password;
     String routeName = Routes.joinVerificationEmail;
     switch (AuthService.to.socialType.value) {
       case SocialType.EMPTY:
       case SocialType.TEST:
-        step = SignInStep.email;
         routeName = Routes.joinVerificationEmail;
         break;
       case SocialType.APPLE:
         String? email = await localSaveUseCase.loadEmail();
         if (email != null) {
-          if (isFakeEmail(email)) {
-            step = SignInStep.email;
-            routeName = Routes.joinVerificationEmail;
-          } else {
-            step = SignInStep.password;
-            routeName = Routes.joinCreationWalletPassword;
-          }
+          step = SignInStep.password;
+          routeName = Routes.joinCreationWalletPassword;
         } else {
           sendErrorMessage('Email must be not null!', type: ErrorViewType.confirm);
         }

@@ -92,25 +92,17 @@ class LoginUseCase extends BaseUseCase {
 
         // 기가입자
         if (tokenEntity.statusCode == ResponseStatus.success) {
-          // 탈퇴 미신청자 이면서~
-          // 이메일 인증이 안끝난 상태
-          if (isFakeEmail(userEntity.email)) {
-            completer.complete(LoginStatus.successButFakeEmail);
-          }
-          // 이메일 인증 완료 상태
-          else {
-            getNetWorkHelper().execute<WalletEntity>((ct) => getWalletSecretKeyRepository.getWalletSecretKey(ct), (WalletEntity model) {
-              if (model.publicKey.isEmpty) {
-                completer.complete(LoginStatus.successButNotWallet);
-              }
-              localSaveUseCase.saveSecretKey(value: model.secretKey);
-              localSaveUseCase.savePublicKey(value: model.publicKey);
+          getNetWorkHelper().execute<WalletEntity>((ct) => getWalletSecretKeyRepository.getWalletSecretKey(ct), (WalletEntity model) {
+            if (model.publicKey.isEmpty) {
+              completer.complete(LoginStatus.successButNotWallet);
+            }
+            localSaveUseCase.saveSecretKey(value: model.secretKey);
+            localSaveUseCase.savePublicKey(value: model.publicKey);
 
-              completer.complete(LoginStatus.success);
-            }, error: (err) {
-              completer.complete(LoginStatus.failed);
-            });
-          }
+            completer.complete(LoginStatus.success);
+          }, error: (err) {
+            completer.complete(LoginStatus.failed);
+          });
         }
         // 최초 생성
         else if (tokenEntity.statusCode == ResponseStatus.created) {

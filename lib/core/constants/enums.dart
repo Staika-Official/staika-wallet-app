@@ -45,7 +45,7 @@ extension SocialTypeName on SocialType {
   }
 }
 
-enum SignInStep { init, board, terms, email, emailConfirm, password, finish, complete }
+enum SignInStep { init, board, terms, password, finish, complete }
 
 extension SignInStepName on SignInStep {
   String get name {
@@ -54,10 +54,6 @@ extension SignInStepName on SignInStep {
         return Routes.joinOnboard;
       case SignInStep.terms:
         return Routes.joinTerms;
-      case SignInStep.email:
-        return Routes.joinVerificationEmail;
-      case SignInStep.emailConfirm:
-        return Routes.joinVerificationEmailConfirm;
       case SignInStep.password:
         return Routes.joinCreationWalletPassword;
       case SignInStep.finish:
@@ -137,7 +133,7 @@ extension HiveKeyName on HiveKey {
 }
 enum NetWorkState { Idle, Loading, Completion, Error }
 
-enum LoginStatus { created, success, successButFakeEmail,successButNotWallet, failed, terminationRequested, terminationCompleted, alreadyConnectedDevice }
+enum LoginStatus { created, success, successButNotWallet, failed, terminationRequested, terminationCompleted, alreadyConnectedDevice }
 
 enum FeeState { available, notExist, notAvailable, unknown }
 

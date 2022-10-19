@@ -25,11 +25,6 @@ class LoginController extends BaseGetXController {
           localSaveUseCase.saveSignInStep(step: SignInStep.board);
           Get.offAllNamed(Routes.joinOnboard);
           break;
-        case LoginStatus.successButFakeEmail:
-          localSaveUseCase.saveSocialType(type: socialType);
-          localSaveUseCase.saveSignInStep(step: SignInStep.email);
-          Get.toNamed(Routes.joinVerificationEmail);
-          break;
         case LoginStatus.terminationRequested:
           Get.toNamed(Routes.accountActivation);
           break;

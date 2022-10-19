@@ -24,9 +24,9 @@ class TextWithMidEllipsis extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraint) {
-        final String tempFirstText = data.length <10 ? data : data.substring(0,3) ;
-        final String tempCenterText = data.length <10 ? data : data.substring(3,data.length-3)  ;
-        final String tempLastText = data.length <10 ? data : data.substring(data.length-3,data.length);
+        final String tempFirstText = data.length <22 ? data : data.substring(0,3) ;
+        final String tempCenterText = data.length <22 ? data : data.substring(3,data.length-3)  ;
+        final String tempLastText = data.length <22 ? data : data.substring(data.length-3,data.length);
         final TextStyle tempStyle =  TextStyle(fontWeight: FontWeight.bold ,fontSize: style.fontSize );
         if (constraint.maxWidth <= _textSize(data, style).width) {
           var singleSize =  _textSize('A', style).width;
