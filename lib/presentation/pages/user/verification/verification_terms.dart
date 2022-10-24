@@ -28,12 +28,12 @@ class VerificationTerms extends BaseViewWidget<VerificationTermsController> {
                 ),
               ),
               title: Text('[${term.isRequired ? '필수' : '선택'}] ${term.title}'),
-              trailing: InkWell(
-                borderRadius: BorderRadius.circular(25),
-                onTap: () => {
-                  Get.toNamed(Routes.terms, arguments: {'term': term})
-                },
-                child: SvgPicture.asset('assets/images/icons/icon_chevron_right_grey.svg'),
+              trailing: GestureDetector(
+                child: SizedBox(
+                  width: 33,
+                  height: 33,
+                  child: SvgPicture.asset('assets/images/icons/icon_chevron_right_grey.svg', fit: BoxFit.scaleDown,)
+                ),
               ),
             ),
           ),

@@ -41,7 +41,11 @@ class JoinTerm extends BaseViewWidget<JoinTermController> {
               onTap: () => {
                 Get.toNamed(Routes.terms, arguments: {'term': term})
               },
-              child: SvgPicture.asset('assets/images/icons/icon_chevron_right_grey.svg'),
+              child: SizedBox(
+                width: 33,
+                height: 33,
+                child: SvgPicture.asset('assets/images/icons/icon_chevron_right_grey.svg', fit: BoxFit.scaleDown)
+              ),
             ),
           ),
         )
