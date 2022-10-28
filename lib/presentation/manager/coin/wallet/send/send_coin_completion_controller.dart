@@ -83,7 +83,7 @@ class SendCoinCompletionController extends BaseCoinGetXController implements OnE
         remainSolBalanceCurrency.value = '≈ ${currencyString.value} '
             '${NumberFormatUtil.getNumberToCommaFromCurrency(remainSolBalanceD * tempPrice, currency.value)}';
 
-        remainSolBalance.value = '$remainSolBalanceD ${TokenType.sol.tokenName}';
+        remainSolBalance.value = '${NumberFormatUtil.getNumberToCommaFromDecimals('$remainSolBalanceD', priceEvent.value.itemModel.tokenInfo.decimals)} ${TokenType.sol.tokenName}';
         break;
     }
     final double tempPrice = priceEvent.value.itemModel.priceInfo.isNotEmpty ? priceEvent.value.itemModel.priceInfo[currencyIndex.value].price : 0;
