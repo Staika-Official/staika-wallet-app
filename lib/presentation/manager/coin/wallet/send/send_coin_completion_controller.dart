@@ -29,6 +29,8 @@ class SendCoinCompletionController extends BaseCoinGetXController implements OnE
   RxString remainSolBalance = RxString('');
   RxString remainSolBalanceCurrency = RxString('');
   RxString sendCoin = RxString('');
+  RxString errorMessage = RxString('');
+
   @override
   onInit() {
     super.onInit();
@@ -48,8 +50,9 @@ class SendCoinCompletionController extends BaseCoinGetXController implements OnE
     }, onError: (error) {
       finishNetwork.value = true;
       animationSrc.value = 'assets/images/coin_failed.json';
-      resultMessage.value = error;
+      resultMessage.value = '보내기 신청 실패';
       resultColor.value = Colors.red;
+      errorMessage.value = error;
     });
   }
 

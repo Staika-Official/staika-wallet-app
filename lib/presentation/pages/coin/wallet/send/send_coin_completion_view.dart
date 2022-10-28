@@ -204,6 +204,19 @@ class SendCoinCompletionView extends BaseViewWidget<SendCoinCompletionController
                       ),
                     );
                   }),
+                  Obx(() {
+                    return Visibility(
+                      visible: controller.errorMessage.isNotEmpty,
+                      child: Container(
+                        margin: const EdgeInsets.only(bottom: 20, left: 20, right: 20),
+                        child: Text(
+                          controller.errorMessage.value,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(color: Color.fromARGB(255, 255, 38, 38), fontSize: 16,),
+                        ),
+                      ),
+                    );
+                  }),
                 ],
               ),
             ),
