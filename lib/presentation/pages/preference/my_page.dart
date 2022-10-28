@@ -73,10 +73,13 @@ class MyPage extends BaseViewWidget<MyPageController> {
                 }),
                 Obx(() {
                   return Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
                     child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: <Widget>[
+                          InkWell(
+                            child: SvgPicture.asset('assets/images/icons/icon_edit_empty.svg'),
+                          ),
                           Text(
                             controller.user.value.nickname == '' || controller.user.value.nickname == controller.user.value.email ? '사용자' : controller.user.value.nickname,
                             style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
