@@ -175,6 +175,6 @@ mixin BaseViewMixin {
   }
 
   void showErrorMessage(ErrorMessageEvent event, ErrorView view) {
-    showBottom(height: _context.value!.size!.height * 0.35, contentsWidget: view.singleErrorBottomWidget(event.message, () => Get.back(), title: event.title));
+    showBottom(height: MediaQuery.of(_context.value!).size.height * 0.35, contentsWidget: view.singleErrorBottomWidget(event.message, () => Get.back(), title: event.title));
   }
 }

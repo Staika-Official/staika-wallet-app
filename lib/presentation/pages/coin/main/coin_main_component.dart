@@ -1,4 +1,5 @@
 import 'package:animate_do/animate_do.dart';
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -224,40 +225,44 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
                           controller.tokenName.value,
                           style: const TextStyle(fontSize: 16),
                         ),
-                        Visibility(
-                          visible: controller.isPriceInfo.value,
-                          child: Row(
-                            children: [
-                              Text(
-                                controller.increaseValue.value,
-                                style: TextStyle(fontSize: 12, color: controller.increaseColor.value),
-                              ),
-                            ],
-                          ),
-                        ),
+                        controller.isPriceInfo.value ?  Row(
+                          children: [
+                            Text(
+                              controller.increaseValue.value,
+                              style: TextStyle(fontSize: 12, color: controller.increaseColor.value),
+                            ),
+                          ],
+                        ) : const Text('-', style: TextStyle(fontSize: 10, color: Color.fromARGB(255, 165, 165, 165))),
                       ],
                     ),
                   ],
                 ),
-                Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        Text(
-                         controller.amountUI.value,
-                          style: const TextStyle(fontSize: 20),
-                        ),
-                        const SizedBox(
-                          width: 2,
-                        ),
-                        Text(item.tokenInfo.symbol, style: const TextStyle(fontSize: 14)),
-                      ],
-                    ),
-                    Text(controller.priceUI.value, style: const TextStyle(fontSize: 10, color: Colors.grey)),
-                  ],
+                Expanded(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Expanded(
+                            child: AutoSizeText(
+                             controller.amountUI.value,
+                              maxLines: 1,
+                              minFontSize: 8,
+                              textAlign: TextAlign.end,
+                              style: const TextStyle(fontSize: 20),
+                            ),
+                          ),
+                          const SizedBox(
+                            width: 2,
+                          ),
+                          Text(item.tokenInfo.symbol, style: const TextStyle(fontSize: 14)),
+                        ],
+                      ),
+                      Text(controller.priceUI.value, style: const TextStyle(fontSize: 10, color: Colors.grey)),
+                    ],
+                  ),
                 ),
               ],
             ),
