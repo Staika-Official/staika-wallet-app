@@ -87,10 +87,10 @@ abstract class BaseCoinGetXController extends BaseGetXController {
   }
 
   String _getAmountTakeFee(WalletItemModel item){
-    if (item.balance.uiAmountString == '0' || double.parse(item.balance.uiAmountString) - 0.00005 < 0) {
+    if (item.balance.uiAmountString == '0' || double.parse(item.balance.uiAmountString) - 0.000005 < 0) {
       return  item.balance.uiAmountString;
     }
-    var  takeFee = _isEZT(item) ?  double.parse(item.balance.uiAmountString) :  double.parse(item.balance.uiAmountString) - 0.00005;
+    var  takeFee = _isEZT(item) ?  double.parse(item.balance.uiAmountString) :  double.parse(item.balance.uiAmountString) - 0.000005;
     return takeFee.toStringAsFixed(item.tokenInfo.decimals);
   }
   bool _isEZT(WalletItemModel item){

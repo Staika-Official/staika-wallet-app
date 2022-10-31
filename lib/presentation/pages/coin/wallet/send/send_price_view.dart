@@ -131,7 +131,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                           ),
                           Text(controller.balanceTransaction.value),
                           const Text(
-                            '수수료 | 0.00005 SOL',
+                            '수수료 | 0.000005 SOL',
                             style: TextStyle(
                               fontSize: 12,
                               color: Color.fromARGB(255, 142, 142, 142),
