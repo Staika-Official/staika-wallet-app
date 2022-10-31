@@ -29,9 +29,11 @@ class VerificationTerms extends BaseViewWidget<VerificationTermsController> {
               ),
               title: Text('[${term.isRequired ? '필수' : '선택'}] ${term.title}'),
               trailing: GestureDetector(
-                child: SizedBox(
+                onTap : () => Get.toNamed(Routes.terms, arguments: {'term': term}),
+                child: Container(
                   width: 33,
                   height: 33,
+                  color: Colors.transparent,
                   child: SvgPicture.asset('assets/images/icons/icon_chevron_right_grey.svg', fit: BoxFit.scaleDown,)
                 ),
               ),
