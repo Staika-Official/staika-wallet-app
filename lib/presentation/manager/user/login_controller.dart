@@ -8,7 +8,7 @@ import 'package:staika_app/domain/use_cases/login_usecase.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
 class LoginController extends BaseGetXController {
-  final LoginUseCase useCase = LoginUseCase();
+  final LoginAndOutUseCase useCase = LoginAndOutUseCase();
   final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
 
   @override

@@ -5,6 +5,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/response_status.dart';
 import 'package:staika_app/core/helpers.dart';
+import 'package:staika_app/core/services.dart';
 import 'package:staika_app/data/models/sign_in_social_model.dart';
 import 'package:staika_app/data/repositories/login_repo_impl.dart';
 import 'package:staika_app/data/repositories/uaa_repo_impl.dart';
@@ -18,7 +19,7 @@ import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/domain/use_cases/social_login.dart';
 
-class LoginUseCase extends BaseUseCase {
+class LoginAndOutUseCase extends BaseUseCase {
   final LoginRepository repository = LoginRepositoryImpl();
   final UaaAccountRepoImpl _uaaAccountRepo = UaaAccountRepoImpl();
   final GetWalletSecretKeyRepository getWalletSecretKeyRepository = GetWalletSecretKeyRepositoryImpl();
@@ -113,5 +114,21 @@ class LoginUseCase extends BaseUseCase {
       });
     }
     return completer.future;
+  }
+  Future<bool> logout() async{
+    final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
+    localSaveUseCase.removeData();
+    String? socialTypeStr = await localSaveUseCase.loadSocialType();
+    if(socialTypeStr != null && socialTypeStr.isNotEmpty){
+      try {
+        final SocialType socialType = SocialType.values.where((element) => element.name == socialTypeStr).first;
+        await SocialLoginAndOutFactory().getSocialObject(socialType).logout();
+      } catch (e) {
+        return Future.value(false);
+      }
+    }
+    localSaveUseCase.saveSignInStep(step: SignInStep.init);
+    return Future.value(true);
+
   }
 }

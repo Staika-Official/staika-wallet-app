@@ -9,6 +9,7 @@ import 'package:staika_app/core/services.dart';
 import 'package:staika_app/data/models/member_user_model.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
+import 'package:staika_app/domain/use_cases/login_usecase.dart';
 import 'package:staika_app/domain/use_cases/member_usecase.dart';
 import 'package:staika_app/domain/use_cases/social_login.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
@@ -58,15 +59,13 @@ class PreferenceController extends BaseGetXController implements OnEventListener
 
   logout() async {
     _memberUseCase.signOut().then((value) async{
-      _localSaveUseCase.removeData();
-      String? socialTypeStr = await _localSaveUseCase.loadSocialType();
-      if(socialTypeStr != null && socialTypeStr.isNotEmpty){
-        SocialType socialType = SocialType.values.where((element) => element.name == socialTypeStr).first;
-        await SocialLoginAndOutFactory().getSocialObject(socialType).logout();
-      }
-      AuthService.to.signInStep.value = SignInStep.init;
-      _localSaveUseCase.saveSignInStep(step: SignInStep.init);
-      Get.offAllNamed(Routes.init);
+      final LoginAndOutUseCase useCase = LoginAndOutUseCase();
+      useCase.logout().then((value) {
+        if(value){
+          AuthService.to.signInStep.value = SignInStep.init;
+          Get.offAllNamed(Routes.init);
+        }
+      });
     }, onError: (err) => sendErrorMessage(err));
   }
 
