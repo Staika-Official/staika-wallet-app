@@ -45,7 +45,7 @@ mixin SendListTileMixin {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              item.whereType == WhereFromSelectMemberType.favorite ? item.favoritesName : item.nickname,
+              item.whereType == WhereFromSelectMemberType.favorite || item.whereType == WhereFromSelectMemberType.recent ? item.favoritesName : item.nickname,
               overflow: TextOverflow.ellipsis,
             ),
             TextWithMidEllipsis(
