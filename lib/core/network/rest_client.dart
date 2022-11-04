@@ -111,7 +111,7 @@ abstract class RestClient {
 
   /// 내정보 가저오기
   @GET("/api/users/{id}")
-  Future<MemberUserEntity> getMemberInfo(@CancelRequest() CancelToken cancelToken, @Path() String id);
+  Future<MemberUserEntity> getMemberInfo(@CancelRequest() CancelToken cancelToken, @Path() String id, @Query('clientId') String clientId);
 
   /// 회원정보 부분 수정
   @PATCH("/api/users/{id}")

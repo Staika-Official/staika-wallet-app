@@ -8,6 +8,7 @@ class TermsHistoryModel {
   int postId;
   bool activated;
   String boardType;
+  String clientId = 'WALLET';
 
   TermsHistoryModel({
     required this.terms,

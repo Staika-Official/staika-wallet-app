@@ -4,8 +4,6 @@ import 'dart:io';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/response_status.dart';
-import 'package:staika_app/core/helpers.dart';
-import 'package:staika_app/core/services.dart';
 import 'package:staika_app/data/models/sign_in_social_model.dart';
 import 'package:staika_app/data/repositories/login_repo_impl.dart';
 import 'package:staika_app/data/repositories/uaa_repo_impl.dart';

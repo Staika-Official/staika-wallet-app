@@ -9,6 +9,6 @@ class MemberRepositoryImpl extends BaseRepository implements MemberRepository {
 
   @override
   Future<MemberUserEntity> getMemberInfo(CancelToken token, String id) {
-    return getAPIClient().getMemberInfo(token, id);
+    return getAPIClient().getMemberInfo(token, id, 'WALLET');
   }
 }
