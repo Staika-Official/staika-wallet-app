@@ -122,7 +122,7 @@ class LoginAndOutUseCase extends BaseUseCase {
         final SocialType socialType = SocialType.values.where((element) => element.name == socialTypeStr).first;
         await SocialLoginAndOutFactory().getSocialObject(socialType).logout();
       } catch (e) {
-        return Future.value(false);
+        await SocialLoginAndOutFactory().getSocialObject(SocialType.GOOGLE).logout();
       }
     }
     localSaveUseCase.saveSignInStep(step: SignInStep.init);
