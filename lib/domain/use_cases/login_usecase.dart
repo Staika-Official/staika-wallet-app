@@ -113,7 +113,7 @@ class LoginAndOutUseCase extends BaseUseCase {
     }
     return completer.future;
   }
-  Future<bool> logout() async{
+  Future<bool> logout({SocialType type = SocialType.GOOGLE}) async{
     final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
     localSaveUseCase.removeData();
     String? socialTypeStr = await localSaveUseCase.loadSocialType();
@@ -124,6 +124,8 @@ class LoginAndOutUseCase extends BaseUseCase {
       } catch (e) {
         await SocialLoginAndOutFactory().getSocialObject(SocialType.GOOGLE).logout();
       }
+    }else{
+      await SocialLoginAndOutFactory().getSocialObject(type).logout();
     }
     localSaveUseCase.saveSignInStep(step: SignInStep.init);
     return Future.value(true);
