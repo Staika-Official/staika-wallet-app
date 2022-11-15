@@ -1,13 +1,12 @@
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
-import 'package:staika_app/core/helpers.dart';
 import 'package:staika_app/core/services.dart';
 import 'package:staika_app/data/models/board_post_model.dart';
 import 'package:staika_app/data/models/terms_history_model.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
-import 'package:staika_app/domain/use_cases/terms_usecase.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
+import 'package:staika_app/domain/use_cases/terms_usecase.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
 class JoinTermController extends BaseGetXController {
@@ -19,23 +18,33 @@ class JoinTermController extends BaseGetXController {
 
   @override
   void onReady() async {
-    terms.value = await _termsUseCase.getTermsList(boardTypes: 'TERMS,PRIVACY,MARKETING');
+    terms.value =
+        await _termsUseCase.getTermsList(boardTypes: 'TERMS,PRIVACY,MARKETING');
   }
 
   void checkTerm(BoardPostsModel term) {
     terms.value = _termsUseCase.checkTerm(list: terms, selectTerm: term);
     allAgreed.value = terms.every((term) => term.isChecked);
-    isRequiredAgreed.value = terms.every((element) => !element.isRequired || (element.isRequired && element.isChecked));
+    isRequiredAgreed.value = terms.every((element) =>
+        !element.isRequired || (element.isRequired && element.isChecked));
   }
 
   void checkAll() {
-    terms.value = _termsUseCase.checkAll(list: terms, allAgreed: allAgreed.value);
+    terms.value =
+        _termsUseCase.checkAll(list: terms, allAgreed: allAgreed.value);
     allAgreed.value = !allAgreed.value;
     isRequiredAgreed.value = allAgreed.value;
   }
 
   void agreeJoinTerms({Function(String)? error}) async {
-    if (await _termsUseCase.agreeJoinTerms(terms.map((model) => TermsHistoryModel(terms: model.title, postId: model.id, activated: model.isChecked, boardType: model.boardType)).toList(),
+    if (await _termsUseCase.agreeJoinTerms(
+        terms
+            .map((model) => TermsHistoryModel(
+                terms: model.title,
+                postId: model.id,
+                activated: model.isChecked,
+                boardType: model.boardType))
+            .toList(),
         error: error)) {
       next();
     }
@@ -55,10 +64,10 @@ class JoinTermController extends BaseGetXController {
           step = SignInStep.password;
           routeName = Routes.joinCreationWalletPassword;
         } else {
-          sendErrorMessage('Email must be not null!', type: ErrorViewType.confirm);
+          sendErrorMessage('Email must be not null!',
+              type: ErrorViewType.confirm);
         }
         break;
-      case SocialType.KAKAO:
       case SocialType.GOOGLE:
         step = SignInStep.password;
         routeName = Routes.joinCreationWalletPassword;
@@ -70,6 +79,6 @@ class JoinTermController extends BaseGetXController {
 
   @override
   List<BaseUseCase> creationUseCase() {
-   return [_termsUseCase];
+    return [_termsUseCase];
   }
 }

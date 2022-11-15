@@ -9,18 +9,17 @@ import 'package:staika_app/core/services.dart';
 /// Time: 1:43 오후
 /// Routes.init 시 먼저호출되는 middleware
 class AuthMiddleware extends GetMiddleware {
-
   @override
   RouteSettings? redirect(String? route) {
     switch (AuthService.to.socialType.value) {
       case SocialType.TEST:
       case SocialType.EMPTY:
         return null;
-      case SocialType.KAKAO:
       case SocialType.GOOGLE:
       case SocialType.APPLE:
-        final SignInStep step =
-            SignInStep.values.where((element) => element == AuthService.to.signInStep.value).first;
+        final SignInStep step = SignInStep.values
+            .where((element) => element == AuthService.to.signInStep.value)
+            .first;
         if (step.name == SignInStep.init.name) {
           return null;
         }

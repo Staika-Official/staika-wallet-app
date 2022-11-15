@@ -12,7 +12,11 @@ import 'package:staika_app/presentation/components/error_view_mixin.dart';
 import 'package:staika_app/presentation/manager/user/login_controller.dart';
 
 class Login extends BaseViewWidget<LoginController> {
-  Login({Key? key}) : super(key: key, controller: LoginController(), useDefaultContainer: false);
+  Login({Key? key})
+      : super(
+            key: key,
+            controller: LoginController(),
+            useDefaultContainer: false);
 
   @override
   Widget buildChildWidget(LoginController? controller) {
@@ -42,7 +46,9 @@ class Login extends BaseViewWidget<LoginController> {
                                 // LocalSaveUseCase().removeAllData();
                               }
                             : () => null,
-                        child: Image.asset('assets/images/icons/icon_brand_image.png', width: 45),
+                        child: Image.asset(
+                            'assets/images/icons/icon_brand_image.png',
+                            width: 45),
                       ),
                       Padding(
                         padding: const EdgeInsets.only(top: 20),
@@ -53,7 +59,8 @@ class Login extends BaseViewWidget<LoginController> {
                                   controller!.login(SocialType.TEST);
                                 }
                               : null,
-                          child: SvgPicture.asset('assets/images/icons/icon_staika_text.svg'),
+                          child: SvgPicture.asset(
+                              'assets/images/icons/icon_staika_text.svg'),
                         ),
                       ),
                     ],
@@ -61,17 +68,11 @@ class Login extends BaseViewWidget<LoginController> {
                 ),
               ),
               Container(
-                margin: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 5.0),
+                margin:
+                    const EdgeInsets.symmetric(horizontal: 20.0, vertical: 5.0),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
-                    LoginButton(
-                        key: const Key(TestNameKey.kakaoLogin),
-                        filename: 'social_login_kakao',
-                        onTap: () {
-                          _login(SocialType.KAKAO);
-                          // controller!.login(SocialType.KAKAO);
-                        }),
                     Padding(
                       padding: const EdgeInsets.only(top: 16),
                       child: Visibility(
@@ -106,13 +107,17 @@ class Login extends BaseViewWidget<LoginController> {
   }
 
   _login(SocialType socialType, {bool forceLogin = false}) async {
-    bool? overwrite = await controller?.login(socialType, forceLogin: forceLogin);
+    bool? overwrite =
+        await controller?.login(socialType, forceLogin: forceLogin);
     if (overwrite != null && overwrite) {
       if (forceLogin) {
         showBottom(
             height: getContext().size!.height * 0.35,
             enableDrag: false,
-            contentsWidget: ErrorView().singleErrorBottomWidget('동일한 아이디로 중복 로그인하여 사용 중인 다른 기기는 자동 로그아웃 처리 되었습니다.', () => Get.offAllNamed(Routes.coinList), title: '알림'));
+            contentsWidget: ErrorView().singleErrorBottomWidget(
+                '동일한 아이디로 중복 로그인하여 사용 중인 다른 기기는 자동 로그아웃 처리 되었습니다.',
+                () => Get.offAllNamed(Routes.coinList),
+                title: '알림'));
         return;
       }
 
@@ -135,7 +140,10 @@ class Login extends BaseViewWidget<LoginController> {
                   const Center(
                     child: Text(
                       '확인해주세요',
-                      style: TextStyle(color: Colors.black, fontSize: 22, fontWeight: FontWeight.bold),
+                      style: TextStyle(
+                          color: Colors.black,
+                          fontSize: 22,
+                          fontWeight: FontWeight.bold),
                       textAlign: TextAlign.center,
                     ),
                   ),
@@ -164,7 +172,9 @@ class Login extends BaseViewWidget<LoginController> {
                               Radius.circular(15),
                             ),
                           ),
-                          child: const Text('아니요', style: TextStyle(color: Color.fromARGB(255, 115, 115, 115))),
+                          child: const Text('아니요',
+                              style: TextStyle(
+                                  color: Color.fromARGB(255, 115, 115, 115))),
                         ),
                       ),
                       const Spacer(
@@ -185,7 +195,8 @@ class Login extends BaseViewWidget<LoginController> {
                               Radius.circular(15),
                             ),
                           ),
-                          child: const Text('네', style: TextStyle(color: Colors.white)),
+                          child: const Text('네',
+                              style: TextStyle(color: Colors.white)),
                         ),
                       ),
                     ],
@@ -201,7 +212,8 @@ class Login extends BaseViewWidget<LoginController> {
 }
 
 class LoginButton extends StatelessWidget {
-  const LoginButton({Key? key, required this.filename, required this.onTap}) : super(key: key);
+  const LoginButton({Key? key, required this.filename, required this.onTap})
+      : super(key: key);
   final String filename;
   final GestureTapCallback onTap;
 

@@ -21,8 +21,6 @@ class SocialLoginAndOutFactory {
       case SocialType.EMPTY:
       case SocialType.TEST:
         return TestLoginAndOut();
-      case SocialType.KAKAO:
-        return KakaoLoginAndOut();
       case SocialType.GOOGLE:
         return GoogleLoginAndOut();
       case SocialType.APPLE:
@@ -44,14 +42,15 @@ class GoogleLoginAndOut implements SocialLoginAndOut {
   Future<String> getToken() async {
     _currentUser ??= await _googleSignIn.signIn();
 
-    GoogleSignInAuthentication? authentication = await _currentUser?.authentication;
+    GoogleSignInAuthentication? authentication =
+        await _currentUser?.authentication;
     String? idToken = authentication?.idToken;
     return idToken ??= '';
   }
 
   @override
-  logout() async{
-    if(await _googleSignIn.isSignedIn()){
+  logout() async {
+    if (await _googleSignIn.isSignedIn()) {
       await _googleSignIn.signOut();
     }
   }
@@ -61,43 +60,45 @@ class KakaoLoginAndOut implements SocialLoginAndOut {
   @override
   Future<String> getToken() async {
     Completer<String> completer = Completer();
-    if(await isKakaoTalkInstalled()){
-      UserApi.instance.loginWithKakaoTalk().then((value){
+    if (await isKakaoTalkInstalled()) {
+      UserApi.instance.loginWithKakaoTalk().then((value) {
         completer.complete(value.accessToken);
-      }, onError: (err){
-        _handleError(err, completer, cb : (){
+      }, onError: (err) {
+        _handleError(err, completer, cb: () {
           UserApi.instance.loginWithKakaoAccount().then((value) {
             completer.complete(value.accessToken);
-          }, onError: (err){
+          }, onError: (err) {
             _handleError(err, completer);
           });
         });
       });
-    }else{
+    } else {
       UserApi.instance.loginWithKakaoAccount().then((value) {
         completer.complete(value.accessToken);
-      }, onError: (err){
+      }, onError: (err) {
         _handleError(err, completer);
       });
     }
     return completer.future;
   }
-  _handleError(err, completer, {Function()? cb}){
+
+  _handleError(err, completer, {Function()? cb}) {
     if (err is PlatformException) {
-      if(err.code == 'CANCELED'){
+      if (err.code == 'CANCELED') {
         return;
       }
-      if(cb != null){
+      if (cb != null) {
         cb();
         return;
       }
       completer.completeError(err.message ?? 'PlatformException ${err.code}');
-    }else{
+    } else {
       completer.completeError(err.toString());
     }
   }
+
   @override
-  logout() async{
+  logout() async {
     await UserApi.instance.logout();
   }
 }
@@ -107,6 +108,7 @@ class TestLoginAndOut implements SocialLoginAndOut {
   Future<String> getToken() {
     return Future.value('test');
   }
+
   @override
   logout() {
     return Future.value();
@@ -124,6 +126,7 @@ class AppleLoginAndOut implements SocialLoginAndOut {
     );
     return appleCredential.authorizationCode;
   }
+
   @override
   logout() {
     return Future.value();

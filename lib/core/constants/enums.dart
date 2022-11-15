@@ -1,14 +1,10 @@
-import 'dart:ui';
-
 import 'route_names.dart';
 
-enum SocialType { EMPTY, KAKAO, GOOGLE, APPLE, TEST }
+enum SocialType { EMPTY, GOOGLE, APPLE, TEST }
 
 extension SocialTypeName on SocialType {
   String get name {
     switch (this) {
-      case SocialType.KAKAO:
-        return 'KAKAO';
       case SocialType.GOOGLE:
         return 'GOOGLE';
       case SocialType.APPLE:
@@ -23,7 +19,6 @@ extension SocialTypeName on SocialType {
   String get accessToken {
     switch (this) {
       case SocialType.EMPTY:
-      case SocialType.KAKAO:
       case SocialType.GOOGLE:
       case SocialType.APPLE:
         return '';
@@ -35,7 +30,6 @@ extension SocialTypeName on SocialType {
   String get refreshToken {
     switch (this) {
       case SocialType.EMPTY:
-      case SocialType.KAKAO:
       case SocialType.GOOGLE:
       case SocialType.APPLE:
         return '';
@@ -131,9 +125,18 @@ extension HiveKeyName on HiveKey {
     }
   }
 }
+
 enum NetWorkState { Idle, Loading, Completion, Error }
 
-enum LoginStatus { created, success, successButNotWallet, failed, terminationRequested, terminationCompleted, alreadyConnectedDevice }
+enum LoginStatus {
+  created,
+  success,
+  successButNotWallet,
+  failed,
+  terminationRequested,
+  terminationCompleted,
+  alreadyConnectedDevice
+}
 
 enum FeeState { available, notExist, notAvailable, unknown }
 
@@ -143,7 +146,7 @@ enum TokenType { sol, ezt, stik }
 
 enum Currency { krw, usd }
 
-enum TransactionType { IN,Ining, OUT,outing, FEE, UNKNOWN,error }
+enum TransactionType { IN, Ining, OUT, outing, FEE, UNKNOWN, error }
 
 enum WhereFromSelectMemberType { none, memberSearch, recent, favorite, address }
 
@@ -216,6 +219,7 @@ extension FeeStateName on FeeState {
         return "UNKNOWN";
     }
   }
+
   String get description {
     switch (this) {
       case FeeState.available:
@@ -232,7 +236,7 @@ extension FeeStateName on FeeState {
 
 extension GenderName on Gender {
   String get genderValue {
-    switch(this){
+    switch (this) {
       case Gender.male:
         return 'MALE';
       case Gender.female:
@@ -245,7 +249,7 @@ extension GenderName on Gender {
 
 extension NationalityName on Nationality {
   bool get isForeigner {
-    switch(this){
+    switch (this) {
       case Nationality.local:
       case Nationality.none:
         return false;
@@ -255,9 +259,9 @@ extension NationalityName on Nationality {
   }
 }
 
-extension MobileCompanyName on MobileCompany{
+extension MobileCompanyName on MobileCompany {
   String get mobileCompanyName {
-    switch(this){
+    switch (this) {
       case MobileCompany.sk:
         return 'SKT';
       case MobileCompany.kt:
