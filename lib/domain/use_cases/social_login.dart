@@ -1,8 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/services.dart';
 import 'package:google_sign_in/google_sign_in.dart';
-import 'package:kakao_flutter_sdk/kakao_flutter_sdk.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import 'package:staika_app/core/constants/enums.dart';
 
@@ -53,53 +51,6 @@ class GoogleLoginAndOut implements SocialLoginAndOut {
     if (await _googleSignIn.isSignedIn()) {
       await _googleSignIn.signOut();
     }
-  }
-}
-
-class KakaoLoginAndOut implements SocialLoginAndOut {
-  @override
-  Future<String> getToken() async {
-    Completer<String> completer = Completer();
-    if (await isKakaoTalkInstalled()) {
-      UserApi.instance.loginWithKakaoTalk().then((value) {
-        completer.complete(value.accessToken);
-      }, onError: (err) {
-        _handleError(err, completer, cb: () {
-          UserApi.instance.loginWithKakaoAccount().then((value) {
-            completer.complete(value.accessToken);
-          }, onError: (err) {
-            _handleError(err, completer);
-          });
-        });
-      });
-    } else {
-      UserApi.instance.loginWithKakaoAccount().then((value) {
-        completer.complete(value.accessToken);
-      }, onError: (err) {
-        _handleError(err, completer);
-      });
-    }
-    return completer.future;
-  }
-
-  _handleError(err, completer, {Function()? cb}) {
-    if (err is PlatformException) {
-      if (err.code == 'CANCELED') {
-        return;
-      }
-      if (cb != null) {
-        cb();
-        return;
-      }
-      completer.completeError(err.message ?? 'PlatformException ${err.code}');
-    } else {
-      completer.completeError(err.toString());
-    }
-  }
-
-  @override
-  logout() async {
-    await UserApi.instance.logout();
   }
 }
 
