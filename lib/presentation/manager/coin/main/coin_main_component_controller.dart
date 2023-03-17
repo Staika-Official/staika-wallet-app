@@ -30,7 +30,6 @@ class CoinComponentController extends BaseCoinGetXController {
   final Rx<SendCoinCompletionEvent> _isReloading = Rx(SendCoinCompletionEvent());
   final Rxn<AnimationController> switchAnimation = Rxn();
 
-
   RxBool get isKRW {
     return RxBool(currency.value.name == 'krw');
   }
@@ -48,10 +47,11 @@ class CoinComponentController extends BaseCoinGetXController {
   Future<void> getWallets() async {
     walletModelItems.value = WalletModel(itemList: []);
     _walletsUseCase.getWalletModels().then((value) {
+      print(value);
       walletModelItems.value = value;
       update();
     }, onError: (error) {
-      if(error == '지갑 없음 에러'){
+      if (error == '지갑 없음 에러') {
         _localSaveUseCase.saveSignInStep(step: SignInStep.password);
         Get.offAllNamed(Routes.joinCreationWalletPassword);
         return;
@@ -97,10 +97,10 @@ class CoinComponentController extends BaseCoinGetXController {
         })
         .where((element) => double.parse(element.balance.uiAmountString) != 0)
         .where((element) => element.priceInfo.isNotEmpty)
-        .fold<String>(
-            currentSumPriceUI.value,
-            (previousValue, element) =>
-                NumberFormatUtil.getNumberToCommaFromCurrency(double.parse(previousValue) + element.priceInfo[currencyIndex.value].price * double.parse(element.balance.uiAmountString), currency))
+        .fold<String>(currentSumPriceUI.value, (previousValue, element) {
+          return NumberFormatUtil.getNumberToCommaFromCurrency(
+              double.parse(previousValue.replaceAll(',', '')) + element.priceInfo[currencyIndex.value].price * double.parse(element.balance.uiAmountString), currency);
+        })
         .toString();
   }
 
@@ -114,9 +114,9 @@ class CoinComponentController extends BaseCoinGetXController {
   @override
   void onReady() async {
     super.onReady();
-    getNetworkDataHelper().multiExecute((ct) => [getWallets(),initMemberInfo()], (resultList){
+    getNetworkDataHelper().multiExecute((ct) => [getWallets(), initMemberInfo()], (resultList) {
       user.value = resultList[1];
-    },error: (error) => sendErrorMessage(error));
+    }, error: (error) => sendErrorMessage(error));
   }
 
   void next(WalletItemModel item) {
@@ -126,8 +126,7 @@ class CoinComponentController extends BaseCoinGetXController {
 
   Future<MemberUserModel> initMemberInfo() async {
     final Completer<MemberUserModel> completer = Completer();
-    _memberUseCase.getMemberUserInfo().then((value) => completer.complete(value),
-    onError: (error) => sendErrorMessage(error));
+    _memberUseCase.getMemberUserInfo().then((value) => completer.complete(value), onError: (error) => sendErrorMessage(error));
     return completer.future;
   }
 }

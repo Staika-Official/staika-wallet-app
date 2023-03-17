@@ -1,18 +1,20 @@
-
 import 'dart:math';
+
 import 'package:intl/intl.dart';
 import 'package:staika_app/core/constants/enums.dart';
+
 /// app-flutter
-/// Created by Lim JaeHyo 
+/// Created by Lim JaeHyo
 /// Date: 2022/07/13
 /// Time: 3:47 오후
 class NumberFormatUtil {
-  static String getNumberToCommaFromCurrency(double value , Currency currency){
-    if(value == 0){
+  static String getNumberToCommaFromCurrency(double value, Currency currency) {
+    if (value == 0) {
       return '0';
     }
+    print(value);
     late NumberFormat format;
-    switch(currency){
+    switch (currency) {
       case Currency.krw:
         format = NumberFormat('###,###,###,###');
         break;
@@ -23,15 +25,16 @@ class NumberFormatUtil {
     }
     return format.format(value);
   }
-  static String getDecimalNumber(int value, int decimals){
+
+  static String getDecimalNumber(int value, int decimals) {
     if (value == 0) {
       return '0';
     }
     return (value / pow(10, decimals)).toString();
   }
 
-  static String getNumberToCommaFromDecimals(String value ,int decimals){
-    if(double.parse(value) == 0){
+  static String getNumberToCommaFromDecimals(String value, int decimals) {
+    if (double.parse(value) == 0) {
       return '0';
     }
     final StringBuffer sb = StringBuffer();

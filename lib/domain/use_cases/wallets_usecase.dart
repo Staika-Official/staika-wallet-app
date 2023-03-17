@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:dio/dio.dart';
-import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/data/models/send_transfer_model.dart';
@@ -32,24 +31,25 @@ class WalletsUseCase extends BaseUseCase {
     return _account.getAccountInfo(token, await _getLocalPublicKey());
   }
 
-  Future<String> _getLocalPublicKey() async{
+  Future<String> _getLocalPublicKey() async {
     final LocalSaveUseCase saveUseCase = LocalSaveUseCase();
     final String? publicKey = await saveUseCase.loadPublicKey();
     return publicKey ?? '';
   }
+
   Future<List<PriceInfoEntity>> _getPriceInfo(CancelToken token, String mint) {
     return _priceRepo.getPriceInfo(token, mint);
   }
 
-  Future<WalletModel> getWalletModels({Function(String err)? error}) async{
+  Future<WalletModel> getWalletModels({Function(String err)? error}) async {
     Completer<WalletModel> completer = Completer();
     final hasPublicKey = await _getLocalPublicKey();
-    if(hasPublicKey.isEmpty){
+    if (hasPublicKey.isEmpty) {
       completer.completeError('지갑 없음 에러');
-
     }
     getNetWorkHelper().syncExecute2<List<AccountInfoEntity>, List<PriceInfoEntity>>((cancelToken) => _getInfo(cancelToken), (cancelToken, item) {
-      return _getPriceInfo(cancelToken, item.fold<String>('', (previousValue, element) => element.tokenInfo.publicKey.isNotEmpty ? "$previousValue,${element.tokenInfo.publicKey}" : element.tokenInfo.publicKey));
+      return _getPriceInfo(
+          cancelToken, item.fold<String>('', (previousValue, element) => element.tokenInfo.publicKey.isNotEmpty ? "$previousValue,${element.tokenInfo.publicKey}" : element.tokenInfo.publicKey));
     }, (item, item2) {
       final List<WalletItemModel> tempList = item.map<WalletItemModel>((e) {
         final localFormat = DateFormat("MM.dd HH:mm");
@@ -71,15 +71,7 @@ class WalletsUseCase extends BaseUseCase {
               percentChange1hUI: e.percentChange1h.toStringAsFixed(2),
               marketCapDateTimeUI: e.lastUpdated == '' ? '' : localFormat.format(DateTime.parse(e.lastUpdated).toLocal()));
         }).toList();
-        return WalletItemModel(
-            publicKey: e.publicKey,
-            tokenInfo: e.tokenInfo,
-            priceInfo: priceInfo,
-            solBalance: e.balance,
-            balance: e.balance,
-            isNew: false,
-            owner: e.owner,
-            solPriceInfo: priceInfo);
+        return WalletItemModel(publicKey: e.publicKey, tokenInfo: e.tokenInfo, priceInfo: priceInfo, solBalance: e.balance, balance: e.balance, isNew: false, owner: e.owner, solPriceInfo: priceInfo);
       }).toList();
 
       final WalletItemModel walletItemModel = tempList.where((element) => element.tokenInfo.symbol == TokenType.sol.tokenName).last;
@@ -94,13 +86,14 @@ class WalletsUseCase extends BaseUseCase {
         }
         return e;
       }).toList());
+
       completer.complete(walletModel);
     }, error: error);
 
     return completer.future;
   }
 
-  Future<List<TransactionModel>> getTransactions({required String account, String cursor = '',required int size, Function(String err)? error}) async {
+  Future<List<TransactionModel>> getTransactions({required String account, String cursor = '', required int size, Function(String err)? error}) async {
     final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
     final String? wallet = await localSaveUseCase.loadPublicKey();
     final Completer<List<TransactionModel>> completer = Completer();
@@ -118,7 +111,7 @@ class WalletsUseCase extends BaseUseCase {
 
       for (var e in value) {
         for (var e2 in e.type) {
-          final TransactionType tempType = TransactionType.values.where((item) => item.name == e2).first ;
+          final TransactionType tempType = TransactionType.values.where((item) => item.name == e2).first;
           final String transactionAmount = _getTransactionAmount(tempType, e);
           final String transactionTypeUI = _getTransactionTypeUI(tempType, e);
           final String showNickName = _getShowNickName(tempType, e);
@@ -138,7 +131,7 @@ class WalletsUseCase extends BaseUseCase {
             timestamp: localFormat.format(DateTime.parse(e.timestamp).toLocal()),
             transactionType: tempType,
             transactionAmountUI: transactionAmount,
-            transactionTypeUI : transactionTypeUI,
+            transactionTypeUI: transactionTypeUI,
             transactionMonitorUrl: e.transactionMonitorUrl,
             nickNameUI: showNickName,
             publicKeyUI: showPublicKey,
@@ -151,13 +144,13 @@ class WalletsUseCase extends BaseUseCase {
     return completer.future;
   }
 
-  String _getTransactionTypeUI(TransactionType tempType, TransactionEntity e){
-    if(e.err is String){
+  String _getTransactionTypeUI(TransactionType tempType, TransactionEntity e) {
+    if (e.err is String) {
       if ((e.err as String).isNotEmpty) {
         return TransactionType.error.text;
       }
-    }else{
-      if(e.err.isBlank ?? true){
+    } else {
+      if (e.err.isBlank ?? true) {
         return TransactionType.error.text;
       }
     }
@@ -166,8 +159,8 @@ class WalletsUseCase extends BaseUseCase {
       case TransactionType.IN:
       case TransactionType.OUT:
       case TransactionType.FEE:
-        if (e.confirmationStatus  != 'finalized') {
-          return  TransactionType.Ining.text;
+        if (e.confirmationStatus != 'finalized') {
+          return TransactionType.Ining.text;
         }
         return '완료';
       case TransactionType.Ining:
@@ -175,7 +168,6 @@ class WalletsUseCase extends BaseUseCase {
       case TransactionType.UNKNOWN:
       case TransactionType.error:
         return tempType.text;
-
     }
   }
 
@@ -201,8 +193,7 @@ class WalletsUseCase extends BaseUseCase {
     return transactionAmount;
   }
 
-
-  String _getShowPublicKey(TransactionType tempType, TransactionEntity e){
+  String _getShowPublicKey(TransactionType tempType, TransactionEntity e) {
     String showPublicKey = '';
     switch (tempType) {
       case TransactionType.IN:
@@ -212,7 +203,7 @@ class WalletsUseCase extends BaseUseCase {
       case TransactionType.FEE:
       case TransactionType.OUT:
       case TransactionType.outing:
-      showPublicKey = e.destination.publicKey;
+        showPublicKey = e.destination.publicKey;
         break;
       case TransactionType.UNKNOWN:
         showPublicKey = TransactionType.UNKNOWN.text;
@@ -224,7 +215,7 @@ class WalletsUseCase extends BaseUseCase {
     return showPublicKey;
   }
 
-  String _getShowNickName(TransactionType tempType, TransactionEntity e){
+  String _getShowNickName(TransactionType tempType, TransactionEntity e) {
     String showNickName = '';
     switch (tempType) {
       case TransactionType.IN:
@@ -267,7 +258,7 @@ class WalletsUseCase extends BaseUseCase {
           break;
       }
       completer.complete(value);
-    },error: (error) => completer.completeError(error));
+    }, error: (error) => completer.completeError(error));
     return completer.future;
   }
 
