@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 51;
+	objectVersion = 54;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -11,11 +11,11 @@
 		30D1D996EE64C985A4E53D46 /* stageRelease.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = 453725BCA0BEA223F7E1638A /* stageRelease.xcconfig */; };
 		3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */; };
 		60EAF3BFCDEEB29D4F734FA8 /* stageDebug.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = 13F3CDCC129E00FB9ECCE46F /* stageDebug.xcconfig */; };
+		657CC38A77768B87B6D74FD0 /* Pods_Runner.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D66DD0F2EBE021ADB50A2FFD /* Pods_Runner.framework */; };
 		6FB3D0860CE1426D95413369 /* prodLaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 1C61FEB200860F9B30AA4B8A /* prodLaunchScreen.storyboard */; };
 		74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74858FAE1ED2DC5600515810 /* AppDelegate.swift */; };
 		8717BEA82414CC2A32FA8234 /* devLaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 39747174EA8B799CE120ABBF /* devLaunchScreen.storyboard */; };
 		887C9E3747A0AC43D7E12A5A /* stageProfile.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = 90313BE5B4C3094E16AD9584 /* stageProfile.xcconfig */; };
-		92762BFD9ADDB8C1D69B1777 /* Pods_Runner.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2B8581E70221EA9A83038195 /* Pods_Runner.framework */; };
 		97C146FC1CF9000F007C117D /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FA1CF9000F007C117D /* Main.storyboard */; };
 		97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FD1CF9000F007C117D /* Assets.xcassets */; };
 		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
@@ -38,25 +38,25 @@
 
 /* Begin PBXFileReference section */
 		0DB0D48FA78EE1038517C4B9 /* devRelease.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = devRelease.xcconfig; path = Flutter/devRelease.xcconfig; sourceTree = "<group>"; };
-		12E96DD3132FE26CCF8F1FC0 /* Pods-Runner.profile-stage.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.profile-stage.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.profile-stage.xcconfig"; sourceTree = "<group>"; };
 		13F3CDCC129E00FB9ECCE46F /* stageDebug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = stageDebug.xcconfig; path = Flutter/stageDebug.xcconfig; sourceTree = "<group>"; };
 		1498D2321E8E86230040F4C2 /* GeneratedPluginRegistrant.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GeneratedPluginRegistrant.h; sourceTree = "<group>"; };
 		1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GeneratedPluginRegistrant.m; sourceTree = "<group>"; };
+		16524173B4A30C618DFAD2B8 /* Pods-Runner.profile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.profile.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.profile.xcconfig"; sourceTree = "<group>"; };
 		1C61FEB200860F9B30AA4B8A /* prodLaunchScreen.storyboard */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file.storyboard; name = prodLaunchScreen.storyboard; path = Runner/prodLaunchScreen.storyboard; sourceTree = "<group>"; };
 		255B0FA8808A90BAC3755C9A /* prodDebug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = prodDebug.xcconfig; path = Flutter/prodDebug.xcconfig; sourceTree = "<group>"; };
-		288D52CED8852D6176F166AC /* Pods-Runner.release-dev.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release-dev.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release-dev.xcconfig"; sourceTree = "<group>"; };
-		2B8581E70221EA9A83038195 /* Pods_Runner.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Runner.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		34137F550DB7FBFB9F84D6F7 /* devDebug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = devDebug.xcconfig; path = Flutter/devDebug.xcconfig; sourceTree = "<group>"; };
+		3571E048CA9DCD140661C12A /* Pods-Runner.debug-dev.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug-dev.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug-dev.xcconfig"; sourceTree = "<group>"; };
 		3734FBB61994DAD1D04B536D /* stageLaunchScreen.storyboard */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file.storyboard; name = stageLaunchScreen.storyboard; path = Runner/stageLaunchScreen.storyboard; sourceTree = "<group>"; };
 		39747174EA8B799CE120ABBF /* devLaunchScreen.storyboard */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file.storyboard; name = devLaunchScreen.storyboard; path = Runner/devLaunchScreen.storyboard; sourceTree = "<group>"; };
 		3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = AppFrameworkInfo.plist; path = Flutter/AppFrameworkInfo.plist; sourceTree = "<group>"; };
-		42EC9D6C59E0075E49E26AD9 /* Pods-Runner.profile-prod.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.profile-prod.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.profile-prod.xcconfig"; sourceTree = "<group>"; };
 		453725BCA0BEA223F7E1638A /* stageRelease.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = stageRelease.xcconfig; path = Flutter/stageRelease.xcconfig; sourceTree = "<group>"; };
-		6A6CC17A47B2CB598A6600A9 /* Pods-Runner.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug.xcconfig"; sourceTree = "<group>"; };
+		548D8A41DBD01AE99ECCA129 /* Pods-Runner.debug-prod.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug-prod.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug-prod.xcconfig"; sourceTree = "<group>"; };
+		57D9E99E6F171FDBCF6F9772 /* Pods-Runner.debug-stage.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug-stage.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug-stage.xcconfig"; sourceTree = "<group>"; };
+		5F2ECD370E4CF8144416158D /* Pods-Runner.profile-prod.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.profile-prod.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.profile-prod.xcconfig"; sourceTree = "<group>"; };
 		74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Runner-Bridging-Header.h"; sourceTree = "<group>"; };
 		74858FAE1ED2DC5600515810 /* AppDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		79831B5F6D6881D5F1C968CC /* Pods-Runner.release-dev.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release-dev.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release-dev.xcconfig"; sourceTree = "<group>"; };
 		7AFA3C8E1D35360C0083082E /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Release.xcconfig; path = Flutter/Release.xcconfig; sourceTree = "<group>"; };
-		7B8C48162DB224236FB11288 /* Pods-Runner.profile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.profile.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.profile.xcconfig"; sourceTree = "<group>"; };
 		8F4B22B594CDB8F7C169B514 /* prodProfile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = prodProfile.xcconfig; path = Flutter/prodProfile.xcconfig; sourceTree = "<group>"; };
 		90313BE5B4C3094E16AD9584 /* stageProfile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = stageProfile.xcconfig; path = Flutter/stageProfile.xcconfig; sourceTree = "<group>"; };
 		93581A91D22EDF27268CC5C3 /* prodRelease.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = prodRelease.xcconfig; path = Flutter/prodRelease.xcconfig; sourceTree = "<group>"; };
@@ -67,16 +67,16 @@
 		97C146FD1CF9000F007C117D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		97C147001CF9000F007C117D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		97C147021CF9000F007C117D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		9A62CECD73D2FE87DC7A19F8 /* Pods-Runner.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release.xcconfig"; sourceTree = "<group>"; };
-		9F08AF0347AB601CC8F6B101 /* Pods-Runner.debug-stage.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug-stage.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug-stage.xcconfig"; sourceTree = "<group>"; };
-		A7342C4B42FBC8A1C978A601 /* Pods-Runner.profile-dev.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.profile-dev.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.profile-dev.xcconfig"; sourceTree = "<group>"; };
+		9B8A9BCC3F877969E1C72A81 /* Pods-Runner.profile-dev.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.profile-dev.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.profile-dev.xcconfig"; sourceTree = "<group>"; };
+		9DFD3D9DC729C5A45D50FC4E /* Pods-Runner.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release.xcconfig"; sourceTree = "<group>"; };
+		B2DA7C6836AD5AC8E5744A67 /* Pods-Runner.release-stage.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release-stage.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release-stage.xcconfig"; sourceTree = "<group>"; };
+		B33407378787417B534AED6B /* Pods-Runner.release-prod.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release-prod.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release-prod.xcconfig"; sourceTree = "<group>"; };
 		B6F8238CDBA04A3A6F17C922 /* GoogleService-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "Runner/GoogleService-Info.plist"; sourceTree = "<group>"; };
 		B9A0C95759FC3BFAA291A25A /* devProfile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = devProfile.xcconfig; path = Flutter/devProfile.xcconfig; sourceTree = "<group>"; };
-		CD95B28811B27873DC6EDB8C /* Pods-Runner.release-prod.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release-prod.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release-prod.xcconfig"; sourceTree = "<group>"; };
-		CF0125080D51B6FAA8297CB8 /* Pods-Runner.release-stage.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release-stage.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release-stage.xcconfig"; sourceTree = "<group>"; };
-		E28790D7FD7BC9E474A625BA /* Pods-Runner.debug-prod.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug-prod.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug-prod.xcconfig"; sourceTree = "<group>"; };
+		D66DD0F2EBE021ADB50A2FFD /* Pods_Runner.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Runner.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		E4BC08DEA5D884B29329A228 /* Pods-Runner.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug.xcconfig"; sourceTree = "<group>"; };
 		F391C22A2840ADC500F209D6 /* Runner.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Runner.entitlements; sourceTree = "<group>"; };
-		F661B4978D8D7D43A09F2261 /* Pods-Runner.debug-dev.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug-dev.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug-dev.xcconfig"; sourceTree = "<group>"; };
+		FB15E3D30FC4BAA15E123996 /* Pods-Runner.profile-stage.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.profile-stage.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.profile-stage.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -84,7 +84,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				92762BFD9ADDB8C1D69B1777 /* Pods_Runner.framework in Frameworks */,
+				657CC38A77768B87B6D74FD0 /* Pods_Runner.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -94,20 +94,28 @@
 		3BDBC2266D2D219789D7C1A5 /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				6A6CC17A47B2CB598A6600A9 /* Pods-Runner.debug.xcconfig */,
-				9A62CECD73D2FE87DC7A19F8 /* Pods-Runner.release.xcconfig */,
-				7B8C48162DB224236FB11288 /* Pods-Runner.profile.xcconfig */,
-				F661B4978D8D7D43A09F2261 /* Pods-Runner.debug-dev.xcconfig */,
-				A7342C4B42FBC8A1C978A601 /* Pods-Runner.profile-dev.xcconfig */,
-				288D52CED8852D6176F166AC /* Pods-Runner.release-dev.xcconfig */,
-				E28790D7FD7BC9E474A625BA /* Pods-Runner.debug-prod.xcconfig */,
-				42EC9D6C59E0075E49E26AD9 /* Pods-Runner.profile-prod.xcconfig */,
-				CD95B28811B27873DC6EDB8C /* Pods-Runner.release-prod.xcconfig */,
-				9F08AF0347AB601CC8F6B101 /* Pods-Runner.debug-stage.xcconfig */,
-				12E96DD3132FE26CCF8F1FC0 /* Pods-Runner.profile-stage.xcconfig */,
-				CF0125080D51B6FAA8297CB8 /* Pods-Runner.release-stage.xcconfig */,
+				E4BC08DEA5D884B29329A228 /* Pods-Runner.debug.xcconfig */,
+				9DFD3D9DC729C5A45D50FC4E /* Pods-Runner.release.xcconfig */,
+				16524173B4A30C618DFAD2B8 /* Pods-Runner.profile.xcconfig */,
+				3571E048CA9DCD140661C12A /* Pods-Runner.debug-dev.xcconfig */,
+				9B8A9BCC3F877969E1C72A81 /* Pods-Runner.profile-dev.xcconfig */,
+				79831B5F6D6881D5F1C968CC /* Pods-Runner.release-dev.xcconfig */,
+				548D8A41DBD01AE99ECCA129 /* Pods-Runner.debug-prod.xcconfig */,
+				5F2ECD370E4CF8144416158D /* Pods-Runner.profile-prod.xcconfig */,
+				B33407378787417B534AED6B /* Pods-Runner.release-prod.xcconfig */,
+				57D9E99E6F171FDBCF6F9772 /* Pods-Runner.debug-stage.xcconfig */,
+				FB15E3D30FC4BAA15E123996 /* Pods-Runner.profile-stage.xcconfig */,
+				B2DA7C6836AD5AC8E5744A67 /* Pods-Runner.release-stage.xcconfig */,
 			);
 			path = Pods;
+			sourceTree = "<group>";
+		};
+		50E5627EEA32013BB5C13CB3 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				D66DD0F2EBE021ADB50A2FFD /* Pods_Runner.framework */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 		9740EEB11CF90186004384FC /* Flutter */ = {
@@ -137,11 +145,11 @@
 				97C146F01CF9000F007C117D /* Runner */,
 				97C146EF1CF9000F007C117D /* Products */,
 				3BDBC2266D2D219789D7C1A5 /* Pods */,
-				F72A4FD9445536FA23C68DA7 /* Frameworks */,
 				39747174EA8B799CE120ABBF /* devLaunchScreen.storyboard */,
 				1C61FEB200860F9B30AA4B8A /* prodLaunchScreen.storyboard */,
 				B6F8238CDBA04A3A6F17C922 /* GoogleService-Info.plist */,
 				3734FBB61994DAD1D04B536D /* stageLaunchScreen.storyboard */,
+				50E5627EEA32013BB5C13CB3 /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -169,14 +177,6 @@
 			path = Runner;
 			sourceTree = "<group>";
 		};
-		F72A4FD9445536FA23C68DA7 /* Frameworks */ = {
-			isa = PBXGroup;
-			children = (
-				2B8581E70221EA9A83038195 /* Pods_Runner.framework */,
-			);
-			name = Frameworks;
-			sourceTree = "<group>";
-		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -184,7 +184,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 97C147051CF9000F007C117D /* Build configuration list for PBXNativeTarget "Runner" */;
 			buildPhases = (
-				B51115E0DFC6AFEED72D193E /* [CP] Check Pods Manifest.lock */,
+				1A49588C21F68724998D1CF5 /* [CP] Check Pods Manifest.lock */,
 				DEED22D8FA6E889E356803B8 /* Firebase Setup */,
 				9740EEB61CF901F6004384FC /* Run Script */,
 				97C146EA1CF9000F007C117D /* Sources */,
@@ -192,8 +192,8 @@
 				97C146EC1CF9000F007C117D /* Resources */,
 				9705A1C41CF9048500538489 /* Embed Frameworks */,
 				3B06AD1E1E4923F5004D2608 /* Thin Binary */,
-				EE21E00CB93B7829E7FCCABF /* [CP] Embed Pods Frameworks */,
 				E9EFA67327DE25666204D480 /* [firebase_crashlytics] Crashlytics Upload Symbols */,
+				09001E9079E8327BBC5CAB15 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -259,35 +259,24 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		3B06AD1E1E4923F5004D2608 /* Thin Binary */ = {
+		09001E9079E8327BBC5CAB15 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
-			inputPaths = (
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
-			name = "Thin Binary";
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "/bin/sh \"$FLUTTER_ROOT/packages/flutter_tools/bin/xcode_backend.sh\" embed_and_thin";
-		};
-		9740EEB61CF901F6004384FC /* Run Script */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-			);
-			name = "Run Script";
-			outputPaths = (
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks-${CONFIGURATION}-output-files.xcfilelist",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "/bin/sh \"$FLUTTER_ROOT/packages/flutter_tools/bin/xcode_backend.sh\" build\n";
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
 		};
-		B51115E0DFC6AFEED72D193E /* [CP] Check Pods Manifest.lock */ = {
+		1A49588C21F68724998D1CF5 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -308,6 +297,36 @@
 			shellPath = /bin/sh;
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
+		};
+		3B06AD1E1E4923F5004D2608 /* Thin Binary */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Thin Binary";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "/bin/sh \"$FLUTTER_ROOT/packages/flutter_tools/bin/xcode_backend.sh\" embed_and_thin";
+		};
+		9740EEB61CF901F6004384FC /* Run Script */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Run Script";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "/bin/sh \"$FLUTTER_ROOT/packages/flutter_tools/bin/xcode_backend.sh\" build\n";
 		};
 		DEED22D8FA6E889E356803B8 /* Firebase Setup */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -346,23 +365,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "if [ \"$CONFIGURATION\" == \"Debug-dev\" ] || [ \"$CONFIGURATION\" == \"Release-dev\" ]; then\n\"$PODS_ROOT/FirebaseCrashlytics/upload-symbols\" --flutter-project \"Runner/dev/firebase_app_id_file.json\" \nelif [ \"$CONFIGURATION\" == \"Debug-prod\" ] || [ \"$CONFIGURATION\" == \"Release-prod\" ]; then\n\"$PODS_ROOT/FirebaseCrashlytics/upload-symbols\" --flutter-project \"Runner/prod/firebase_app_id_file.json\" \nfi\n";
-		};
-		EE21E00CB93B7829E7FCCABF /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -937,7 +939,7 @@
 		};
 		ADD94EFA28485D2100C5DF20 /* Debug-dev */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = F661B4978D8D7D43A09F2261 /* Pods-Runner.debug-dev.xcconfig */;
+			baseConfigurationReference = 3571E048CA9DCD140661C12A /* Pods-Runner.debug-dev.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
@@ -953,7 +955,7 @@
 		};
 		ADD94EFB28485D2100C5DF20 /* Profile-dev */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = A7342C4B42FBC8A1C978A601 /* Pods-Runner.profile-dev.xcconfig */;
+			baseConfigurationReference = 9B8A9BCC3F877969E1C72A81 /* Pods-Runner.profile-dev.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
@@ -970,7 +972,7 @@
 		};
 		ADD94EFC28485D2100C5DF20 /* Release-dev */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 288D52CED8852D6176F166AC /* Pods-Runner.release-dev.xcconfig */;
+			baseConfigurationReference = 79831B5F6D6881D5F1C968CC /* Pods-Runner.release-dev.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
@@ -986,7 +988,7 @@
 		};
 		ADD94EFD28485D2100C5DF20 /* Debug-prod */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = E28790D7FD7BC9E474A625BA /* Pods-Runner.debug-prod.xcconfig */;
+			baseConfigurationReference = 548D8A41DBD01AE99ECCA129 /* Pods-Runner.debug-prod.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
@@ -1002,7 +1004,7 @@
 		};
 		ADD94EFE28485D2100C5DF20 /* Profile-prod */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 42EC9D6C59E0075E49E26AD9 /* Pods-Runner.profile-prod.xcconfig */;
+			baseConfigurationReference = 5F2ECD370E4CF8144416158D /* Pods-Runner.profile-prod.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
@@ -1018,7 +1020,7 @@
 		};
 		ADD94EFF28485D2100C5DF20 /* Release-prod */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = CD95B28811B27873DC6EDB8C /* Pods-Runner.release-prod.xcconfig */;
+			baseConfigurationReference = B33407378787417B534AED6B /* Pods-Runner.release-prod.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
@@ -1105,7 +1107,7 @@
 		};
 		B9D6106228A0D87600555013 /* Debug-stage */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 9F08AF0347AB601CC8F6B101 /* Pods-Runner.debug-stage.xcconfig */;
+			baseConfigurationReference = 57D9E99E6F171FDBCF6F9772 /* Pods-Runner.debug-stage.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
@@ -1119,7 +1121,7 @@
 		};
 		B9D6106328A0D87600555013 /* Profile-stage */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 12E96DD3132FE26CCF8F1FC0 /* Pods-Runner.profile-stage.xcconfig */;
+			baseConfigurationReference = FB15E3D30FC4BAA15E123996 /* Pods-Runner.profile-stage.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
@@ -1133,7 +1135,7 @@
 		};
 		B9D6106428A0D87600555013 /* Release-stage */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = CF0125080D51B6FAA8297CB8 /* Pods-Runner.release-stage.xcconfig */;
+			baseConfigurationReference = B2DA7C6836AD5AC8E5744A67 /* Pods-Runner.release-stage.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
