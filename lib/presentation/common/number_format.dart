@@ -12,7 +12,7 @@ class NumberFormatUtil {
     if (value == 0) {
       return '0';
     }
-    print(value);
+
     late NumberFormat format;
     switch (currency) {
       case Currency.krw:
@@ -38,7 +38,12 @@ class NumberFormatUtil {
       return '0';
     }
     final StringBuffer sb = StringBuffer();
-    sb.write('###,###,###,###.');
+    if (decimals == 0) {
+      sb.write('###,###,###,###');
+    } else {
+      sb.write('###,###,###,###.');
+    }
+
     for (int i = 0; i < decimals; i++) {
       sb.write('#');
     }

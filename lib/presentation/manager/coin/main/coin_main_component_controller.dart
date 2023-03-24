@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
@@ -47,7 +48,6 @@ class CoinComponentController extends BaseCoinGetXController {
   Future<void> getWallets() async {
     walletModelItems.value = WalletModel(itemList: []);
     _walletsUseCase.getWalletModels().then((value) {
-      print(value);
       walletModelItems.value = value;
       update();
     }, onError: (error) {
@@ -70,6 +70,7 @@ class CoinComponentController extends BaseCoinGetXController {
     _eventCurrency = OnEventCurrency(currency);
     _onEventSendCompletion = OnEventSendCompletion(_isReloading);
     currency.value = await _localSaveUseCase.loadDisplayCurrency();
+
     ever(currency, (value) {
       setCurrentSumPriceUI(walletModelItems.value.itemList, value as Currency);
     });
@@ -120,8 +121,12 @@ class CoinComponentController extends BaseCoinGetXController {
   }
 
   void next(WalletItemModel item) {
-    RxEventBus.getInstance().postOneEvent(item);
-    Get.toNamed(Routes.coinDetail);
+    if (!item.tokenInfo.name.contains('#')) {
+      RxEventBus.getInstance().postOneEvent(item);
+      Get.toNamed(Routes.coinDetail);
+    } else {
+      Fluttertoast.showToast(msg: '토큰 락업은 상세 정보를 제공하지 않습니다.');
+    }
   }
 
   Future<MemberUserModel> initMemberInfo() async {

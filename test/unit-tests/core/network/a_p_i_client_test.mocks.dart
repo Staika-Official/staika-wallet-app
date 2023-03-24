@@ -23,6 +23,7 @@ import 'package:staika_app/domain/entity/account_info_entity.dart' as _i15;
 import 'package:staika_app/domain/entity/board_posts_entity.dart' as _i26;
 import 'package:staika_app/domain/entity/favorites_entity.dart' as _i6;
 import 'package:staika_app/domain/entity/identity_entity.dart' as _i12;
+import 'package:staika_app/domain/entity/lock_wallet_info_entity.dart' as _i31;
 import 'package:staika_app/domain/entity/member_user_entity.dart' as _i9;
 import 'package:staika_app/domain/entity/price_Info_entity.dart' as _i18;
 import 'package:staika_app/domain/entity/sign_up_verify_email_entity.dart'
@@ -805,4 +806,20 @@ class MockRestClient extends _i1.Mock implements _i13.RestClient {
           ),
         )),
       ) as _i14.Future<_i12.IdentityEntity>);
+  @override
+  _i14.Future<List<_i31.LockWalletInfoEntity>> getLockWalletInfo(
+    _i16.CancelToken? cancelToken,
+    String? walletAddress,
+  ) =>
+      (super.noSuchMethod(
+        Invocation.method(
+          #getLockWalletInfo,
+          [
+            cancelToken,
+            walletAddress,
+          ],
+        ),
+        returnValue: _i14.Future<List<_i31.LockWalletInfoEntity>>.value(
+            <_i31.LockWalletInfoEntity>[]),
+      ) as _i14.Future<List<_i31.LockWalletInfoEntity>>);
 }

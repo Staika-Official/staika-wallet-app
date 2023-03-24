@@ -11,11 +11,12 @@ import 'package:staika_app/presentation/manager/common/base_get_controller.dart'
 /// Date: 2022/06/22
 /// Time: 3:54 오후
 
-abstract class BaseViewWidget<T extends GetxController> extends StatelessWidget with BaseViewMixin{
+abstract class BaseViewWidget<T extends GetxController> extends StatelessWidget with BaseViewMixin {
   final T? controller;
   final bool useDefaultContainer;
   final bool disableSafeArea;
   final Color? backgroundColor;
+  final bool resizeToAvoidBottomInset;
 
   BaseViewWidget({
     Key? key,
@@ -23,6 +24,7 @@ abstract class BaseViewWidget<T extends GetxController> extends StatelessWidget 
     this.useDefaultContainer = true,
     this.disableSafeArea = false,
     this.backgroundColor = Colors.white,
+    this.resizeToAvoidBottomInset = true,
   }) : super(key: key);
 
   Widget buildChildWidget(T? controller);
@@ -38,9 +40,10 @@ abstract class BaseViewWidget<T extends GetxController> extends StatelessWidget 
   Widget buildAppbarTrailingChild() {
     return const SizedBox();
   }
+
   //todo: back 버튼 콜백 필요시 오버라이딩
   @protected
-  BackCallBack? setBackButtonCallBack(){
+  BackCallBack? setBackButtonCallBack() {
     return null;
   }
 
@@ -61,6 +64,7 @@ abstract class BaseViewWidget<T extends GetxController> extends StatelessWidget 
         disableSafeArea: disableSafeArea,
         backgroundColor: backgroundColor,
         backButtonCallback: setBackButtonCallBack(),
+        resizeToAvoidBottomInset: resizeToAvoidBottomInset,
         child: buildChildWidget(controller),
       );
     }
@@ -72,6 +76,7 @@ abstract class BaseViewWidget<T extends GetxController> extends StatelessWidget 
     setIsLeadingShow();
     if (controller != null) {
       Get.put(controller);
+
       ///컨트롤러가 NetworkDataHelper 변환이 가능 하면 바인딩
       if (controller is NetworkState) {
         setNetworkDataHelper(controller as NetworkState);

@@ -10,6 +10,7 @@ class DefaultContainer extends StatelessWidget {
   final bool isLeadingShow;
   final Widget? trailingChild;
   final bool disableSafeArea;
+  final bool resizeToAvoidBottomInset;
   final Color? backgroundColor;
   final BackCallBack? backButtonCallback;
 
@@ -22,11 +23,13 @@ class DefaultContainer extends StatelessWidget {
     this.backgroundColor = Colors.white,
     this.disableSafeArea = false,
     this.backButtonCallback,
+    this.resizeToAvoidBottomInset = true,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: resizeToAvoidBottomInset,
       backgroundColor: backgroundColor,
       appBar: AppBar(
         automaticallyImplyLeading: false,
@@ -47,7 +50,7 @@ class DefaultContainer extends StatelessWidget {
                     visible: isLeadingShow,
                     child: InkWell(
                       key: const Key(TestNameKey.backButton),
-                      borderRadius : const BorderRadius.all(Radius.circular(44)),
+                      borderRadius: const BorderRadius.all(Radius.circular(44)),
                       onTap: () async {
                         await backButtonCallback?.backCallBack();
                         Get.back();

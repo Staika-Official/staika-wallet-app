@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
-import 'package:staika_app/presentation/components/page_header_title.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/send_password_confirm_controller.dart';
 
 /// app-flutter
@@ -17,7 +16,35 @@ class SendPassWordConfirmView extends BaseViewWidget<SendPasswordConfirmControll
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        const PageHeaderTitle('안전한 지갑 사용을 위해\n비밀번호를 한번 확인합니다.'),
+        Padding(
+          padding: const EdgeInsets.symmetric(
+            vertical: 10,
+            horizontal: 20,
+          ),
+          child: RichText(
+            text: const TextSpan(
+              style: TextStyle(
+                color: Colors.black,
+                fontWeight: FontWeight.w600,
+                letterSpacing: -0.8,
+                fontSize: 22,
+                height: 30 / 22,
+              ),
+              children: [
+                TextSpan(
+                  text: '안전한 지갑 사용을 위해\n',
+                ),
+                TextSpan(
+                  text: '이체 비밀번호',
+                  style: TextStyle(color: Color(0xFFF97330)),
+                ),
+                TextSpan(
+                  text: '를 한번 확인합니다.',
+                ),
+              ],
+            ),
+          ),
+        ),
         Expanded(
           child: SizedBox(
             width: double.infinity,
@@ -35,7 +62,7 @@ class SendPassWordConfirmView extends BaseViewWidget<SendPasswordConfirmControll
                     autocorrect: false,
                     onChanged: (value) => controller.setTextPassWord(value),
                     decoration: const InputDecoration(
-                      hintText: '비밀번호를 입력해주세요',
+                      hintText: '이체 비밀번호를 입력해주세요',
                       hintStyle: TextStyle(
                         color: Color(0xffcfcfcf),
                         fontSize: 20,
@@ -46,6 +73,14 @@ class SendPassWordConfirmView extends BaseViewWidget<SendPasswordConfirmControll
                     ),
                   ),
                 ),
+                // Text(
+                //   '8~16자로 영문, 숫자, 특수문자가 조합되어 있습니다.',
+                //   style: const TextStyle(
+                //     fontSize: 14,
+                //     fontWeight: FontWeight.w500,
+                //     color: Color(0xffa4a4a4),
+                //   ),
+                // ),
               ],
             ),
           ),

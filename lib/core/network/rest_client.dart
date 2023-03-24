@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import 'package:retrofit/retrofit.dart';
 import 'package:dio/dio.dart';
+import 'package:retrofit/retrofit.dart';
 import 'package:staika_app/data/models/member_update_model.dart';
 import 'package:staika_app/data/models/send_favorite_model.dart';
 import 'package:staika_app/data/models/send_transfer_model.dart';
@@ -12,9 +12,9 @@ import 'package:staika_app/data/models/terms_history_model.dart';
 import 'package:staika_app/data/models/verification_sms_model.dart';
 import 'package:staika_app/data/models/verification_user_model.dart';
 import 'package:staika_app/data/models/wallet_secretkey_model.dart';
-import 'package:staika_app/domain/entity/favorites_entity.dart';
 import 'package:staika_app/domain/entity/account_info_entity.dart';
 import 'package:staika_app/domain/entity/board_posts_entity.dart';
+import 'package:staika_app/domain/entity/favorites_entity.dart';
 import 'package:staika_app/domain/entity/identity_entity.dart';
 import 'package:staika_app/domain/entity/member_user_entity.dart';
 import 'package:staika_app/domain/entity/price_Info_entity.dart';
@@ -27,6 +27,8 @@ import 'package:staika_app/domain/entity/wallet_entity.dart';
 import 'package:staika_app/domain/entity/wallet_fee_entity.dart';
 import 'package:staika_app/domain/entity/wallet_member_search_entity.dart';
 import 'package:staika_app/domain/entity/wallet_transfer_entity.dart';
+
+import '../../domain/entity/lock_wallet_info_entity.dart';
 
 part 'rest_client.g.dart';
 
@@ -158,4 +160,8 @@ abstract class RestClient {
   /// 1.6.2 본인인증 - 인증코드 검증
   @POST("/api/user-identities/users/{userId}/sms/verify")
   Future<IdentityEntity> verifyMobile(@CancelRequest() CancelToken cancelToken, @Path() String userId, @Body() VerificationSMSModel verificationSMSModel);
+
+  ///회원의 락업된 지갑 조회
+  @GET("/api/on-chains/solana/vesting/{walletAddress}")
+  Future<List<LockWalletInfoEntity>> getLockWalletInfo(@CancelRequest() CancelToken cancelToken, @Path() String walletAddress);
 }

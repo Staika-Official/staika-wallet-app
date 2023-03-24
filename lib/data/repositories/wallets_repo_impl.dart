@@ -4,7 +4,7 @@ import 'package:staika_app/data/models/send_transfer_model.dart';
 import 'package:staika_app/data/models/wallet_secretkey_model.dart';
 import 'package:staika_app/data/repositories/base_repository_impl.dart';
 import 'package:staika_app/domain/entity/account_info_entity.dart';
-import 'package:staika_app/domain/entity/favorites_entity.dart';
+import 'package:staika_app/domain/entity/lock_wallet_info_entity.dart';
 import 'package:staika_app/domain/entity/price_Info_entity.dart';
 import 'package:staika_app/domain/entity/transaction_entity.dart';
 import 'package:staika_app/domain/entity/wallet_entity.dart';
@@ -83,8 +83,8 @@ class WalletTransactionRepositoryImpl extends BaseRepository implements GetTrans
   BaseUrl baseUrl = BaseUrl.wallet;
 
   @override
-  Future<List<TransactionEntity>> getTransactions(CancelToken token, String wallet, String account,Map<String, dynamic> queries) {
-    return getAPIClient().getTransaction(token, wallet, account,queries);
+  Future<List<TransactionEntity>> getTransactions(CancelToken token, String wallet, String account, Map<String, dynamic> queries) {
+    return getAPIClient().getTransaction(token, wallet, account, queries);
   }
 }
 
@@ -141,5 +141,15 @@ class PostTransferRepositoryImpl extends BaseRepository implements PostTransferR
   @override
   Future<WalletTransferEntity> postTransfer(CancelToken token, String wallet, String account, SendTransferModel model) {
     return getAPIClient().postTransfer(token, wallet, account, model);
+  }
+}
+
+class LockWalletInfoRepositoryImpl extends BaseRepository implements LockWalletInfoRepository {
+  @override
+  BaseUrl baseUrl = BaseUrl.welletGo;
+
+  @override
+  Future<List<LockWalletInfoEntity>> getLockWalletInfo(CancelToken token, String walletAddress) {
+    return getAPIClient().getLockWalletInfo(token, walletAddress);
   }
 }

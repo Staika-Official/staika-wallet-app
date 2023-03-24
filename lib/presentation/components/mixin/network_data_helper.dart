@@ -33,7 +33,7 @@ class NetworkDataHelper {
       case NetWorkState.Completion:
       case NetWorkState.Error:
         final int index = _tempProgressList.indexOf(NetWorkState.Loading);
-        _tempProgressList.removeAt(index);
+        if (index != -1) _tempProgressList.removeAt(index);
         if (_tempProgressList.isEmpty) {
           _networkState.value = state;
         }
@@ -57,7 +57,7 @@ class NetworkDataHelper {
   }
 
   execute<T>(Future<T> Function(CancelToken ct) item, Function(T) data, {bool isOverLapCheck = true, bool isShowProgress = true, Function(String err)? error}) {
-    _baseExecute(item, data: data, error: error, isShowProgress : isShowProgress, isOverLapCheck: isOverLapCheck);
+    _baseExecute(item, data: data, error: error, isShowProgress: isShowProgress, isOverLapCheck: isOverLapCheck);
   }
 
   /// ex) helper.syncExecute2<List<AccountInfoEntity>,List<PriceInfoEntity>,List<WalletModel>>((cancelToken) => _getInfo(), (cancelToken, item) {
@@ -79,8 +79,15 @@ class NetworkDataHelper {
     _baseExecute(item, item2: item2, data2: data2, error: error, isShowProgress: isOverLapCheck, isOverLapCheck: isOverLapCheck);
   }
 
-  syncExecute3<A, B, C>(Future<A> Function(CancelToken ct) item, Future<B> Function(CancelToken ct, A a) item2, Future<C> Function(CancelToken ct, A a, B b) item3, Function(A a, B b, C c) data3,
-      {bool isOverLapCheck = true, bool isShowProgress = true, Function(String err)? error}) {
+  syncExecute3<A, B, C>(
+    Future<A> Function(CancelToken ct) item,
+    Future<B> Function(CancelToken ct, A a) item2,
+    Future<C> Function(CancelToken ct, A a, B b) item3,
+    Function(A a, B b, C c) data3, {
+    bool isOverLapCheck = true,
+    bool isShowProgress = true,
+    Function(String err)? error,
+  }) {
     _baseExecute(item, item2: item2, item3: item3, data3: data3, error: error, isShowProgress: isOverLapCheck, isOverLapCheck: isOverLapCheck);
   }
 

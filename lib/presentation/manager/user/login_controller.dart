@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
@@ -29,8 +30,8 @@ class LoginController extends BaseGetXController {
           Get.toNamed(Routes.accountActivation);
           break;
         case LoginStatus.terminationCompleted:
-          useCase.logout(type: socialType).then((value){
-              sendErrorMessage('탈퇴한 회원의 이메일 주소로는 신규 가입이 불가합니다. 다른 이메일 주소를 사용해 주세요.', title: '확인해주세요');
+          useCase.logout(type: socialType).then((value) {
+            sendErrorMessage('탈퇴한 회원의 이메일 주소로는 신규 가입이 불가합니다. 다른 이메일 주소를 사용해 주세요.', title: '확인해주세요');
           });
           break;
         case LoginStatus.failed:
@@ -57,9 +58,8 @@ class LoginController extends BaseGetXController {
       }
       completer.complete(false);
     }, onError: (error) {
-        print(error);
-      }
-    );
+      print(error);
+    });
 
     return completer.future;
   }

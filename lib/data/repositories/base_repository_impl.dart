@@ -1,4 +1,3 @@
-import 'package:staika_app/core/constants/server_url.dart';
 import 'package:staika_app/core/network/api_client.dart';
 import 'package:staika_app/core/network/rest_client.dart';
 import 'package:staika_app/flavors.dart';
@@ -16,20 +15,21 @@ abstract class BaseRepository {
   }
 }
 
-enum BaseUrl { wallet, uaa, board, member }
+enum BaseUrl { wallet, uaa, board, member, welletGo }
 
 extension UrlExtension on BaseUrl {
   String get value {
     switch (this) {
       case BaseUrl.wallet:
-
-        return '${F.appFlavor!.serverUrl}/services/wallet' ;
+        return '${F.appFlavor!.serverUrl}/services/wallet';
       case BaseUrl.uaa:
         return '${F.appFlavor!.serverUrl}/services/uaa';
       case BaseUrl.board:
         return '${F.appFlavor!.serverUrl}/services/board';
       case BaseUrl.member:
-        return'${F.appFlavor!.serverUrl}/services/member';
+        return '${F.appFlavor!.serverUrl}/services/member';
+      case BaseUrl.welletGo:
+        return '${F.appFlavor!.serverUrl}/services/wallet-go';
     }
   }
 }
