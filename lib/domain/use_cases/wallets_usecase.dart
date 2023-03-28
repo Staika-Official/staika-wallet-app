@@ -52,56 +52,6 @@ class WalletsUseCase extends BaseUseCase {
     if (hasPublicKey.isEmpty) {
       completer.completeError('지갑 없음 에러');
     }
-    //   getNetWorkHelper().syncExecute3<List<AccountInfoEntity>, List<LockWalletInfoEntity>, List<PriceInfoEntity>>((cancelToken) => _getInfo(cancelToken), (cancelToken, item) {
-    //
-    //     return _getPriceInfo(
-    //         cancelToken, item.fold<String>('', (previousValue, element) => element.tokenInfo.publicKey.isNotEmpty ? "$previousValue,${element.tokenInfo.publicKey}" : element.tokenInfo.publicKey));
-    //   }, (item, item2, item3) {
-    //     final List<WalletItemModel> tempList = item.map<WalletItemModel>((e) {
-    //       final localFormat = DateFormat("MM.dd HH:mm");
-    //       final List<PriceInfoModel> priceInfo = item2.removeAt(0).priceInfo.map<PriceInfoModel>((e) {
-    //         return PriceInfoModel(
-    //             price: e.price,
-    //             volume24h: e.volume24h,
-    //             currency: e.currency,
-    //             fullyDilutedMarketCap: e.fullyDilutedMarketCap,
-    //             lastUpdated: e.lastUpdated,
-    //             marketCap: e.marketCap,
-    //             marketCapDominance: e.marketCapDominance,
-    //             percentChange1h: e.percentChange1h,
-    //             percentChange7d: e.percentChange7d,
-    //             percentChange24h: e.percentChange24h,
-    //             volumeChange24h: e.volumeChange24h,
-    //             isUp: e.percentChange1h >= 0,
-    //             priceUI: NumberFormatUtil.getNumberToCommaFromCurrency(e.price, Currency.values.where((element) => element.name.toUpperCase() == e.currency).first),
-    //             percentChange1hUI: e.percentChange1h.toStringAsFixed(2),
-    //             marketCapDateTimeUI: e.lastUpdated == '' ? '' : localFormat.format(DateTime.parse(e.lastUpdated).toLocal()));
-    //       }).toList();
-    //       return WalletItemModel(publicKey: e.publicKey, tokenInfo: e.tokenInfo, priceInfo: priceInfo, solBalance: e.balance, balance: e.balance, isNew: false, owner: e.owner, solPriceInfo: priceInfo);
-    //     }).toList();
-    //
-    //     // tempList.forEach((element) {
-    //     //   print(element.toJson());
-    //     // });
-    //
-    //     final WalletItemModel walletItemModel = tempList.where((element) => element.tokenInfo.symbol == TokenType.sol.tokenName).last;
-    //     final AmountEntity solItem = walletItemModel.balance;
-    //     final List<PriceInfoModel> solPriceItem = walletItemModel.priceInfo;
-    //
-    //     final WalletModel walletModel = WalletModel(
-    //         itemList: tempList.map((e) {
-    //       if (e.tokenInfo.symbol == TokenType.ezt.tokenName || e.tokenInfo.symbol == TokenType.stik.tokenName) {
-    //         e.solBalance = solItem;
-    //         e.solPriceInfo = solPriceItem;
-    //       }
-    //       return e;
-    //     }).toList());
-    //
-    //     completer.complete(walletModel);
-    //   }, error: error);
-    //
-    //   return completer.future;
-    // }
 
     getNetWorkHelper().syncExecute3<List<AccountInfoEntity>, List<AccountInfoEntity>, List<PriceInfoEntity>>(
       (cancelToken) => _getInfo(cancelToken),
