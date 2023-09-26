@@ -19,7 +19,7 @@ class WalletReceive extends BaseViewWidget<CoinReceiveController> {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        QrImage(
+        QrImageView(
           data: controller.publicKey.value,
           version: QrVersions.auto,
           size: 165,
