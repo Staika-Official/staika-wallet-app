@@ -1,19 +1,19 @@
 import 'package:staika_app/core/constants/server_url.dart';
 
 enum Flavor {
-  DEV,
-  STAGE,
-  PROD,
+  dev,
+  stage,
+  prod,
 }
 
 extension FlavorProjectName on Flavor {
   String get projectName {
     switch (this) {
-      case Flavor.DEV:
+      case Flavor.dev:
         return 'Staika-dev';
-      case Flavor.STAGE:
+      case Flavor.stage:
         return 'Staika-dev';
-      case Flavor.PROD:
+      case Flavor.prod:
         return 'Staika';
     }
   }
@@ -22,11 +22,11 @@ extension FlavorProjectName on Flavor {
 extension FlavorServerUrl on Flavor {
   String get serverUrl {
     switch (this) {
-      case Flavor.DEV:
+      case Flavor.dev:
         return ServerUrl.dev;
-      case Flavor.STAGE:
+      case Flavor.stage:
         return ServerUrl.stage;
-      case Flavor.PROD:
+      case Flavor.prod:
         return ServerUrl.prod;
     }
   }
@@ -35,10 +35,10 @@ extension FlavorServerUrl on Flavor {
 extension FlavorKakaoSdk on Flavor {
   String get nativeAppKey {
     switch (this) {
-      case Flavor.DEV:
-      case Flavor.STAGE:
+      case Flavor.dev:
+      case Flavor.stage:
         return 'e8ea291eec9e97b48d48a97ef89d283e';
-      case Flavor.PROD:
+      case Flavor.prod:
         return 'adf9c242ec0a70633855d3b2c29a56ba';
     }
   }

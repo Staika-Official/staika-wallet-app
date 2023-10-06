@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:developer';
 import 'dart:io';
+
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/response_status.dart';
@@ -26,10 +27,10 @@ class LoginAndOutUseCase extends BaseUseCase {
 
   Future<LoginStatus> login(SocialType type, LocalSaveUseCase localSaveUseCase, bool forceLogin) async {
     String token;
-    if(_savedToken != null && forceLogin){
+    if (_savedToken != null && forceLogin) {
       token = _savedToken!;
       _savedToken = null;
-    }else{
+    } else {
       token = await SocialLoginAndOutFactory().getSocialObject(type).getToken();
       _savedToken = token;
     }
@@ -39,9 +40,9 @@ class LoginAndOutUseCase extends BaseUseCase {
       String? fcmToken = await localSaveUseCase.loadFcmToken();
       log('id = $token');
 
-      if (type == SocialType.TEST) {
-        localSaveUseCase.saveAccessToken(accessToken: SocialType.TEST.accessToken);
-        localSaveUseCase.saveRefreshToken(refreshToken: SocialType.TEST.refreshToken);
+      if (type == SocialType.test) {
+        localSaveUseCase.saveAccessToken(accessToken: SocialType.test.accessToken);
+        localSaveUseCase.saveRefreshToken(refreshToken: SocialType.test.refreshToken);
         getNetWorkHelper().execute<UserEntity>((cancelToken) => _uaaAccountRepo.getUaaAccount(cancelToken), (value) {
           localSaveUseCase.saveUaaID(id: value.id.toString());
           localSaveUseCase.saveNickname(nickname: value.nickname.toString());
@@ -56,7 +57,13 @@ class LoginAndOutUseCase extends BaseUseCase {
       PackageInfo info = await PackageInfo.fromPlatform();
       String? deviceId = await localSaveUseCase.loadUuid();
       final SignInSocialModel signInSocialModel = SignInSocialModel(
-          fcmToken: fcmToken ??= '', provider: type.name, token: token, deviceId: deviceId ?? 'deviceId', appVersion: info.version, platform: Platform.isAndroid ? 'Android' : 'iOS', forceLogin: forceLogin);
+          fcmToken: fcmToken ??= '',
+          provider: type.name,
+          token: token,
+          deviceId: deviceId ?? 'deviceId',
+          appVersion: info.version,
+          platform: Platform.isAndroid ? 'Android' : 'iOS',
+          forceLogin: forceLogin);
 
       getNetWorkHelper().syncExecute2<TokenEntity, UserEntity>((ct) => repository.sendToken(ct, signInSocialModel), (ct, tokenEntity) {
         localSaveUseCase.saveAccessToken(accessToken: tokenEntity.accessToken);
@@ -66,16 +73,15 @@ class LoginAndOutUseCase extends BaseUseCase {
 
         if (status == 'NORMAL') {
           return _uaaAccountRepo.getUaaAccount(ct);
-        }
-        else if(status.startsWith('TERMINATION')){
-          completer.complete(status.endsWith('REQUESTED') ?
-              LoginStatus.terminationRequested : // 탈퇴 요청 후, 14일 이내
-              LoginStatus.terminationCompleted // 탈퇴 요청 후, 15일 이후
-          );
-        }
-        else if(status == 'ALREADY_CONNECTED_DEVICE'){
+        } else if (status.startsWith('TERMINATION')) {
+          completer.complete(status.endsWith('REQUESTED')
+                  ? LoginStatus.terminationRequested
+                  : // 탈퇴 요청 후, 14일 이내
+                  LoginStatus.terminationCompleted // 탈퇴 요청 후, 15일 이후
+              );
+        } else if (status == 'ALREADY_CONNECTED_DEVICE') {
           completer.complete(LoginStatus.alreadyConnectedDevice);
-        }else{
+        } else {
           completer.complete(LoginStatus.failed);
         }
         completer.future;
@@ -113,22 +119,22 @@ class LoginAndOutUseCase extends BaseUseCase {
     }
     return completer.future;
   }
-  Future<bool> logout({SocialType type = SocialType.GOOGLE}) async{
+
+  Future<bool> logout({SocialType type = SocialType.google}) async {
     final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
     localSaveUseCase.removeData();
     String? socialTypeStr = await localSaveUseCase.loadSocialType();
-    if(socialTypeStr != null && socialTypeStr.isNotEmpty){
+    if (socialTypeStr != null && socialTypeStr.isNotEmpty) {
       try {
         final SocialType socialType = SocialType.values.where((element) => element.name == socialTypeStr).first;
         await SocialLoginAndOutFactory().getSocialObject(socialType).logout();
       } catch (e) {
-        await SocialLoginAndOutFactory().getSocialObject(SocialType.GOOGLE).logout();
+        await SocialLoginAndOutFactory().getSocialObject(SocialType.google).logout();
       }
-    }else{
+    } else {
       await SocialLoginAndOutFactory().getSocialObject(type).logout();
     }
     localSaveUseCase.saveSignInStep(step: SignInStep.init);
     return Future.value(true);
-
   }
 }

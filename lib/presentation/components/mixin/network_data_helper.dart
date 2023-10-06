@@ -17,22 +17,22 @@ import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 /// https://mings.in/retrofit.dart/ 참고
 class NetworkDataHelper {
   final Logger _logger = Logger();
-  final Rx<NetWorkState> _networkState = NetWorkState.Idle.obs;
+  final Rx<NetWorkState> _networkState = NetWorkState.idle.obs;
   final List<NetWorkState> _tempProgressList = [];
   final Map<String, CancelToken> _cancelToken = HashMap();
 
   _setState(NetWorkState state) {
     switch (state) {
-      case NetWorkState.Idle:
+      case NetWorkState.idle:
         _networkState.value = state;
         break;
-      case NetWorkState.Loading:
+      case NetWorkState.loading:
         _tempProgressList.add(state);
         _networkState.value = state;
         break;
-      case NetWorkState.Completion:
-      case NetWorkState.Error:
-        final int index = _tempProgressList.indexOf(NetWorkState.Loading);
+      case NetWorkState.completion:
+      case NetWorkState.error:
+        final int index = _tempProgressList.indexOf(NetWorkState.loading);
         if (index != -1) _tempProgressList.removeAt(index);
         if (_tempProgressList.isEmpty) {
           _networkState.value = state;
@@ -107,8 +107,8 @@ class NetworkDataHelper {
       }
     }
     if (isShowProgress) {
-      _setState(NetWorkState.Idle);
-      _setState(NetWorkState.Loading);
+      _setState(NetWorkState.idle);
+      _setState(NetWorkState.loading);
     }
     var cancelToken = CancelToken();
 
@@ -119,13 +119,13 @@ class NetworkDataHelper {
     await Future.wait(item(cancelToken)).then((value) {
       _logger.log(Level.debug, value.toString());
       if (isShowProgress) {
-        _setState(NetWorkState.Completion);
+        _setState(NetWorkState.completion);
       }
       data(value);
     }).catchError((Object obj) {
       _logger.log(Level.error, obj.toString());
       if (isShowProgress) {
-        _setState(NetWorkState.Error);
+        _setState(NetWorkState.error);
       }
       _removeCancelToken(item.runtimeType.toString());
       _errorHandler(_logger, obj, error: error);
@@ -148,8 +148,8 @@ class NetworkDataHelper {
       }
     }
     if (isShowProgress) {
-      _setState(NetWorkState.Idle);
-      _setState(NetWorkState.Loading);
+      _setState(NetWorkState.idle);
+      _setState(NetWorkState.loading);
     }
     try {
       var cancelToken = _cancelTokenRegister(item.runtimeType.toString());
@@ -159,7 +159,7 @@ class NetworkDataHelper {
       _removeCancelToken(item.runtimeType.toString());
       if (item2 == null) {
         if (isShowProgress) {
-          _setState(NetWorkState.Completion);
+          _setState(NetWorkState.completion);
         }
         if (data != null) {
           data(tempItem);
@@ -173,7 +173,7 @@ class NetworkDataHelper {
       _removeCancelToken(item2.runtimeType.toString());
       if (item3 == null) {
         if (isShowProgress) {
-          _setState(NetWorkState.Completion);
+          _setState(NetWorkState.completion);
         }
         data2!(tempItem, temp2Item);
         return;
@@ -184,14 +184,14 @@ class NetworkDataHelper {
       _logger.log(Level.debug, temp3Item);
       data3!(tempItem, temp2Item, temp3Item);
       if (isShowProgress) {
-        _setState(NetWorkState.Completion);
+        _setState(NetWorkState.completion);
       }
       _removeCancelToken(item3.runtimeType.toString());
-      _setState(NetWorkState.Completion);
+      _setState(NetWorkState.completion);
     } catch (obj) {
       _logger.log(Level.error, obj.toString());
       if (isShowProgress) {
-        _setState(NetWorkState.Error);
+        _setState(NetWorkState.error);
       }
       _removeCancelToken(item.runtimeType.toString());
       _errorHandler(_logger, obj, error: error);
@@ -210,8 +210,8 @@ class NetworkDataHelper {
 
   _errorHandler(Logger logger, Object obj, {Function(String err)? error}) {
     switch (obj.runtimeType) {
-      case DioError:
-        final res = (obj as DioError).response;
+      case DioException:
+        final res = (obj as DioException).response;
         _logger.log(Level.error, 'Got error : ${res?.statusCode} -> ${res?.statusMessage}');
         if (res?.statusCode == ResponseStatus.reLogin && res?.statusMessage == 'reLogin') {
           final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();

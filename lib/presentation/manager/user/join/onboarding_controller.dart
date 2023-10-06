@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 
 class OnBoardingController extends GetxController {
   final RxInt _current = 0.obs;
@@ -15,9 +16,9 @@ class OnBoardingController extends GetxController {
   }
 
   final List<Map<String, String>> _content = [
-    {'title': 'Decentalized\nAssets,', 'content': '쉽고 간편한 회원가입'},
-    {'title': 'Integrated\nManagement,', 'content': '빠르고 안전한 디지털 자산 송금'},
-    {'title': 'Staika focuses\non these problems,', 'content': '편안한 마음 편안한 디지털 자산 관리'}
+    {'title': 'Decentalized\nAssets,', 'content': Lang.current.easy_sign_up},
+    {'title': 'Integrated\nManagement,', 'content': Lang.current.quick_transaction},
+    {'title': 'Staika focuses\non these problems,', 'content': Lang.current.secure_asset_management}
   ];
 
   final List<Map<String, dynamic>> imgList = [

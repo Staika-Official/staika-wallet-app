@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 
 class PasswordController extends GetxController {
   final TextEditingController passwordController = TextEditingController();
@@ -40,21 +41,21 @@ class PasswordController extends GetxController {
                         errorWidget: (context, url, error) => const Icon(Icons.error),
                       ),
                     ),
-                    const Text(
-                      '확인해주세요',
+                    Text(
+                      Lang.current.please_confirm,
                       textAlign: TextAlign.center,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontWeight: FontWeight.w500,
                         fontSize: 22,
                         height: 30 / 22,
                       ),
                     ),
-                    const Padding(
-                      padding: EdgeInsets.only(top: 10),
+                    Padding(
+                      padding: const EdgeInsets.only(top: 10),
                       child: Text(
-                        '스타이카 월렛은 회원님의 비밀번호를\n저장하지 않기 때문에 비밀번호 찾기 또한\n불가능 합니다. 설정하신 비밀번호는\n반드시 안전하게 보관해 주시길 바랍니다.',
+                        Lang.current.wallet_no_save_password,
                         textAlign: TextAlign.center,
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontWeight: FontWeight.w500,
                           fontSize: 16,
                           height: 24 / 16,
@@ -66,7 +67,7 @@ class PasswordController extends GetxController {
               ),
               Container(
                 width: double.infinity,
-                padding: EdgeInsets.symmetric(horizontal: 15),
+                padding: const EdgeInsets.symmetric(horizontal: 15),
                 child: MaterialButton(
                   height: 50,
                   elevation: 0,
@@ -79,8 +80,8 @@ class PasswordController extends GetxController {
                   ),
                   onPressed: () => {Get.back()},
                   child: Text(
-                    '확인했습니다',
-                    style: TextStyle(
+                    Lang.current.confirmed,
+                    style: const TextStyle(
                       color: Colors.white,
                       fontWeight: FontWeight.w500,
                       fontSize: 16,

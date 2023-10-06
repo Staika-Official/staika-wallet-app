@@ -5,6 +5,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/constants/test_name.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/pages/coin/main/coin_main_component.dart';
 import 'package:staika_app/presentation/pages/event/event_main_view.dart';
 
@@ -88,7 +89,7 @@ class CoinMainView extends StatelessWidget {
                   tabs: [
                     Tab(
                       child: Text(
-                        '코인',
+                        Lang.current.main_tab_menu_coin,
                         style: TextStyle(
                           fontWeight: FontWeight.w500,
                           fontSize: 18,
@@ -99,7 +100,7 @@ class CoinMainView extends StatelessWidget {
                     ),
                     Tab(
                       child: Text(
-                        '이벤트',
+                        Lang.of(context).main_tab_menu_event,
                         style: TextStyle(
                           fontWeight: FontWeight.w500,
                           fontSize: 18,

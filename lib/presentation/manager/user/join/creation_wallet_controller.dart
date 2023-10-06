@@ -5,7 +5,6 @@ import 'package:staika_app/core/services.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/creation_wallet_usecase.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
-import 'package:staika_app/presentation/components/mixin/network_data_helper.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
 /// app-flutter
@@ -27,7 +26,7 @@ class CreationWalletController extends BaseGetXController {
         LocalSaveUseCase().saveSignInStep(step: SignInStep.finish);
         Get.offAllNamed(Routes.joinFinish);
       } else {
-        getNetWorkState().value = NetWorkState.Error;
+        getNetWorkState().value = NetWorkState.error;
       }
     });
   }

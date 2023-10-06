@@ -1,8 +1,8 @@
-import 'package:dio/src/cancel_token.dart';
+import 'package:dio/dio.dart';
 import 'package:staika_app/data/repositories/base_repository_impl.dart';
 import 'package:staika_app/domain/repositories/login_repo.dart';
 
-class AccountActivationRepositoryImpl extends BaseRepository implements AccountActivationRepository{
+class AccountActivationRepositoryImpl extends BaseRepository implements AccountActivationRepository {
   @override
   BaseUrl baseUrl = BaseUrl.uaa;
 

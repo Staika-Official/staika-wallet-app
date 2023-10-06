@@ -58,7 +58,7 @@ void handleMessage() {
 Future<void> requestPermission() async {
   FirebaseMessaging messaging = FirebaseMessaging.instance;
 
-  NotificationSettings settings = await messaging.requestPermission();
+  await messaging.requestPermission();
 }
 
 Future<void> setForegroundConfig() async {

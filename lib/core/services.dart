@@ -2,7 +2,6 @@ import 'package:get/get.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/firebase/remote_config.dart';
-import 'package:staika_app/core/helpers.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 
 /// app-flutter
@@ -13,7 +12,7 @@ import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 class AuthService extends GetxService {
   static AuthService get to => Get.find();
   final RxBool hasToken = RxBool(false);
-  final Rx<SocialType> socialType = Rx(SocialType.EMPTY);
+  final Rx<SocialType> socialType = Rx(SocialType.empty);
   final Rx<SignInStep> signInStep = Rx(SignInStep.init);
   final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
   bool _isForceUpdate = false;
@@ -29,11 +28,11 @@ class AuthService extends GetxService {
     _updateCheck('minimum_app_version').then((value) => _isForceUpdate = value);
   }
 
-  postponeUpdate(){
+  postponeUpdate() {
     _hasUpdate = false;
   }
 
-  Future<bool> _updateCheck(String key) async{
+  Future<bool> _updateCheck(String key) async {
     dynamic remoteAppVersion = getConfig(dataType: ConfigType.string, configKey: key);
     PackageInfo packageInfo = await PackageInfo.fromPlatform();
 
@@ -74,9 +73,8 @@ class AuthService extends GetxService {
   Future<SocialType> _socialType() async {
     String? socialType = await localSaveUseCase.loadSocialType();
     if (socialType == null) {
-      return Future.value(SocialType.EMPTY);
+      return Future.value(SocialType.empty);
     }
     return SocialType.values.where((element) => element.name == socialType).first;
   }
 }
-

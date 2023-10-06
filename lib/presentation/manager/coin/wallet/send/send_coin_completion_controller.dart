@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
@@ -11,6 +10,7 @@ import 'package:staika_app/domain/entity/wallet_fee_entity.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/wallets_usecase.dart';
 import 'package:staika_app/presentation/common/number_format.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/base_coin_controller.dart';
 
 class SendCoinCompletionController extends BaseCoinGetXController implements OnEventListener<PriceEvent> {
@@ -45,12 +45,12 @@ class SendCoinCompletionController extends BaseCoinGetXController implements OnE
   sendTransfer({required String account, required String destination, required String secretKey, required double amount}) async {
     _walletsUseCase.postTransfer(account: account, destination: destination, password: secretKey, amount: amount).then((value) {
       finishNetwork.value = true;
-      resultMessage.value = '보내기 신청 완료';
+      resultMessage.value = Lang.current.send_request_success;
       resultColor.value = Colors.black;
     }, onError: (error) {
       finishNetwork.value = true;
       animationSrc.value = 'assets/images/coin_failed.json';
-      resultMessage.value = '보내기 신청 실패';
+      resultMessage.value = Lang.current.send_request_fail;
       resultColor.value = Colors.red;
       errorMessage.value = error;
     });
@@ -58,7 +58,7 @@ class SendCoinCompletionController extends BaseCoinGetXController implements OnE
 
   String _isSol() {
     final String symbol = priceEvent.value.itemModel.tokenInfo.symbol;
-    return symbol == TokenType.sol.tokenName || symbol == TokenType.ezt.tokenName || symbol == TokenType.stik.tokenName  ? TokenType.sol.tokenName : symbol;
+    return symbol == TokenType.sol.tokenName || symbol == TokenType.ezt.tokenName || symbol == TokenType.stik.tokenName ? TokenType.sol.tokenName : symbol;
   }
 
   _setUIData() {
@@ -108,10 +108,9 @@ class SendCoinCompletionController extends BaseCoinGetXController implements OnE
     sendTransfer(account: priceEvent.value.itemModel.publicKey, destination: priceEvent.value.sendModel.publicKey, secretKey: priceEvent.value.secretKey, amount: priceEvent.value.amount);
   }
 
-  completionButtonClick(){
+  completionButtonClick() {
     final SendCoinCompletionEvent event = SendCoinCompletionEvent();
     RxEventBus.getInstance().postEvent(event);
     Get.until((route) => Get.currentRoute == Routes.coinList);
   }
-
 }

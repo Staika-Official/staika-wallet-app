@@ -4,12 +4,11 @@ import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/core/event/event_model.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
-import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/domain/use_cases/verification_email_confirm_usecase.dart';
-import 'package:staika_app/presentation/components/mixin/network_data_helper.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
-class VerificationEmailConfirmController extends BaseGetXController implements OnEventListener<VerificationEmailEvent>{
+class VerificationEmailConfirmController extends BaseGetXController implements OnEventListener<VerificationEmailEvent> {
   final VerificationEmailConfirmUseCase _useCase = VerificationEmailConfirmUseCase();
 
   final RxString _time = RxString('');
@@ -28,7 +27,7 @@ class VerificationEmailConfirmController extends BaseGetXController implements O
   late String _code;
 
   @override
-  onInit(){
+  onInit() {
     super.onInit();
     // _useCase.setNetWorkDataHelper(getNetworkDataHelper());
     RxEventBus.getInstance().oneEventRegisterListener(this);
@@ -40,22 +39,22 @@ class VerificationEmailConfirmController extends BaseGetXController implements O
     _validValue();
   }
 
-  _validValue(){
+  _validValue() {
     _validConfirm.value = _validTime && _validCode;
 
-    if(!_validTime) {
-      _errorMsg.value = '인증번호가 만료 되었습니다. 다시 시도해 주세요.';
+    if (!_validTime) {
+      _errorMsg.value = Lang.current.verification_expired;
     }
   }
 
-  confirmCode() async{
+  confirmCode() async {
     _useCase.validate(_email.value, _code).then((statusCode) {
-      if(statusCode == ResponseStatus.created){
+      if (statusCode == ResponseStatus.created) {
         Get.offAndToNamed(Routes.joinCreationWalletPassword);
-      }else if(statusCode == ResponseStatus.success){
+      } else if (statusCode == ResponseStatus.success) {
         Get.offAndToNamed(Routes.joinFinish);
       }
-    },onError: (error) => sendErrorMessage(error));
+    }, onError: (error) => sendErrorMessage(error));
   }
 
   @override

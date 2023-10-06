@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/user/join/creation_wallet_controller.dart';
 
 /// app-flutter
@@ -42,16 +43,16 @@ class CreationWallet extends BaseViewWidget<CreationWalletController> {
                       ),
                       Container(
                         margin: const EdgeInsets.only(top: 37),
-                        child: const Text(
-                          '지갑을 만들고 있습니다.',
-                          style: TextStyle(fontSize: 22, color: Colors.black),
+                        child: Text(
+                          Lang.current.creating_wallet,
+                          style: const TextStyle(fontSize: 22, color: Colors.black),
                         ),
                       ),
                       Container(
                         margin: const EdgeInsets.only(top: 16),
-                        child: const Text(
-                          '잠시만 기다려 주세요!',
-                          style: TextStyle(
+                        child: Text(
+                          Lang.current.wait_a_moment,
+                          style: const TextStyle(
                             fontSize: 16,
                             color: Color.fromARGB(255, 165, 165, 165),
                           ),
@@ -73,17 +74,17 @@ class CreationWallet extends BaseViewWidget<CreationWalletController> {
                       ),
                       Container(
                         margin: const EdgeInsets.only(top: 18),
-                        child: const Text(
-                          '잠시 후 다시 시도해 주세요.',
-                          style: TextStyle(fontSize: 22, color: Colors.black),
+                        child: Text(
+                          Lang.current.try_again_later,
+                          style: const TextStyle(fontSize: 22, color: Colors.black),
                         ),
                       ),
                       Container(
                         margin: const EdgeInsets.only(top: 16),
-                        child: const Text(
-                          '블록체인 네트워크의 불안정 혹은 일시적인\n오류로 지갑 생성을 완료할 수 없었습니다.\n죄송하지만 잠시 후 다시 시도해 주세요.',
+                        child: Text(
+                          Lang.current.blockchain_network_error,
                           textAlign: TextAlign.center,
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontSize: 16,
                             color: Color.fromARGB(255, 165, 165, 165),
                           ),
@@ -120,11 +121,11 @@ class CreationWallet extends BaseViewWidget<CreationWalletController> {
                               ),
                             ),
                             onPressed: () {
-                               controller!.createWallet();
+                              controller!.createWallet();
                             },
-                            child: const Text(
-                              '재시도',
-                              style: TextStyle(
+                            child: Text(
+                              Lang.current.retry,
+                              style: const TextStyle(
                                 color: Colors.white,
                                 fontWeight: FontWeight.w500,
                                 fontSize: 16,
@@ -150,9 +151,9 @@ class CreationWallet extends BaseViewWidget<CreationWalletController> {
                             onPressed: () {
                               controller!.laterReTry();
                             },
-                            child: const Text(
-                              '나중에 다시하기',
-                              style: TextStyle(
+                            child: Text(
+                              Lang.current.try_later,
+                              style: const TextStyle(
                                 color: Color.fromARGB(255, 115, 115, 115),
                                 fontWeight: FontWeight.w500,
                                 fontSize: 16,

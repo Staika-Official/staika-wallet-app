@@ -1,5 +1,4 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/domain/entity/account_entity.dart';
 import 'package:staika_app/domain/entity/amount_entity.dart';
 import 'package:staika_app/domain/entity/feeInfo_entity.dart';
@@ -28,11 +27,5 @@ class TransactionEntity with _$TransactionEntity {
     @Default(FeeInfoEntity()) FeeInfoEntity fee,
   }) = _TransactionEntity;
 
-  factory TransactionEntity.fromJson(Map<String, Object?> json) =>
-      _$TransactionEntityFromJson(json);
+  factory TransactionEntity.fromJson(Map<String, Object?> json) => _$TransactionEntityFromJson(json);
 }
-
-
-
-
-

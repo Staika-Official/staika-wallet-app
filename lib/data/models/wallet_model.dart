@@ -112,7 +112,6 @@ class TransactionModel {
   String nickNameUI;
   String publicKeyUI;
 
-
   TransactionModel(
       {this.signature = '',
       this.timestamp = '',
@@ -130,7 +129,7 @@ class TransactionModel {
       this.amount = const AmountEntity(),
       this.postBalance = const AmountEntity(),
       this.fee = const FeeInfoEntity(),
-      this.transactionType = TransactionType.UNKNOWN});
+      this.transactionType = TransactionType.unknown});
 
   factory TransactionModel.fromJson(Map<String, dynamic> json) => _$TransactionModelFromJson(json);
 

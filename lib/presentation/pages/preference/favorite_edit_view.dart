@@ -3,14 +3,15 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/data/models/send_model.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/preference/favorite_address_edit_controller.dart';
 
 /// app-flutter
-/// Created by Lim JaeHyo 
+/// Created by Lim JaeHyo
 /// Date: 2022/09/02
 /// Time: 6:24 오후
-class FavoriteEditView extends BaseViewWidget<FavoriteAddressEditController>{
-  FavoriteEditView({Key? key,required SendModel model}) : super(key: key, controller: FavoriteAddressEditController(model),useDefaultContainer: false);
+class FavoriteEditView extends BaseViewWidget<FavoriteAddressEditController> {
+  FavoriteEditView({Key? key, required SendModel model}) : super(key: key, controller: FavoriteAddressEditController(model), useDefaultContainer: false);
 
   @override
   Widget buildChildWidget(FavoriteAddressEditController? controller) {
@@ -21,40 +22,38 @@ class FavoriteEditView extends BaseViewWidget<FavoriteAddressEditController>{
           children: [
             Positioned(
               top: 36,
-              child: Builder(
-                builder: (context) {
-                  return SizedBox(
-                    width: context.width,
-                    height: 20,
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        const Text(
-                          '수정 하기',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 16,
-                            height: 20 / 16,
-                            letterSpacing: -0.5,
-                            color: Colors.white,
+              child: Builder(builder: (context) {
+                return SizedBox(
+                  width: context.width,
+                  height: 20,
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      const Text(
+                        '수정 하기',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 16,
+                          height: 20 / 16,
+                          letterSpacing: -0.5,
+                          color: Colors.white,
+                        ),
+                      ),
+                      Positioned(
+                        right: 20,
+                        child: InkWell(
+                          onTap: () {
+                            Get.back();
+                          },
+                          child: SizedBox(
+                            child: SvgPicture.asset('assets/images/icons/icon_close_white.svg', width: 30, height: 30),
                           ),
                         ),
-                        Positioned(
-                          right: 20,
-                          child: InkWell(
-                            onTap: () {
-                              Get.back();
-                            },
-                            child: SizedBox(
-                              child: SvgPicture.asset('assets/images/icons/icon_close_white.svg',width: 30, height: 30),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  );
-                }
-              ),
+                      ),
+                    ],
+                  ),
+                );
+              }),
             ),
             Container(
               clipBehavior: Clip.none,
@@ -72,12 +71,12 @@ class FavoriteEditView extends BaseViewWidget<FavoriteAddressEditController>{
                   return Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Padding(
-                        padding: EdgeInsets.only(left: 20, right: 20, top: 50),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 20, right: 20, top: 50),
                         child: Text(
-                          '주소와 즐겨찾기명을 입력해 주세요',
+                          Lang.current.enter_address_and_favourite_name,
                           textAlign: TextAlign.start,
-                          style: TextStyle(
+                          style: const TextStyle(
                             color: Colors.black,
                             fontSize: 18,
                             fontWeight: FontWeight.w500,
@@ -108,7 +107,7 @@ class FavoriteEditView extends BaseViewWidget<FavoriteAddressEditController>{
                               ),
                               borderRadius: BorderRadius.circular(10),
                             ),
-                            hintText: "지갑주소",
+                            hintText: Lang.current.wallet_address,
                             hintStyle: const TextStyle(
                               color: Color(0xffcfcfcf),
                               fontSize: 20,
@@ -173,8 +172,7 @@ class FavoriteEditView extends BaseViewWidget<FavoriteAddressEditController>{
                       ),
                       Container(
                         width: double.infinity,
-                        padding: controller.isKeyboardVisible.value ? EdgeInsets.zero : const EdgeInsets.all(
-                            15),
+                        padding: controller.isKeyboardVisible.value ? EdgeInsets.zero : const EdgeInsets.all(15),
                         child: MaterialButton(
                           height: 60,
                           elevation: 0,
@@ -185,12 +183,14 @@ class FavoriteEditView extends BaseViewWidget<FavoriteAddressEditController>{
                               controller.isKeyboardVisible.value ? 0 : 15,
                             ),
                           ),
-                          onPressed: controller.isValid.isTrue ? () {
-                            controller.editToFavourite();
-                          } : null,
-                          child: const Text(
-                            '확인',
-                            style: TextStyle(
+                          onPressed: controller.isValid.isTrue
+                              ? () {
+                                  controller.editToFavourite();
+                                }
+                              : null,
+                          child: Text(
+                            Lang.current.confirm,
+                            style: const TextStyle(
                               color: Colors.white,
                               fontWeight: FontWeight.w500,
                               fontSize: 16,
@@ -208,5 +208,4 @@ class FavoriteEditView extends BaseViewWidget<FavoriteAddressEditController>{
       ),
     );
   }
-
 }

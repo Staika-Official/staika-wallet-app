@@ -1,12 +1,10 @@
-import 'dart:convert';
-
+import 'package:dio/dio.dart';
 import 'package:flutter/widgets.dart';
+import 'package:mockito/annotations.dart';
 import 'package:staika_app/core/network/api_client.dart';
 import 'package:staika_app/core/network/rest_client.dart';
 import 'package:test/test.dart';
-import 'package:mockito/annotations.dart';
-import 'package:mockito/mockito.dart';
-import 'package:dio/dio.dart';
+
 import 'a_p_i_client_test.mocks.dart';
 
 @GenerateMocks([RestClient])

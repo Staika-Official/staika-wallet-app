@@ -3,11 +3,11 @@
 /// Date: 2022/06/21
 /// Time: 6:06 오후
 import 'package:get/get.dart';
-import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/core/event/event_model.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/domain/use_cases/verification_private_key_usecase.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 
 class SendPasswordConfirmController extends GetxController {
   RxString password = RxString('');
@@ -25,10 +25,10 @@ class SendPasswordConfirmController extends GetxController {
     String? resultSecretKey = useCase.decrypt(secretKey!, email!, password.value);
 
     if (resultSecretKey == null) {
-      f('비밀번호가 일치하지 않습니다.');
+      f(Lang.current.password_not_matched);
       return;
     }
-    
+
     RxEventBus.getInstance().postEvent(SecretKeyEvent(resultSecretKey));
     Get.back();
     // Get.toNamed (Routes.coinPrice);

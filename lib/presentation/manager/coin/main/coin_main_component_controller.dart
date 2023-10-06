@@ -15,6 +15,7 @@ import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/domain/use_cases/member_usecase.dart';
 import 'package:staika_app/domain/use_cases/wallets_usecase.dart';
 import 'package:staika_app/presentation/common/number_format.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/base_coin_controller.dart';
 
 /// app-flutter
@@ -51,7 +52,7 @@ class CoinComponentController extends BaseCoinGetXController {
       walletModelItems.value = value;
       update();
     }, onError: (error) {
-      if (error == '지갑 없음 에러') {
+      if (error == Lang.current.no_wallet_error) {
         _localSaveUseCase.saveSignInStep(step: SignInStep.password);
         Get.offAllNamed(Routes.joinCreationWalletPassword);
         return;
@@ -125,7 +126,7 @@ class CoinComponentController extends BaseCoinGetXController {
       RxEventBus.getInstance().postOneEvent(item);
       Get.toNamed(Routes.coinDetail);
     } else {
-      Fluttertoast.showToast(msg: '토큰 락업은 상세 정보를 제공하지 않습니다.');
+      Fluttertoast.showToast(msg: Lang.current.locked_up_token_no_detail);
     }
   }
 

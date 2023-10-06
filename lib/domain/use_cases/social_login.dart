@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import 'package:staika_app/core/constants/enums.dart';
@@ -16,12 +17,12 @@ abstract class SocialLoginAndOut {
 class SocialLoginAndOutFactory {
   SocialLoginAndOut getSocialObject(SocialType type) {
     switch (type) {
-      case SocialType.EMPTY:
-      case SocialType.TEST:
+      case SocialType.empty:
+      case SocialType.test:
         return TestLoginAndOut();
-      case SocialType.GOOGLE:
+      case SocialType.google:
         return GoogleLoginAndOut();
-      case SocialType.APPLE:
+      case SocialType.apple:
         return AppleLoginAndOut();
     }
   }
@@ -31,7 +32,6 @@ class GoogleLoginAndOut implements SocialLoginAndOut {
   final GoogleSignIn _googleSignIn = GoogleSignIn(
     scopes: <String>[
       'email',
-      // 'https://www.googleapis.com/auth/contacts.readonly',
     ],
   );
   GoogleSignInAccount? _currentUser;
@@ -40,8 +40,14 @@ class GoogleLoginAndOut implements SocialLoginAndOut {
   Future<String> getToken() async {
     _currentUser ??= await _googleSignIn.signIn();
 
-    GoogleSignInAuthentication? authentication =
-        await _currentUser?.authentication;
+    GoogleSignInAuthentication? authentication = await _currentUser?.authentication;
+
+    final credential = GoogleAuthProvider.credential(
+      accessToken: authentication?.accessToken,
+      idToken: authentication?.idToken,
+    );
+
+    await FirebaseAuth.instance.signInWithCredential(credential);
     String? idToken = authentication?.idToken;
     return idToken ??= '';
   }
@@ -75,6 +81,13 @@ class AppleLoginAndOut implements SocialLoginAndOut {
         AppleIDAuthorizationScopes.fullName,
       ],
     );
+
+    final credential = OAuthProvider("apple.com").credential(
+      accessToken: appleCredential.authorizationCode,
+      idToken: appleCredential.identityToken,
+    );
+
+    await FirebaseAuth.instance.signInWithCredential(credential);
     return appleCredential.authorizationCode;
   }
 

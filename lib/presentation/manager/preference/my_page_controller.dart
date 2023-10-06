@@ -1,16 +1,13 @@
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:dio/dio.dart' as dio;
 import 'package:image_picker/image_picker.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/core/event/on_event/on_event_listener_impl.dart';
 import 'package:staika_app/data/models/member_user_model.dart';
-import 'package:staika_app/domain/entity/member_user_entity.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/domain/use_cases/member_usecase.dart';
-import 'package:staika_app/presentation/components/mixin/base_view_mixin.dart';
 import 'package:staika_app/presentation/components/mixin/keyboard_visibility_mixin.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
@@ -50,12 +47,10 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin {
   }
 
   void getMemberInfo() {
-    _memberUseCase
-        .getMemberUserInfo()
-        .then((value) {
-          user.value = value;
-          initNickName.value = value.nickname;
-      }, onError: (error) => sendErrorMessage(error));
+    _memberUseCase.getMemberUserInfo().then((value) {
+      user.value = value;
+      initNickName.value = value.nickname;
+    }, onError: (error) => sendErrorMessage(error));
   }
 
   void copyWalletAddress() {
@@ -78,7 +73,7 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin {
     return iconPath;
   }
 
-  void modify(){
+  void modify() {
     RxEventBus.getInstance().postOneEvent(MemberUserModel.fromJson(user.value.toJson()));
     Get.toNamed(Routes.myPageEdit);
   }

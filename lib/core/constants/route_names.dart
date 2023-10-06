@@ -21,6 +21,7 @@ import 'package:staika_app/presentation/pages/preference/my_page.dart';
 import 'package:staika_app/presentation/pages/preference/my_page_edit.dart';
 import 'package:staika_app/presentation/pages/preference/notification_alert.dart';
 import 'package:staika_app/presentation/pages/preference/select_currency.dart';
+import 'package:staika_app/presentation/pages/preference/select_language.dart';
 import 'package:staika_app/presentation/pages/terms/index.dart';
 import 'package:staika_app/presentation/pages/user/app_update.dart';
 import 'package:staika_app/presentation/pages/user/join/account_activation.dart';
@@ -61,6 +62,7 @@ class Routes {
   static const String eventDetail = '/event-detail';
   static const String eventInvitation = '/event-invitation';
   static const String preferences = '/preferences';
+  static const String preferenceLanguage = '/preferences/language';
   static const String preferenceCurrency = '/preferences/currency';
   static const String preferenceFavourite = '/preferences/favourite';
   static const String preferenceFavouriteTabView = '/preferences/favourite/tab_view';
@@ -85,59 +87,56 @@ class Routes {
   static const String updateApp = '/app_update';
 
   static List<GetPage> getPageItems = [
-    GetPage(
-        name: Routes.init,
-        middlewares: [UpdateMiddleware(), AuthMiddleware()],
-        page: () => _flavorBanner(
-            child: Login(),
-            show: getShowPage())),
-    GetPage(name: Routes.joinCreationWallet, page: () =>  _flavorBanner(child:CreationWallet(), show: getShowPage())),
+    GetPage(name: Routes.init, middlewares: [UpdateMiddleware(), AuthMiddleware()], page: () => _flavorBanner(child: Login(), show: getShowPage())),
+    GetPage(name: Routes.joinCreationWallet, page: () => _flavorBanner(child: CreationWallet(), show: getShowPage())),
     GetPage(name: Routes.joinOnboard, page: () => _flavorBanner(child: OnBoarding(), show: getShowPage())),
-    GetPage(name: Routes.joinTerms, page: () => _flavorBanner(child:JoinTerm(), show: getShowPage())),
-    GetPage(name: Routes.joinVerificationEmail, page: () => _flavorBanner(child:VerificationEmail(), show: getShowPage())),
-    GetPage(name: Routes.joinVerificationEmailConfirm, page: () => _flavorBanner(child:VerificationEmailConfirm(), show: getShowPage())),
-    GetPage(name: Routes.joinCreationWalletPassword, page: () => _flavorBanner(child:CreationWalletPassword(), show: getShowPage())),
-    GetPage(name: Routes.joinFinish, page: () => _flavorBanner(child:FinishJoin(), show: getShowPage())),
-    GetPage(name: Routes.coinList, page: () => _flavorBanner(child:const CoinMainView(), show: getShowPage())),
-    GetPage(name: Routes.coinDetail, page: () => _flavorBanner(child:WalletDetailView(), show: getShowPage())),
-    GetPage(name: Routes.coinSend, page: () => _flavorBanner(child:SendMainView(), show: getShowPage())),
-    GetPage(name: Routes.coinQRScan, page: () => _flavorBanner(child:SendQRScanView(), show: getShowPage())),
-    GetPage(name: Routes.coinPrice, page: () => _flavorBanner(child:SendPriceView(), show: getShowPage())),
-    GetPage(name: Routes.coinReceive, page: () => _flavorBanner(child:WalletReceive(), show: getShowPage())),
-    GetPage(name: Routes.coinPassword, page: () => _flavorBanner(child:SendPassWordConfirmView(), show: getShowPage())),
-    GetPage(name: Routes.coinCompletion, page: () => _flavorBanner(child:SendCoinCompletionView(), show: getShowPage())),
-    GetPage(name: Routes.verificationTerm, page: () => _flavorBanner(child:VerificationTerms(), show: getShowPage())),
-    GetPage(name: Routes.verificationName, page: () => _flavorBanner(child:VerificationName(), show: getShowPage())),
-    GetPage(name: Routes.verificationDetail, page: () => _flavorBanner(child:VerificationDetail(), show: getShowPage())),
-    GetPage(name: Routes.verificationMobile, page: () => _flavorBanner(child:VerificationMobile(), show: getShowPage())),
-    GetPage(name: Routes.verificationCertCode, page: () => _flavorBanner(child:VerificationCertCode(), show: getShowPage())),
-    GetPage(name: Routes.verificationComplete, page: () => _flavorBanner(child:const VerificationComplete(), show: getShowPage())),
-    GetPage(name: Routes.eventDetail, page: () => _flavorBanner(child:const EventDetail(), show: getShowPage())),
-    GetPage(name: Routes.eventInvitation, page: () => _flavorBanner(child:const EventInvitation(), show: getShowPage())),
-    GetPage(name: Routes.preferences, page: () => _flavorBanner(child:Preferences(), show: getShowPage())),
-    GetPage(name: Routes.preferenceCurrency, page: () => _flavorBanner(child:SelectCurrency(), show: getShowPage())),
-    GetPage(name: Routes.preferenceFavourite, page: () => _flavorBanner(child:Favourite(), show: getShowPage())),
-    GetPage(name: Routes.preferenceBoard, page: () => _flavorBanner(child:AccordionBoard(), show: getShowPage())),
-    GetPage(name: Routes.preferenceNotificationAlert, page: () => _flavorBanner(child:NotificationAlert(), show: getShowPage())),
-    GetPage(name: Routes.myPage, page: () => _flavorBanner(child:MyPage(), show: getShowPage())),
-    GetPage(name: Routes.myPageEdit, page: () => _flavorBanner(child:MyPageEdit(), show: getShowPage())),
-    GetPage(name: Routes.withdrawAccount, page: () => _flavorBanner(child:WithdrawAccount(), show: getShowPage())),
-    GetPage(name: Routes.withdrawComplete, page: () => _flavorBanner(child:const WithdrawComplete(), show: getShowPage())),
-    GetPage(name: Routes.terms, page: () => _flavorBanner(child:Terms(), show: getShowPage())),
-    GetPage(name: Routes.webView, page: () => _flavorBanner(child:BasicWebView(), show: getShowPage())),
-    GetPage(name: Routes.accountActivation, page: () => _flavorBanner(child:AccountActivation(), show: getShowPage())),
-    GetPage(name: Routes.updateApp, page: () => _flavorBanner(child:const AppUpdate(), show: getShowPage())),
+    GetPage(name: Routes.joinTerms, page: () => _flavorBanner(child: JoinTerm(), show: getShowPage())),
+    GetPage(name: Routes.joinVerificationEmail, page: () => _flavorBanner(child: VerificationEmail(), show: getShowPage())),
+    GetPage(name: Routes.joinVerificationEmailConfirm, page: () => _flavorBanner(child: VerificationEmailConfirm(), show: getShowPage())),
+    GetPage(name: Routes.joinCreationWalletPassword, page: () => _flavorBanner(child: CreationWalletPassword(), show: getShowPage())),
+    GetPage(name: Routes.joinFinish, page: () => _flavorBanner(child: FinishJoin(), show: getShowPage())),
+    GetPage(name: Routes.coinList, page: () => _flavorBanner(child: const CoinMainView(), show: getShowPage())),
+    GetPage(name: Routes.coinDetail, page: () => _flavorBanner(child: WalletDetailView(), show: getShowPage())),
+    GetPage(name: Routes.coinSend, page: () => _flavorBanner(child: SendMainView(), show: getShowPage())),
+    GetPage(name: Routes.coinQRScan, page: () => _flavorBanner(child: SendQRScanView(), show: getShowPage())),
+    GetPage(name: Routes.coinPrice, page: () => _flavorBanner(child: SendPriceView(), show: getShowPage())),
+    GetPage(name: Routes.coinReceive, page: () => _flavorBanner(child: WalletReceive(), show: getShowPage())),
+    GetPage(name: Routes.coinPassword, page: () => _flavorBanner(child: SendPassWordConfirmView(), show: getShowPage())),
+    GetPage(name: Routes.coinCompletion, page: () => _flavorBanner(child: SendCoinCompletionView(), show: getShowPage())),
+    GetPage(name: Routes.verificationTerm, page: () => _flavorBanner(child: VerificationTerms(), show: getShowPage())),
+    GetPage(name: Routes.verificationName, page: () => _flavorBanner(child: VerificationName(), show: getShowPage())),
+    GetPage(name: Routes.verificationDetail, page: () => _flavorBanner(child: VerificationDetail(), show: getShowPage())),
+    GetPage(name: Routes.verificationMobile, page: () => _flavorBanner(child: VerificationMobile(), show: getShowPage())),
+    GetPage(name: Routes.verificationCertCode, page: () => _flavorBanner(child: VerificationCertCode(), show: getShowPage())),
+    GetPage(name: Routes.verificationComplete, page: () => _flavorBanner(child: const VerificationComplete(), show: getShowPage())),
+    GetPage(name: Routes.eventDetail, page: () => _flavorBanner(child: const EventDetail(), show: getShowPage())),
+    GetPage(name: Routes.eventInvitation, page: () => _flavorBanner(child: const EventInvitation(), show: getShowPage())),
+    GetPage(name: Routes.preferences, page: () => _flavorBanner(child: Preferences(), show: getShowPage())),
+    GetPage(name: Routes.preferenceLanguage, page: () => _flavorBanner(child: SelectLanguage(), show: getShowPage())),
+    GetPage(name: Routes.preferenceCurrency, page: () => _flavorBanner(child: SelectCurrency(), show: getShowPage())),
+    GetPage(name: Routes.preferenceFavourite, page: () => _flavorBanner(child: Favourite(), show: getShowPage())),
+    GetPage(name: Routes.preferenceBoard, page: () => _flavorBanner(child: AccordionBoard(), show: getShowPage())),
+    GetPage(name: Routes.preferenceNotificationAlert, page: () => _flavorBanner(child: NotificationAlert(), show: getShowPage())),
+    GetPage(name: Routes.myPage, page: () => _flavorBanner(child: MyPage(), show: getShowPage())),
+    GetPage(name: Routes.myPageEdit, page: () => _flavorBanner(child: MyPageEdit(), show: getShowPage())),
+    GetPage(name: Routes.withdrawAccount, page: () => _flavorBanner(child: WithdrawAccount(), show: getShowPage())),
+    GetPage(name: Routes.withdrawComplete, page: () => _flavorBanner(child: const WithdrawComplete(), show: getShowPage())),
+    GetPage(name: Routes.terms, page: () => _flavorBanner(child: Terms(), show: getShowPage())),
+    GetPage(name: Routes.webView, page: () => _flavorBanner(child: BasicWebView(), show: getShowPage())),
+    GetPage(name: Routes.accountActivation, page: () => _flavorBanner(child: AccountActivation(), show: getShowPage())),
+    GetPage(name: Routes.updateApp, page: () => _flavorBanner(child: const AppUpdate(), show: getShowPage())),
   ];
 
-  static bool getShowPage(){
-    return F.appFlavor!.name == Flavor.DEV.name || F.appFlavor!.name == Flavor.STAGE.name;
+  static bool getShowPage() {
+    return F.appFlavor!.name == Flavor.dev.name || F.appFlavor!.name == Flavor.stage.name;
   }
 
   static Widget _flavorBanner({
     required Widget child,
     bool show = true,
   }) =>
-      show ? Banner(
+      show
+          ? Banner(
               location: BannerLocation.topStart,
               message: F.appFlavor!.name,
               color: Colors.green.withOpacity(0.6),
@@ -147,7 +146,8 @@ class Routes {
                 letterSpacing: 1.0,
               ),
               child: child,
-            ) : Container(
+            )
+          : Container(
               child: child,
-               );
+            );
 }

@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
@@ -17,7 +15,6 @@ class CreationWalletPasswordController extends BaseGetXController {
   final Rx<ErrorStatus> errorMsg = Rx(ErrorStatus.basic);
   final RxBool isOneTime = false.obs;
 
-
   @override
   List<BaseUseCase> creationUseCase() {
     return [_useCase];
@@ -26,12 +23,16 @@ class CreationWalletPasswordController extends BaseGetXController {
   @override
   void onInit() {
     super.onInit();
-    addStreamSubscription('isEnableNextStep', _useCase.isEnableNextStep().listen((isEnableNext) {
-      this.isEnableNext.value = isEnableNext;
-    }));
-    addStreamSubscription('getErrorStatus', _useCase.getErrorStatusStream().listen((event) {
-      errorMsg.value = event;
-    }));
+    addStreamSubscription(
+        'isEnableNextStep',
+        _useCase.isEnableNextStep().listen((isEnableNext) {
+          this.isEnableNext.value = isEnableNext;
+        }));
+    addStreamSubscription(
+        'getErrorStatus',
+        _useCase.getErrorStatusStream().listen((event) {
+          errorMsg.value = event;
+        }));
   }
 
   @override
@@ -55,8 +56,5 @@ class CreationWalletPasswordController extends BaseGetXController {
   void nextStep() {
     _localSaveUseCase.savePassword(value: _useCase.getPassword());
     Get.offAllNamed(Routes.joinCreationWallet);
-
   }
-
-
 }

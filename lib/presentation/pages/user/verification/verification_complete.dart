@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 
 class VerificationComplete extends StatelessWidget {
   const VerificationComplete({Key? key}) : super(key: key);
@@ -33,12 +34,12 @@ class VerificationComplete extends StatelessWidget {
                             errorWidget: (context, url, error) => const Icon(Icons.error),
                           ),
                         ),
-                        const Padding(
-                          padding: EdgeInsets.only(top: 35),
+                        Padding(
+                          padding: const EdgeInsets.only(top: 35),
                           child: Text(
-                            '본인인증이\n완료되었습니다.',
+                            '${Lang.current.verification_completed.split(' ')[0]}\n${Lang.current.verification_completed.split(' ')[1]}',
                             textAlign: TextAlign.center,
-                            style: TextStyle(
+                            style: const TextStyle(
                               fontSize: 22,
                               fontWeight: FontWeight.w500,
                               height: 32 / 22,
@@ -64,9 +65,9 @@ class VerificationComplete extends StatelessWidget {
                     ),
                   ),
                   onPressed: () => {Get.toNamed(Routes.coinList)},
-                  child: const Text(
-                    '확인',
-                    style: TextStyle(
+                  child: Text(
+                    Lang.current.confirm,
+                    style: const TextStyle(
                       color: Colors.white,
                       fontWeight: FontWeight.w500,
                       fontSize: 16,

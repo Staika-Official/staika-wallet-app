@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/components/mixin/send_list_tile_mixin.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/send_recent_component_controller.dart';
 
 /// app-flutter
@@ -22,10 +23,7 @@ class SendRecentComponent extends BaseViewWidget<SendRecentComponentController> 
             ListView.builder(
               scrollDirection: Axis.vertical,
               itemCount: controller.recentList.length,
-              itemBuilder: (context, index) => getRecentWidget(
-                  item: controller.recentList[index],
-                  imp: controller,
-                  onClick: () => controller.selectMember(controller.recentList[index])),
+              itemBuilder: (context, index) => getRecentWidget(item: controller.recentList[index], imp: controller, onClick: () => controller.selectMember(controller.recentList[index])),
             ),
             Visibility(
               visible: controller.recentList.isEmpty,
@@ -39,10 +37,10 @@ class SendRecentComponent extends BaseViewWidget<SendRecentComponentController> 
                     margin: const EdgeInsets.only(top: 70),
                     child: Image.asset('assets/images/ic_recent.png'),
                   ),
-                  const Center(
+                  Center(
                     child: Text(
-                      '최근목록이 없습니다.',
-                      style: TextStyle(fontSize: 18, color: Color.fromARGB(255, 165, 165, 165)),
+                      Lang.current.no_recent_list,
+                      style: const TextStyle(fontSize: 18, color: Color.fromARGB(255, 165, 165, 165)),
                     ),
                   ),
                 ],

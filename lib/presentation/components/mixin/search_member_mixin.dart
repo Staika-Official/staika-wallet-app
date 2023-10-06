@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/send_member_component_controller.dart';
 
 /// app-flutter
@@ -7,8 +8,7 @@ import 'package:staika_app/presentation/manager/coin/wallet/send/send_member_com
 /// Date: 2022/09/02
 /// Time: 1:44 오후
 mixin SearchMemberMixin {
-  Widget searchMemberUI(SendMemberComponentController controller,
-      Function(String errorMsg) errorFunc, IndexedWidgetBuilder indexedWidgetBuilder) {
+  Widget searchMemberUI(SendMemberComponentController controller, Function(String errorMsg) errorFunc, IndexedWidgetBuilder indexedWidgetBuilder) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -17,9 +17,9 @@ mixin SearchMemberMixin {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Text(
-                '사용자',
-                style: TextStyle(fontSize: 12, color: Colors.grey),
+              Text(
+                Lang.current.member,
+                style: const TextStyle(fontSize: 12, color: Colors.grey),
               ),
               TextField(
                 cursorColor: Colors.black,
@@ -41,7 +41,7 @@ mixin SearchMemberMixin {
                       ),
                     );
                   }),
-                  hintText: '사용자를 입력해주세요',
+                  hintText: Lang.current.enter_user,
                   hintStyle: const TextStyle(
                     color: Color(0xffcfcfcf),
                     fontSize: 20,
@@ -74,11 +74,7 @@ mixin SearchMemberMixin {
                   margin: const EdgeInsets.symmetric(vertical: 20),
                   child: Scrollbar(
                     controller: controller.getScrollController(),
-                    child: ListView.builder(
-                        controller: controller.getScrollController(),
-                        scrollDirection: Axis.vertical,
-                        itemCount: controller.friends.length,
-                        itemBuilder: indexedWidgetBuilder),
+                    child: ListView.builder(controller: controller.getScrollController(), scrollDirection: Axis.vertical, itemCount: controller.friends.length, itemBuilder: indexedWidgetBuilder),
                   ),
                 ),
                 Visibility(
@@ -93,12 +89,12 @@ mixin SearchMemberMixin {
                         margin: const EdgeInsets.only(top: 100),
                         child: Image.asset('assets/images/ic_exclamation.png'),
                       ),
-                       Center(
+                      Center(
                         child: Container(
                           margin: const EdgeInsets.only(top: 10),
-                          child: const Text(
-                            '검색결과가 없습니다.',
-                            style: TextStyle(fontSize: 18, color: Color.fromARGB(255, 165, 165, 165)),
+                          child: Text(
+                            Lang.current.no_search_result,
+                            style: const TextStyle(fontSize: 18, color: Color.fromARGB(255, 165, 165, 165)),
                           ),
                         ),
                       ),
@@ -119,34 +115,34 @@ class CircleIconButton extends StatelessWidget {
   final GestureTapCallback onPressed;
   final IconData icon;
 
-  const CircleIconButton(
-      {Key? key, this.size = 20.0, this.icon = Icons.clear, required this.onPressed})
-      : super(key: key);
+  const CircleIconButton({Key? key, this.size = 20.0, this.icon = Icons.clear, required this.onPressed}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
-        onTap: onPressed,
-        child: SizedBox(
-            width: size,
-            height: size,
-            child: Stack(
-              alignment: Alignment.centerRight,
-              children: <Widget>[
-                Container(
-                  width: size,
-                  height: size,
-                  decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.grey[300]),
-                ),
-                Padding(
-                  padding: const EdgeInsets.only(right: 4),
-                  child: Icon(
-                    icon,
-                    color: Colors.white,
-                    size: size * 0.6, // 60% width for icon
-                  ),
-                )
-              ],
-            )));
+      onTap: onPressed,
+      child: SizedBox(
+        width: size,
+        height: size,
+        child: Stack(
+          alignment: Alignment.centerRight,
+          children: <Widget>[
+            Container(
+              width: size,
+              height: size,
+              decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.grey[300]),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(right: 4),
+              child: Icon(
+                icon,
+                color: Colors.white,
+                size: size * 0.6, // 60% width for icon
+              ),
+            )
+          ],
+        ),
+      ),
+    );
   }
 }

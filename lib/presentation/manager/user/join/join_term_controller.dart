@@ -18,33 +18,23 @@ class JoinTermController extends BaseGetXController {
 
   @override
   void onReady() async {
-    terms.value =
-        await _termsUseCase.getTermsList(boardTypes: 'TERMS,PRIVACY,MARKETING');
+    terms.value = await _termsUseCase.getTermsList(boardTypes: 'TERMS,PRIVACY,MARKETING');
   }
 
   void checkTerm(BoardPostsModel term) {
     terms.value = _termsUseCase.checkTerm(list: terms, selectTerm: term);
     allAgreed.value = terms.every((term) => term.isChecked);
-    isRequiredAgreed.value = terms.every((element) =>
-        !element.isRequired || (element.isRequired && element.isChecked));
+    isRequiredAgreed.value = terms.every((element) => !element.isRequired || (element.isRequired && element.isChecked));
   }
 
   void checkAll() {
-    terms.value =
-        _termsUseCase.checkAll(list: terms, allAgreed: allAgreed.value);
+    terms.value = _termsUseCase.checkAll(list: terms, allAgreed: allAgreed.value);
     allAgreed.value = !allAgreed.value;
     isRequiredAgreed.value = allAgreed.value;
   }
 
   void agreeJoinTerms({Function(String)? error}) async {
-    if (await _termsUseCase.agreeJoinTerms(
-        terms
-            .map((model) => TermsHistoryModel(
-                terms: model.title,
-                postId: model.id,
-                activated: model.isChecked,
-                boardType: model.boardType))
-            .toList(),
+    if (await _termsUseCase.agreeJoinTerms(terms.map((model) => TermsHistoryModel(terms: model.title, postId: model.id, activated: model.isChecked, boardType: model.boardType)).toList(),
         error: error)) {
       next();
     }
@@ -54,21 +44,23 @@ class JoinTermController extends BaseGetXController {
     SignInStep step = SignInStep.password;
     String routeName = Routes.joinVerificationEmail;
     switch (AuthService.to.socialType.value) {
-      case SocialType.EMPTY:
-      case SocialType.TEST:
+      case SocialType.empty:
+      case SocialType.test:
         routeName = Routes.joinVerificationEmail;
         break;
-      case SocialType.APPLE:
+      case SocialType.apple:
         String? email = await localSaveUseCase.loadEmail();
         if (email != null) {
           step = SignInStep.password;
           routeName = Routes.joinCreationWalletPassword;
         } else {
-          sendErrorMessage('Email must be not null!',
-              type: ErrorViewType.confirm);
+          sendErrorMessage(
+            'Email must be not null!',
+            type: ErrorViewType.confirm,
+          );
         }
         break;
-      case SocialType.GOOGLE:
+      case SocialType.google:
         step = SignInStep.password;
         routeName = Routes.joinCreationWalletPassword;
         break;

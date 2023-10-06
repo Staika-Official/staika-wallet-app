@@ -47,7 +47,7 @@ class AccordionBoard extends BaseViewWidget<BoardController> {
                 title: Text(
                   controller.boardList[index].title,
                   style: const TextStyle(
-                    color: const Color(0xff292929),
+                    color: Color(0xff292929),
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
                   ),

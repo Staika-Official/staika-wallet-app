@@ -8,6 +8,7 @@ import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/price_calculator_usecase.dart';
 import 'package:staika_app/domain/use_cases/price_event_usecase.dart';
 import 'package:staika_app/domain/use_cases/wallets_usecase.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/base_coin_controller.dart';
 
 /// app-flutter
@@ -54,48 +55,52 @@ class SendPriceController extends BaseCoinGetXController {
   @override
   void onInit() {
     super.onInit();
-    _priceEventUseCase.secretKeyEventListen(isTrigger,(error) => sendErrorMessage(error));
-    addStreamSubscription('priceEvent', _priceEventUseCase.getPriceModel().listen((value) {
-      setCurrencyWalletItem(value.itemModel);
-      recipient.value = getPriorityRecipientType(value.sendModel);
-      recipientType.value = value.sendModel.favoritesName.isEmpty ? '주소 :  ' : '받는 사람 :  ';
-      if (resultRx.value == '0') {
-        balanceTransaction.value = amountUI.value ;
-      }
+    _priceEventUseCase.secretKeyEventListen(isTrigger, (error) => sendErrorMessage(error));
+    addStreamSubscription(
+        'priceEvent',
+        _priceEventUseCase.getPriceModel().listen((value) {
+          setCurrencyWalletItem(value.itemModel);
+          recipient.value = getPriorityRecipientType(value.sendModel);
+          recipientType.value = value.sendModel.favoritesName.isEmpty ? '${Lang.current.address} :  ' : '${Lang.current.recipient} :  ';
+          if (resultRx.value == '0') {
+            balanceTransaction.value = amountUI.value;
+          }
 
-      // _priceEventUseCase.setInitShortageType();
-    }));
+          // _priceEventUseCase.setInitShortageType();
+        }));
 
-    addStreamSubscription('feeEntity',_priceEventUseCase.getFeeEntity().listen((value) {
-      fee.value = '${value.fee.uiAmountString} ${_priceEventUseCase.isSol() ? TokenType.sol.tokenName : symbol.value}';
-      totalWithdrawal.value = '${symbol.value == TokenType.sol.tokenName ? double.parse(resultRx.value) + double.parse(value.fee.uiAmountString) : double.parse(resultRx.value)} ${symbol.value}';
-      isNotExist.value = value.destination.status == FeeState.notExist.stateName;
-      notExistMessage.value = isNotExist.value ? '받는 분께서 토큰 계정을 가지고 있지 않아 계정 생성 비용이 발생하며, 이를 이해하고 진행을 원합니다.' : '';
-      creationDestinationFee.value = '${value.destination.uiAmountString} ${_priceEventUseCase.isSol() ? TokenType.sol.tokenName : symbol.value}';
+    addStreamSubscription(
+        'feeEntity',
+        _priceEventUseCase.getFeeEntity().listen((value) {
+          fee.value = '${value.fee.uiAmountString} ${_priceEventUseCase.isSol() ? TokenType.sol.tokenName : symbol.value}';
+          totalWithdrawal.value = '${symbol.value == TokenType.sol.tokenName ? double.parse(resultRx.value) + double.parse(value.fee.uiAmountString) : double.parse(resultRx.value)} ${symbol.value}';
+          isNotExist.value = value.destination.status == FeeState.notExist.stateName;
+          notExistMessage.value = isNotExist.value ? Lang.current.no_account_fee_desc : '';
+          creationDestinationFee.value = '${value.destination.uiAmountString} ${_priceEventUseCase.isSol() ? TokenType.sol.tokenName : symbol.value}';
 
-      shortageMessage.value = _priceEventUseCase.getAmount();
-      isShortage.value = shortageMessage.isNotEmpty;
-      // agreementCheck(false);
-    }));
+          shortageMessage.value = _priceEventUseCase.getAmount();
+          isShortage.value = shortageMessage.isNotEmpty;
+          // agreementCheck(false);
+        }));
 
     addStreamSubscription('resultRx', resultRx.listen((value) {
       priceTransaction.value = _useCase.priceTransaction(currentValue: value, onePrice: price.value, currency: _priceEventUseCase.getPriceModel().value.itemModel.currency);
       isFeeCheck.value = _isPriceZero(value);
-      balanceTransaction.value = _useCase.balanceTransaction(amountTakeFee: amountTakeFee.value,initAmount: amountUI.value,decimals: _priceEventUseCase.getPriceModel().value.itemModel.tokenInfo.decimals,currentValue: value);
+      balanceTransaction.value = _useCase.balanceTransaction(
+          amountTakeFee: amountTakeFee.value, initAmount: amountUI.value, decimals: _priceEventUseCase.getPriceModel().value.itemModel.tokenInfo.decimals, currentValue: value);
     }));
     addStreamSubscription('isShortage', isShortage.listen((isShortage) {
       isNext.value = !isShortage;
     }));
     addStreamSubscription('isNext', isNext.listen((isNext) {
-      resultMsg.value = isNext ? '코인을 송금하시겠습니까?' : '송금할수 없습니다';
+      resultMsg.value = isNext ? Lang.current.send_token_confirmation : Lang.current.cannot_send;
     }));
   }
-  
-  bool _isPriceZero(String value){
-      final String tempReplace = value.replaceAll('.', '');
-      final int result = int.parse(tempReplace);
-    return result != 0;
 
+  bool _isPriceZero(String value) {
+    final String tempReplace = value.replaceAll('.', '');
+    final int result = int.parse(tempReplace);
+    return result != 0;
   }
 
   void agreementCheck(bool agreement) {
@@ -118,7 +123,8 @@ class SendPriceController extends BaseCoinGetXController {
   }
 
   void addStringNumber(String input) {
-    resultRx.value = _useCase.addStringNumber(maxValue: amountTakeFee.value, currentValue: resultRx.value, inputValue: input,decimals: _priceEventUseCase.getPriceModel().value.itemModel.tokenInfo.decimals);
+    resultRx.value =
+        _useCase.addStringNumber(maxValue: amountTakeFee.value, currentValue: resultRx.value, inputValue: input, decimals: _priceEventUseCase.getPriceModel().value.itemModel.tokenInfo.decimals);
   }
 
   void initResultString() {
@@ -133,13 +139,9 @@ class SendPriceController extends BaseCoinGetXController {
   }
 
   void next() {
-    final PriceModel priceModel =  _priceEventUseCase.getPriceModel().value;
+    final PriceModel priceModel = _priceEventUseCase.getPriceModel().value;
     final PriceEvent event = PriceEvent(
-        itemModel: priceModel.itemModel,
-        sendModel: priceModel.sendModel,
-        secretKey: priceModel.secretKey,
-        feeEntity: _priceEventUseCase.getFeeEntity().value,
-        amount: double.parse(resultRx.value));
+        itemModel: priceModel.itemModel, sendModel: priceModel.sendModel, secretKey: priceModel.secretKey, feeEntity: _priceEventUseCase.getFeeEntity().value, amount: double.parse(resultRx.value));
 
     RxEventBus.getInstance().postOneEvent(event);
     Get.toNamed(Routes.coinCompletion);

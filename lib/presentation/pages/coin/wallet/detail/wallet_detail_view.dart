@@ -8,6 +8,7 @@ import 'package:staika_app/core/constants/test_name.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/components/mixin/certificate_mixin.dart';
 import 'package:staika_app/presentation/components/text_with_midellipsis.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/detail/wallet_detail_list_controller.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/receive/wallet_receive_view.dart';
 
@@ -131,7 +132,7 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                                     child: ElevatedButton(
                                       style: ElevatedButton.styleFrom(
                                         minimumSize: const Size(133, 55),
-                                        primary: const Color.fromARGB(255, 240, 240, 240),
+                                        backgroundColor: const Color.fromARGB(255, 240, 240, 240),
                                         shape: RoundedRectangleBorder(
                                           borderRadius: BorderRadius.circular(10),
                                         ),
@@ -140,9 +141,9 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                                       onPressed: () {
                                         Get.to(() => WalletReceive());
                                       },
-                                      child: const Text(
-                                        '받기',
-                                        style: TextStyle(color: Colors.black),
+                                      child: Text(
+                                        Lang.current.receive,
+                                        style: const TextStyle(color: Colors.black),
                                       ),
                                     ),
                                   ),
@@ -154,7 +155,7 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                                     child: ElevatedButton(
                                       style: ElevatedButton.styleFrom(
                                         minimumSize: const Size(133, 55),
-                                        primary: Colors.black,
+                                        backgroundColor: Colors.black,
                                         shape: RoundedRectangleBorder(
                                           borderRadius: BorderRadius.circular(10),
                                         ),
@@ -167,15 +168,13 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                                               Get.toNamed(Routes.coinSend);
                                               return;
                                             }
-                                            showBottom(
-                                                height: getContext().size!.height * 0.5,
-                                                contentsWidget: certificateBottomWidget());
+                                            showBottom(height: getContext().size!.height * 0.5, contentsWidget: certificateBottomWidget());
                                           },
                                         );
                                       },
-                                      child: const Text(
-                                        '보내기',
-                                        style: TextStyle(color: Colors.white),
+                                      child: Text(
+                                        Lang.current.send,
+                                        style: const TextStyle(color: Colors.white),
                                       ),
                                     ),
                                   ),
@@ -239,7 +238,6 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                                       Padding(
                                         padding: const EdgeInsets.only(top: 5),
                                         child: Row(
-
                                           children: [
                                             const SizedBox(
                                               width: 46,
@@ -348,8 +346,7 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                               color: Colors.white,
                               child: Stack(
                                 children: [
-                                  Positioned(
-                                    left: getContext().width / 2 - 66.5,
+                                  Positioned.fill(
                                     top: getContext().height / 2 - (280),
                                     child: Column(
                                       mainAxisSize: MainAxisSize.min,
@@ -365,11 +362,11 @@ class WalletDetailView extends BaseViewWidget<WalletDetailListController> with C
                                             child: SvgPicture.asset('assets/images/ic_no_history.svg'),
                                           ),
                                         ),
-                                        const Padding(
-                                          padding: EdgeInsets.only(top: 10),
+                                        Padding(
+                                          padding: const EdgeInsets.only(top: 10),
                                           child: Text(
-                                            '거래내역이 없습니다.',
-                                            style: TextStyle(
+                                            Lang.current.no_transaction,
+                                            style: const TextStyle(
                                               fontSize: 16,
                                               fontWeight: FontWeight.w500,
                                               color: Color(0xff7b7b7b),

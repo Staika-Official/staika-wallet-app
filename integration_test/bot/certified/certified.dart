@@ -159,7 +159,7 @@ class VerificationMobileViewBot {
   }
 
   Future<void> mobileTabTest() async {
-    var mobile = find.byKey(const Key(TestNameKey.MobileButton));
+    var mobile = find.byKey(const Key(TestNameKey.mobileButton));
     await tester.tap(mobile);
     await tester.pumpAndSettle();
     await tester.pump(const Duration(seconds: 1));

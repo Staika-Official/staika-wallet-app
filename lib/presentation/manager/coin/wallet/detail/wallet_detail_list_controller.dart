@@ -7,6 +7,7 @@ import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/domain/use_cases/wallets_usecase.dart';
 import 'package:staika_app/presentation/components/mixin/scroll_controller_mixin.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/base_coin_controller.dart';
 
 /// app-flutter
@@ -36,14 +37,14 @@ class WalletDetailListController extends BaseCoinGetXController with ScrollContr
       if (isNextSearch.value) {
         getDetailList(cursor: list.last.signature);
       }
-    } , animated: showTopButton, animatedOffSet: 400);
+    }, animated: showTopButton, animatedOffSet: 400);
     RxEventBus.getInstance().oneEventRegisterListener(this);
   }
 
   getDetailList({String cursor = ''}) async {
     if (walletItem.value.publicKey.isNotEmpty) {
       final String account = walletItem.value.publicKey;
-      if(cursor.isEmpty){
+      if (cursor.isEmpty) {
         list.clear();
       }
       const pageSize = 5;
@@ -66,41 +67,43 @@ class WalletDetailListController extends BaseCoinGetXController with ScrollContr
     getDetailList();
   }
 
-  bool isTransactionIng(String itemName){
-    if (itemName == '완료') {
+  bool isTransactionIng(String itemName) {
+    if (itemName == Lang.current.complete) {
       return false;
     }
-    final  TransactionType type = TransactionType.values.where((element) => element.text == itemName).first;
+    final TransactionType type = TransactionType.values.where((element) => element.text == itemName).first;
     switch (type) {
-      case TransactionType.IN:
-      case TransactionType.OUT:
-      case TransactionType.FEE:
-      case TransactionType.UNKNOWN:
+      case TransactionType.inbound:
+      case TransactionType.outbound:
+      case TransactionType.fee:
+      case TransactionType.unknown:
       case TransactionType.error:
         return false;
-      case TransactionType.Ining:
+      case TransactionType.incoming:
       case TransactionType.outing:
         return true;
     }
   }
-  Color transactionColor(String itemName){
-    if (itemName == '완료') {
-      return  const Color.fromARGB(255, 165, 165, 165);
-    }
-    final  TransactionType type = TransactionType.values.where((element) => element.text == itemName).first;
-    switch (type) {
-      case TransactionType.IN:
-      case TransactionType.OUT:
-      case TransactionType.FEE:
+
+  Color transactionColor(String itemName) {
+    if (itemName == Lang.current.complete) {
       return const Color.fromARGB(255, 165, 165, 165);
-      case TransactionType.Ining:
+    }
+    final TransactionType type = TransactionType.values.where((element) => element.text == itemName).first;
+    switch (type) {
+      case TransactionType.inbound:
+      case TransactionType.outbound:
+      case TransactionType.fee:
+        return const Color.fromARGB(255, 165, 165, 165);
+      case TransactionType.incoming:
       case TransactionType.outing:
-      return const Color.fromARGB(255, 92, 92, 92);
-      case TransactionType.UNKNOWN:
+        return const Color.fromARGB(255, 92, 92, 92);
+      case TransactionType.unknown:
       case TransactionType.error:
-      return const Color.fromARGB(255, 241, 0, 0);
+        return const Color.fromARGB(255, 241, 0, 0);
     }
   }
+
   void isCertifiedCheck(Function(bool isCertified) item) async {
     final LocalSaveUseCase useCase = LocalSaveUseCase();
     var isCertified = await useCase.loadIsCertified();

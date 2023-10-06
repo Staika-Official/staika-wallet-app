@@ -14,7 +14,7 @@ class TermsController extends BaseGetXController {
   final TermsUseCase _termsUseCase = TermsUseCase();
   final MemberUseCase _memberUseCase = MemberUseCase();
   final RxString termType = ''.obs;
-  final Rx<BoardPostsEntity> term = Rx(BoardPostsEntity(id: -1, title: '', content: ''));
+  final Rx<BoardPostsEntity> term = Rx(const BoardPostsEntity(id: -1, title: '', content: ''));
   final RxBool agreeMarketing = false.obs;
 
   @override

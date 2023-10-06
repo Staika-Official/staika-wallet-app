@@ -5,6 +5,7 @@ import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/constants/test_name.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/components/page_header_title.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/user/join/join_term_controller.dart';
 
 class JoinTerm extends BaseViewWidget<JoinTermController> {
@@ -26,7 +27,7 @@ class JoinTerm extends BaseViewWidget<JoinTermController> {
             contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 0),
             leading: InkWell(
               borderRadius: const BorderRadius.all(Radius.circular(26)),
-              child: Container(
+              child: SizedBox(
                 width: 24,
                 height: 24,
                 child: Center(
@@ -36,17 +37,12 @@ class JoinTerm extends BaseViewWidget<JoinTermController> {
                 ),
               ),
             ),
-            title: Text('[${term.isRequired ? '필수' : '선택'}] ${term.title}'),
+            title: Text('[${term.isRequired ? Lang.current.required : Lang.current.optional}] ${term.title}'),
             trailing: GestureDetector(
               onTap: () => {
                 Get.toNamed(Routes.terms, arguments: {'term': term})
               },
-              child: Container(
-                width: 33,
-                height: 33,
-                color: Colors.transparent,
-                child: SvgPicture.asset('assets/images/icons/icon_chevron_right_grey.svg', fit: BoxFit.scaleDown)
-              ),
+              child: Container(width: 33, height: 33, color: Colors.transparent, child: SvgPicture.asset('assets/images/icons/icon_chevron_right_grey.svg', fit: BoxFit.scaleDown)),
             ),
           ),
         )
@@ -58,7 +54,7 @@ class JoinTerm extends BaseViewWidget<JoinTermController> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        const PageHeaderTitle('환영합니다!\n스타이카 입니다.'),
+        PageHeaderTitle(Lang.current.welcome_to_staika),
         Expanded(
           child: SizedBox(
             width: double.infinity,
@@ -66,11 +62,11 @@ class JoinTerm extends BaseViewWidget<JoinTermController> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
-                const Padding(
-                  padding: EdgeInsets.only(left: 16.0, right: 16.0, top: 24.0),
+                Padding(
+                  padding: const EdgeInsets.only(left: 16.0, right: 16.0, top: 24.0),
                   child: Text(
-                    '서비스 이용을 위해\n필수 약관에 동의해주세요.',
-                    style: TextStyle(
+                    Lang.current.agree_to_required_terms,
+                    style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w400,
                       height: 28 / 22,
@@ -112,7 +108,7 @@ class JoinTerm extends BaseViewWidget<JoinTermController> {
                                 ),
                               ),
                             ),
-                            title: const Text('모든 항목 동의하기'),
+                            title: Text(Lang.current.agree_to_all),
                           ),
                         ),
                         ...renderTermsList(controller),
@@ -130,21 +126,22 @@ class JoinTerm extends BaseViewWidget<JoinTermController> {
           height: 60,
           child: Obx(() {
             return ElevatedButton(
-                key: const Key(TestNameKey.nextButton),
-                style: ElevatedButton.styleFrom(
-                  onPrimary: Colors.white,
-                  primary: Colors.black,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  elevation: 0,
+              key: const Key(TestNameKey.nextButton),
+              style: ElevatedButton.styleFrom(
+                foregroundColor: Colors.white,
+                backgroundColor: Colors.black,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
                 ),
-                onPressed: controller!.isRequiredAgreed.value
-                    ? () {
-                        controller.agreeJoinTerms();
-                      }
-                    : null,
-                child: const Text('다음'));
+                elevation: 0,
+              ),
+              onPressed: controller!.isRequiredAgreed.value
+                  ? () {
+                      controller.agreeJoinTerms();
+                    }
+                  : null,
+              child: Text(Lang.current.next),
+            );
           }),
         ),
       ],

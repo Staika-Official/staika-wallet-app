@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:rxdart/rxdart.dart' as rx;
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/core/event/event_model.dart';
@@ -7,7 +8,6 @@ import 'package:staika_app/data/models/send_model.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/send_usecase.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
-import 'package:rxdart/rxdart.dart' as RX;
 
 /// app-flutter
 /// Created by Lim JaeHyo
@@ -23,7 +23,7 @@ class FavoriteAddressEditController extends BaseGetXController {
   final RxBool isValid = RxBool(false);
   late SendModel _sendModel;
 
-  FavoriteAddressEditController(SendModel model){
+  FavoriteAddressEditController(SendModel model) {
     _sendModel = model;
   }
 
@@ -35,12 +35,11 @@ class FavoriteAddressEditController extends BaseGetXController {
   @override
   void onInit() {
     super.onInit();
-    isValid.bindStream(RX.CombineLatestStream.combine2<String, String, bool>(walletAddress.stream, favoriteName.stream, (address, name) {
+    isValid.bindStream(rx.CombineLatestStream.combine2<String, String, bool>(walletAddress.stream, favoriteName.stream, (address, name) {
       return address.isNotEmpty && name.isNotEmpty;
     }));
 
-    addRxItems([isValid, favoriteName, walletAddress ,isKeyboardVisible]);
-
+    addRxItems([isValid, favoriteName, walletAddress, isKeyboardVisible]);
   }
 
   @override
@@ -87,10 +86,9 @@ class FavoriteAddressEditController extends BaseGetXController {
   }
 
   void _setAddressAndName(SendModel e) {
-     addressController.text = e.publicKey;
-     favoriteNameController.text = e.favoritesName;
+    addressController.text = e.publicKey;
+    favoriteNameController.text = e.favoritesName;
     addressUpdateText(addressController.text);
     favoriteNameUpdateText(favoriteNameController.text);
   }
-
 }

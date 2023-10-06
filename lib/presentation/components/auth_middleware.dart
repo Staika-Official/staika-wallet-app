@@ -12,14 +12,12 @@ class AuthMiddleware extends GetMiddleware {
   @override
   RouteSettings? redirect(String? route) {
     switch (AuthService.to.socialType.value) {
-      case SocialType.TEST:
-      case SocialType.EMPTY:
+      case SocialType.test:
+      case SocialType.empty:
         return null;
-      case SocialType.GOOGLE:
-      case SocialType.APPLE:
-        final SignInStep step = SignInStep.values
-            .where((element) => element == AuthService.to.signInStep.value)
-            .first;
+      case SocialType.google:
+      case SocialType.apple:
+        final SignInStep step = SignInStep.values.where((element) => element == AuthService.to.signInStep.value).first;
         if (step.name == SignInStep.init.name) {
           return null;
         }

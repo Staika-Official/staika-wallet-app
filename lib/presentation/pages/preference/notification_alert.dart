@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/preference/notification_controller.dart';
 
 class NotificationAlert extends BaseViewWidget<NotificationController> {
@@ -8,9 +9,9 @@ class NotificationAlert extends BaseViewWidget<NotificationController> {
 
   @override
   Widget setAppbarTitleChildWidget(NotificationController? controller) {
-    return const Text(
-      '알림',
-      style: TextStyle(
+    return Text(
+      Lang.current.alert,
+      style: const TextStyle(
         color: Colors.black,
         height: 18 / 16,
         fontWeight: FontWeight.w500,
@@ -34,9 +35,9 @@ class NotificationAlert extends BaseViewWidget<NotificationController> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
-                '입출금 알림',
-                style: TextStyle(
+              Text(
+                Lang.current.transfer_notification,
+                style: const TextStyle(
                   color: Color(0xff3a3a3a),
                   fontSize: 16,
                   fontWeight: FontWeight.w500,
@@ -68,9 +69,9 @@ class NotificationAlert extends BaseViewWidget<NotificationController> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
-                '신규 앱 & 이벤트 알림',
-                style: TextStyle(
+              Text(
+                Lang.current.news_event_notification,
+                style: const TextStyle(
                   color: Color(0xff3a3a3a),
                   fontSize: 16,
                   fontWeight: FontWeight.w500,

@@ -1,9 +1,9 @@
 import 'package:auto_size_text/auto_size_text.dart';
-import 'package:carousel_slider/carousel_controller.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/test_name.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/user/join/onboarding_controller.dart';
 
 class OnBoarding extends StatelessWidget {
@@ -81,7 +81,7 @@ class OnBoarding extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xffe5e5e5),
+      backgroundColor: const Color(0xffe5e5e5),
       body: SafeArea(
         child: Column(
           children: <Widget>[
@@ -97,7 +97,7 @@ class OnBoarding extends StatelessWidget {
                   foregroundColor: MaterialStateProperty.all(const Color.fromARGB(255, 165, 165, 165)),
                   padding: MaterialStateProperty.all(const EdgeInsets.symmetric(horizontal: 20)),
                 ),
-                child: const Text('건너뛰기'),
+                child: Text(Lang.current.start),
               ),
             ),
             Expanded(
@@ -158,14 +158,14 @@ class OnBoarding extends StatelessWidget {
                   child: ElevatedButton(
                       key: const Key(TestNameKey.nextButton),
                       style: ElevatedButton.styleFrom(
-                        onPrimary: Colors.white,
-                        primary: Colors.black,
+                        foregroundColor: Colors.white,
+                        backgroundColor: Colors.black,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10),
                         ),
                         elevation: 0,
                       ),
-                      child: const Text('스타이카 시작하기'),
+                      child: Text(Lang.current.start_staika),
                       onPressed: () {
                         _controller.nextStep();
                       }),

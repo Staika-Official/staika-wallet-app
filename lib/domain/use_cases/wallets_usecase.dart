@@ -19,6 +19,7 @@ import 'package:staika_app/domain/entity/wallet_transfer_entity.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/presentation/common/number_format.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
@@ -50,7 +51,7 @@ class WalletsUseCase extends BaseUseCase {
     Completer<WalletModel> completer = Completer();
     final hasPublicKey = await _getLocalPublicKey();
     if (hasPublicKey.isEmpty) {
-      completer.completeError('지갑 없음 에러');
+      completer.completeError(Lang.current.no_wallet_error);
     }
 
     getNetWorkHelper().syncExecute3<List<AccountInfoEntity>, List<AccountInfoEntity>, List<PriceInfoEntity>>(
@@ -161,7 +162,7 @@ class WalletsUseCase extends BaseUseCase {
     final String? wallet = await localSaveUseCase.loadPublicKey();
     final Completer<List<TransactionModel>> completer = Completer();
     if (wallet == null) {
-      completer.completeError('wallet 존재안함');
+      completer.completeError(Lang.current.no_wallet);
     }
     final Map<String, dynamic> tempMap = {
       'cursor': cursor,
@@ -219,16 +220,16 @@ class WalletsUseCase extends BaseUseCase {
     }
 
     switch (tempType) {
-      case TransactionType.IN:
-      case TransactionType.OUT:
-      case TransactionType.FEE:
+      case TransactionType.inbound:
+      case TransactionType.outbound:
+      case TransactionType.fee:
         if (e.confirmationStatus != 'finalized') {
-          return TransactionType.Ining.text;
+          return TransactionType.incoming.text;
         }
-        return '완료';
-      case TransactionType.Ining:
+        return Lang.current.complete;
+      case TransactionType.incoming:
       case TransactionType.outing:
-      case TransactionType.UNKNOWN:
+      case TransactionType.unknown:
       case TransactionType.error:
         return tempType.text;
     }
@@ -237,20 +238,20 @@ class WalletsUseCase extends BaseUseCase {
   String _getTransactionAmount(TransactionType tempType, TransactionEntity e) {
     String transactionAmount = '';
     switch (tempType) {
-      case TransactionType.IN:
-      case TransactionType.Ining:
+      case TransactionType.inbound:
+      case TransactionType.incoming:
         transactionAmount = '+ ${e.amount.uiAmountString}';
         break;
-      case TransactionType.OUT:
+      case TransactionType.outbound:
       case TransactionType.outing:
         transactionAmount = '- ${e.amount.uiAmountString}';
         break;
-      case TransactionType.FEE:
+      case TransactionType.fee:
         transactionAmount = '- ${e.fee.uiAmountString}';
         break;
-      case TransactionType.UNKNOWN:
+      case TransactionType.unknown:
       case TransactionType.error:
-        transactionAmount = TransactionType.UNKNOWN.text;
+        transactionAmount = TransactionType.unknown.text;
         break;
     }
     return transactionAmount;
@@ -259,20 +260,20 @@ class WalletsUseCase extends BaseUseCase {
   String _getShowPublicKey(TransactionType tempType, TransactionEntity e) {
     String showPublicKey = '';
     switch (tempType) {
-      case TransactionType.IN:
-      case TransactionType.Ining:
+      case TransactionType.inbound:
+      case TransactionType.incoming:
         showPublicKey = e.source.publicKey;
         break;
-      case TransactionType.FEE:
-      case TransactionType.OUT:
+      case TransactionType.fee:
+      case TransactionType.outbound:
       case TransactionType.outing:
         showPublicKey = e.destination.publicKey;
         break;
-      case TransactionType.UNKNOWN:
-        showPublicKey = TransactionType.UNKNOWN.text;
+      case TransactionType.unknown:
+        showPublicKey = TransactionType.unknown.text;
         break;
       case TransactionType.error:
-        showPublicKey = TransactionType.UNKNOWN.text;
+        showPublicKey = TransactionType.unknown.text;
         break;
     }
     return showPublicKey;
@@ -281,18 +282,18 @@ class WalletsUseCase extends BaseUseCase {
   String _getShowNickName(TransactionType tempType, TransactionEntity e) {
     String showNickName = '';
     switch (tempType) {
-      case TransactionType.IN:
-      case TransactionType.Ining:
+      case TransactionType.inbound:
+      case TransactionType.incoming:
         showNickName = e.source.owner.nickname;
         break;
-      case TransactionType.FEE:
-      case TransactionType.OUT:
+      case TransactionType.fee:
+      case TransactionType.outbound:
       case TransactionType.outing:
         showNickName = e.destination.owner.nickname;
         break;
-      case TransactionType.UNKNOWN:
+      case TransactionType.unknown:
       case TransactionType.error:
-        showNickName = TransactionType.UNKNOWN.text;
+        showNickName = TransactionType.unknown.text;
         break;
     }
     return showNickName;
@@ -303,7 +304,7 @@ class WalletsUseCase extends BaseUseCase {
     final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
     final String? wallet = await localSaveUseCase.loadPublicKey();
     if (wallet == null) {
-      completer.completeError('wallet 존재안함');
+      completer.completeError(Lang.current.no_wallet);
     }
     final SendTransferModel model = SendTransferModel(amount: 0, destination: destination, secretKey: password);
     getNetWorkHelper().execute<WalletFeeEntity>((cancelToken) => _fee.getFee(cancelToken, wallet!, account, model), (value) {
@@ -330,7 +331,7 @@ class WalletsUseCase extends BaseUseCase {
     final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
     final String? wallet = await localSaveUseCase.loadPublicKey();
     if (wallet == null) {
-      completer.completeError('wallet 존재안함');
+      completer.completeError(Lang.current.no_wallet);
     }
     final SendTransferModel model = SendTransferModel(amount: amount, secretKey: password, destination: destination);
     getNetWorkHelper().execute<WalletTransferEntity>((ct) => _transfer.postTransfer(ct, wallet!, account, model), (value) => completer.complete(value), error: (error) {

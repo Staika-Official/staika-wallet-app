@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 
 /// app-flutter
-/// Created by Lim JaeHyo 
+/// Created by Lim JaeHyo
 /// Date: 2022/07/21
 /// Time: 10:18 오전
 class ErrorView {
-  Widget defaultErrorBottomWidget(String message ,Function() confirm , Function() cancel, {String title = ''}){
+  Widget defaultErrorBottomWidget(String message, Function() confirm, Function() cancel, {String title = ''}) {
     return Padding(
       padding: const EdgeInsets.only(left: 20, right: 20, top: 10),
       child: Column(
@@ -43,8 +44,11 @@ class ErrorView {
                       Radius.circular(15),
                     ),
                   ),
-                  child: const Text('취소',
-                      style: TextStyle(color: Color.fromARGB(255, 115, 115, 115),)
+                  child: Text(
+                    Lang.current.cancel,
+                    style: const TextStyle(
+                      color: Color.fromARGB(255, 115, 115, 115),
+                    ),
                   ),
                 ),
               ),
@@ -53,8 +57,7 @@ class ErrorView {
               ),
               Expanded(
                 flex: 202,
-                child:
-                MaterialButton(
+                child: MaterialButton(
                   onPressed: confirm,
                   height: 55,
                   elevation: 0,
@@ -64,8 +67,11 @@ class ErrorView {
                       Radius.circular(15),
                     ),
                   ),
-                  child: const Text('확인',
-                      style: TextStyle(color: Colors.white)
+                  child: Text(
+                    Lang.current.confirm,
+                    style: const TextStyle(
+                      color: Colors.white,
+                    ),
                   ),
                 ),
               ),
@@ -75,7 +81,8 @@ class ErrorView {
       ),
     );
   }
-  Widget singleErrorBottomWidget(String message ,Function() confirm, {String title = ''}){
+
+  Widget singleErrorBottomWidget(String message, Function() confirm, {String title = ''}) {
     return Padding(
       padding: const EdgeInsets.only(left: 20, right: 20, top: 10),
       child: Column(
@@ -110,9 +117,7 @@ class ErrorView {
                 Radius.circular(15),
               ),
             ),
-            child: const Text('확인',
-                style: TextStyle(color: Colors.white)
-            ),
+            child: Text(Lang.current.confirm, style: const TextStyle(color: Colors.white)),
           ),
         ],
       ),

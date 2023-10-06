@@ -1,11 +1,10 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/data/models/send_model.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
 import 'package:staika_app/presentation/common/number_format.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
 /// app-flutter
@@ -21,8 +20,8 @@ abstract class BaseCoinGetXController extends BaseGetXController {
     return RxString(currency.value == Currency.krw ? '₩' : '\$');
   }
 
-  RxString get currencyStringUI {
-    return RxString(currency.value == Currency.krw ? '원' : '달러');
+  RxString getCurrencyStringUI(amount) {
+    return RxString(currency.value == Currency.krw ? Lang.current.currency_won : Lang.current.currency_dollar(amount));
   }
 
   final RxString increaseValue = RxString('');
@@ -56,13 +55,15 @@ abstract class BaseCoinGetXController extends BaseGetXController {
     price.value = _getPrice(model);
     marketCapDateTimeUI.value = _getMarketCapDateTime(model);
     symbol.value = _getSymbol(model);
-    addRxItems([walletItem, logoUrl, tokenName, isPriceInfo, onePriceUI, increaseValue, amountUI, increaseColor, priceUI, amountTakeFee, amountTakeFeeUI, price,marketCapDateTimeUI, symbol]);
+    addRxItems([walletItem, logoUrl, tokenName, isPriceInfo, onePriceUI, increaseValue, amountUI, increaseColor, priceUI, amountTakeFee, amountTakeFeeUI, price, marketCapDateTimeUI, symbol]);
   }
-  void setCurrencyWalletItem(WalletItemModel model){
+
+  void setCurrencyWalletItem(WalletItemModel model) {
     currency.value = model.currency;
     setWalletItemModel(model);
   }
-  void setCurrency(Currency currency){
+
+  void setCurrency(Currency currency) {
     this.currency.value = currency;
     walletItem.value.currency = currency;
   }
@@ -86,14 +87,15 @@ abstract class BaseCoinGetXController extends BaseGetXController {
     return _isPriceInfo(item) ? '${item.priceInfo[currencyIndex.value].marketCapDateTimeUI} (CoinMarketCap)' : '';
   }
 
-  String _getAmountTakeFee(WalletItemModel item){
+  String _getAmountTakeFee(WalletItemModel item) {
     if (item.balance.uiAmountString == '0' || double.parse(item.balance.uiAmountString) - 0.000005 < 0) {
-      return  item.balance.uiAmountString;
+      return item.balance.uiAmountString;
     }
-    var  takeFee = _isEZT(item) ?  double.parse(item.balance.uiAmountString) :  double.parse(item.balance.uiAmountString) - 0.000005;
+    var takeFee = _isEZT(item) ? double.parse(item.balance.uiAmountString) : double.parse(item.balance.uiAmountString) - 0.000005;
     return takeFee.toStringAsFixed(item.tokenInfo.decimals);
   }
-  bool _isEZT(WalletItemModel item){
+
+  bool _isEZT(WalletItemModel item) {
     final String symbol = item.tokenInfo.symbol;
     return symbol == TokenType.ezt.tokenName || symbol == TokenType.stik.tokenName;
   }
@@ -140,7 +142,9 @@ abstract class BaseCoinGetXController extends BaseGetXController {
   }
 
   String _getPriceUI(WalletItemModel item) {
-    return _isPriceInfo(item) ? '${currencyString.value} ${NumberFormatUtil.getNumberToCommaFromCurrency(item.priceInfo[currencyIndex.value].price * double.parse(NumberFormatUtil.getDecimalNumber(item.balance.amount, item.tokenInfo.decimals)), currency.value)}' : '${currencyString.value} 0';
+    return _isPriceInfo(item)
+        ? '${currencyString.value} ${NumberFormatUtil.getNumberToCommaFromCurrency(item.priceInfo[currencyIndex.value].price * double.parse(NumberFormatUtil.getDecimalNumber(item.balance.amount, item.tokenInfo.decimals)), currency.value)}'
+        : '${currencyString.value} 0';
   }
 
   String _getPrice(WalletItemModel item) {

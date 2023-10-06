@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/components/mixin/send_list_tile_mixin.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/send_favorite_componet_controller.dart';
 
 /// app-flutter
@@ -35,10 +36,17 @@ class SendFavoriteComponent extends BaseViewWidget<SendFavoriteComponentControll
                     margin: const EdgeInsets.only(top: 70),
                     child: Image.asset('assets/images/ic_bookmark.png'),
                   ),
-                  const Center(
-                    child: Text(
-                      '자주쓰는 주소를 즐겨찾기에 등록해보세요 ',
-                      style: TextStyle(fontSize: 18, color: Color.fromARGB(255, 165, 165, 165)),
+                  Center(
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(maxWidth: getContext().width / 2),
+                      child: Text(
+                        Lang.current.add_address_to_favourite,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          fontSize: 18,
+                          color: Color.fromARGB(255, 165, 165, 165),
+                        ),
+                      ),
                     ),
                   ),
                   // Container(

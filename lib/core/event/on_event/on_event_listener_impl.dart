@@ -1,6 +1,3 @@
-import 'dart:ffi';
-import 'dart:math';
-
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/event/event_bus.dart';
@@ -126,6 +123,7 @@ class OnEventCurrency implements OnEventListener<Currency> {
     RxEventBus.getInstance().unRegisterListener(runtimeType);
   }
 }
+
 class OnEventSendCompletion implements OnEventListener<SendCoinCompletionEvent> {
   final Rx<SendCoinCompletionEvent> isReloading;
 
@@ -140,14 +138,13 @@ class OnEventSendCompletion implements OnEventListener<SendCoinCompletionEvent> 
 
   unRegisterListener() {
     RxEventBus.getInstance().unRegisterListener(runtimeType);
-
   }
 }
 
-class OnPreferenceSearchMemberSelect implements OnEventListener<PreferenceSearchMemberSelectEvent>{
+class OnPreferenceSearchMemberSelect implements OnEventListener<PreferenceSearchMemberSelectEvent> {
   final Rx<PreferenceSearchMemberSelectEvent> selectEvent;
 
-  OnPreferenceSearchMemberSelect(this.selectEvent){
+  OnPreferenceSearchMemberSelect(this.selectEvent) {
     RxEventBus.getInstance().registerListener<PreferenceSearchMemberSelectEvent>(this);
   }
   @override
@@ -174,9 +171,9 @@ class OnPreferenceAddToFavouriteCompletionEvent implements OnEventListener<AddTo
 
   unRegisterListener() {
     RxEventBus.getInstance().unRegisterListener(runtimeType);
-
   }
 }
+
 class OnPreferenceSearchMemberTabSelectEvent implements OnEventListener<PreferenceSearchMemberTabSelectEvent> {
   final Rx<PreferenceSearchMemberTabSelectEvent> isSelect;
 
@@ -191,8 +188,5 @@ class OnPreferenceSearchMemberTabSelectEvent implements OnEventListener<Preferen
 
   unRegisterListener() {
     RxEventBus.getInstance().unRegisterListener(runtimeType);
-
   }
 }
-
-

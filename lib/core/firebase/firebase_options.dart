@@ -33,7 +33,7 @@ class BaseFirebaseOptions {
     }
   }
 
-  static FirebaseOptions get web => F.appFlavor!.name == Flavor.DEV.name || F.appFlavor!.name == Flavor.STAGE.name
+  static FirebaseOptions get web => F.appFlavor!.name == Flavor.dev.name || F.appFlavor!.name == Flavor.stage.name
       ? const FirebaseOptions(
           apiKey: 'AIzaSyCCm7yS_ICwf3rZt24sXugJRfunnm9hca0',
           appId: '1:725823838069:web:876f7b7c8fb714dafb653c',
@@ -53,7 +53,7 @@ class BaseFirebaseOptions {
           measurementId: 'G-43D3TCSPCV',
         );
 
-  static FirebaseOptions get android => F.appFlavor!.name == Flavor.DEV.name || F.appFlavor!.name == Flavor.STAGE.name
+  static FirebaseOptions get android => F.appFlavor!.name == Flavor.dev.name || F.appFlavor!.name == Flavor.stage.name
       ? const FirebaseOptions(
           apiKey: 'AIzaSyC65XVCE6AsnlzoKxbJqCvcfPEswREyL6c',
           appId: '1:725823838069:android:bb5bbeccd73c9036fb653c',
@@ -69,7 +69,7 @@ class BaseFirebaseOptions {
           storageBucket: 'staika-prod.appspot.com',
         );
 
-  static FirebaseOptions get ios => F.appFlavor!.name == Flavor.DEV.name || F.appFlavor!.name == Flavor.STAGE.name
+  static FirebaseOptions get ios => F.appFlavor!.name == Flavor.dev.name || F.appFlavor!.name == Flavor.stage.name
       ? const FirebaseOptions(
           apiKey: 'AIzaSyBPjZ5sZGGVNbSCgGn1xN6q74GAvb7MiKE',
           appId: '1:725823838069:ios:ac390cb6719bda85fb653c',
@@ -89,7 +89,7 @@ class BaseFirebaseOptions {
           iosBundleId: 'kr.co.eztechfin.staika-app',
         );
 
-  static FirebaseOptions get macos => F.appFlavor!.name == Flavor.DEV.name || F.appFlavor!.name == Flavor.STAGE.name
+  static FirebaseOptions get macos => F.appFlavor!.name == Flavor.dev.name || F.appFlavor!.name == Flavor.stage.name
       ? const FirebaseOptions(
           apiKey: 'AIzaSyBPjZ5sZGGVNbSCgGn1xN6q74GAvb7MiKE',
           appId: '1:725823838069:ios:ac390cb6719bda85fb653c',

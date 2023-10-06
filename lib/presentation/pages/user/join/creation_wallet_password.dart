@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:staika_app/core/constants/test_name.dart';
 import 'package:staika_app/domain/use_cases/creation_wallet_password_usecase.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/user/join/creation_wallet_password_controller.dart';
 
 class CreationWalletPassword extends BaseViewWidget<CreationWalletPasswordController> {
@@ -34,8 +35,8 @@ class CreationWalletPassword extends BaseViewWidget<CreationWalletPasswordContro
             right: 20,
           ),
           child: RichText(
-            text: const TextSpan(
-              style: TextStyle(
+            text: TextSpan(
+              style: const TextStyle(
                 color: Colors.black,
                 fontWeight: FontWeight.w600,
                 letterSpacing: -0.8,
@@ -44,14 +45,14 @@ class CreationWalletPassword extends BaseViewWidget<CreationWalletPasswordContro
               ),
               children: [
                 TextSpan(
-                  text: '안전한 지갑 사용을 위해\n',
+                  text: '${Lang.current.register_password_for_safety.split('\n')[0]}\n',
                 ),
                 TextSpan(
-                  text: '이체 비밀번호',
-                  style: TextStyle(color: Color(0xFFF97330)),
+                  text: Lang.current.register_password_for_safety.split('\n')[1],
+                  style: const TextStyle(color: Color(0xFFF97330)),
                 ),
                 TextSpan(
-                  text: '를 등록해주세요.',
+                  text: Lang.current.register_password_for_safety.split('\n')[2],
                 ),
               ],
             ),
@@ -79,11 +80,11 @@ class CreationWalletPassword extends BaseViewWidget<CreationWalletPasswordContro
                           cursorColor: Colors.black,
                           key: const Key(TestNameKey.pwInput),
                           obscureText: true,
-                          decoration: const InputDecoration(
+                          decoration: InputDecoration(
                             border: InputBorder.none,
-                            contentPadding: EdgeInsets.symmetric(horizontal: 15),
-                            hintText: '이체 비밀번호',
-                            hintStyle: TextStyle(
+                            contentPadding: const EdgeInsets.symmetric(horizontal: 15),
+                            hintText: Lang.current.transfer_password,
+                            hintStyle: const TextStyle(
                               color: Color(0xffcfcfcf),
                               fontSize: 20,
                               fontWeight: FontWeight.w500,
@@ -115,11 +116,11 @@ class CreationWalletPassword extends BaseViewWidget<CreationWalletPasswordContro
                           cursorColor: Colors.black,
                           key: const Key(TestNameKey.pwReInput),
                           obscureText: true,
-                          decoration: const InputDecoration(
+                          decoration: InputDecoration(
                             border: InputBorder.none,
-                            contentPadding: EdgeInsets.symmetric(horizontal: 15),
-                            hintText: '이체 비밀번호 확인',
-                            hintStyle: TextStyle(
+                            contentPadding: const EdgeInsets.symmetric(horizontal: 15),
+                            hintText: Lang.current.confirm_transfer_password,
+                            hintStyle: const TextStyle(
                               color: Color(0xffcfcfcf),
                               fontSize: 20,
                               fontWeight: FontWeight.w500,
@@ -164,8 +165,8 @@ class CreationWalletPassword extends BaseViewWidget<CreationWalletPasswordContro
           ),
           child: RichText(
             textAlign: TextAlign.center,
-            text: const TextSpan(
-              style: TextStyle(
+            text: TextSpan(
+              style: const TextStyle(
                 color: Color(0xFFA3A3A3),
                 fontWeight: FontWeight.w500,
                 letterSpacing: -0.5,
@@ -174,31 +175,31 @@ class CreationWalletPassword extends BaseViewWidget<CreationWalletPasswordContro
               ),
               children: [
                 TextSpan(
-                  text: '스타이카 월렛은 ',
+                  text: '${Lang.current.staika_wallet_decentralised_password_not_saved.split('\n')[0]} ',
                 ),
                 TextSpan(
-                  text: '탈중앙화 지갑',
-                  style: TextStyle(
+                  text: Lang.current.staika_wallet_decentralised_password_not_saved.split('\n')[1],
+                  style: const TextStyle(
                     fontWeight: FontWeight.w600,
                     color: Color(0xFF7B7B7B),
                   ),
                 ),
                 TextSpan(
-                  text: '이에요. ',
+                  text: '${Lang.current.staika_wallet_decentralised_password_not_saved.split('\n')[2]} ',
                 ),
                 TextSpan(
-                  text: '이체 비밀번호',
-                  style: TextStyle(
+                  text: Lang.current.staika_wallet_decentralised_password_not_saved.split('\n')[3],
+                  style: const TextStyle(
                     fontWeight: FontWeight.w600,
                     color: Color(0xFF7B7B7B),
                   ),
                 ),
                 TextSpan(
-                  text: '는 "개인키"이므로 사용자 기기에만 저장되고 관련 정보를 중앙에 일체 저장하지 않고 있어요. ',
+                  text: '${Lang.current.staika_wallet_decentralised_password_not_saved.split('\n')[4]} ',
                 ),
                 TextSpan(
-                  text: '등록한 이체 비밀번호를 꼭 안전한 곳에 기록하여 보관해주세요!',
-                  style: TextStyle(
+                  text: Lang.current.staika_wallet_decentralised_password_not_saved.split('\n')[5],
+                  style: const TextStyle(
                     fontWeight: FontWeight.w600,
                     color: Color(0xFF7B7B7B),
                   ),
@@ -224,7 +225,7 @@ class CreationWalletPassword extends BaseViewWidget<CreationWalletPasswordContro
               ),
               onPressed: controller.isEnableNext.value ? () => {controller.nextStep()} : null,
               child: Text(
-                '확인',
+                Lang.current.confirm,
                 style: TextStyle(
                   color: controller.isEnableNext.value ? Colors.white : const Color(0xFF737373),
                   fontWeight: FontWeight.w500,
@@ -268,21 +269,21 @@ class CreationWalletPassword extends BaseViewWidget<CreationWalletPasswordContro
                       fit: BoxFit.cover,
                     ),
                   ),
-                  const Text(
-                    '꼭, 확인해주세요!',
+                  Text(
+                    Lang.current.please_check,
                     textAlign: TextAlign.center,
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontWeight: FontWeight.w500,
                       fontSize: 22,
                       height: 1,
                     ),
                   ),
-                  const Padding(
-                    padding: EdgeInsets.only(top: 20, bottom: 70),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 20, bottom: 70),
                     child: Text(
-                      '스타이카 월렛은 회원님의 비밀번호를\n저장하지 않기 때문에 비밀번호 찾기 또한\n불가능 합니다. 설정하신 비밀번호는\n반드시 안전하게 보관해 주시길 바랍니다.',
+                      Lang.current.password_not_stored,
                       textAlign: TextAlign.center,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontWeight: FontWeight.w500,
                         fontSize: 16,
                         height: 24 / 16,
@@ -300,15 +301,15 @@ class CreationWalletPassword extends BaseViewWidget<CreationWalletPasswordContro
               child: ElevatedButton(
                 key: const Key(TestNameKey.certifiedButton),
                 style: ElevatedButton.styleFrom(
-                  onPrimary: Colors.white,
-                  primary: Colors.black,
+                  foregroundColor: Colors.white,
+                  backgroundColor: Colors.black,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
                   ),
                   elevation: 0,
                 ),
                 onPressed: () => Get.back(),
-                child: const Text('확인했습니다'),
+                child: Text(Lang.current.confirmed),
               ),
             ),
           ],

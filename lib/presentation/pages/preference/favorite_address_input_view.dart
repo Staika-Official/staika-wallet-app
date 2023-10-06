@@ -1,6 +1,8 @@
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/preference/favorite_address_input_controller.dart';
 
 /// app-flutter
@@ -8,8 +10,7 @@ import 'package:staika_app/presentation/manager/preference/favorite_address_inpu
 /// Date: 2022/09/02
 /// Time: 2:47 오후
 class FavoriteAddressInputView extends BaseViewWidget<FavoriteAddressInputController> {
-  FavoriteAddressInputView({Key? key})
-      : super(key: key, controller: FavoriteAddressInputController(), useDefaultContainer: false);
+  FavoriteAddressInputView({Key? key}) : super(key: key, controller: FavoriteAddressInputController(), useDefaultContainer: false);
 
   @override
   Widget buildChildWidget(FavoriteAddressInputController? controller) {
@@ -18,12 +19,14 @@ class FavoriteAddressInputView extends BaseViewWidget<FavoriteAddressInputContro
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Padding(
-              padding: EdgeInsets.only(left: 20, right: 20, top: 20),
-              child: Text(
-                '주소와 즐겨찾기명을 입력해 주세요',
+            Padding(
+              padding: const EdgeInsets.only(left: 20, right: 20, top: 20),
+              child: AutoSizeText(
+                Lang.current.enter_address_and_favourite_name,
+                minFontSize: 10,
+                maxLines: 1,
                 textAlign: TextAlign.start,
-                style: TextStyle(
+                style: const TextStyle(
                   color: Colors.black,
                   fontSize: 18,
                   fontWeight: FontWeight.w500,
@@ -54,7 +57,7 @@ class FavoriteAddressInputView extends BaseViewWidget<FavoriteAddressInputContro
                     ),
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  hintText: "지갑주소",
+                  hintText: Lang.current.wallet_address,
                   hintStyle: const TextStyle(
                     color: Color(0xffcfcfcf),
                     fontSize: 20,
@@ -96,7 +99,7 @@ class FavoriteAddressInputView extends BaseViewWidget<FavoriteAddressInputContro
                     ),
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  hintText: "즐겨찾기명",
+                  hintText: Lang.current.favourite_name,
                   hintStyle: const TextStyle(
                     color: Color(0xffcfcfcf),
                     fontSize: 20,
@@ -119,7 +122,7 @@ class FavoriteAddressInputView extends BaseViewWidget<FavoriteAddressInputContro
             ),
             Container(
               width: double.infinity,
-              padding: const EdgeInsets.only(left: 15, right: 15,top: 10),
+              padding: const EdgeInsets.only(left: 15, right: 15, top: 10),
               child: MaterialButton(
                 height: 60,
                 elevation: 0,
@@ -130,14 +133,16 @@ class FavoriteAddressInputView extends BaseViewWidget<FavoriteAddressInputContro
                     15,
                   ),
                 ),
-                onPressed: controller.isValid.isTrue ? () async{
-                  FocusScope.of(getContext()).requestFocus(FocusNode());
-                  await Future.delayed(const Duration(milliseconds: 100));
-                  controller.addToFavourite();
-                } : null,
-                child: const Text(
-                  '확인',
-                  style: TextStyle(
+                onPressed: controller.isValid.isTrue
+                    ? () async {
+                        FocusScope.of(getContext()).requestFocus(FocusNode());
+                        await Future.delayed(const Duration(milliseconds: 100));
+                        controller.addToFavourite();
+                      }
+                    : null,
+                child: Text(
+                  Lang.current.confirm,
+                  style: const TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.w500,
                     fontSize: 16,

@@ -9,6 +9,7 @@ import 'package:staika_app/core/constants/test_name.dart';
 import 'package:staika_app/flavors.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/components/error_view_mixin.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/user/login_controller.dart';
 
 class Login extends BaseViewWidget<LoginController> {
@@ -36,21 +37,21 @@ class Login extends BaseViewWidget<LoginController> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: <Widget>[
                       GestureDetector(
-                        onTap: F.appFlavor!.name == Flavor.DEV.name
+                        onTap: F.appFlavor!.name == Flavor.dev.name
                             ? () {
                                 // print('Removed All Data');
                                 // LocalSaveUseCase().removeAllData();
                               }
-                            : () => null,
+                            : null,
                         child: Image.asset('assets/images/icons/icon_brand_image.png', width: 45),
                       ),
                       Padding(
                         padding: const EdgeInsets.only(top: 20),
                         child: GestureDetector(
                           key: const Key(TestNameKey.skipOnboard),
-                          onTap: F.appFlavor!.name == Flavor.DEV.name
+                          onTap: F.appFlavor!.name == Flavor.dev.name
                               ? () {
-                                  controller!.login(SocialType.TEST);
+                                  controller!.login(SocialType.test);
                                 }
                               : null,
                           child: SvgPicture.asset('assets/images/icons/icon_staika_text.svg'),
@@ -73,7 +74,7 @@ class Login extends BaseViewWidget<LoginController> {
                             key: const Key(TestNameKey.appleLogin),
                             filename: 'social_login_apple',
                             onTap: () {
-                              _login(SocialType.APPLE);
+                              _login(SocialType.apple);
                               // controller!.login(SocialType.APPLE);
                             }),
                       ),
@@ -84,7 +85,7 @@ class Login extends BaseViewWidget<LoginController> {
                           key: const Key(TestNameKey.googleLogin),
                           filename: 'social_login_google',
                           onTap: () {
-                            _login(SocialType.GOOGLE);
+                            _login(SocialType.google);
                             // controller!.login(SocialType.GOOGLE);
                           }),
                     ),
@@ -105,7 +106,7 @@ class Login extends BaseViewWidget<LoginController> {
         showBottom(
             height: getContext().size!.height * 0.35,
             enableDrag: false,
-            contentsWidget: ErrorView().singleErrorBottomWidget('동일한 아이디로 중복 로그인하여 사용 중인 다른 기기는 자동 로그아웃 처리 되었습니다.', () => Get.offAllNamed(Routes.coinList), title: '알림'));
+            contentsWidget: ErrorView().singleErrorBottomWidget(Lang.current.logged_in_another_device, () => Get.offAllNamed(Routes.coinList), title: Lang.current.alert));
         return;
       }
 
@@ -125,18 +126,18 @@ class Login extends BaseViewWidget<LoginController> {
               padding: const EdgeInsets.only(left: 20, right: 20, top: 10),
               child: Column(
                 children: <Widget>[
-                  const Center(
+                  Center(
                     child: Text(
-                      '확인해주세요',
-                      style: TextStyle(color: Colors.black, fontSize: 22, fontWeight: FontWeight.bold),
+                      Lang.current.please_confirm,
+                      style: const TextStyle(color: Colors.black, fontSize: 22, fontWeight: FontWeight.bold),
                       textAlign: TextAlign.center,
                     ),
                   ),
-                  const Expanded(
+                  Expanded(
                     child: Center(
                       child: Text(
-                        '다른 기기에 로그인되어 있습니다. 해당 기기의 로그인을 해제 후 로그인 하시겠습니까?',
-                        style: TextStyle(color: Colors.black, fontSize: 16),
+                        Lang.current.wish_to_logout_from_other_device_and_login,
+                        style: const TextStyle(color: Colors.black, fontSize: 16),
                         textAlign: TextAlign.center,
                       ),
                     ),
@@ -157,7 +158,7 @@ class Login extends BaseViewWidget<LoginController> {
                               Radius.circular(15),
                             ),
                           ),
-                          child: const Text('아니요', style: TextStyle(color: Color.fromARGB(255, 115, 115, 115))),
+                          child: Text(Lang.current.no, style: const TextStyle(color: Color.fromARGB(255, 115, 115, 115))),
                         ),
                       ),
                       const Spacer(
@@ -178,7 +179,10 @@ class Login extends BaseViewWidget<LoginController> {
                               Radius.circular(15),
                             ),
                           ),
-                          child: const Text('네', style: TextStyle(color: Colors.white)),
+                          child: Text(
+                            Lang.current.yes,
+                            style: const TextStyle(color: Colors.white),
+                          ),
                         ),
                       ),
                     ],

@@ -1,11 +1,10 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:staika_app/domain/entity/token_info_entity.dart';
 
 part 'amount_entity.freezed.dart';
 part 'amount_entity.g.dart';
 
 /// app-flutter
-/// Created by Lim JaeHyo 
+/// Created by Lim JaeHyo
 /// Date: 2022/06/17
 /// Time: 5:49 오후
 
@@ -16,6 +15,5 @@ class AmountEntity with _$AmountEntity {
     @Default('0') String uiAmountString,
   }) = _AmountEntity;
 
-  factory AmountEntity.fromJson(Map<String, Object?> json) =>
-      _$AmountEntityFromJson(json);
+  factory AmountEntity.fromJson(Map<String, Object?> json) => _$AmountEntityFromJson(json);
 }

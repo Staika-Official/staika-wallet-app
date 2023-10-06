@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/send_coin_completion_controller.dart';
 
 /// app-flutter
@@ -212,7 +213,10 @@ class SendCoinCompletionView extends BaseViewWidget<SendCoinCompletionController
                         child: Text(
                           controller.errorMessage.value,
                           textAlign: TextAlign.center,
-                          style: const TextStyle(color: Color.fromARGB(255, 255, 38, 38), fontSize: 16,),
+                          style: const TextStyle(
+                            color: Color.fromARGB(255, 255, 38, 38),
+                            fontSize: 16,
+                          ),
                         ),
                       ),
                     );
@@ -229,8 +233,8 @@ class SendCoinCompletionView extends BaseViewWidget<SendCoinCompletionController
           height: 60,
           child: ElevatedButton(
             style: ElevatedButton.styleFrom(
-              onPrimary: Colors.white,
-              primary: Colors.black,
+              foregroundColor: Colors.white,
+              backgroundColor: Colors.black,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(10),
               ),
@@ -239,7 +243,7 @@ class SendCoinCompletionView extends BaseViewWidget<SendCoinCompletionController
             onPressed: () {
               controller.completionButtonClick();
             },
-            child: const Text('확인'),
+            child: Text(Lang.current.confirm),
           ),
         )
       ],
