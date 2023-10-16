@@ -310,11 +310,16 @@ class MockRestClient extends _i1.Mock implements _i13.RestClient {
 
   @override
   _i14.Future<List<_i5.WalletMemberEntity>> getFavorites(
-          _i16.CancelToken? cancelToken) =>
+    _i16.CancelToken? cancelToken,
+    String? userId,
+  ) =>
       (super.noSuchMethod(
         Invocation.method(
           #getFavorites,
-          [cancelToken],
+          [
+            cancelToken,
+            userId,
+          ],
         ),
         returnValue: _i14.Future<List<_i5.WalletMemberEntity>>.value(
             <_i5.WalletMemberEntity>[]),
@@ -387,6 +392,7 @@ class MockRestClient extends _i1.Mock implements _i13.RestClient {
   @override
   _i14.Future<_i5.WalletMemberEntity> postFavorite(
     _i16.CancelToken? cancelToken,
+    String? userId,
     _i21.SendFavoriteModel? favorite,
   ) =>
       (super.noSuchMethod(
@@ -394,6 +400,7 @@ class MockRestClient extends _i1.Mock implements _i13.RestClient {
           #postFavorite,
           [
             cancelToken,
+            userId,
             favorite,
           ],
         ),
@@ -404,6 +411,7 @@ class MockRestClient extends _i1.Mock implements _i13.RestClient {
             #postFavorite,
             [
               cancelToken,
+              userId,
               favorite,
             ],
           ),
@@ -413,6 +421,7 @@ class MockRestClient extends _i1.Mock implements _i13.RestClient {
   @override
   _i14.Future<void> deleteFavorite(
     _i16.CancelToken? cancelToken,
+    String? userId,
     int? id,
   ) =>
       (super.noSuchMethod(
@@ -420,6 +429,7 @@ class MockRestClient extends _i1.Mock implements _i13.RestClient {
           #deleteFavorite,
           [
             cancelToken,
+            userId,
             id,
           ],
         ),
@@ -430,16 +440,18 @@ class MockRestClient extends _i1.Mock implements _i13.RestClient {
   @override
   _i14.Future<_i5.WalletMemberEntity> patchFavorite(
     _i16.CancelToken? cancelToken,
-    _i21.SendFavoriteModel? favorite,
+    String? userId,
     int? id,
+    _i21.SendFavoriteModel? favorite,
   ) =>
       (super.noSuchMethod(
         Invocation.method(
           #patchFavorite,
           [
             cancelToken,
-            favorite,
+            userId,
             id,
+            favorite,
           ],
         ),
         returnValue:
@@ -449,8 +461,9 @@ class MockRestClient extends _i1.Mock implements _i13.RestClient {
             #patchFavorite,
             [
               cancelToken,
-              favorite,
+              userId,
               id,
+              favorite,
             ],
           ),
         )),

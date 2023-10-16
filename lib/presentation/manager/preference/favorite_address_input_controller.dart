@@ -69,17 +69,15 @@ class FavoriteAddressInputController extends BaseGetXController with KeyboardVis
       RxEventBus.getInstance().postOneEvent(selectEvent);
       Get.back();
       final SendModel model = SendModel(
-        publicKey: value.publicKey,
+        publicKey: value.address,
         userId: value.userId,
         favoritesName: value.favoritesName,
         email: value.email,
-        favoritesId: value.favoritesId,
+        favoritesId: value.id,
         nickname: value.nickname,
         profileImageUrl: value.profileImageUrl,
-        walletId: value.walletId,
         isFavorite: value.favoritesName.isNotEmpty,
         whereType: WhereFromSelectMemberType.favorite,
-        walletName: value.walletName,
         viewType: 3,
       );
       final AddToFavouriteCompletionEvent event = AddToFavouriteCompletionEvent(item: model);

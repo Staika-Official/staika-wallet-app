@@ -101,26 +101,26 @@ class RecentListImpl extends BaseRepository implements GetRecentRepository {
 
 class FavoriteListRepositoryImpl extends BaseRepository implements FavoriteRepository {
   @override
-  BaseUrl baseUrl = BaseUrl.wallet;
+  BaseUrl baseUrl = BaseUrl.walletGo;
 
   @override
-  Future<List<WalletMemberEntity>> getFavoriteList(CancelToken token) {
-    return getAPIClient().getFavorites(token);
+  Future<List<WalletMemberEntity>> getFavoriteList(CancelToken token, String userId) {
+    return getAPIClient().getFavorites(token, userId);
   }
 
   @override
-  Future<void> deleteFavorite(CancelToken token, int id) {
-    return getAPIClient().deleteFavorite(token, id);
+  Future<void> deleteFavorite(CancelToken token, String userId, int id) {
+    return getAPIClient().deleteFavorite(token, userId, id);
   }
 
   @override
-  Future<WalletMemberEntity> postFavorite(CancelToken token, SendFavoriteModel favorite) {
-    return getAPIClient().postFavorite(token, favorite);
+  Future<WalletMemberEntity> postFavorite(CancelToken token, String userId, SendFavoriteModel favorite) {
+    return getAPIClient().postFavorite(token, userId, favorite);
   }
 
   @override
-  Future<WalletMemberEntity> patchFavorite(CancelToken token, SendFavoriteModel favorite, int id) {
-    return getAPIClient().patchFavorite(token, favorite, id);
+  Future<WalletMemberEntity> patchFavorite(CancelToken token, String userId, int id, SendFavoriteModel favorite) {
+    return getAPIClient().patchFavorite(token, userId, id, favorite);
   }
 }
 
@@ -146,7 +146,7 @@ class PostTransferRepositoryImpl extends BaseRepository implements PostTransferR
 
 class LockWalletInfoRepositoryImpl extends BaseRepository implements LockWalletInfoRepository {
   @override
-  BaseUrl baseUrl = BaseUrl.welletGo;
+  BaseUrl baseUrl = BaseUrl.walletGo;
 
   @override
   Future<List<LockWalletInfoEntity>> getLockWalletInfo(CancelToken token, String walletAddress) {

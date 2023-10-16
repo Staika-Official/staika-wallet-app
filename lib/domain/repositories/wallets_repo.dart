@@ -57,10 +57,10 @@ abstract class GetRecentRepository {
 }
 
 abstract class FavoriteRepository {
-  Future<List<WalletMemberEntity>> getFavoriteList(CancelToken token);
-  Future<WalletMemberEntity> postFavorite(CancelToken token, SendFavoriteModel favorite);
-  Future<void> deleteFavorite(CancelToken token, int id);
-  Future<WalletMemberEntity> patchFavorite(CancelToken cancelToken, SendFavoriteModel favorite, int id);
+  Future<List<WalletMemberEntity>> getFavoriteList(CancelToken token, String userId);
+  Future<WalletMemberEntity> postFavorite(CancelToken token, String userId, SendFavoriteModel favorite);
+  Future<void> deleteFavorite(CancelToken token, String userId, int id);
+  Future<WalletMemberEntity> patchFavorite(CancelToken cancelToken, String userId, int id, SendFavoriteModel favorite);
 }
 
 abstract class LockWalletInfoRepository {

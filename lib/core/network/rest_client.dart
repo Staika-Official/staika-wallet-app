@@ -69,8 +69,8 @@ abstract class RestClient {
   Future<List<WalletMemberEntity>> getRecentMember(@CancelRequest() CancelToken cancelToken);
 
   ///즐겨찾기 회원 검색
-  @GET("/api/favorites")
-  Future<List<WalletMemberEntity>> getFavorites(@CancelRequest() CancelToken cancelToken);
+  @GET("/api/favorites/user/{userId}")
+  Future<List<WalletMemberEntity>> getFavorites(@CancelRequest() CancelToken cancelToken, @Path() String userId);
 
   ///송금
   @POST("/api/wallet/{wallet}/token/{account}/transfer")
@@ -81,15 +81,15 @@ abstract class RestClient {
   Future<WalletFeeEntity> postFee(@CancelRequest() CancelToken cancelToken, @Path() String wallet, @Path() String account, @Body() SendTransferModel transferModel);
 
   ///즐겨찾기 추가
-  @POST("/api/favorites")
-  Future<WalletMemberEntity> postFavorite(@CancelRequest() CancelToken cancelToken, @Body() SendFavoriteModel favorite);
+  @POST("/api/favorites/user/{userId}")
+  Future<WalletMemberEntity> postFavorite(@CancelRequest() CancelToken cancelToken, @Path() String userId, @Body() SendFavoriteModel favorite);
 
   ///즐겨찾기 삭제
-  @DELETE("/api/favorites/{id}")
-  Future<void> deleteFavorite(@CancelRequest() CancelToken cancelToken, @Path() int id);
+  @DELETE("/api/favorites/user/{userId}/{id}")
+  Future<void> deleteFavorite(@CancelRequest() CancelToken cancelToken, @Path() String userId, @Path() int id);
 
-  @PATCH("/api/favorites/{id}")
-  Future<WalletMemberEntity> patchFavorite(@CancelRequest() CancelToken cancelToken, @Body() SendFavoriteModel favorite, @Path() int id);
+  @PATCH("/api/favorites/user/{userId}")
+  Future<WalletMemberEntity> patchFavorite(@CancelRequest() CancelToken cancelToken, @Path() String userId, @Path() int id, @Body() SendFavoriteModel favorite);
 
   ///즐겨찾기 조회
   @GET("/favorites")
