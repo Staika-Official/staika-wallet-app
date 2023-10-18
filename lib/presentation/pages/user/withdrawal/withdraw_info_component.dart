@@ -11,12 +11,12 @@ class WithdrawInfo extends StatelessWidget {
   const WithdrawInfo({Key? key, required this.controller}) : super(key: key);
 
   List<Widget> renderAccountInfoList() {
-    return controller.accounts.value
-        .map((account) => AccountInfoComponent(
-              coinImage: account.tokenInfo.logoUrl,
-              coinName: account.tokenInfo.name,
-              amount: account.balance.uiAmountString,
-              symbol: account.tokenInfo.symbol,
+    return controller.tokenList
+        .map((token) => AccountInfoComponent(
+              coinImage: token.logoUrl!,
+              coinName: token.name!,
+              amount: token.uiAmountString!,
+              symbol: token.symbol!,
             ))
         .toList();
   }

@@ -3,7 +3,7 @@ import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/services.dart';
 import 'package:staika_app/data/models/board_post_model.dart';
-import 'package:staika_app/domain/entity/account_info_entity.dart';
+import 'package:staika_app/data/models/token_info_model.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/login_usecase.dart';
 import 'package:staika_app/domain/use_cases/withdraw_usecase.dart';
@@ -11,12 +11,12 @@ import 'package:staika_app/presentation/manager/common/base_get_controller.dart'
 
 class WithdrawAccountController extends BaseGetXController {
   final WithdrawUseCase _withdrawUseCase = WithdrawUseCase();
-  final Rx<List<AccountInfoEntity>> accounts = Rx([]);
+  final RxList<TokenInfoModel> tokenList = RxList.empty();
   final Rx<List<BoardPostsModel>> withdrawInfoList = Rx([]);
   final RxBool isLoading = RxBool(true);
 
   RxBool get isWithdrawable {
-    return accounts.value.every((account) => account.balance.amount == 0).obs;
+    return tokenList.every((token) => token.amount == 0).obs;
   }
 
   RxBool get checkAll {
@@ -31,7 +31,7 @@ class WithdrawAccountController extends BaseGetXController {
   @override
   void onInit() async {
     super.onInit();
-    accounts.value = await _withdrawUseCase.getAccountInfo();
+    tokenList.addAll(await _withdrawUseCase.getTokenList());
     withdrawInfoList.value = await _withdrawUseCase.getWithdrawInfo();
     isLoading.value = false;
   }
