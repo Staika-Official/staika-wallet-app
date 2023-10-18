@@ -21,7 +21,7 @@ import 'package:staika_app/domain/use_cases/social_login.dart';
 class LoginAndOutUseCase extends BaseUseCase {
   final LoginRepository repository = LoginRepositoryImpl();
   final UaaAccountRepoImpl _uaaAccountRepo = UaaAccountRepoImpl();
-  final GetWalletSecretKeyRepository getWalletSecretKeyRepository = GetWalletSecretKeyRepositoryImpl();
+  final WalletRepository _walletRepository = WalletRepositoryImpl();
 
   String? _savedToken;
 
@@ -97,7 +97,7 @@ class LoginAndOutUseCase extends BaseUseCase {
 
         // 기가입자
         if (tokenEntity.statusCode == ResponseStatus.success) {
-          getNetWorkHelper().execute<WalletEntity>((ct) => getWalletSecretKeyRepository.getWalletSecretKey(ct), (WalletEntity model) {
+          getNetWorkHelper().execute<WalletEntity>((ct) => _walletRepository.getWallet(ct, userEntity.id.toString()), (WalletEntity model) {
             if (model.publicKey.isEmpty) {
               completer.complete(LoginStatus.successButNotWallet);
             }

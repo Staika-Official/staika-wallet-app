@@ -4,37 +4,38 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'dart:async' as _i16;
-import 'dart:io' as _i29;
+import 'dart:io' as _i30;
 
 import 'package:dio/dio.dart' as _i18;
 import 'package:mockito/mockito.dart' as _i1;
 import 'package:staika_app/core/network/rest_client.dart' as _i15;
-import 'package:staika_app/data/models/member_update_model.dart' as _i28;
+import 'package:staika_app/data/models/member_update_model.dart' as _i29;
 import 'package:staika_app/data/models/price_info_model.dart' as _i4;
-import 'package:staika_app/data/models/send_favorite_model.dart' as _i25;
-import 'package:staika_app/data/models/send_transfer_model.dart' as _i23;
-import 'package:staika_app/data/models/sign_in_social_model.dart' as _i26;
-import 'package:staika_app/data/models/sign_out_social_model.dart' as _i27;
-import 'package:staika_app/data/models/sign_up_verify_email_model.dart' as _i31;
-import 'package:staika_app/data/models/terms_history_model.dart' as _i30;
+import 'package:staika_app/data/models/send_favorite_model.dart' as _i26;
+import 'package:staika_app/data/models/send_transfer_model.dart' as _i24;
+import 'package:staika_app/data/models/sign_in_social_model.dart' as _i27;
+import 'package:staika_app/data/models/sign_out_social_model.dart' as _i28;
+import 'package:staika_app/data/models/sign_up_verify_email_model.dart' as _i32;
+import 'package:staika_app/data/models/terms_history_model.dart' as _i31;
 import 'package:staika_app/data/models/token_info_model.dart' as _i2;
-import 'package:staika_app/data/models/transaction_info_model.dart' as _i22;
+import 'package:staika_app/data/models/transaction_info_model.dart' as _i23;
 import 'package:staika_app/data/models/transfer_request_body_model.dart'
-    as _i24;
-import 'package:staika_app/data/models/verification_sms_model.dart' as _i33;
-import 'package:staika_app/data/models/verification_user_model.dart' as _i32;
-import 'package:staika_app/data/models/wallet_secretkey_model.dart' as _i19;
+    as _i25;
+import 'package:staika_app/data/models/verification_sms_model.dart' as _i34;
+import 'package:staika_app/data/models/verification_user_model.dart' as _i33;
+import 'package:staika_app/data/models/wallet_key_pair_model.dart' as _i19;
+import 'package:staika_app/data/models/wallet_secretkey_model.dart' as _i20;
 import 'package:staika_app/domain/entity/account_info_entity.dart' as _i17;
 import 'package:staika_app/domain/entity/board_posts_entity.dart' as _i11;
 import 'package:staika_app/domain/entity/identity_entity.dart' as _i14;
-import 'package:staika_app/domain/entity/lock_wallet_info_entity.dart' as _i34;
+import 'package:staika_app/domain/entity/lock_wallet_info_entity.dart' as _i35;
 import 'package:staika_app/domain/entity/member_user_entity.dart' as _i10;
-import 'package:staika_app/domain/entity/price_Info_entity.dart' as _i20;
+import 'package:staika_app/domain/entity/price_Info_entity.dart' as _i21;
 import 'package:staika_app/domain/entity/sign_up_verify_email_entity.dart'
     as _i13;
 import 'package:staika_app/domain/entity/terms_history_entity.dart' as _i12;
 import 'package:staika_app/domain/entity/token_entity.dart' as _i8;
-import 'package:staika_app/domain/entity/transaction_entity.dart' as _i21;
+import 'package:staika_app/domain/entity/transaction_entity.dart' as _i22;
 import 'package:staika_app/domain/entity/uaa_user_entity.dart' as _i9;
 import 'package:staika_app/domain/entity/wallet_entity.dart' as _i3;
 import 'package:staika_app/domain/entity/wallet_fee_entity.dart' as _i6;
@@ -290,10 +291,41 @@ class MockRestClient extends _i1.Mock implements _i15.RestClient {
     _i18.CancelToken? cancelToken,
     String? platform,
     String? userId,
+    _i19.WalletKeyPairModel? keyPair,
   ) =>
       (super.noSuchMethod(
         Invocation.method(
           #createWallet,
+          [
+            cancelToken,
+            platform,
+            userId,
+            keyPair,
+          ],
+        ),
+        returnValue: _i16.Future<_i3.WalletEntity>.value(_FakeWalletEntity_1(
+          this,
+          Invocation.method(
+            #createWallet,
+            [
+              cancelToken,
+              platform,
+              userId,
+              keyPair,
+            ],
+          ),
+        )),
+      ) as _i16.Future<_i3.WalletEntity>);
+
+  @override
+  _i16.Future<_i3.WalletEntity> getWallet(
+    _i18.CancelToken? cancelToken,
+    String? platform,
+    String? userId,
+  ) =>
+      (super.noSuchMethod(
+        Invocation.method(
+          #getWallet,
           [
             cancelToken,
             platform,
@@ -303,7 +335,7 @@ class MockRestClient extends _i1.Mock implements _i15.RestClient {
         returnValue: _i16.Future<_i3.WalletEntity>.value(_FakeWalletEntity_1(
           this,
           Invocation.method(
-            #createWallet,
+            #getWallet,
             [
               cancelToken,
               platform,
@@ -316,7 +348,7 @@ class MockRestClient extends _i1.Mock implements _i15.RestClient {
   @override
   _i16.Future<void> postSecretKey(
     _i18.CancelToken? cancelToken,
-    _i19.WalletSecretKeyModel? secretKey,
+    _i20.WalletSecretKeyModel? secretKey,
   ) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -347,7 +379,7 @@ class MockRestClient extends _i1.Mock implements _i15.RestClient {
       ) as _i16.Future<_i3.WalletEntity>);
 
   @override
-  _i16.Future<List<_i20.PriceInfoEntity>> getPriceInfo(
+  _i16.Future<List<_i21.PriceInfoEntity>> getPriceInfo(
     _i18.CancelToken? cancelToken,
     String? mint,
   ) =>
@@ -359,9 +391,9 @@ class MockRestClient extends _i1.Mock implements _i15.RestClient {
             mint,
           ],
         ),
-        returnValue: _i16.Future<List<_i20.PriceInfoEntity>>.value(
-            <_i20.PriceInfoEntity>[]),
-      ) as _i16.Future<List<_i20.PriceInfoEntity>>);
+        returnValue: _i16.Future<List<_i21.PriceInfoEntity>>.value(
+            <_i21.PriceInfoEntity>[]),
+      ) as _i16.Future<List<_i21.PriceInfoEntity>>);
 
   @override
   _i16.Future<List<_i4.PriceInfoModel>> getPriceInfoList(
@@ -415,7 +447,7 @@ class MockRestClient extends _i1.Mock implements _i15.RestClient {
       ) as _i16.Future<_i4.PriceInfoModel>);
 
   @override
-  _i16.Future<List<_i21.TransactionEntity>> getTransaction(
+  _i16.Future<List<_i22.TransactionEntity>> getTransaction(
     _i18.CancelToken? cancelToken,
     String? wallet,
     String? account,
@@ -431,12 +463,12 @@ class MockRestClient extends _i1.Mock implements _i15.RestClient {
             queries,
           ],
         ),
-        returnValue: _i16.Future<List<_i21.TransactionEntity>>.value(
-            <_i21.TransactionEntity>[]),
-      ) as _i16.Future<List<_i21.TransactionEntity>>);
+        returnValue: _i16.Future<List<_i22.TransactionEntity>>.value(
+            <_i22.TransactionEntity>[]),
+      ) as _i16.Future<List<_i22.TransactionEntity>>);
 
   @override
-  _i16.Future<List<_i22.TransactionInfoModel>> getTransactionHistory(
+  _i16.Future<List<_i23.TransactionInfoModel>> getTransactionHistory(
     _i18.CancelToken? cancelToken,
     String? platform,
     String? symbol,
@@ -452,9 +484,9 @@ class MockRestClient extends _i1.Mock implements _i15.RestClient {
             userId,
           ],
         ),
-        returnValue: _i16.Future<List<_i22.TransactionInfoModel>>.value(
-            <_i22.TransactionInfoModel>[]),
-      ) as _i16.Future<List<_i22.TransactionInfoModel>>);
+        returnValue: _i16.Future<List<_i23.TransactionInfoModel>>.value(
+            <_i23.TransactionInfoModel>[]),
+      ) as _i16.Future<List<_i23.TransactionInfoModel>>);
 
   @override
   _i16.Future<List<_i7.WalletMemberEntity>> searchMember(
@@ -507,7 +539,7 @@ class MockRestClient extends _i1.Mock implements _i15.RestClient {
     _i18.CancelToken? cancelToken,
     String? wallet,
     String? account,
-    _i23.SendTransferModel? transferModel,
+    _i24.SendTransferModel? transferModel,
   ) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -540,7 +572,7 @@ class MockRestClient extends _i1.Mock implements _i15.RestClient {
     String? platform,
     String? symbol,
     String? userId,
-    _i24.TransferRequestBodyModel? transferModel,
+    _i25.TransferRequestBodyModel? transferModel,
   ) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -562,7 +594,7 @@ class MockRestClient extends _i1.Mock implements _i15.RestClient {
     _i18.CancelToken? cancelToken,
     String? wallet,
     String? account,
-    _i23.SendTransferModel? transferModel,
+    _i24.SendTransferModel? transferModel,
   ) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -614,7 +646,7 @@ class MockRestClient extends _i1.Mock implements _i15.RestClient {
   _i16.Future<_i7.WalletMemberEntity> postFavorite(
     _i18.CancelToken? cancelToken,
     String? userId,
-    _i25.SendFavoriteModel? favorite,
+    _i26.SendFavoriteModel? favorite,
   ) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -663,7 +695,7 @@ class MockRestClient extends _i1.Mock implements _i15.RestClient {
     _i18.CancelToken? cancelToken,
     String? userId,
     int? id,
-    _i25.SendFavoriteModel? favorite,
+    _i26.SendFavoriteModel? favorite,
   ) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -693,7 +725,7 @@ class MockRestClient extends _i1.Mock implements _i15.RestClient {
   @override
   _i16.Future<_i8.TokenEntity> postToken(
     _i18.CancelToken? cancelToken,
-    _i26.SignInSocialModel? signInSocialModel,
+    _i27.SignInSocialModel? signInSocialModel,
   ) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -735,7 +767,7 @@ class MockRestClient extends _i1.Mock implements _i15.RestClient {
   @override
   _i16.Future<void> deleteSignOut(
     _i18.CancelToken? cancelToken,
-    _i27.SignOutSocialModel? signOutSocialModel,
+    _i28.SignOutSocialModel? signOutSocialModel,
   ) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -798,7 +830,7 @@ class MockRestClient extends _i1.Mock implements _i15.RestClient {
   _i16.Future<_i10.MemberUserEntity> updateMemberInfo(
     _i18.CancelToken? cancelToken,
     String? id,
-    _i28.MemberUpdateModel? memberUpdateModel, {
+    _i29.MemberUpdateModel? memberUpdateModel, {
     String? contentType = r'application/merge-patch+json',
   }) =>
       (super.noSuchMethod(
@@ -830,7 +862,7 @@ class MockRestClient extends _i1.Mock implements _i15.RestClient {
   _i16.Future<_i10.MemberUserEntity> postProfileImage(
     _i18.CancelToken? cancelToken,
     String? id,
-    _i29.File? profileImage,
+    _i30.File? profileImage,
   ) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -884,23 +916,6 @@ class MockRestClient extends _i1.Mock implements _i15.RestClient {
       ) as _i16.Future<void>);
 
   @override
-  _i16.Future<List<_i11.BoardPostsEntity>> getPosts(
-    _i18.CancelToken? cancelToken,
-    Map<String, dynamic>? model,
-  ) =>
-      (super.noSuchMethod(
-        Invocation.method(
-          #getPosts,
-          [
-            cancelToken,
-            model,
-          ],
-        ),
-        returnValue: _i16.Future<List<_i11.BoardPostsEntity>>.value(
-            <_i11.BoardPostsEntity>[]),
-      ) as _i16.Future<List<_i11.BoardPostsEntity>>);
-
-  @override
   _i16.Future<List<_i11.BoardPostsEntity>> getPostsList(
     _i18.CancelToken? cancelToken,
     String? client,
@@ -915,23 +930,6 @@ class MockRestClient extends _i1.Mock implements _i15.RestClient {
             client,
             boardTypes,
             lang,
-          ],
-        ),
-        returnValue: _i16.Future<List<_i11.BoardPostsEntity>>.value(
-            <_i11.BoardPostsEntity>[]),
-      ) as _i16.Future<List<_i11.BoardPostsEntity>>);
-
-  @override
-  _i16.Future<List<_i11.BoardPostsEntity>> getFirstPosts(
-    _i18.CancelToken? cancelToken,
-    Map<String, dynamic>? model,
-  ) =>
-      (super.noSuchMethod(
-        Invocation.method(
-          #getFirstPosts,
-          [
-            cancelToken,
-            model,
           ],
         ),
         returnValue: _i16.Future<List<_i11.BoardPostsEntity>>.value(
@@ -971,7 +969,7 @@ class MockRestClient extends _i1.Mock implements _i15.RestClient {
   _i16.Future<_i12.TermsHistoryEntity> postTerms(
     _i18.CancelToken? cancelToken,
     String? userId,
-    List<_i30.TermsHistoryModel>? termsHistoryList,
+    List<_i31.TermsHistoryModel>? termsHistoryList,
   ) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -999,7 +997,7 @@ class MockRestClient extends _i1.Mock implements _i15.RestClient {
   @override
   _i16.Future<_i13.SignUpVerifyEmailEntity> postEmail(
     _i18.CancelToken? cancelToken,
-    _i31.SignUpVerifyEmailModel? signUpVerifyEmailModel,
+    _i32.SignUpVerifyEmailModel? signUpVerifyEmailModel,
   ) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -1025,7 +1023,7 @@ class MockRestClient extends _i1.Mock implements _i15.RestClient {
   @override
   _i16.Future<_i8.TokenEntity> verifyEmail(
     _i18.CancelToken? cancelToken,
-    _i31.SignUpVerifyEmailModel? signUpVerifyEmailModel,
+    _i32.SignUpVerifyEmailModel? signUpVerifyEmailModel,
   ) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -1051,7 +1049,7 @@ class MockRestClient extends _i1.Mock implements _i15.RestClient {
   _i16.Future<_i14.IdentityEntity> sendMobile(
     _i18.CancelToken? cancelToken,
     String? userId,
-    _i32.VerificationUserModel? verificationUserModel,
+    _i33.VerificationUserModel? verificationUserModel,
   ) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -1080,7 +1078,7 @@ class MockRestClient extends _i1.Mock implements _i15.RestClient {
   _i16.Future<_i14.IdentityEntity> verifyMobile(
     _i18.CancelToken? cancelToken,
     String? userId,
-    _i33.VerificationSMSModel? verificationSMSModel,
+    _i34.VerificationSMSModel? verificationSMSModel,
   ) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -1106,7 +1104,7 @@ class MockRestClient extends _i1.Mock implements _i15.RestClient {
       ) as _i16.Future<_i14.IdentityEntity>);
 
   @override
-  _i16.Future<List<_i34.LockWalletInfoEntity>> getLockWalletInfo(
+  _i16.Future<List<_i35.LockWalletInfoEntity>> getLockWalletInfo(
     _i18.CancelToken? cancelToken,
     String? walletAddress,
   ) =>
@@ -1118,7 +1116,7 @@ class MockRestClient extends _i1.Mock implements _i15.RestClient {
             walletAddress,
           ],
         ),
-        returnValue: _i16.Future<List<_i34.LockWalletInfoEntity>>.value(
-            <_i34.LockWalletInfoEntity>[]),
-      ) as _i16.Future<List<_i34.LockWalletInfoEntity>>);
+        returnValue: _i16.Future<List<_i35.LockWalletInfoEntity>>.value(
+            <_i35.LockWalletInfoEntity>[]),
+      ) as _i16.Future<List<_i35.LockWalletInfoEntity>>);
 }

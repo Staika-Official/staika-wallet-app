@@ -5,7 +5,7 @@ import 'package:staika_app/data/models/send_transfer_model.dart';
 import 'package:staika_app/data/models/token_info_model.dart';
 import 'package:staika_app/data/models/transaction_info_model.dart';
 import 'package:staika_app/data/models/transfer_request_body_model.dart';
-import 'package:staika_app/data/models/wallet_secretkey_model.dart';
+import 'package:staika_app/data/models/wallet_key_pair_model.dart';
 import 'package:staika_app/data/repositories/base_repository_impl.dart';
 import 'package:staika_app/domain/entity/account_info_entity.dart';
 import 'package:staika_app/domain/entity/lock_wallet_info_entity.dart';
@@ -32,35 +32,18 @@ class GetSearchMemberRepositoryImpl extends BaseRepository implements GetSearchM
   }
 }
 
-@Deprecated('v1 api do not use')
-class GetWalletSecretKeyRepositoryImpl extends BaseRepository implements GetWalletSecretKeyRepository {
+class WalletRepositoryImpl extends BaseRepository implements WalletRepository {
   @override
-  BaseUrl baseUrl = BaseUrl.wallet;
+  BaseUrl baseUrl = BaseUrl.walletGo;
 
   @override
-  Future<WalletEntity> getWalletSecretKey(CancelToken token) {
-    return getAPIClient().getSecretKey(token);
+  Future<WalletEntity> createWallet(CancelToken token, String userId, WalletKeyPairModel keyPair) {
+    return getAPIClient().createWallet(token, 'solana', userId, keyPair);
   }
-}
-
-@Deprecated('v1 api do not use')
-class PostWalletSecretKeyRepositoryImpl extends BaseRepository implements PostWalletSecretKeyRepository {
-  @override
-  BaseUrl baseUrl = BaseUrl.wallet;
 
   @override
-  Future<void> postWalletSecretKey(CancelToken token, WalletSecretKeyModel model) {
-    return getAPIClient().postSecretKey(token, model);
-  }
-}
-
-class CreateWalletRepositoryImpl extends BaseRepository implements CreateWalletRepository {
-  @override
-  BaseUrl baseUrl = BaseUrl.wallet;
-
-  @override
-  Future<WalletEntity> createWallet(CancelToken token, String userId) {
-    return getAPIClient().createWallet(token, 'solana', userId);
+  Future<WalletEntity> getWallet(CancelToken token, String userId) {
+    return getAPIClient().getWallet(token, 'solana', userId);
   }
 }
 

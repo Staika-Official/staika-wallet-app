@@ -11,36 +11,36 @@ import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 
 class AccountActivationUseCase extends BaseUseCase {
-  final AccountActivationRepository _accountActivationRepository =
-      AccountActivationRepositoryImpl();
-  final GetWalletSecretKeyRepository _getWalletSecretKeyRepository =
-      GetWalletSecretKeyRepositoryImpl();
+  final AccountActivationRepository _accountActivationRepository = AccountActivationRepositoryImpl();
+  final WalletRepository _walletRepository = WalletRepositoryImpl();
   final UaaAccountRepoImpl _uaaAccountRepoImpl = UaaAccountRepoImpl();
   final LocalSaveUseCase _localSaveUseCase = LocalSaveUseCase();
 
-  Future<bool> activationAccount() {
+  Future<bool> activationAccount() async {
     final Completer<bool> completer = Completer();
+    final String? userId = await _localSaveUseCase.loadUaaId();
 
     getNetWorkHelper().syncExecute3<void, WalletEntity, UserEntity>(
-        (ct) => _accountActivationRepository.activationAccount(ct),
-        (ct, voidResult) => _getWalletSecretKeyRepository.getWalletSecretKey(ct),
-        (ct, voidResult, WalletEntity wallet) =>
-            _uaaAccountRepoImpl.getUaaAccount(ct),
-        (voidResult, WalletEntity model, UserEntity user) {
-      _localSaveUseCase.saveSecretKey(value: model.secretKey);
-      _localSaveUseCase.savePublicKey(value: model.publicKey);
+      (ct) => _accountActivationRepository.activationAccount(ct),
+      (ct, voidResult) => _walletRepository.getWallet(ct, userId!),
+      (ct, voidResult, WalletEntity wallet) => _uaaAccountRepoImpl.getUaaAccount(ct),
+      (voidResult, WalletEntity model, UserEntity user) {
+        _localSaveUseCase.saveSecretKey(value: model.secretKey);
+        _localSaveUseCase.savePublicKey(value: model.publicKey);
 
-      _localSaveUseCase.saveUaaID(id: user.id.toString());
-      _localSaveUseCase.saveNickname(nickname: user.nickname);
-      _localSaveUseCase.saveProfileImage(profileImageUrl: user.profileImageUrl);
-      _localSaveUseCase.saveEmail(email: user.email);
-      _localSaveUseCase.saveIsCertified(authorities: user.authorities);
-      _localSaveUseCase.saveProviders(providers: user.provider);
+        _localSaveUseCase.saveUaaID(id: user.id.toString());
+        _localSaveUseCase.saveNickname(nickname: user.nickname);
+        _localSaveUseCase.saveProfileImage(profileImageUrl: user.profileImageUrl);
+        _localSaveUseCase.saveEmail(email: user.email);
+        _localSaveUseCase.saveIsCertified(authorities: user.authorities);
+        _localSaveUseCase.saveProviders(providers: user.provider);
 
-      completer.complete(true);
-    }, error: (err) {
-      completer.complete(false);
-    });
+        completer.complete(true);
+      },
+      error: (err) {
+        completer.complete(false);
+      },
+    );
 
     return completer.future;
   }

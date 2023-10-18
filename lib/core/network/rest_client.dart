@@ -15,6 +15,7 @@ import 'package:staika_app/data/models/transaction_info_model.dart';
 import 'package:staika_app/data/models/transfer_request_body_model.dart';
 import 'package:staika_app/data/models/verification_sms_model.dart';
 import 'package:staika_app/data/models/verification_user_model.dart';
+import 'package:staika_app/data/models/wallet_key_pair_model.dart';
 import 'package:staika_app/data/models/wallet_secretkey_model.dart';
 import 'package:staika_app/domain/entity/account_info_entity.dart';
 import 'package:staika_app/domain/entity/board_posts_entity.dart';
@@ -61,17 +62,11 @@ abstract class RestClient {
 
   //v2 지갑생성
   @POST("/api/on-chains/{platform}/wallets/users/{userId}")
-  Future<WalletEntity> createWallet(@CancelRequest() CancelToken cancelToken, @Path() String platform, @Path() String userId);
+  Future<WalletEntity> createWallet(@CancelRequest() CancelToken cancelToken, @Path() String platform, @Path() String userId, @Body() WalletKeyPairModel keyPair);
 
-  /// Wallet 생성후 시크릿키 암호화 후 전송
-  @Deprecated('do not use')
-  @POST("/api/wallet/secretkey")
-  Future<void> postSecretKey(@CancelRequest() CancelToken cancelToken, @Body() WalletSecretKeyModel secretKey);
-
-  /// Wallet 생성후 시크릿키 암호화 후 전송
-  @Deprecated('do not use')
-  @GET("/api/wallet/secretkey")
-  Future<WalletEntity> getSecretKey(@CancelRequest() CancelToken cancelToken);
+  //v2 지갑조회
+  @GET("/api/on-chains/{platform}/wallets/users/{userId}")
+  Future<WalletEntity> getWallet(@CancelRequest() CancelToken cancelToken, @Path() String platform, @Path() String userId);
 
   ///코인(토큰) 시세 조회
   @Deprecated('do not use')
@@ -179,20 +174,10 @@ abstract class RestClient {
   Future<void> activationAccount(@CancelRequest() CancelToken cancelToken);
 
   ///보드 로드
-  @Deprecated('do not use') // TODO. 수정 필요
-  @GET("/api/wallet/posts/list")
-  // api/$platform/posts/list queryParameters: {'boardTypes': boardTypes, 'lang': 'ko'} (TERMS,PRIVACY,LOCATION,MARKETING)
-  Future<List<BoardPostsEntity>> getPosts(@CancelRequest() CancelToken cancelToken, @Queries() Map<String, dynamic> model);
-
   @GET("/api/{client}/posts/list")
   Future<List<BoardPostsEntity>> getPostsList(@CancelRequest() CancelToken cancelToken, @Path() String client, @Query('boardTypes') String boardTypes, @Query('lang') String lang);
 
   ///보드 로드
-  @Deprecated('do not use') // TODO. 수정 필요
-  @GET("/api/wallet/posts/listOne")
-  // api/$platform/posts/$id
-  Future<List<BoardPostsEntity>> getFirstPosts(@CancelRequest() CancelToken cancelToken, @Queries() Map<String, dynamic> model);
-
   @GET("/api/{client}/posts/{id}")
   Future<BoardPostsEntity> getPostById(@CancelRequest() CancelToken cancelToken, @Path() String client, @Path() String id);
 

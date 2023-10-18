@@ -82,6 +82,8 @@ dependencies:
   cached_network_image: ^3.2.1
   fluttertoast: ^8.0.9
   permission_handler: ^11.0.0
+  solana: ^0.29.1
+  solana_web3: ^0.0.4
 
 dev_dependencies:
   flutter_test:

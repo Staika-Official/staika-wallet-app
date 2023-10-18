@@ -52,7 +52,7 @@ class CreationWalletPassword extends BaseViewWidget<CreationWalletPasswordContro
                   style: const TextStyle(color: Color(0xFFF97330)),
                 ),
                 TextSpan(
-                  text: Lang.current.register_password_for_safety.split('\n')[2],
+                  text: ' ${Lang.current.register_password_for_safety.split('\n')[2]}',
                 ),
               ],
             ),

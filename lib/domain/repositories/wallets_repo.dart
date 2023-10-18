@@ -5,7 +5,7 @@ import 'package:staika_app/data/models/send_transfer_model.dart';
 import 'package:staika_app/data/models/token_info_model.dart';
 import 'package:staika_app/data/models/transaction_info_model.dart';
 import 'package:staika_app/data/models/transfer_request_body_model.dart';
-import 'package:staika_app/data/models/wallet_secretkey_model.dart';
+import 'package:staika_app/data/models/wallet_key_pair_model.dart';
 import 'package:staika_app/domain/entity/account_info_entity.dart';
 import 'package:staika_app/domain/entity/lock_wallet_info_entity.dart';
 import 'package:staika_app/domain/entity/price_Info_entity.dart';
@@ -24,18 +24,9 @@ abstract class GetSearchMemberRepository {
   Future<List<WalletMemberEntity>> searchMember(CancelToken token, Map<String, dynamic> model);
 }
 
-abstract class CreateWalletRepository {
-  Future<WalletEntity> createWallet(CancelToken token, String userId);
-}
-
-@Deprecated('v1 api do not use')
-abstract class GetWalletSecretKeyRepository {
-  Future<WalletEntity> getWalletSecretKey(CancelToken token);
-}
-
-@Deprecated('v1 api do not use')
-abstract class PostWalletSecretKeyRepository {
-  Future<void> postWalletSecretKey(CancelToken token, WalletSecretKeyModel model);
+abstract class WalletRepository {
+  Future<WalletEntity> createWallet(CancelToken token, String userId, WalletKeyPairModel keyPair);
+  Future<WalletEntity> getWallet(CancelToken token, String userId);
 }
 
 @Deprecated('v1 api do not use')
