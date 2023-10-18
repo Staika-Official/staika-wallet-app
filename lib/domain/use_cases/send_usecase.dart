@@ -27,7 +27,6 @@ class SendUseCase extends BaseUseCase {
     } else {
       getNetWorkHelper().execute<List<WalletMemberEntity>>((ct) => _favoriteRepositoryImpl.getFavoriteList(ct, userId), (item) {
         final List<SendModel> tempList = [];
-        print(item.toString());
         item.asMap().forEach((index, value) {
           final SendModel model = SendModel(
             publicKey: value.address,

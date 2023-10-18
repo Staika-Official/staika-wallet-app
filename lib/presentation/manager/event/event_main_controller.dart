@@ -27,6 +27,7 @@ class EventMainController extends BaseGetXController {
 
   void getPostList() async {
     CancelToken cancelToken = CancelToken();
-    await _boardPostImpl.getPosts(token: cancelToken, boardTypes: 'EVENT').then((list) => eventList.value = list);
+    String lang = Get.locale!.languageCode;
+    await _boardPostImpl.getPosts(token: cancelToken, boardTypes: 'EVENT', lang: lang).then((list) => eventList.value = list);
   }
 }

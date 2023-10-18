@@ -65,7 +65,7 @@ class SendMainView extends BaseTabViewWidget<SendMainController> {
               ),
               Tab(
                 child: Text(
-                  Lang.current.reset,
+                  Lang.current.recent,
                   style: TextStyle(
                     fontSize: 16,
                     height: Platform.isAndroid ? 1 : 1.5,

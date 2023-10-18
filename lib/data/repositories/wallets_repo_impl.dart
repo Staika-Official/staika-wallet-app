@@ -1,6 +1,10 @@
 import 'package:dio/dio.dart';
+import 'package:staika_app/data/models/price_info_model.dart';
 import 'package:staika_app/data/models/send_favorite_model.dart';
 import 'package:staika_app/data/models/send_transfer_model.dart';
+import 'package:staika_app/data/models/token_info_model.dart';
+import 'package:staika_app/data/models/transaction_info_model.dart';
+import 'package:staika_app/data/models/transfer_request_body_model.dart';
 import 'package:staika_app/data/models/wallet_secretkey_model.dart';
 import 'package:staika_app/data/repositories/base_repository_impl.dart';
 import 'package:staika_app/domain/entity/account_info_entity.dart';
@@ -28,6 +32,7 @@ class GetSearchMemberRepositoryImpl extends BaseRepository implements GetSearchM
   }
 }
 
+@Deprecated('v1 api do not use')
 class GetWalletSecretKeyRepositoryImpl extends BaseRepository implements GetWalletSecretKeyRepository {
   @override
   BaseUrl baseUrl = BaseUrl.wallet;
@@ -38,6 +43,7 @@ class GetWalletSecretKeyRepositoryImpl extends BaseRepository implements GetWall
   }
 }
 
+@Deprecated('v1 api do not use')
 class PostWalletSecretKeyRepositoryImpl extends BaseRepository implements PostWalletSecretKeyRepository {
   @override
   BaseUrl baseUrl = BaseUrl.wallet;
@@ -53,11 +59,12 @@ class CreateWalletRepositoryImpl extends BaseRepository implements CreateWalletR
   BaseUrl baseUrl = BaseUrl.wallet;
 
   @override
-  Future<WalletEntity> createWallet(CancelToken token) {
-    return getAPIClient().postWallet(token);
+  Future<WalletEntity> createWallet(CancelToken token, String userId) {
+    return getAPIClient().createWallet(token, 'solana', userId);
   }
 }
 
+@Deprecated('v1 api do not use')
 class WalletAccountInfoRepositoryImpl extends BaseRepository implements GetAccountInfoRepository {
   @override
   BaseUrl baseUrl = BaseUrl.wallet;
@@ -68,6 +75,22 @@ class WalletAccountInfoRepositoryImpl extends BaseRepository implements GetAccou
   }
 }
 
+class TokenInfoRepositoryImpl extends BaseRepository implements GetTokenRepository {
+  @override
+  BaseUrl baseUrl = BaseUrl.walletGo;
+
+  @override
+  Future<List<TokenInfoModel>> getTokenList(CancelToken token, String userId) {
+    return getAPIClient().getTokenList(token, 'solana', userId);
+  }
+
+  @override
+  Future<TokenInfoModel> getTokenBalance(CancelToken token, String symbol, String userId) {
+    return getAPIClient().getTokenBalance(token, 'solana', symbol, userId);
+  }
+}
+
+@Deprecated('v1 api do not use')
 class WalletPriceRepositoryImpl extends BaseRepository implements GetPriceInfoRepository {
   @override
   BaseUrl baseUrl = BaseUrl.wallet;
@@ -78,6 +101,22 @@ class WalletPriceRepositoryImpl extends BaseRepository implements GetPriceInfoRe
   }
 }
 
+class TokenPriceRepositoryImpl extends BaseRepository implements GetTokenPriceInfoRepository {
+  @override
+  BaseUrl baseUrl = BaseUrl.walletGo;
+
+  @override
+  Future<List<PriceInfoModel>> getPriceInfoList(CancelToken token) {
+    return getAPIClient().getPriceInfoList(token, 'cmc', 'solana');
+  }
+
+  @override
+  Future<PriceInfoModel> getPriceInfoBySymbol(CancelToken token, String symbol) {
+    return getAPIClient().getPriceInfoBySymbol(token, 'cmc', 'solana', symbol);
+  }
+}
+
+@Deprecated('v1 api do not use')
 class WalletTransactionRepositoryImpl extends BaseRepository implements GetTransactionRepository {
   @override
   BaseUrl baseUrl = BaseUrl.wallet;
@@ -85,6 +124,16 @@ class WalletTransactionRepositoryImpl extends BaseRepository implements GetTrans
   @override
   Future<List<TransactionEntity>> getTransactions(CancelToken token, String wallet, String account, Map<String, dynamic> queries) {
     return getAPIClient().getTransaction(token, wallet, account, queries);
+  }
+}
+
+class WalletTransactionHistoryRepositoryImpl extends BaseRepository implements GetTransactionHistoryRepository {
+  @override
+  BaseUrl baseUrl = BaseUrl.walletGo;
+
+  @override
+  Future<List<TransactionInfoModel>> getTransactionHistory(CancelToken token, String symbol, String userId) {
+    return getAPIClient().getTransactionHistory(token, 'solana', symbol, userId);
   }
 }
 
@@ -124,6 +173,7 @@ class FavoriteListRepositoryImpl extends BaseRepository implements FavoriteRepos
   }
 }
 
+@Deprecated('v1 api do not use')
 class GetFeeInfoRepositoryImpl extends BaseRepository implements GetFeeInfoRepository {
   @override
   BaseUrl baseUrl = BaseUrl.wallet;
@@ -134,6 +184,17 @@ class GetFeeInfoRepositoryImpl extends BaseRepository implements GetFeeInfoRepos
   }
 }
 
+class GetEstimatedFeeInfoRepositoryImpl extends BaseRepository implements GetEstimatedFeeInfoRepository {
+  @override
+  BaseUrl baseUrl = BaseUrl.walletGo;
+
+  @override
+  Future<List<PriceInfoModel>> getEstimatedFee(CancelToken token, String symbol, String destination) {
+    return getAPIClient().getEstimatedFee(token, 'solana', symbol, destination);
+  }
+}
+
+@Deprecated('v1 api do not use')
 class PostTransferRepositoryImpl extends BaseRepository implements PostTransferRepository {
   @override
   BaseUrl baseUrl = BaseUrl.wallet;
@@ -141,6 +202,16 @@ class PostTransferRepositoryImpl extends BaseRepository implements PostTransferR
   @override
   Future<WalletTransferEntity> postTransfer(CancelToken token, String wallet, String account, SendTransferModel model) {
     return getAPIClient().postTransfer(token, wallet, account, model);
+  }
+}
+
+class RequestTransferRepositoryImpl extends BaseRepository implements RequestTransferRepository {
+  @override
+  BaseUrl baseUrl = BaseUrl.walletGo;
+
+  @override
+  Future<void> requestTransfer(CancelToken token, String symbol, String userId, TransferRequestBodyModel transferModel) {
+    return getAPIClient().requestTransfer(token, 'solana', symbol, userId, transferModel);
   }
 }
 

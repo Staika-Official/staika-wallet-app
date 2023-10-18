@@ -10,7 +10,6 @@ part 'wallet_entity.g.dart';
 @freezed
 class WalletEntity with _$WalletEntity {
   const factory WalletEntity({
-    @Default('') String name,
     @Default('') String publicKey,
     @Default('') String secretKey,
   }) = _WalletEntity;

@@ -10,11 +10,8 @@ class TermGetRepositoryImpl extends BaseRepository implements TermGetRepository 
   BaseUrl baseUrl = BaseUrl.board;
 
   @override
-  Future<List<BoardPostsEntity>> getFirstPosts({required CancelToken token, required String boardTypes, String status = 'ACTIVED'}) {
-    final map = queriesMap;
-    map['boardTypes'] = boardTypes;
-    map['status'] = status;
-    return getAPIClient().getFirstPosts(token, map);
+  Future<BoardPostsEntity> getPostById({required CancelToken token, required String id}) {
+    return getAPIClient().getPostById(token, 'wallet', id);
   }
 }
 

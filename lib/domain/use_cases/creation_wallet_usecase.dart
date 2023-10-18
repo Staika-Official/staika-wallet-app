@@ -17,10 +17,12 @@ class CreationWalletUseCase extends BaseUseCase {
   final PostWalletSecretKeyRepository _postWalletSecretKeyRepository = PostWalletSecretKeyRepositoryImpl();
   final VerificationPrivateKeyUseCase _verificationPrivateKeyUseCase = VerificationPrivateKeyUseCase();
 
-  Future<bool> createWallet() {
+  Future<bool> createWallet() async {
     final LocalSaveUseCase useCase = LocalSaveUseCase();
     final Completer<bool> completer = Completer();
-    getNetWorkHelper().syncExecute2<WalletEntity, void>((cancelToken) => _createWalletRepository.createWallet(cancelToken), (cancelToken, itemA) async {
+    String? userId = await LocalSaveUseCase().loadUaaId();
+
+    getNetWorkHelper().syncExecute2<WalletEntity, void>((cancelToken) => _createWalletRepository.createWallet(cancelToken, userId!), (cancelToken, itemA) async {
       useCase.savePublicKey(value: itemA.publicKey);
 
       final String? email = await useCase.loadEmail();
@@ -30,8 +32,8 @@ class CreationWalletUseCase extends BaseUseCase {
         String encryptedKey = _verificationPrivateKeyUseCase.encrypt(itemA.secretKey, email, password);
         useCase.saveSecretKey(value: encryptedKey);
 
-        final WalletSecretKeyModel model = WalletSecretKeyModel(publicKey: itemA.publicKey,secretKey: encryptedKey);
-        return _postWalletSecretKeyRepository.postWalletSecretKey(cancelToken,model);
+        final WalletSecretKeyModel model = WalletSecretKeyModel(publicKey: itemA.publicKey, secretKey: encryptedKey);
+        return _postWalletSecretKeyRepository.postWalletSecretKey(cancelToken, model);
       } else {
         completer.complete(false);
       }
