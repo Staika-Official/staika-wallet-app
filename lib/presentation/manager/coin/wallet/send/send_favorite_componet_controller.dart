@@ -31,9 +31,11 @@ class SendFavoriteComponentController extends BaseGetXController with SamePublic
     super.onInit();
 
     _onEventSendMainViewTabIndex = OnEventSendMainViewTabIndex(_event, WhereFromSelectMemberType.favorite);
-    addStreamSubscription('favorite_index',_event.stream.skip(1).listen((index) {
-      _getFavoriteList();
-    }));
+    addStreamSubscription(
+        'favorite_index',
+        _event.stream.skip(1).listen((index) {
+          _getFavoriteList();
+        }));
   }
 
   @override
@@ -54,18 +56,16 @@ class SendFavoriteComponentController extends BaseGetXController with SamePublic
 
   @override
   selectFavorite(SendModel item, {Function({required String msg})? toast}) {
-    _sendUseCase.selectFavorite(favoriteList, item)
-    .then((value) {
+    _sendUseCase.selectFavorite(favoriteList, item).then((value) {
       favoriteList.value = value;
-    },onError: (error) => sendErrorMessage(error));
+    }, onError: (error) => sendErrorMessage(error));
   }
 
   @override
-  selectMember(SendModel model) async{
+  selectMember(SendModel model) async {
     isSamePublicKey(model).then((value) {
       RxEventBus.getInstance().postOneEvent(model);
       Get.toNamed(Routes.coinPrice);
-    },onError: (error) => sendErrorMessage(error));
-
+    }, onError: (error) => sendErrorMessage(error));
   }
 }

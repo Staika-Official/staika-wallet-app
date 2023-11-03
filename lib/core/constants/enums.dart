@@ -111,7 +111,7 @@ extension PrefKeyName on PrefKey {
   }
 }
 
-enum HiveKey { password, publicKey, secretKey, uuid, localeLanguageCode }
+enum HiveKey { password, publicKey, secretKey, uuid, localeLanguageCode, rpcRequestTime }
 
 extension HiveKeyName on HiveKey {
   String get name {
@@ -126,6 +126,8 @@ extension HiveKeyName on HiveKey {
         return "uuid";
       case HiveKey.localeLanguageCode:
         return "localeLanguageCode";
+      case HiveKey.rpcRequestTime:
+        return "rpcRequestTime";
     }
   }
 }
@@ -142,15 +144,14 @@ enum LoginStatus {
   alreadyConnectedDevice,
 }
 
-enum FeeState { available, notExist, notAvailable, unknown }
-
 enum ErrorViewType { normal, confirm }
 
-enum TokenType { sol, ezt, stik }
+enum TokenType { sol, stik }
 
 enum Currency { krw, usd }
 
-enum TransactionType { inbound, incoming, outbound, outing, fee, unknown, error }
+//TODO. 삭제
+enum TransactionType { inbound, outbound, fee }
 
 enum WhereFromSelectMemberType { none, memberSearch, recent, favorite, address }
 
@@ -169,29 +170,16 @@ extension TransactionName on TransactionType {
         return Lang.current.send;
       case TransactionType.fee:
         return Lang.current.transaction_type_fee;
-      case TransactionType.unknown:
-        return "UNKNOWN";
-      case TransactionType.incoming:
-        return Lang.current.transaction_type_in_progress;
-      case TransactionType.outing:
-        return Lang.current.transaction_type_in_progress;
-      case TransactionType.error:
-        return Lang.current.transaction_type_failure;
     }
   }
 
   String get imagePath {
     switch (this) {
       case TransactionType.inbound:
-      case TransactionType.incoming:
-        return "assets/images/wallet_detail_list_recive.png";
+        return "assets/images/wallet_detail_list_receive.png";
       case TransactionType.outbound:
-      case TransactionType.outing:
         return "assets/images/wallet_detail_list_send.png";
       case TransactionType.fee:
-        return "assets/images/ic_commission.png";
-      case TransactionType.unknown:
-      case TransactionType.error:
         return "assets/images/ic_commission.png";
     }
   }
@@ -202,38 +190,8 @@ extension TokenName on TokenType {
     switch (this) {
       case TokenType.sol:
         return "SOL";
-      case TokenType.ezt:
-        return "EZT";
       case TokenType.stik:
         return "STIK";
-    }
-  }
-}
-
-extension FeeStateName on FeeState {
-  String get stateName {
-    switch (this) {
-      case FeeState.available:
-        return "AVAILABLE";
-      case FeeState.notExist:
-        return "NOT_EXIST";
-      case FeeState.notAvailable:
-        return "NOT_AVAILABLE";
-      case FeeState.unknown:
-        return "UNKNOWN";
-    }
-  }
-
-  String get description {
-    switch (this) {
-      case FeeState.available:
-        return Lang.current.valid_account;
-      case FeeState.notExist:
-        return Lang.current.no_account_fee_desc;
-      case FeeState.notAvailable:
-        return Lang.current.token_address_invalid_desc;
-      case FeeState.unknown:
-        return "UNKNOWN";
     }
   }
 }
@@ -280,4 +238,10 @@ extension MobileCompanyName on MobileCompany {
         return 'LG U+ 알뜰폰';
     }
   }
+}
+
+enum RoundType {
+  round,
+  ceil,
+  floor,
 }

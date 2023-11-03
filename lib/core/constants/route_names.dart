@@ -44,14 +44,14 @@ import 'package:staika_app/presentation/pages/user/withdrawal/withdraw_complete.
 
 class Routes {
   static const String coinList = '/coin-list';
-  static const String coinDetail = '/coin/:coinName';
-  static const String coinSend = '/coin/:coinName/send';
-  static const String coinQRScan = '/coin/:coinName/send/qrScan';
-  static const String coinPrice = '/coin/:coinName/send/price';
-  static const String coinPassword = '/coin/:coinName/send/price/password';
-  static const String coinCompletion = '/coin/:coinName/send/price/password/coinCompletionView';
-  static const String coinReceive = '/coin/:coinName/receive';
-  static const String coinTransactions = '/coin/:coinName/transactions';
+  static const String coinDetail = '/coin';
+  static const String coinSend = '/coin/send';
+  static const String coinQRScan = '/coin/send/qrScan';
+  static const String coinPrice = '/coin/send/price';
+  static const String coinPassword = '/coin/send/price/password';
+  static const String coinCompletion = '/coin/send/price/password/coinCompletionView';
+  static const String coinReceive = '/coin/receive';
+  static const String coinTransactions = '/coin/transactions';
   static const String verificationTerm = '/verification/term';
   static const String verificationName = '/verification/name';
   static const String verificationDetail = '/verification/detail';

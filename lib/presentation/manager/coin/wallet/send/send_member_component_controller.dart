@@ -44,11 +44,6 @@ class SendMemberComponentController extends BaseGetXController with ScrollContro
     textEditingController.addListener(() {
       setEditText(textEditingController.text);
     });
-    setListScrollController(getScrollController(), () {
-      if (isNextSearch.value) {
-        searchMember(cursorAddress: friends.last.publicKey, cursorNickname: friends.last.nickname);
-      }
-    });
     _onEventSendMainViewTabIndex = OnEventSendMainViewTabIndex(_event, WhereFromSelectMemberType.recent);
     addStreamSubscription('searchMember_index', _event.stream.listen((index) {
       friends.clear();
@@ -71,7 +66,7 @@ class SendMemberComponentController extends BaseGetXController with ScrollContro
     textEditingController.clear();
   }
 
-  searchMember({isDone = false, String cursorAddress = "", String cursorNickname = "", Function(String errorMsg)? error}) async {
+  searchMember({isDone = false, Function(String errorMsg)? error}) async {
     if (searchKeyword.value.isEmpty || searchKeyword.value.length < 3) {
       if (error != null) {
         error(Lang.current.more_char);
@@ -81,9 +76,8 @@ class SendMemberComponentController extends BaseGetXController with ScrollContro
     if (isDone) {
       friends.clear();
     }
-    const pageSize = 30;
-    final List<SendModel> tempList = await _sendUseCase.searchMember(cursorAddress: cursorAddress, cursorNickname: cursorNickname, keyWord: searchKeyword.value, size: pageSize, isOverLapCheck: true);
-    isNextSearch.value = tempList.length == pageSize;
+
+    final List<SendModel> tempList = await _sendUseCase.searchMemberByNickname(nickname: searchKeyword.value, isOverLapCheck: true);
     friends.addAll(tempList);
   }
 

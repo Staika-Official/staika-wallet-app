@@ -106,7 +106,6 @@ class MyPageEditController extends BaseGetXController with KeyboardVisibilityMix
     } else if (_isModified) {
       _updateMember();
     } else {
-      print(Lang.current.no_change);
       Get.back();
     }
   }

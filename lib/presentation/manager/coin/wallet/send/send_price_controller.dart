@@ -1,13 +1,17 @@
+import 'dart:math';
+
 import 'package:get/get.dart';
-import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/core/event/event_model.dart';
 import 'package:staika_app/data/models/price_model.dart';
+import 'package:staika_app/data/models/token_info_model.dart';
+import 'package:staika_app/data/models/wallet_info_model.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/price_calculator_usecase.dart';
 import 'package:staika_app/domain/use_cases/price_event_usecase.dart';
 import 'package:staika_app/domain/use_cases/wallets_usecase.dart';
+import 'package:staika_app/presentation/common/number_format.dart';
 import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/base_coin_controller.dart';
 
@@ -28,22 +32,18 @@ class SendPriceController extends BaseCoinGetXController {
   final RxString priceMessage = RxString('');
 
   ///현재 계산된 가격
-  final RxString resultRx = RxString('0');
+  final RxString calculatedUIAmount = RxString('0');
 
   ///bottom view
   final RxString bottomFeeValue = ''.obs;
   final RxString recipient = RxString('');
-  final RxString recipientType = RxString('');
   final RxString fee = RxString('');
-  final RxString notExistMessage = RxString('');
   final RxString shortageMessage = RxString('');
   final RxString totalWithdrawal = RxString('');
-  final RxString creationDestinationFee = RxString('');
   final RxBool isNext = RxBool(true);
   final RxBool isFeeCheck = RxBool(false);
-  final RxBool isAgreement = RxBool(false);
-  final RxBool isNotExist = RxBool(false);
   final RxBool isShortage = RxBool(false);
+  final RxList<WalletInfoModel> walletList = RxList.empty();
 
   final RxString resultMsg = RxString('');
 
@@ -55,46 +55,75 @@ class SendPriceController extends BaseCoinGetXController {
   @override
   void onInit() {
     super.onInit();
-    _priceEventUseCase.secretKeyEventListen(isTrigger, (error) => sendErrorMessage(error));
+    _priceEventUseCase.secretKeyEventListen((error) => sendErrorMessage(error));
     addStreamSubscription(
-        'priceEvent',
-        _priceEventUseCase.getPriceModel().listen((value) {
-          setCurrencyWalletItem(value.itemModel);
+      'priceEvent',
+      _priceEventUseCase.getPriceModel().listen(
+        (value) {
+          walletItem.value = WalletInfoModel.fromJson(value.walletInfoModel.toJson());
           recipient.value = getPriorityRecipientType(value.sendModel);
-          recipientType.value = value.sendModel.favoritesName.isEmpty ? '${Lang.current.address} :  ' : '${Lang.current.recipient} :  ';
-          if (resultRx.value == '0') {
-            balanceTransaction.value = amountUI.value;
+          if (calculatedUIAmount.value == '0') {
+            balanceTransaction.value = NumberFormatUtil.getNumberToCommaFromDecimals(walletItem.value!.uiAmountString!, walletItem.value!.decimals!);
+            ;
           }
-
-          // _priceEventUseCase.setInitShortageType();
-        }));
+        },
+      ),
+    );
 
     addStreamSubscription(
-        'feeEntity',
-        _priceEventUseCase.getFeeEntity().listen((value) {
-          fee.value = '${value.fee.uiAmountString} ${_priceEventUseCase.isSol() ? TokenType.sol.tokenName : symbol.value}';
-          totalWithdrawal.value = '${symbol.value == TokenType.sol.tokenName ? double.parse(resultRx.value) + double.parse(value.fee.uiAmountString) : double.parse(resultRx.value)} ${symbol.value}';
-          isNotExist.value = value.destination.status == FeeState.notExist.stateName;
-          notExistMessage.value = isNotExist.value ? Lang.current.no_account_fee_desc : '';
-          creationDestinationFee.value = '${value.destination.uiAmountString} ${_priceEventUseCase.isSol() ? TokenType.sol.tokenName : symbol.value}';
+      'feeEntity',
+      _priceEventUseCase.getEstimatedFeeModel().listen(
+        (value) async {
+          fee.value = '${value?.uiAmountString ?? '0'} SOL';
+          totalWithdrawal.value =
+              '${walletItem.value?.symbol! == 'SOL' ? double.parse(calculatedUIAmount.value) + double.parse(value?.uiAmountString ?? '0') : double.parse(calculatedUIAmount.value)} ${walletItem.value?.symbol!}';
 
-          shortageMessage.value = _priceEventUseCase.getAmount();
+          shortageMessage.value = _priceEventUseCase.validateTransfer(await getSolBalance());
           isShortage.value = shortageMessage.isNotEmpty;
+          isTrigger.value = !isTrigger.value;
           // agreementCheck(false);
-        }));
+        },
+      ),
+    );
 
-    addStreamSubscription('resultRx', resultRx.listen((value) {
-      priceTransaction.value = _useCase.priceTransaction(currentValue: value, onePrice: price.value, currency: _priceEventUseCase.getPriceModel().value.itemModel.currency);
-      isFeeCheck.value = _isPriceZero(value);
-      balanceTransaction.value = _useCase.balanceTransaction(
-          amountTakeFee: amountTakeFee.value, initAmount: amountUI.value, decimals: _priceEventUseCase.getPriceModel().value.itemModel.tokenInfo.decimals, currentValue: value);
-    }));
-    addStreamSubscription('isShortage', isShortage.listen((isShortage) {
-      isNext.value = !isShortage;
-    }));
-    addStreamSubscription('isNext', isNext.listen((isNext) {
-      resultMsg.value = isNext ? Lang.current.send_token_confirmation : Lang.current.cannot_send;
-    }));
+    addStreamSubscription(
+      'calculatedUIAmount',
+      calculatedUIAmount.listen(
+        (value) {
+          priceTransaction.value = _useCase.priceTransaction(currentValue: value, oneTokenPrice: getOneTokenPrice(walletItem.value), currency: appCurrencySetting.value);
+          isFeeCheck.value = _isPriceZero(value);
+          balanceTransaction.value = _useCase.balanceTransaction(
+            transferableBalance: getTransferableBalance(walletItem.value),
+            initAmount: _priceEventUseCase.getPriceModel().value.walletInfoModel.uiAmountString!,
+            decimals: _priceEventUseCase.getPriceModel().value.walletInfoModel.decimals!,
+            currentValue: value,
+          );
+        },
+      ),
+    );
+
+    addStreamSubscription(
+      'isShortage',
+      isShortage.listen(
+        (isShortage) {
+          isNext.value = !isShortage;
+        },
+      ),
+    );
+
+    addStreamSubscription(
+      'isNext',
+      isNext.listen(
+        (isNext) {
+          resultMsg.value = isNext ? Lang.current.send_token_confirmation : Lang.current.cannot_send;
+        },
+      ),
+    );
+  }
+
+  Future<TokenInfoModel> getSolBalance() async {
+    if (walletItem.value?.symbol != 'SOL') return await _walletsUseCase.getTokenBySymbol('SOL');
+    return TokenInfoModel.fromJson(walletItem.value!.toJson());
   }
 
   bool _isPriceZero(String value) {
@@ -103,37 +132,30 @@ class SendPriceController extends BaseCoinGetXController {
     return result != 0;
   }
 
-  void agreementCheck(bool agreement) {
-    isAgreement.value = agreement;
-    // if (_isNotExist.value) {
-    //   isNext.value = agreement;
-    // }
-  }
-
   void percentCalculator(String percent) {
-    resultRx.value = _useCase.percentageCalculator(maxPrice: amountTakeFee.value, percent: percent).toString();
+    calculatedUIAmount.value = _useCase.percentageCalculator(maxPrice: getTransferableBalance(walletItem.value), percent: percent).toString();
   }
 
   void dotCalculator() {
-    resultRx.value = _useCase.dotCalculator(currentValue: resultRx.value);
+    calculatedUIAmount.value = _useCase.dotCalculator(currentValue: calculatedUIAmount.value);
   }
 
   void lastStringRemove() {
-    resultRx.value = _useCase.lastStringRemove(currentValue: resultRx.value);
+    calculatedUIAmount.value = _useCase.lastStringRemove(currentValue: calculatedUIAmount.value);
   }
 
   void addStringNumber(String input) {
-    resultRx.value =
-        _useCase.addStringNumber(maxValue: amountTakeFee.value, currentValue: resultRx.value, inputValue: input, decimals: _priceEventUseCase.getPriceModel().value.itemModel.tokenInfo.decimals);
+    calculatedUIAmount.value =
+        _useCase.addStringNumber(transferableBalance: getTransferableBalance(walletItem.value), currentValue: calculatedUIAmount.value, inputValue: input, decimals: walletItem.value!.decimals!);
   }
 
   void initResultString() {
-    resultRx.value = '0';
+    calculatedUIAmount.value = '0';
   }
 
   void inputPassword() {
     _priceEventUseCase.getPriceModel().update((val) {
-      val!.amount = double.parse(resultRx.value);
+      val!.amount = double.parse(calculatedUIAmount.value);
     });
     Get.toNamed(Routes.coinPassword);
   }
@@ -141,7 +163,16 @@ class SendPriceController extends BaseCoinGetXController {
   void next() {
     final PriceModel priceModel = _priceEventUseCase.getPriceModel().value;
     final PriceEvent event = PriceEvent(
-        itemModel: priceModel.itemModel, sendModel: priceModel.sendModel, secretKey: priceModel.secretKey, feeEntity: _priceEventUseCase.getFeeEntity().value, amount: double.parse(resultRx.value));
+      walletItem: priceModel.walletInfoModel,
+      sendModel: priceModel.sendModel,
+      secretKey: priceModel.secretKey,
+      feeEntity: _priceEventUseCase.getEstimatedFeeModel().value!,
+      amount: double.parse(
+        calculatedUIAmount.value,
+      ),
+      sendAmount: (double.parse(calculatedUIAmount.value) * pow(10, priceModel.walletInfoModel.decimals!)).toInt(),
+      sendUiAmountString: calculatedUIAmount.value,
+    );
 
     RxEventBus.getInstance().postOneEvent(event);
     Get.toNamed(Routes.coinCompletion);

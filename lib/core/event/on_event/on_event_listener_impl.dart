@@ -4,22 +4,26 @@ import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/core/event/event_model.dart';
 import 'package:staika_app/data/models/member_user_model.dart';
 import 'package:staika_app/data/models/send_model.dart';
-import 'package:staika_app/data/models/wallet_model.dart';
+import 'package:staika_app/data/models/wallet_info_model.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
 /// Date: 2022/06/27
 /// Time: 6:15 오후
-class OnEventSelectWalletItemModel implements OnEventListener<WalletItemModel> {
-  final Rx<WalletItemModel> item;
+class OnEventSelectWalletItemModel implements OnEventListener<WalletInfoModel> {
+  final Rx<WalletInfoModel> item;
+
+  OnEventSelectWalletItemModel(this.item) {
+    RxEventBus.getInstance().oneEventRegisterListener<WalletInfoModel>(this);
+  }
 
   @override
-  void onEvent(WalletItemModel e) {
+  void onEvent(WalletInfoModel e) {
     item.value = e;
   }
 
-  OnEventSelectWalletItemModel(this.item) {
-    RxEventBus.getInstance().oneEventRegisterListener<WalletItemModel>(this);
+  void unregisterListener() {
+    RxEventBus.getInstance().unRegisterListener(runtimeType);
   }
 }
 
@@ -33,6 +37,10 @@ class OnEventSelectSendModel implements OnEventListener<SendModel> {
   @override
   void onEvent(SendModel e) {
     item.value = e;
+  }
+
+  void unregisterListener() {
+    RxEventBus.getInstance().unRegisterListener(runtimeType);
   }
 }
 

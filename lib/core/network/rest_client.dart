@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
+import 'package:staika_app/data/models/estimated_fee_info_model.dart';
 import 'package:staika_app/data/models/member_update_model.dart';
 import 'package:staika_app/data/models/price_info_model.dart';
 import 'package:staika_app/data/models/send_favorite_model.dart';
@@ -12,39 +13,29 @@ import 'package:staika_app/data/models/sign_up_verify_email_model.dart';
 import 'package:staika_app/data/models/terms_history_model.dart';
 import 'package:staika_app/data/models/token_info_model.dart';
 import 'package:staika_app/data/models/transaction_info_model.dart';
-import 'package:staika_app/data/models/transfer_request_body_model.dart';
 import 'package:staika_app/data/models/verification_sms_model.dart';
 import 'package:staika_app/data/models/verification_user_model.dart';
 import 'package:staika_app/data/models/wallet_key_pair_model.dart';
-import 'package:staika_app/data/models/wallet_secretkey_model.dart';
-import 'package:staika_app/domain/entity/account_info_entity.dart';
+import 'package:staika_app/data/models/wallet_member_model.dart';
+import 'package:staika_app/data/models/wallet_solana_transfer_model.dart';
+import 'package:staika_app/data/models/wallet_solana_transfer_response_model.dart';
 import 'package:staika_app/domain/entity/board_posts_entity.dart';
 import 'package:staika_app/domain/entity/identity_entity.dart';
+import 'package:staika_app/domain/entity/lock_wallet_info_entity.dart';
 import 'package:staika_app/domain/entity/member_user_entity.dart';
-import 'package:staika_app/domain/entity/price_Info_entity.dart';
 import 'package:staika_app/domain/entity/sign_up_verify_email_entity.dart';
 import 'package:staika_app/domain/entity/terms_history_entity.dart';
 import 'package:staika_app/domain/entity/token_entity.dart';
-import 'package:staika_app/domain/entity/transaction_entity.dart';
 import 'package:staika_app/domain/entity/uaa_user_entity.dart';
 import 'package:staika_app/domain/entity/wallet_entity.dart';
-import 'package:staika_app/domain/entity/wallet_fee_entity.dart';
 import 'package:staika_app/domain/entity/wallet_member_search_entity.dart';
 import 'package:staika_app/domain/entity/wallet_transfer_entity.dart';
-
-import '../../domain/entity/lock_wallet_info_entity.dart';
 
 part 'rest_client.g.dart';
 
 @RestApi(baseUrl: "https://picsum.photos/")
 abstract class RestClient {
   factory RestClient(Dio dio, {String baseUrl}) = _RestClient;
-
-  ///회원의 Sol 와 SPL-Token 목록 조회
-  @Deprecated('do not use')
-  @GET("/api/wallet/{wallet}/token")
-  //api/on-chains/{platform}/users/{userId}/balances
-  Future<List<AccountInfoEntity>> getWalletAccount(@CancelRequest() CancelToken cancelToken, @Path() String wallet);
 
   //v2 잔액 조회
   @GET("/api/on-chains/{platform}/users/{userId}/balances")
@@ -54,12 +45,6 @@ abstract class RestClient {
   @GET("/api/on-chains/{platform}/tokens/{symbol}/users/{userId}/balances")
   Future<TokenInfoModel> getTokenBalance(@CancelRequest() CancelToken cancelToken, @Path() String platform, @Path() String symbol, @Path() String userId);
 
-  ///회원 Solana Wallet 생성
-  @Deprecated('do not use')
-  @POST("/api/wallet")
-  //api/on-chains/{platform}/wallets/users/{userId}
-  Future<WalletEntity> postWallet(@CancelRequest() CancelToken cancelToken);
-
   //v2 지갑생성
   @POST("/api/on-chains/{platform}/wallets/users/{userId}")
   Future<WalletEntity> createWallet(@CancelRequest() CancelToken cancelToken, @Path() String platform, @Path() String userId, @Body() WalletKeyPairModel keyPair);
@@ -67,12 +52,6 @@ abstract class RestClient {
   //v2 지갑조회
   @GET("/api/on-chains/{platform}/wallets/users/{userId}")
   Future<WalletEntity> getWallet(@CancelRequest() CancelToken cancelToken, @Path() String platform, @Path() String userId);
-
-  ///코인(토큰) 시세 조회
-  @Deprecated('do not use')
-  @GET("/api/coin/solana/quotes")
-  //api/on-chains/quotes/markets/{market}/{platform}
-  Future<List<PriceInfoEntity>> getPriceInfo(@CancelRequest() CancelToken cancelToken, @Query('mint') String mint);
 
   //v2 시세 조회
   @GET("/api/on-chains/quotes/markets/{market}/{platform}")
@@ -82,50 +61,50 @@ abstract class RestClient {
   @GET("/api/on-chains/quotes/markets/{market}/{platform}/tokens/{symbol}")
   Future<PriceInfoModel> getPriceInfoBySymbol(@CancelRequest() CancelToken cancelToken, @Path() String market, @Path() String platform, @Path() String symbol);
 
-  ///SPL-Token account 의 거래내역 조회
-  @Deprecated('do not use')
-  @GET("/api/wallet/{wallet}/token/{account}/transaction")
-  // api/on-chains/{platform}/tokens/{symbol}/users/{userId}/transactions
-  Future<List<TransactionEntity>> getTransaction(@CancelRequest() CancelToken cancelToken, @Path() String wallet, @Path() String account, @Queries() Map<String, dynamic> queries);
-
   // v2 거래내역 조회
   @GET("/api/on-chains/{platform}/tokens/{symbol}/users/{userId}/transactions")
-  Future<List<TransactionInfoModel>> getTransactionHistory(@CancelRequest() CancelToken cancelToken, @Path() String platform, @Path() String symbol, @Path() String userId);
+  Future<List<TransactionInfoModel>> getTransactionHistory(
+      @CancelRequest() CancelToken cancelToken, @Path() String platform, @Path() String symbol, @Path() String userId, @Query('clientId') String clientId);
 
   ///회원 검색
+  @Deprecated('do not use')
   @GET("/api/destination/wallet") //TODO 수정 필요
   Future<List<WalletMemberEntity>> searchMember(@CancelRequest() CancelToken cancelToken, @Queries() Map<String, dynamic> model);
 
+  // v2 회원 검색
+  @GET("/api/on-chains/{platform}/wallets")
+  Future<List<WalletMemberModel>> searchMemberByNickname(
+      @CancelRequest() CancelToken cancelToken, @Path() String platform, @Query('nickname') String nickname, @Query('page') int page, @Query('size') int size);
+
   ///최근전송 회원 검색
+  @Deprecated('do not use')
   @GET("/api/destination/recent") //TODO 수정 필요
   Future<List<WalletMemberEntity>> getRecentMember(@CancelRequest() CancelToken cancelToken);
 
+  @GET("/api/on-chains/{platform}/wallets/users/{userId}/recent")
+  Future<List<WalletMemberModel>> getRecentUser(@CancelRequest() CancelToken cancelToken, @Path() String platform, @Path() String userId, @Query('page') int page, @Query('size') int size);
+
   ///v2 즐겨찾기 회원 검색
   @GET("/api/favorites/user/{userId}")
-  Future<List<WalletMemberEntity>> getFavorites(@CancelRequest() CancelToken cancelToken, @Path() String userId);
+  Future<List<WalletMemberModel>> getFavorites(@CancelRequest() CancelToken cancelToken, @Path() String userId);
 
   ///송금
   @Deprecated('do not use')
   @POST("/api/wallet/{wallet}/token/{account}/transfer")
-  //api/on-chains/{platform}/tokens/{symbol}/users/{userId}/transfer
   Future<WalletTransferEntity> postTransfer(@CancelRequest() CancelToken cancelToken, @Path() String wallet, @Path() String account, @Body() SendTransferModel transferModel);
 
   //v2 송금
   @POST("/api/on-chains/{platform}/tokens/{symbol}/users/{userId}/transfer")
-  Future<void> requestTransfer(@CancelRequest() CancelToken cancelToken, String platform, @Path() String symbol, @Path() String userId, @Body() TransferRequestBodyModel transferModel);
-
-  ///수수료 조회
-  @POST("/api/wallet/{wallet}/token/{account}/transfer/estimated-fee")
-  //api/on-chains/{platform}/tokens/{symbol}/estimated-fee
-  Future<WalletFeeEntity> postFee(@CancelRequest() CancelToken cancelToken, @Path() String wallet, @Path() String account, @Body() SendTransferModel transferModel);
+  Future<WalletSolanaTransferResponseModel> requestTransfer(
+      @CancelRequest() CancelToken cancelToken, @Path() String platform, @Path() String symbol, @Path() String userId, @Body() WalletSolanaTransferModel transferModel);
 
   // v2 수수료 조회
   @GET("/api/on-chains/{platform}/tokens/{symbol}/estimated-fee")
-  Future<List<PriceInfoModel>> getEstimatedFee(@CancelRequest() CancelToken cancelToken, @Path() String platform, @Path() String symbol, @Query('destination') String destination);
+  Future<EstimatedFeeInfoModel> getEstimatedFee(@CancelRequest() CancelToken cancelToken, @Path() String platform, @Path() String symbol, @Query('destination') String destination);
 
   /// v2 즐겨찾기 추가
   @POST("/api/favorites/user/{userId}")
-  Future<WalletMemberEntity> postFavorite(@CancelRequest() CancelToken cancelToken, @Path() String userId, @Body() SendFavoriteModel favorite);
+  Future<WalletMemberModel> postFavorite(@CancelRequest() CancelToken cancelToken, @Path() String userId, @Body() SendFavoriteModel favorite);
 
   /// v2 즐겨찾기 삭제
   @DELETE("/api/favorites/user/{userId}/{id}")
@@ -133,7 +112,7 @@ abstract class RestClient {
 
   // v2 즐겨찾기 수정
   @PATCH("/api/favorites/user/{userId}")
-  Future<WalletMemberEntity> patchFavorite(@CancelRequest() CancelToken cancelToken, @Path() String userId, @Path() int id, @Body() SendFavoriteModel favorite);
+  Future<WalletMemberModel> patchFavorite(@CancelRequest() CancelToken cancelToken, @Path() String userId, @Path() int id, @Body() SendFavoriteModel favorite);
 
   ///소셜 로그인
   @POST("/api/sign-in/social")

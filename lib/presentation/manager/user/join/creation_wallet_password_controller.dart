@@ -11,6 +11,7 @@ class CreationWalletPasswordController extends BaseGetXController {
 
   final Rx<FormStatus> passwordFormStatus = Rx(FormStatus.empty);
   final Rx<FormStatus> confirmPasswordFormStatus = Rx(FormStatus.empty);
+  final RxBool hasCheckedWarning = RxBool(false);
   final RxBool isEnableNext = false.obs;
   final Rx<ErrorStatus> errorMsg = Rx(ErrorStatus.basic);
   final RxBool isOneTime = false.obs;
@@ -51,6 +52,10 @@ class CreationWalletPasswordController extends BaseGetXController {
 
   updatePasswordConfirm(String password) {
     confirmPasswordFormStatus.value = _useCase.updateConfirmPassword(password);
+  }
+
+  toggleWarningCheckbox() {
+    hasCheckedWarning.value = !hasCheckedWarning.value;
   }
 
   void nextStep() {

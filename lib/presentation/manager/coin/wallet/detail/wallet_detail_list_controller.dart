@@ -1,22 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:staika_app/core/constants/enums.dart';
+import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/event/event_bus.dart';
-import 'package:staika_app/data/models/wallet_model.dart';
+import 'package:staika_app/data/models/transaction_info_model.dart';
+import 'package:staika_app/data/models/wallet_info_model.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/domain/use_cases/wallets_usecase.dart';
 import 'package:staika_app/presentation/components/mixin/scroll_controller_mixin.dart';
-import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/base_coin_controller.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
 /// Date: 2022/06/16
 /// Time: 11:19 오전
-class WalletDetailListController extends BaseCoinGetXController with ScrollControllerMixIn implements OnEventListener<WalletItemModel> {
+class WalletDetailController extends BaseCoinGetXController with ScrollControllerMixIn implements OnEventListener<WalletInfoModel> {
   final WalletsUseCase _walletsUseCase = WalletsUseCase();
-  final RxList<TransactionModel> list = RxList<TransactionModel>();
+  final RxList<TransactionInfoModel> transactionList = RxList<TransactionInfoModel>();
   final RxString solScanUrl = RxString('');
   final RxString timeStamp = RxString('');
   final RxString nickName = RxString('');
@@ -32,76 +32,52 @@ class WalletDetailListController extends BaseCoinGetXController with ScrollContr
   @override
   void onInit() {
     super.onInit();
-    registerListScrollController(ScrollController());
-    setListScrollController(getScrollController(), () {
-      if (isNextSearch.value) {
-        getDetailList(cursor: list.last.signature);
-      }
-    }, animated: showTopButton, animatedOffSet: 400);
-    RxEventBus.getInstance().oneEventRegisterListener(this);
+    RxEventBus.getInstance().oneEventRegisterListener<WalletInfoModel>(this);
   }
 
-  getDetailList({String cursor = ''}) async {
-    if (walletItem.value.publicKey.isNotEmpty) {
-      final String account = walletItem.value.publicKey;
-      if (cursor.isEmpty) {
-        list.clear();
-      }
-      const pageSize = 5;
-      final List<TransactionModel> tempList = await _walletsUseCase.getTransactions(
-          account: account,
-          size: pageSize,
-          cursor: cursor,
-          error: (error) {
-            sendErrorMessage(error);
-          });
-      isNextSearch.value = pageSize <= tempList.length;
-      list.addAll(tempList);
-    }
+  Future<void> getTransactionList() async {
+    await _walletsUseCase.getTransactionHistoryList(walletItem.value!.symbol!, (error) {
+      sendErrorMessage(error);
+    }).then((List<TransactionInfoModel> transactionHistory) {
+      transactionList.clear();
+      transactionList.addAll(transactionHistory);
+    });
   }
 
   @override
-  void onEvent(WalletItemModel e) {
-    walletItem.value = e;
-    setCurrencyWalletItem(e);
-    getDetailList();
+  void onEvent(WalletInfoModel walletInfo) {
+    walletItem.value = walletInfo;
+    getTransactionList();
   }
 
-  bool isTransactionIng(String itemName) {
-    if (itemName == Lang.current.complete) {
-      return false;
-    }
-    final TransactionType type = TransactionType.values.where((element) => element.text == itemName).first;
+  String getTransactionImagePath(String type) {
     switch (type) {
-      case TransactionType.inbound:
-      case TransactionType.outbound:
-      case TransactionType.fee:
-      case TransactionType.unknown:
-      case TransactionType.error:
-        return false;
-      case TransactionType.incoming:
-      case TransactionType.outing:
-        return true;
+      case 'IN':
+        return 'assets/images/wallet_detail_list_receive.png';
+      case 'OUT':
+        return 'assets/images/wallet_detail_list_send.png';
+      case 'FEE':
+        return 'assets/images/ic_commission.png';
+      default:
+        return 'assets/images/wallet_detail_list_receive.png';
     }
   }
 
-  Color transactionColor(String itemName) {
-    if (itemName == Lang.current.complete) {
-      return const Color.fromARGB(255, 165, 165, 165);
+  String geTransactionAmountString(TransactionInfoModel transaction) {
+    if (transaction.type == 'FEE') {
+      return '${transaction.uiFeeString} ${transaction.symbol}';
     }
-    final TransactionType type = TransactionType.values.where((element) => element.text == itemName).first;
-    switch (type) {
-      case TransactionType.inbound:
-      case TransactionType.outbound:
-      case TransactionType.fee:
-        return const Color.fromARGB(255, 165, 165, 165);
-      case TransactionType.incoming:
-      case TransactionType.outing:
-        return const Color.fromARGB(255, 92, 92, 92);
-      case TransactionType.unknown:
-      case TransactionType.error:
-        return const Color.fromARGB(255, 241, 0, 0);
+    return '${transaction.uiAmountString} ${transaction.symbol}';
+  }
+
+  String geTransactionAddress(TransactionInfoModel transaction) {
+    String address;
+    if (transaction.type == 'IN') {
+      address = transaction.fromPublicKey!;
+    } else {
+      address = transaction.toPublicKey!;
     }
+    return address.length < 10 ? 'UNKNOWN' : address;
   }
 
   void isCertifiedCheck(Function(bool isCertified) item) async {
@@ -112,5 +88,10 @@ class WalletDetailListController extends BaseCoinGetXController with ScrollContr
 
   void topClickButton() {
     getScrollController()?.animateTo(0, duration: const Duration(milliseconds: 500), curve: Curves.linear);
+  }
+
+  void moveToSend() async {
+    RxEventBus.getInstance().postEvent(walletItem.value);
+    Get.toNamed(Routes.coinSend);
   }
 }

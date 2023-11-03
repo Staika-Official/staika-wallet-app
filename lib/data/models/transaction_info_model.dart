@@ -11,7 +11,10 @@ class TransactionInfoModel {
   String? toPublicKey;
   String? type;
   String? symbol;
-  String? amount;
+  int? amount;
+  String? feeSymbol;
+  int? fee;
+  String? uiFeeString;
   String? uiAmountString;
 
   TransactionInfoModel({
@@ -23,6 +26,9 @@ class TransactionInfoModel {
     this.type,
     this.symbol,
     this.amount,
+    this.feeSymbol,
+    this.fee,
+    this.uiFeeString,
     this.uiAmountString,
   });
 

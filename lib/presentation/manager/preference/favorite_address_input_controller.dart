@@ -64,25 +64,29 @@ class FavoriteAddressInputController extends BaseGetXController with KeyboardVis
   }
 
   void addToFavourite() {
-    _sendUseCase.addFavorite(walletAddress.value, favoriteName.value).then((value) {
-      final PreferenceSearchMemberSelectEvent selectEvent = PreferenceSearchMemberSelectEvent(SendModel());
-      RxEventBus.getInstance().postOneEvent(selectEvent);
-      Get.back();
-      final SendModel model = SendModel(
-        publicKey: value.address,
-        userId: value.userId,
-        favoritesName: value.favoritesName,
-        email: value.email,
-        favoritesId: value.id,
-        nickname: value.nickname,
-        profileImageUrl: value.profileImageUrl,
-        isFavorite: value.favoritesName.isNotEmpty,
-        whereType: WhereFromSelectMemberType.favorite,
-        viewType: 3,
-      );
-      final AddToFavouriteCompletionEvent event = AddToFavouriteCompletionEvent(item: model);
-      RxEventBus.getInstance().postEvent(event);
-    }, onError: (error) => {sendErrorMessage(error)});
+    _sendUseCase.addFavorite(walletAddress.value, favoriteName.value).then(
+      (value) {
+        final PreferenceSearchMemberSelectEvent selectEvent = PreferenceSearchMemberSelectEvent(SendModel());
+        RxEventBus.getInstance().postOneEvent(selectEvent);
+        Get.back();
+        final SendModel model = SendModel(
+          publicKey: value.address!,
+          favoriteName: value.favoriteName,
+          email: value.email ?? '',
+          favoriteId: value.favoriteId,
+          nickname: value.nickname ?? '',
+          profileImageUrl: value.profileImageUrl ?? '',
+          isFavorite: value.favoriteId != null,
+          whereType: WhereFromSelectMemberType.favorite,
+          viewType: 3,
+        );
+        final AddToFavouriteCompletionEvent event = AddToFavouriteCompletionEvent(item: model);
+        RxEventBus.getInstance().postEvent(event);
+      },
+      onError: (error) => {
+        sendErrorMessage(error),
+      },
+    );
   }
 
   @override

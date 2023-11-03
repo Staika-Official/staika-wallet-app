@@ -21,6 +21,5 @@ class SelectLanguageController extends BaseGetXController {
     LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
     localSaveUseCase.saveLocaleLanguageCode(value: locale.languageCode);
     Get.updateLocale(locale);
-    print(Get.deviceLocale);
   }
 }

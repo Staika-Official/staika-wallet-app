@@ -159,6 +159,48 @@ class CreationWalletPassword extends BaseViewWidget<CreationWalletPasswordContro
         ),
         Padding(
           padding: const EdgeInsets.only(
+            bottom: 30,
+            left: 20,
+            right: 20,
+          ),
+          child: Obx(() {
+            return GestureDetector(
+              onTap: () => controller.toggleWarningCheckbox(),
+              child: Row(
+                children: [
+                  Container(
+                    width: 26,
+                    height: 26,
+                    padding: const EdgeInsets.all(6),
+                    decoration: BoxDecoration(
+                      color: controller.hasCheckedWarning.value ? const Color(0xfff97330) : const Color(0xffdadde4),
+                      borderRadius: BorderRadius.circular(100),
+                    ),
+                    child: Center(
+                      child: SvgPicture.asset(
+                        'assets/images/icons/icon_check_white.svg',
+                      ),
+                    ),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.only(left: 12.0),
+                    child: const Text(
+                      '아래의 내용을 모두 확인했습니다.',
+                      style: TextStyle(
+                        color: Color(0xFFA3A3A3),
+                        fontWeight: FontWeight.w500,
+                        fontSize: 16,
+                        height: 1,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          }),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(
             bottom: 10,
             left: 20,
             right: 20,
@@ -223,11 +265,11 @@ class CreationWalletPassword extends BaseViewWidget<CreationWalletPasswordContro
                   Radius.circular(13),
                 ),
               ),
-              onPressed: controller.isEnableNext.value ? () => {controller.nextStep()} : null,
+              onPressed: controller.isEnableNext.value && controller.hasCheckedWarning.value ? () => {controller.nextStep()} : null,
               child: Text(
                 Lang.current.confirm,
                 style: TextStyle(
-                  color: controller.isEnableNext.value ? Colors.white : const Color(0xFF737373),
+                  color: controller.isEnableNext.value && controller.hasCheckedWarning.value ? Colors.white : const Color(0xFF737373),
                   fontWeight: FontWeight.w500,
                   fontSize: 16,
                 ),

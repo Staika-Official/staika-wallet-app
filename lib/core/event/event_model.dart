@@ -1,7 +1,8 @@
 import 'package:staika_app/core/constants/enums.dart';
+import 'package:staika_app/data/models/estimated_fee_info_model.dart';
 import 'package:staika_app/data/models/send_model.dart';
+import 'package:staika_app/data/models/wallet_info_model.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
-import 'package:staika_app/domain/entity/wallet_fee_entity.dart';
 import 'package:staika_app/domain/entity/wallet_transfer_entity.dart';
 
 /// app-flutter
@@ -29,18 +30,31 @@ class SocialTypeEvent {
 class PriceEvent {
   String secretKey;
   double amount;
+  int sendAmount;
+  String sendUiAmountString;
   SendModel sendModel;
-  WalletItemModel itemModel;
-  WalletFeeEntity feeEntity;
+  WalletInfoModel walletItem;
+  EstimatedFeeInfoModel? feeEntity;
 
-  PriceEvent({this.secretKey = '', this.amount = 0, required this.sendModel, required this.itemModel, required this.feeEntity});
+  PriceEvent({
+    this.secretKey = '',
+    this.amount = 0,
+    this.sendAmount = 0,
+    this.sendUiAmountString = '0',
+    required this.sendModel,
+    required this.walletItem,
+    this.feeEntity,
+  });
 }
 
 class VerificationEmailEvent {
   final String email;
   final int waitTime;
 
-  VerificationEmailEvent({required this.email, required this.waitTime});
+  VerificationEmailEvent({
+    required this.email,
+    required this.waitTime,
+  });
 }
 
 class WalletTransferEvent {
@@ -64,29 +78,41 @@ class QrEvent {
 class SendMainViewIndexEvent {
   final int index;
 
-  SendMainViewIndexEvent({this.index = 0});
+  SendMainViewIndexEvent({
+    this.index = 0,
+  });
 }
 
-class SendCoinCompletionEvent{
-final bool reload;
+class SendCoinCompletionEvent {
+  final bool reload;
 
-SendCoinCompletionEvent({this.reload = true});
+  SendCoinCompletionEvent({
+    this.reload = true,
+  });
 }
 
-class PreferenceSearchMemberSelectEvent{
+class PreferenceSearchMemberSelectEvent {
   SendModel model;
+
   PreferenceSearchMemberSelectEvent(this.model);
 }
 
-class AddToFavouriteCompletionEvent{
+class AddToFavouriteCompletionEvent {
   final SendModel item;
   final bool isEdit;
-  AddToFavouriteCompletionEvent({required this.item , this.isEdit = false });
+
+  AddToFavouriteCompletionEvent({
+    required this.item,
+    this.isEdit = false,
+  });
 }
 
-class PreferenceSearchMemberTabSelectEvent{
+class PreferenceSearchMemberTabSelectEvent {
   final bool isSelect;
 
-  PreferenceSearchMemberTabSelectEvent({this.isSelect = true});
+  PreferenceSearchMemberTabSelectEvent({
+    this.isSelect = true,
+  });
 }
+
 class SelfAuthenticationEvent {}

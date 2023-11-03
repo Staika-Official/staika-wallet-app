@@ -1,4 +1,6 @@
 import 'package:encrypt/encrypt.dart';
+import 'package:logger/logger.dart';
+import 'package:solana_web3/solana_web3.dart';
 
 String encrypt(String secretKey, String email, String password) {
   String base64 = Key.fromUtf8(password + email).base64;
@@ -12,7 +14,7 @@ String encrypt(String secretKey, String email, String password) {
   return encrypted.base64;
 }
 
-String? decrypt(String wrappedKey, String email, String password) {
+String? decrypt(String encryptedKey, String email, String password) {
   String base64 = Key.fromUtf8(password + email).base64;
 
   Map<String, String> map = _getAlgorithm(base64);
@@ -20,7 +22,7 @@ String? decrypt(String wrappedKey, String email, String password) {
   Key key = Key.fromUtf8(map['key']!);
   IV iv = IV.fromUtf8(map['iv']!);
 
-  Encrypted encrypted = Encrypted.fromBase64(wrappedKey);
+  Encrypted encrypted = Encrypted.fromBase64(encryptedKey);
   try {
     String decrypt = Encrypter(AES(key)).decrypt(encrypted, iv: iv);
     return decrypt;
@@ -49,7 +51,26 @@ Map<String, String> _getAlgorithm(String base64) {
   }
   ivStr = base64.substring(base64.length - 16, base64.length);
 
+  print('keyStr: $keyStr');
+  print('ivStr: $ivStr');
+
   return {'key': keyStr, 'iv': ivStr};
 }
 
-RegExp passwordRegExp = RegExp(r'^(?=.*[A-Za-z])(?=.*\d)(?=.*[$@$!%*#?&])[A-Za-z\d$@$!%*#?&]{8,16}$');
+void main() {
+  final wallet = Keypair.generateSync();
+  Logger _logger = Logger();
+
+  String email = 'iwpark@eztechfin.co.kr';
+  String walletPassword = 'Eztechfin!@34';
+
+  // 암호화된 시크릿키
+  String encryptedSecretKey = encrypt(base58.encode(wallet.secretKey), email, walletPassword);
+  String? decryptedSecretKey = decrypt(encryptedSecretKey, email, walletPassword);
+  _logger.i(
+    'pub key: ${wallet.publicKey.toBase58()}'
+    '\nsecret key: ${base58.encode(wallet.secretKey)}'
+    '\nencryptSecretKey: $encryptedSecretKey'
+    '\ndecryptSecretKey: $decryptedSecretKey',
+  );
+}

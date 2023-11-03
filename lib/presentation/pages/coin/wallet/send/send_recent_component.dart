@@ -23,7 +23,11 @@ class SendRecentComponent extends BaseViewWidget<SendRecentComponentController> 
             ListView.builder(
               scrollDirection: Axis.vertical,
               itemCount: controller.recentList.length,
-              itemBuilder: (context, index) => getRecentWidget(item: controller.recentList[index], imp: controller, onClick: () => controller.selectMember(controller.recentList[index])),
+              itemBuilder: (context, index) => getRecentWidget(
+                item: controller.recentList[index],
+                imp: controller,
+                onClick: () => controller.selectMember(controller.recentList[index]),
+              ),
             ),
             Visibility(
               visible: controller.recentList.isEmpty,

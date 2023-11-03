@@ -56,15 +56,15 @@ void main() {
 
   group('넘버 기능테스트', () {
     test('1입력', () {
-      expect('11', useCase.addStringNumber(maxValue: '99', currentValue: '1', inputValue: '1', decimals: 0));
-      expect('99', useCase.addStringNumber(maxValue: '99', currentValue: '98', inputValue: '1', decimals: 0));
-      expect('111', useCase.addStringNumber(maxValue: '111', currentValue: '22', inputValue: '1', decimals: 0));
+      expect('11', useCase.addStringNumber(transferableBalance: '99', currentValue: '1', inputValue: '1', decimals: 0));
+      expect('99', useCase.addStringNumber(transferableBalance: '99', currentValue: '98', inputValue: '1', decimals: 0));
+      expect('111', useCase.addStringNumber(transferableBalance: '111', currentValue: '22', inputValue: '1', decimals: 0));
     });
 
     test('2입력', () {
-      expect('12', useCase.addStringNumber(maxValue: '99', currentValue: '1', inputValue: '2', decimals: 0));
-      expect('99', useCase.addStringNumber(maxValue: '99', currentValue: '98', inputValue: '2', decimals: 0));
-      expect('98.2', useCase.addStringNumber(maxValue: '999', currentValue: '98.', inputValue: '2', decimals: 0));
+      expect('12', useCase.addStringNumber(transferableBalance: '99', currentValue: '1', inputValue: '2', decimals: 0));
+      expect('99', useCase.addStringNumber(transferableBalance: '99', currentValue: '98', inputValue: '2', decimals: 0));
+      expect('98.2', useCase.addStringNumber(transferableBalance: '999', currentValue: '98.', inputValue: '2', decimals: 0));
     });
   });
 }

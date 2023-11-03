@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
+import 'package:staika_app/core/event/on_event/on_event_listener_impl.dart';
+import 'package:staika_app/data/models/quote_info_model.dart';
 import 'package:staika_app/data/models/send_model.dart';
-import 'package:staika_app/data/models/wallet_model.dart';
+import 'package:staika_app/data/models/wallet_info_model.dart';
+import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/presentation/common/number_format.dart';
 import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
@@ -12,60 +15,37 @@ import 'package:staika_app/presentation/manager/common/base_get_controller.dart'
 /// Date: 2022/07/25
 /// Time: 1:59 오후
 abstract class BaseCoinGetXController extends BaseGetXController {
+  final LocalSaveUseCase _localSaveUseCase = LocalSaveUseCase();
+  late OnEventCurrency _eventCurrency;
+  final Rx<Currency> appCurrencySetting = Rx(Currency.krw);
   RxInt get currencyIndex {
-    return RxInt(Currency.values.indexOf(currency.value));
+    return RxInt(Currency.values.indexOf(appCurrencySetting.value));
   }
 
   RxString get currencyString {
-    return RxString(currency.value == Currency.krw ? '₩' : '\$');
+    return RxString(appCurrencySetting.value == Currency.krw ? '₩' : '\$');
   }
 
   RxString getCurrencyStringUI(amount) {
-    return RxString(currency.value == Currency.krw ? Lang.current.currency_won : Lang.current.currency_dollar(amount));
+    return RxString(appCurrencySetting.value == Currency.krw ? Lang.current.currency_won : Lang.current.currency_dollar(amount));
   }
 
-  final RxString increaseValue = RxString('');
-  final RxString marketCapDateTimeUI = RxString('');
-  final RxString logoUrl = RxString('');
-  final RxString tokenName = RxString('');
-  final RxString symbol = RxString('');
-  final RxString priceUI = RxString('');
-  final RxString price = RxString('');
-  final RxString amountUI = RxString('');
-  final RxString amountTakeFee = RxString('');
-  final RxString amountTakeFeeUI = RxString('');
-  final RxBool isPriceInfo = RxBool(false);
-  final RxString onePriceUI = RxString('');
-  final Rx<Color> increaseColor = Rx(Colors.blueAccent);
-  final Rx<Currency> currency = Rx(Currency.krw);
-  final Rx<WalletItemModel> walletItem = Rx(WalletItemModel(priceInfo: [], solPriceInfo: []));
+  final Rxn<WalletInfoModel> walletItem = Rxn();
 
-  void setWalletItemModel(WalletItemModel model) {
-    walletItem.value = model;
-    logoUrl.value = _getLogoUrl(model);
-    tokenName.value = _getTokenName(model);
-    isPriceInfo.value = _isPriceInfo(model);
-    onePriceUI.value = _getOnePriceUI(model);
-    increaseValue.value = _getIncrease(model);
-    amountUI.value = _getAmount(model);
-    increaseColor.value = _getIncreaseColor(model);
-    priceUI.value = _getPriceUI(model);
-    amountTakeFee.value = _getAmountTakeFee(model);
-    amountTakeFeeUI.value = NumberFormatUtil.getNumberToCommaFromDecimals(_getAmountTakeFee(model), model.tokenInfo.decimals);
-    price.value = _getPrice(model);
-    marketCapDateTimeUI.value = _getMarketCapDateTime(model);
-    symbol.value = _getSymbol(model);
-    addRxItems([walletItem, logoUrl, tokenName, isPriceInfo, onePriceUI, increaseValue, amountUI, increaseColor, priceUI, amountTakeFee, amountTakeFeeUI, price, marketCapDateTimeUI, symbol]);
+  @override
+  void onInit() async {
+    _eventCurrency = OnEventCurrency(appCurrencySetting);
+    ever(appCurrencySetting, (Currency value) {
+      appCurrencySetting.value = value;
+    });
+    appCurrencySetting.value = await _localSaveUseCase.loadDisplayCurrency();
+    super.onInit();
   }
 
-  void setCurrencyWalletItem(WalletItemModel model) {
-    currency.value = model.currency;
-    setWalletItemModel(model);
-  }
-
-  void setCurrency(Currency currency) {
-    this.currency.value = currency;
-    walletItem.value.currency = currency;
+  @override
+  void onClose() {
+    _eventCurrency.unRegisterListener();
+    super.onClose();
   }
 
   String getPriorityRecipientType(SendModel sendModel) {
@@ -75,79 +55,68 @@ abstract class BaseCoinGetXController extends BaseGetXController {
       case WhereFromSelectMemberType.memberSearch:
         return sendModel.nickname;
       case WhereFromSelectMemberType.recent:
-        return sendModel.favoritesName.isNotEmpty ? sendModel.favoritesName : sendModel.nickname;
+        return sendModel.favoriteId != null ? sendModel.favoriteName! : sendModel.nickname;
       case WhereFromSelectMemberType.favorite:
-        return sendModel.favoritesName;
+        return sendModel.favoriteName!;
       case WhereFromSelectMemberType.address:
         return sendModel.publicKey;
     }
   }
 
-  String _getMarketCapDateTime(WalletItemModel item) {
-    return _isPriceInfo(item) ? '${item.priceInfo[currencyIndex.value].marketCapDateTimeUI} (CoinMarketCap)' : '';
+  QuoteInfoModel _getActiveQuote(WalletInfoModel wallet) {
+    return wallet.quotes!.singleWhere((quote) => quote.currency == appCurrencySetting.value.name.toUpperCase());
   }
 
-  String _getAmountTakeFee(WalletItemModel item) {
-    if (item.balance.uiAmountString == '0' || double.parse(item.balance.uiAmountString) - 0.000005 < 0) {
-      return item.balance.uiAmountString;
+  String getPercentageChange(WalletInfoModel? wallet) {
+    if (wallet == null) return '';
+    QuoteInfoModel activeQuote = _getActiveQuote(wallet);
+    return NumberFormatUtil.formatDecimalPlaces(activeQuote.percentChange1h ?? 0, 2, roundType: RoundType.floor);
+  }
+
+  String getQuoteTime(WalletInfoModel? wallet) {
+    if (wallet == null) return '';
+    QuoteInfoModel activeQuote = _getActiveQuote(wallet);
+    return '${NumberFormatUtil.formatDate(activeQuote.lastUpdated)} (CoinMarketCap)';
+  }
+
+  String getUpDownCaret(WalletInfoModel? wallet) {
+    if (wallet == null) return '';
+    QuoteInfoModel activeQuote = _getActiveQuote(wallet);
+    return (activeQuote.percentChange1h ?? 0) > 0 ? '▲' : '▼';
+  }
+
+  Color getColor(WalletInfoModel? wallet) {
+    if (wallet == null) return Colors.blueAccent;
+    QuoteInfoModel activeQuote = _getActiveQuote(wallet);
+    return (activeQuote.percentChange1h ?? 0) > 0 ? const Color.fromARGB(255, 232, 0, 0) : Colors.blueAccent;
+  }
+
+  String getOneTokenPriceString(WalletInfoModel? wallet) {
+    if (wallet == null) return '';
+    QuoteInfoModel activeQuote = _getActiveQuote(wallet);
+    return '1${walletItem.value!.symbol!} = ${currencyString.value}${NumberFormatUtil.getNumberToCommaFromCurrency(activeQuote.price!, appCurrencySetting.value)}';
+  }
+
+  String getOneTokenPrice(WalletInfoModel? wallet) {
+    if (wallet == null) return '';
+    QuoteInfoModel activeQuote = _getActiveQuote(wallet);
+    return NumberFormatUtil.getNumberToCommaFromCurrency(activeQuote.price!, appCurrencySetting.value);
+  }
+
+  String getWalletValue(WalletInfoModel? wallet) {
+    if (wallet == null) return '';
+    QuoteInfoModel activeQuote = _getActiveQuote(wallet);
+    return '${currencyString.value}${NumberFormatUtil.getNumberToCommaFromCurrency(activeQuote.price! * double.parse(NumberFormatUtil.getDecimalNumber(wallet.amount!, wallet.decimals!)), appCurrencySetting.value)}';
+  }
+
+  String getTransferableBalance(WalletInfoModel? wallet) {
+    if (wallet == null) return '0';
+    if (wallet.symbol == 'SOL') {
+      double balanceAfterFee = double.parse(wallet.uiAmountString!) - 0.000005;
+      if (balanceAfterFee < 0) return '0';
+      return balanceAfterFee.toStringAsFixed(wallet.decimals!);
+    } else {
+      return wallet.uiAmountString!;
     }
-    var takeFee = _isEZT(item) ? double.parse(item.balance.uiAmountString) : double.parse(item.balance.uiAmountString) - 0.000005;
-    return takeFee.toStringAsFixed(item.tokenInfo.decimals);
-  }
-
-  bool _isEZT(WalletItemModel item) {
-    final String symbol = item.tokenInfo.symbol;
-    return symbol == TokenType.ezt.tokenName || symbol == TokenType.stik.tokenName;
-  }
-
-  String _getAmount(WalletItemModel item) {
-    if (item.balance.amount == 0) {
-      return '0';
-    }
-    return NumberFormatUtil.getNumberToCommaFromDecimals(item.balance.amount.toString(), item.tokenInfo.decimals);
-  }
-
-  String _getLogoUrl(WalletItemModel item) {
-    return item.tokenInfo.logoUrl;
-  }
-
-  String _getTokenName(WalletItemModel item) {
-    return item.tokenInfo.name;
-  }
-
-  bool _isPriceInfo(WalletItemModel item) {
-    return item.priceInfo.isNotEmpty;
-  }
-
-  String _getSymbol(WalletItemModel item) {
-    return item.tokenInfo.symbol;
-  }
-
-  String _getOnePriceUI(WalletItemModel item) {
-    return _isPriceInfo(item) ? '1${item.tokenInfo.symbol} = ${currencyString.value}${item.priceInfo[currencyIndex.value].priceUI}' : ' $currencyString 0';
-  }
-
-  String _getIncrease(WalletItemModel item) {
-    return _isPriceInfo(item)
-        ? '${item.priceInfo[currencyIndex.value].isUp ? "+${item.priceInfo[currencyIndex.value].percentChange1hUI}" : item.priceInfo[currencyIndex.value].percentChange1hUI}%${item.priceInfo[currencyIndex.value].isUp ? '▲' : '▼'}'
-        : '';
-  }
-
-  Color _getIncreaseColor(WalletItemModel item) {
-    return _isPriceInfo(item)
-        ? item.priceInfo[currencyIndex.value].isUp
-            ? const Color.fromARGB(255, 232, 0, 0)
-            : Colors.blueAccent
-        : Colors.blueAccent;
-  }
-
-  String _getPriceUI(WalletItemModel item) {
-    return _isPriceInfo(item)
-        ? '${currencyString.value} ${NumberFormatUtil.getNumberToCommaFromCurrency(item.priceInfo[currencyIndex.value].price * double.parse(NumberFormatUtil.getDecimalNumber(item.balance.amount, item.tokenInfo.decimals)), currency.value)}'
-        : '${currencyString.value} 0';
-  }
-
-  String _getPrice(WalletItemModel item) {
-    return _isPriceInfo(item) ? '${item.priceInfo[currencyIndex.value].price}' : '0';
   }
 }

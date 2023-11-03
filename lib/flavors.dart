@@ -1,3 +1,4 @@
+import 'package:solana/solana.dart';
 import 'package:staika_app/core/constants/server_url.dart';
 
 enum Flavor {
@@ -46,4 +47,29 @@ extension FlavorKakaoSdk on Flavor {
 
 class F {
   static Flavor? appFlavor;
+
+  static SolanaClient get solanaClient {
+    switch (appFlavor) {
+      case Flavor.dev:
+        return SolanaClient(
+          rpcUrl: Uri.parse('https://api.devnet.solana.com'),
+          websocketUrl: Uri.parse('wss://api.devnet.solana.com'),
+        );
+      case Flavor.stage:
+        return SolanaClient(
+          rpcUrl: Uri.parse('https://api.devnet.solana.com'),
+          websocketUrl: Uri.parse('wss://api.devnet.solana.com'),
+        );
+      case Flavor.prod:
+        return SolanaClient(
+          rpcUrl: Uri.parse('https://api.metaplex.solana.com'),
+          websocketUrl: Uri.parse('wss://api.metaplex.solana.com'),
+        );
+      default:
+        return SolanaClient(
+          rpcUrl: Uri.parse('https://api.devnet.solana.com'),
+          websocketUrl: Uri.parse('wss://api.devnet.solana.com'),
+        );
+    }
+  }
 }

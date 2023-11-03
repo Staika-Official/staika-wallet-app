@@ -57,19 +57,18 @@ class FavoriteAddressEditController extends BaseGetXController {
   }
 
   void editToFavourite() {
-    _sendUseCase.editFavorite(_sendModel.favoritesId, walletAddress.value, favoriteName.value).then((value) {
+    _sendUseCase.editFavorite(_sendModel.favoriteId!, walletAddress.value, favoriteName.value).then((value) {
       Get.back();
       final SendModel model = SendModel(
-        publicKey: value.address,
-        userId: value.userId,
-        favoritesName: value.favoritesName,
-        email: value.email,
-        favoritesId: value.id,
-        nickname: value.nickname,
-        profileImageUrl: value.profileImageUrl,
-        isFavorite: value.favoritesName.isNotEmpty,
+        publicKey: value.address!,
+        favoriteName: value.favoriteName,
+        email: value.email!,
+        favoriteId: value.favoriteId,
+        nickname: value.nickname!,
+        profileImageUrl: value.profileImageUrl!,
+        isFavorite: value.favoriteId != null,
         whereType: WhereFromSelectMemberType.favorite,
-        viewType: value.email.isEmpty ? 2 : 3,
+        viewType: value.email == null || value.email!.isEmpty ? 2 : 3,
       );
       final AddToFavouriteCompletionEvent event = AddToFavouriteCompletionEvent(item: model, isEdit: true);
       RxEventBus.getInstance().postEvent(event);
@@ -85,7 +84,7 @@ class FavoriteAddressEditController extends BaseGetXController {
 
   void _setAddressAndName(SendModel e) {
     addressController.text = e.publicKey;
-    favoriteNameController.text = e.favoritesName;
+    favoriteNameController.text = e.favoriteName!;
     addressUpdateText(addressController.text);
     favoriteNameUpdateText(favoriteNameController.text);
   }

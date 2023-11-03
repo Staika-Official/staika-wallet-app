@@ -82,6 +82,10 @@ class LocalSaveUseCase {
     _localRepository.hiveSave(key: HiveKey.localeLanguageCode, value: value);
   }
 
+  void saveRPCRequestTime({required String dateTime}) {
+    _localRepository.hiveSave(key: HiveKey.rpcRequestTime, value: dateTime);
+  }
+
   Future<String?> loadUaaId() async {
     return await _localRepository.sharedPrefLoad(key: PrefKey.uaaId);
   }
@@ -155,6 +159,10 @@ class LocalSaveUseCase {
 
   Future<String?> loadLocaleLanguageCode() async {
     return await _localRepository.hiveLoad(key: HiveKey.localeLanguageCode);
+  }
+
+  Future<String?> loadRPCRequestTime() async {
+    return await _localRepository.hiveLoad(key: HiveKey.rpcRequestTime);
   }
 
   void removeAllData() {
