@@ -94,9 +94,9 @@ class SendCoinCompletionView extends BaseViewWidget<SendCoinCompletionController
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: <Widget>[
-                        const Text(
-                          '예상 수수료',
-                          style: TextStyle(fontSize: 16, color: Color.fromARGB(255, 123, 123, 123)),
+                        Text(
+                          Lang.current.estimated_transaction_fee,
+                          style: const TextStyle(fontSize: 16, color: Color.fromARGB(255, 123, 123, 123)),
                         ),
                         Obx(() {
                           return Text(
@@ -113,9 +113,9 @@ class SendCoinCompletionView extends BaseViewWidget<SendCoinCompletionController
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: <Widget>[
-                        const Text(
-                          '거래 후 잔고',
-                          style: TextStyle(fontSize: 16),
+                        Text(
+                          Lang.current.balance_after_transaction,
+                          style: const TextStyle(fontSize: 16),
                         ),
                         Obx(() {
                           return Text(
