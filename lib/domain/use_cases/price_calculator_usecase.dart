@@ -60,7 +60,7 @@ class PriceCalculatorUseCase {
     if (double.parse(currentValue) == 0) {
       return '0';
     }
-    return NumberFormatUtil.getNumberToCommaFromCurrency((double.parse(currentValue) * double.parse(oneTokenPrice)), currency);
+    return NumberFormatUtil.getNumberToCommaFromCurrency((double.parse(currentValue) * double.parse(oneTokenPrice.replaceAll(',', ''))), currency);
   }
 
   String balanceTransaction({required String transferableBalance, required String initAmount, required String currentValue, required int decimals}) {
