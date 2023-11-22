@@ -69,14 +69,14 @@ class WalletsUseCase extends BaseUseCase {
         tempList.add(model);
       }
       completer.complete(tempList);
-    }, error: (error) {
+    }, errorCallback: (error) {
       completer.completeError(error);
     });
 
     return completer.future;
   }
 
-  Future<List<WalletInfoModel>?> getWalletModels({Function(String err)? error}) async {
+  Future<List<WalletInfoModel>?> getWalletModels({Function(Map err)? errorCallback}) async {
     String? requestedDateTime = await _localSaveUseCase.loadRPCRequestTime();
     if (requestedDateTime != null && DateTime.now().isBefore(DateTime.parse(requestedDateTime).add(const Duration(seconds: 10)))) return null;
 
@@ -121,13 +121,13 @@ class WalletsUseCase extends BaseUseCase {
 
         completer.complete(walletList);
       },
-      error: error,
+      errorCallback: errorCallback,
     );
 
     return completer.future;
   }
 
-  Future<List<TransactionInfoModel>> getTransactionHistoryList(String symbol, Function(String err)? error) async {
+  Future<List<TransactionInfoModel>> getTransactionHistoryList(String symbol, Function(Map err)? errorCallback) async {
     final String? userId = await _localSaveUseCase.loadUaaId();
     final String? wallet = await _localSaveUseCase.loadPublicKey();
     final Completer<List<TransactionInfoModel>> completer = Completer();
@@ -140,7 +140,7 @@ class WalletsUseCase extends BaseUseCase {
       transactionHistoryList.addAll(transactionList);
 
       completer.complete(transactionHistoryList);
-    }, error: error);
+    }, errorCallback: errorCallback);
     return completer.future;
   }
 
@@ -158,8 +158,8 @@ class WalletsUseCase extends BaseUseCase {
               userId!,
               transferModel,
             ),
-        (value) => completer.complete(value), error: (error) {
-      completer.completeError(error);
+        (value) => completer.complete(value), errorCallback: (error) {
+      completer.completeError(error['errorMessage']);
     });
     return completer.future;
   }

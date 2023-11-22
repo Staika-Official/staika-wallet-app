@@ -98,14 +98,14 @@ class LoginAndOutUseCase extends BaseUseCase {
         // 기가입자
         if (tokenEntity.statusCode == ResponseStatus.success) {
           getNetWorkHelper().execute<WalletEntity>((ct) => _walletRepository.getWallet(ct, userEntity.id.toString()), (WalletEntity model) {
-            if (model.publicKey.isEmpty) {
-              completer.complete(LoginStatus.successButNotWallet);
-            }
             localSaveUseCase.saveSecretKey(value: model.secretKey);
             localSaveUseCase.savePublicKey(value: model.publicKey);
 
             completer.complete(LoginStatus.success);
-          }, error: (err) {
+          }, errorCallback: (error) {
+            if (error['errorCode'] == 'NOT_FOUND_WALLET') {
+              completer.complete(LoginStatus.successButNotWallet);
+            }
             completer.complete(LoginStatus.failed);
           });
         }
@@ -113,7 +113,7 @@ class LoginAndOutUseCase extends BaseUseCase {
         else if (tokenEntity.statusCode == ResponseStatus.created) {
           completer.complete(LoginStatus.created);
         }
-      }, error: (err) {
+      }, errorCallback: (err) {
         completer.complete(LoginStatus.failed);
       });
     }

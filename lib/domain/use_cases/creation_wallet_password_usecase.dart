@@ -93,6 +93,7 @@ class CreationWalletPasswordUseCase extends BaseUseCase {
 
   FormStatus updateConfirmPassword(String password) {
     _confirmPassword.value = password;
+    if (_password.value != _confirmPassword.value) return FormStatus.insufficient;
     return _verifyPassword(password);
   }
 

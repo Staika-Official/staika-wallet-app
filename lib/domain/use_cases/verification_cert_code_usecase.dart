@@ -21,8 +21,8 @@ class VerificationCertCodeUseCase extends BaseUseCase {
       VerificationSMSModel model = VerificationSMSModel(requestId: requestId, code: code);
       getNetWorkHelper().execute<IdentityEntity>((ct) => _repository.verifyMobileInfo(ct, userId, model), (result) {
         completer.complete(result);
-      }, error: (err) {
-        completer.completeError(err);
+      }, errorCallback: (error) {
+        completer.completeError(error);
       });
     }
     return completer.future;

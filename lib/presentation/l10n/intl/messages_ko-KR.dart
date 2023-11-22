@@ -73,6 +73,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "confirm_transfer_password":
             MessageLookupByLibrary.simpleMessage("이체 비밀번호 확인"),
         "confirmed": MessageLookupByLibrary.simpleMessage("확인했습니다"),
+        "confirmed_content":
+            MessageLookupByLibrary.simpleMessage("아래의 내용을 모두 확인했습니다."),
         "contactable_email": MessageLookupByLibrary.simpleMessage(
             "그렇다면 저희가 연락 가능한\n이메일 주소를 입력해주세요."),
         "copy_address": MessageLookupByLibrary.simpleMessage("주소 복사"),

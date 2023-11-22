@@ -37,7 +37,7 @@ class AccountActivationUseCase extends BaseUseCase {
 
         completer.complete(true);
       },
-      error: (err) {
+      errorCallback: (err) {
         completer.complete(false);
       },
     );

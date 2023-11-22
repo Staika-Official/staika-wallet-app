@@ -69,8 +69,8 @@ class VerificationCertCodeController extends BaseGetXController {
       successCallback();
       Get.until((route) => Get.currentRoute == Routes.verificationTerm);
       RxEventBus.getInstance().postEvent(SelfAuthenticationEvent());
-    }, onError: (err) {
-      sendErrorMessage(err);
+    }, onError: (error) {
+      sendErrorMessage(error['errorMessage']);
     });
   }
 
@@ -78,8 +78,8 @@ class VerificationCertCodeController extends BaseGetXController {
     _verificationMobileUseCase.sendIdentityCode(Get.arguments['model']).then((value) {
       _requestId = Get.arguments['requestId'];
       _startTimer();
-    }, onError: (err) {
-      sendErrorMessage(err);
+    }, onError: (error) {
+      sendErrorMessage(error['errorMessage']);
     });
   }
 

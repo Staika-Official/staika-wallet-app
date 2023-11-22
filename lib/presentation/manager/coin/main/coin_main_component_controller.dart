@@ -45,18 +45,18 @@ class CoinComponentController extends BaseCoinGetXController {
   }
 
   Future<void> getWallets() async {
-    _walletsUseCase.getWalletModels().then((List<WalletInfoModel>? list) {
-      if (list != null) {
-        walletList.clear();
-        walletList.addAll(list);
-      }
-    }, onError: (error) {
-      if (error == Lang.current.no_wallet_error) {
+    _walletsUseCase.getWalletModels(errorCallback: (error) {
+      if (error['errorMessage'] == Lang.current.no_wallet_error) {
         _localSaveUseCase.saveSignInStep(step: SignInStep.password);
         Get.offAllNamed(Routes.joinCreationWalletPassword);
         return;
       }
-      sendErrorMessage(error);
+      sendErrorMessage(error['errorMessage']);
+    }).then((List<WalletInfoModel>? list) {
+      if (list != null) {
+        walletList.clear();
+        walletList.addAll(list);
+      }
     });
   }
 
@@ -76,7 +76,7 @@ class CoinComponentController extends BaseCoinGetXController {
     super.onReady();
     getNetworkDataHelper().multiExecute((ct) => [getWallets(), initMemberInfo()], (resultList) {
       user.value = resultList[1];
-    }, error: (error) => sendErrorMessage(error));
+    }, errorCallback: (error) => sendErrorMessage(error['errorMessage']));
   }
 
   @override

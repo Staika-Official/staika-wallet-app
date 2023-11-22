@@ -340,6 +340,16 @@ class Lang {
     );
   }
 
+  /// `아래의 내용을 모두 확인했습니다.`
+  String get confirmed_content {
+    return Intl.message(
+      '아래의 내용을 모두 확인했습니다.',
+      name: 'confirmed_content',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `안전한 지갑 사용을 위해\n이체 비밀번호\n를 한번 확인합니다.`
   String get confirm_password_for_safety {
     return Intl.message(

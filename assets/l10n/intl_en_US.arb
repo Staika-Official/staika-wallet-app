@@ -58,6 +58,8 @@
   "@confirm": {},
   "confirmed": "Confirmed",
   "@confirmed": {},
+  "confirmed_content": "I have reviewed all the contents below.",
+  "@confirmed_content": {},
   "confirm_password_for_safety": "For the security of your wallet, \ntransfer password \nneeds to be verified.",
   "@confirm_password_for_safety": {},
   "confirm_transfer_password": "Confirm transfer password",

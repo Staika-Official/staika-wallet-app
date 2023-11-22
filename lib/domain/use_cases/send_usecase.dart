@@ -43,7 +43,7 @@ class SendUseCase extends BaseUseCase {
           tempList.add(model);
         });
         completer.complete(tempList);
-      }, error: (error) => completer.completeError(error), isOverLapCheck: false);
+      }, errorCallback: (error) => completer.completeError(error['errorMessage']), isOverLapCheck: false);
     }
 
     return completer.future;
@@ -74,7 +74,7 @@ class SendUseCase extends BaseUseCase {
         });
         completer.complete(tempList);
       },
-      error: (error) => completer.completeError(error),
+      errorCallback: (error) => completer.completeError(error['errorMessage']),
     );
 
     return completer.future;
@@ -100,7 +100,7 @@ class SendUseCase extends BaseUseCase {
         tempList.add(model);
       });
       completer.complete(tempList);
-    }, error: (error) => completer.completeError(error), isOverLapCheck: isOverLapCheck);
+    }, errorCallback: (error) => completer.completeError(error['errorMessage']), isOverLapCheck: isOverLapCheck);
     return completer.future;
   }
 
@@ -159,7 +159,7 @@ class SendUseCase extends BaseUseCase {
     final SendFavoriteModel model = SendFavoriteModel(userId: userId!, address: address, favoriteName: favoritesName);
     getNetWorkHelper().execute<WalletMemberModel>((ct) => _favoriteRepositoryImpl.postFavorite(ct, userId, model), (value) {
       completer.complete(value);
-    }, isShowProgress: true, isOverLapCheck: false, error: (error) => completer.completeError(error));
+    }, isShowProgress: true, isOverLapCheck: false, errorCallback: (error) => completer.completeError(error['errorMessage']));
     return completer.future;
   }
 
@@ -169,7 +169,7 @@ class SendUseCase extends BaseUseCase {
 
     getNetWorkHelper().execute((ct) => _favoriteRepositoryImpl.deleteFavorite(ct, userId!, id), (p0) {
       completer.complete();
-    }, isShowProgress: true, isOverLapCheck: false, error: (error) => completer.completeError(error));
+    }, isShowProgress: true, isOverLapCheck: false, errorCallback: (error) => completer.completeError(error['errorMessage']));
     return completer.future;
   }
 
@@ -177,8 +177,8 @@ class SendUseCase extends BaseUseCase {
     final Completer<WalletMemberModel> completer = Completer();
     String? userId = await LocalSaveUseCase().loadUaaId();
     final SendFavoriteModel model = SendFavoriteModel(userId: userId!, address: address, favoriteName: favoritesName);
-    getNetWorkHelper()
-        .execute<WalletMemberModel>((ct) => _favoriteRepositoryImpl.patchFavorite(ct, userId, id, model), (value) => completer.complete(value), error: (error) => completer.completeError(error));
+    getNetWorkHelper().execute<WalletMemberModel>((ct) => _favoriteRepositoryImpl.patchFavorite(ct, userId, id, model), (value) => completer.complete(value),
+        errorCallback: (error) => completer.completeError(error['errorMessage']));
     return completer.future;
   }
 }

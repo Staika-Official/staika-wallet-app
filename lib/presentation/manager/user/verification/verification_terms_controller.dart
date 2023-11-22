@@ -8,7 +8,7 @@ import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/terms_usecase.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
-class VerificationTermsController extends BaseGetXController implements OnEventListener<SelfAuthenticationEvent>{
+class VerificationTermsController extends BaseGetXController implements OnEventListener<SelfAuthenticationEvent> {
   final TermsUseCase _termsUseCase = TermsUseCase();
   final RxBool allAgreed = false.obs;
   final RxBool isRequiredAgreed = false.obs;
@@ -37,7 +37,7 @@ class VerificationTermsController extends BaseGetXController implements OnEventL
     super.onClose();
   }
 
-  void getTermsList() async{
+  void getTermsList() async {
     terms.value = await _termsUseCase.getTermsList(boardTypes: 'IDENTITY_A,IDENTITY_B,IDENTITY_C,IDENTITY_D,IDENTITY_E');
   }
 
@@ -53,8 +53,9 @@ class VerificationTermsController extends BaseGetXController implements OnEventL
     isRequiredAgreed.value = allAgreed.value;
   }
 
-  void next({Function(String)? error}) async {
-    await _termsUseCase.agreeJoinTerms(terms.map((term) => TermsHistoryModel(terms: term.title, postId: term.id, activated: term.isChecked, boardType: term.boardType)).toList(), error: error);
+  void next({Function(Map error)? errorCallback}) async {
+    await _termsUseCase.agreeJoinTerms(terms.map((term) => TermsHistoryModel(terms: term.title, postId: term.id, activated: term.isChecked, boardType: term.boardType)).toList(),
+        errorCallback: errorCallback);
     Get.toNamed(Routes.verificationName);
   }
 

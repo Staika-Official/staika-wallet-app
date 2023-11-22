@@ -20,8 +20,8 @@ class VerificationMobileUseCase extends BaseUseCase {
     } else {
       getNetWorkHelper().execute<IdentityEntity>((ct) => _repository.postMobileInfo(ct, userId, model), (entity) {
         completer.complete(entity);
-      }, error: (err) {
-        completer.completeError(err.toString());
+      }, errorCallback: (error) {
+        completer.completeError(error);
       });
     }
     return completer.future;

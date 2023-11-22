@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:get/get.dart' as getx;
 import 'package:logger/logger.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/response_status.dart';
@@ -53,6 +54,8 @@ class APIClient {
 
   requestInterceptor(RequestOptions options, RequestInterceptorHandler handler, bool needToken) async {
     var logger = Logger();
+    String headerLang = getx.Get.locale!.languageCode == 'ko' ? 'ko_KR' : 'en_US';
+    options.headers.addAll({"Accept-Language": headerLang});
     final StringBuffer buffer = StringBuffer();
     buffer.write("--> ${options.method.toUpperCase()}");
     buffer.write(" ${options.baseUrl}${options.path}");

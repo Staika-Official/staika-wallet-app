@@ -68,7 +68,7 @@ class PriceEventUseCase extends BaseUseCase {
     getNetWorkHelper().execute<EstimatedFeeInfoModel>((cancelToken) => _fee.getEstimatedFee(cancelToken, symbol, destination), (value) {
       _estimatedFeeModel.value = value;
       completer.complete(value);
-    }, error: (error) => completer.completeError(error));
+    }, errorCallback: (error) => completer.completeError(error['errorMessage']));
     return completer.future;
   }
 

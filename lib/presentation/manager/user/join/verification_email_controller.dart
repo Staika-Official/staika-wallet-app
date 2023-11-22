@@ -28,7 +28,7 @@ class VerificationEmailController extends BaseGetXController {
     useCase.sendEmail().then((waitTime) {
       RxEventBus.getInstance().postOneEvent(VerificationEmailEvent(email: email, waitTime: waitTime));
       Get.toNamed(Routes.joinVerificationEmailConfirm);
-    }, onError: (err) => sendErrorMessage(err));
+    }, onError: (error) => sendErrorMessage(error['errorMessage']));
   }
 
   @override

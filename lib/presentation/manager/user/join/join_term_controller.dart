@@ -33,9 +33,9 @@ class JoinTermController extends BaseGetXController {
     isRequiredAgreed.value = allAgreed.value;
   }
 
-  void agreeJoinTerms({Function(String)? error}) async {
+  void agreeJoinTerms({Function(Map error)? error}) async {
     if (await _termsUseCase.agreeJoinTerms(terms.map((model) => TermsHistoryModel(terms: model.title, postId: model.id, activated: model.isChecked, boardType: model.boardType)).toList(),
-        error: error)) {
+        errorCallback: error)) {
       next();
     }
   }

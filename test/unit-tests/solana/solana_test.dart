@@ -27,7 +27,8 @@ String? decrypt(String encryptedKey, String email, String password) {
     String decrypt = Encrypter(AES(key)).decrypt(encrypted, iv: iv);
     return decrypt;
   } catch (e) {
-    return null;
+    Logger().d(e);
+    return e.toString();
   }
 }
 
@@ -62,11 +63,53 @@ void main() {
   Logger _logger = Logger();
 
   String email = 'iwpark@eztechfin.co.kr';
+  String testEmail = '82mt6rd86r@privaterelay.appleid.com';
   String walletPassword = 'Eztechfin!@34';
+  String testWalletPassword = 'RES3\$@#\$!@34';
+
+  List<Map> list = [
+    {
+      'email': 'pihyohan@gmail.com',
+      'key': 'zoNfbDsECwcRhYaLrJe7r1lHZP2aJ/o+ba/1fNxghEnuC1gKC2P0aKp4HI1soSMfl1sVisheQXJiYi54fj+08mh8Bl7Br/nxNaJb9n6t0HFbC7+Y+ss3tqwVstGMcJCt',
+      'password': 'Park87016@',
+    },
+    {
+      'email': 'pihyohan@gmail.com',
+      'key': '7Ncl73+dF+yhcDDQsLzgV+UMtYxgCCOraulk4r0ozVtvVZtmuE3rCaX54r3Ywt9rxQLKhiOiANWG4vT0nHlSqUbFvz7pzk4B3qyfvgOvVEwDMC5JIFLdAn9qWzeuEoxn',
+      'password': 'Park87016@',
+    },
+    {
+      'email': 'pihyohan@gmail.com',
+      'key': 'yZJcYGBFABAspPT1qrebhF1nRdu5cPRiGtXxNNxzi1/2HH4GZFrOfI9pRO9AiCxer2UZ0L57RnNIdktufC6e3z1tc2blkcX+E7RAyUKa8QphErO53+913KwVstGMcJCt',
+      'password': 'Park87016@',
+    },
+    {
+      'email': 'pihyohan@gmail.com',
+      'key': 'zplufmdCYDJEtrXM1s2itHJQbs+NX+kUSY7UMLIH/2fXPDoJY0nUH4x4eKVqmzkf9nYL3oJgcQ1CZ059EnyV3FhzdmXxtNWnJ7tz6kCvpwBWCfGL3OtisawVstGMcJCt',
+      'password': 'Park87016@',
+    },
+    {
+      'email': 'pihyohancrypto@gmail.com',
+      'key': 'Mz2AAyzjvzh84a/BGhzViRdORYlddqMfunpVHrs2i6kc0wTksgOBEtFpxrDyO9r5aUkbEwmBVYYW8iF/mLJgPr90KXqQW0vsAV/SiB3Wl7GfrudzU1ri3EdNW98Kdlw+',
+      'password': 'Park87016@',
+    },
+    {
+      'email': 'iwpark@eztechfin.co.kr',
+      'key': 'ZI6riIDwCwO+G7Dgsc/+Uh2jkezflhMiETdM9/YsJ4RgVZmKWvBBCMuttzBcNQt4tkW9jB9vGABwQi22E+Mxl+MC8jLNeHJogKTqoI0o9aC9mG3laQIav8hj/Kpau1T1',
+      'password': 'Eztechfin!@34',
+    },
+  ];
+
+  for (Map item in list) {
+    String? decryptedSecretKey = decrypt(item['key'], item['email'], item['password']);
+    _logger.i(
+      '\ndecryptSecretKey: $decryptedSecretKey',
+    );
+  }
 
   // 암호화된 시크릿키
-  String encryptedSecretKey = encrypt(base58.encode(wallet.secretKey), email, walletPassword);
-  String? decryptedSecretKey = decrypt(encryptedSecretKey, email, walletPassword);
+  String encryptedSecretKey = encrypt(base58.encode(wallet.secretKey), testEmail, testWalletPassword);
+  String? decryptedSecretKey = decrypt(encryptedSecretKey, testEmail, testWalletPassword);
   _logger.i(
     'pub key: ${wallet.publicKey.toBase58()}'
     '\nsecret key: ${base58.encode(wallet.secretKey)}'

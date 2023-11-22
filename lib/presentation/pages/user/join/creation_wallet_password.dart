@@ -139,14 +139,17 @@ class CreationWalletPassword extends BaseViewWidget<CreationWalletPasswordContro
                   padding: const EdgeInsets.only(top: 12),
                   child: Obx(() {
                     return Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         SvgPicture.asset(controller.errorMsg.value.toAsset),
-                        Text(
-                          controller.errorMsg.value.toStr,
-                          style: const TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w500,
-                            color: Color(0xffa4a4a4),
+                        Expanded(
+                          child: Text(
+                            controller.errorMsg.value.toStr,
+                            style: const TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w500,
+                              color: Color(0xffa4a4a4),
+                            ),
                           ),
                         ),
                       ],
@@ -183,10 +186,10 @@ class CreationWalletPassword extends BaseViewWidget<CreationWalletPasswordContro
                     ),
                   ),
                   Padding(
-                    padding: EdgeInsets.only(left: 12.0),
-                    child: const Text(
-                      '아래의 내용을 모두 확인했습니다.',
-                      style: TextStyle(
+                    padding: const EdgeInsets.only(left: 12.0),
+                    child: Text(
+                      Lang.current.confirmed_content,
+                      style: const TextStyle(
                         color: Color(0xFFA3A3A3),
                         fontWeight: FontWeight.w500,
                         fontSize: 16,

@@ -77,6 +77,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "confirm_transfer_password":
             MessageLookupByLibrary.simpleMessage("Confirm transfer password"),
         "confirmed": MessageLookupByLibrary.simpleMessage("Confirmed"),
+        "confirmed_content": MessageLookupByLibrary.simpleMessage(
+            "I have reviewed all the contents below."),
         "contactable_email": MessageLookupByLibrary.simpleMessage(
             "In that case, please enter \nan email address so that we can contact you."),
         "copy_address": MessageLookupByLibrary.simpleMessage("Copy address"),

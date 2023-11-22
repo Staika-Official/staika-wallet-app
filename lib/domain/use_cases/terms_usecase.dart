@@ -14,29 +14,37 @@ class TermsUseCase extends BaseUseCase {
   final BoardPostRepositoryImpl _boardPostRepositoryImpl = BoardPostRepositoryImpl();
   final TermPostRepositoryImpl _termPostRepositoryImpl = TermPostRepositoryImpl();
 
-  Future<List<BoardPostsModel>> getTermsList({required String boardTypes, Function(String)? error}) {
+  Future<List<BoardPostsModel>> getTermsList({required String boardTypes, Function(Map error)? errorCallback}) {
     final Completer<List<BoardPostsModel>> completer = Completer();
     String lang = Get.locale!.languageCode;
 
-    getNetWorkHelper().execute<List<BoardPostsEntity>>((cancelToken) => _boardPostRepositoryImpl.getPosts(token: cancelToken, boardTypes: boardTypes, lang: lang), (list) {
-      return completer.complete(list.map((e) {
-        BoardPostsModel post = BoardPostsModel.fromJson(e.toJson());
-        post.isRequired = e.meta != 'selection';
-        return post;
-      }).toList());
-    }, error: error);
+    getNetWorkHelper().execute<List<BoardPostsEntity>>(
+      (cancelToken) => _boardPostRepositoryImpl.getPosts(token: cancelToken, boardTypes: boardTypes, lang: lang),
+      (list) {
+        return completer.complete(list.map((e) {
+          BoardPostsModel post = BoardPostsModel.fromJson(e.toJson());
+          post.isRequired = e.meta != 'selection';
+          return post;
+        }).toList());
+      },
+      errorCallback: errorCallback,
+    );
     return completer.future;
   }
 
-  Future<bool> agreeJoinTerms(List<TermsHistoryModel> list, {Function(String)? error}) async {
+  Future<bool> agreeJoinTerms(List<TermsHistoryModel> list, {Function(Map error)? errorCallback}) async {
     final Completer<bool> completer = Completer();
     String? id = await LocalSaveUseCase().loadUaaId();
     if (id == null) {
       completer.complete(false);
     } else {
-      getNetWorkHelper().execute<TermsHistoryEntity>((ct) => _termPostRepositoryImpl.postTerms(cancelToken: ct, userId: id, termsHistoryList: list), (result) {
-        completer.complete(result.effectedCount == list.length);
-      }, error: error);
+      getNetWorkHelper().execute<TermsHistoryEntity>(
+        (ct) => _termPostRepositoryImpl.postTerms(cancelToken: ct, userId: id, termsHistoryList: list),
+        (result) {
+          completer.complete(result.effectedCount == list.length);
+        },
+        errorCallback: errorCallback,
+      );
     }
     return completer.future;
   }

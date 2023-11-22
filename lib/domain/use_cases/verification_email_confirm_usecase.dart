@@ -93,8 +93,8 @@ class VerificationEmailConfirmUseCase extends BaseUseCase {
                 localSaveUseCase.saveProviders(providers: userEntity.provider);
                 completer.complete(tokenEntity.statusCode);
               },
-              error: (err) {
-                completer.completeError(err);
+              errorCallback: (error) {
+                completer.completeError(error);
               },
             );
             break;
@@ -103,8 +103,8 @@ class VerificationEmailConfirmUseCase extends BaseUseCase {
             break;
         }
       },
-      error: (err) {
-        completer.completeError(err);
+      errorCallback: (error) {
+        completer.completeError(error);
       },
     );
     return completer.future;

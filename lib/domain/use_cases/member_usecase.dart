@@ -36,7 +36,7 @@ class MemberUseCase extends BaseUseCase {
     String? id = await _localSaveUseCase.loadUaaId();
     getNetWorkHelper().execute<MemberUserEntity>((cancelToken) => _memberUserImpl.getMemberInfo(cancelToken, id ?? ""), (user) {
       return completer.complete(MemberUserModel.fromJson(user.toJson()));
-    }, error: (error) => completer.completeError(error));
+    }, errorCallback: (error) => completer.completeError(error['errorMessage']));
     return completer.future;
   }
 
@@ -50,8 +50,8 @@ class MemberUseCase extends BaseUseCase {
           completer.complete(user);
         },
         isOverLapCheck: false,
-        error: (errMsg) {
-          completer.completeError(errMsg);
+        errorCallback: (error) {
+          completer.completeError(error['errorMessage']);
         });
     return completer.future;
   }
@@ -60,7 +60,7 @@ class MemberUseCase extends BaseUseCase {
     final Completer<MemberUserEntity> completer = Completer();
     getNetWorkHelper().execute<MemberUserEntity>((cancelToken) => _accountRepoImpl.postProfileImage(cancelToken, user.id.toString(), file), (user) {
       completer.complete(user);
-    }, error: (error) => completer.completeError(error));
+    }, errorCallback: (error) => completer.completeError(error['errorMessage']));
     return completer.future;
   }
 
@@ -71,7 +71,8 @@ class MemberUseCase extends BaseUseCase {
       completer.completeError(Lang.current.no_device_id);
     }
     SignOutSocialModel model = SignOutSocialModel(deviceId: deviceId!);
-    getNetWorkHelper().execute<void>((cancelToken) => _accountRepoImpl.signOut(cancelToken, model), (isSuccess) => completer.complete(), error: (error) => completer.completeError(error));
+    getNetWorkHelper()
+        .execute<void>((cancelToken) => _accountRepoImpl.signOut(cancelToken, model), (isSuccess) => completer.complete(), errorCallback: (error) => completer.completeError(error['errorMessage']));
     return completer.future;
   }
 }

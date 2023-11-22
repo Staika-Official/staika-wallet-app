@@ -54,7 +54,7 @@ class VerificationEmailConfirmController extends BaseGetXController implements O
       } else if (statusCode == ResponseStatus.success) {
         Get.offAndToNamed(Routes.joinFinish);
       }
-    }, onError: (error) => sendErrorMessage(error));
+    }, onError: (error) => sendErrorMessage(error['errorMessage']));
   }
 
   @override

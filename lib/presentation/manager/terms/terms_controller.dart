@@ -51,8 +51,8 @@ class TermsController extends BaseGetXController {
     agreeMarketing.value = userModel.marketingChecked;
   }
 
-  void toggleSwitch(val, {Function(String)? error}) async {
+  void toggleSwitch(val, {Function(Map error)? errorCallback}) async {
     agreeMarketing.value = val;
-    await _termsUseCase.agreeJoinTerms([TermsHistoryModel(terms: term.value.title, postId: term.value.id, activated: val, boardType: term.value.boardType)], error: error);
+    await _termsUseCase.agreeJoinTerms([TermsHistoryModel(terms: term.value.title, postId: term.value.id, activated: val, boardType: term.value.boardType)], errorCallback: errorCallback);
   }
 }

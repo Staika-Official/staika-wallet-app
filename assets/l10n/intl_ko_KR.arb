@@ -58,6 +58,8 @@
   "@confirm": {},
   "confirmed": "확인했습니다",
   "@confirmed": {},
+  "confirmed_content": "아래의 내용을 모두 확인했습니다.",
+  "@confirmed_content": {},
   "confirm_password_for_safety": "안전한 지갑 사용을 위해\n이체 비밀번호\n를 한번 확인합니다.",
   "@confirm_password_for_safety": {},
   "confirm_transfer_password": "이체 비밀번호 확인",
