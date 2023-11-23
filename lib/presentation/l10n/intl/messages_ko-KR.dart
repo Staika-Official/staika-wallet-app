@@ -52,6 +52,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "사진을 변경하시려면 사진 접근을 허용해주세요.\n지금 설정 하시겠습니까?"),
         "asset_management_with_staika": MessageLookupByLibrary.simpleMessage(
             "회원가입이 완료 되었습니다. 이제 스타이카와 함께 편안한\n디지털 자산관리를 시작해보세요."),
+        "backup_key": MessageLookupByLibrary.simpleMessage("비공개키 백업하기"),
         "balance": MessageLookupByLibrary.simpleMessage("잔액"),
         "balance_after_transaction":
             MessageLookupByLibrary.simpleMessage("거래 후 잔고"),
@@ -78,6 +79,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "contactable_email": MessageLookupByLibrary.simpleMessage(
             "그렇다면 저희가 연락 가능한\n이메일 주소를 입력해주세요."),
         "copy_address": MessageLookupByLibrary.simpleMessage("주소 복사"),
+        "copy_clipboard": MessageLookupByLibrary.simpleMessage("클립보드 복사"),
         "creating_wallet":
             MessageLookupByLibrary.simpleMessage("지갑을 만들고 있습니다."),
         "currency_dollar": m0,
@@ -129,10 +131,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "identity_verification_completed":
             MessageLookupByLibrary.simpleMessage("본인인증이 완료되었습니다."),
         "in_use": MessageLookupByLibrary.simpleMessage("사용중"),
+        "incorrect_password":
+            MessageLookupByLibrary.simpleMessage("비밀번호가 틀렸습니다."),
         "insufficient_char":
             MessageLookupByLibrary.simpleMessage("3자 이상 입력해주세요."),
         "insufficient_fee":
             MessageLookupByLibrary.simpleMessage("수수료 부족으로 진행할 수 없습니다. "),
+        "key_copied": MessageLookupByLibrary.simpleMessage("복사했습니다."),
         "later": MessageLookupByLibrary.simpleMessage("나중에"),
         "locked_up_token_no_detail":
             MessageLookupByLibrary.simpleMessage("토큰 락업은 상세 정보를 제공하지 않습니다."),
@@ -157,6 +162,10 @@ class MessageLookup extends MessageLookupByLibrary {
             "앱을 원활하게 사용하기 위해서\n업데이트가 필요합니다."),
         "need_verification":
             MessageLookupByLibrary.simpleMessage("본인인증이 필요합니다"),
+        "never_share_key":
+            MessageLookupByLibrary.simpleMessage("비공개키를 절대 공유하지 마세요!"),
+        "never_share_key_desc": MessageLookupByLibrary.simpleMessage(
+            "누군가 귀하의 비공개키를 알면 귀하의 계정을\n완벽하게 제어할 수 있습니다."),
         "news_event_notification":
             MessageLookupByLibrary.simpleMessage("신규 앱 & 이벤트 알림"),
         "next": MessageLookupByLibrary.simpleMessage("다음"),

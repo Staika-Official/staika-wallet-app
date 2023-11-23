@@ -216,6 +216,10 @@ class Preferences extends BaseViewWidget<PreferenceController> {
                 //   title: '알림',
                 //   onTap: () => Get.toNamed(Routes.preferenceNotificationAlert),
                 // ),
+                PreferenceItem(
+                  title: Lang.current.backup_key,
+                  onTap: () => Get.toNamed(Routes.preferenceSeedBackup),
+                ),
               ],
             ),
           ),

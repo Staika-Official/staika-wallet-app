@@ -56,6 +56,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "To change the photo, please grant photo access. \nWould you like to do it now?"),
         "asset_management_with_staika": MessageLookupByLibrary.simpleMessage(
             "Now you can start comfortable \ndigital asset management with Staika."),
+        "backup_key":
+            MessageLookupByLibrary.simpleMessage("Private Key Backup"),
         "balance": MessageLookupByLibrary.simpleMessage("Balance"),
         "balance_after_transaction":
             MessageLookupByLibrary.simpleMessage("Balance after transaction"),
@@ -82,6 +84,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "contactable_email": MessageLookupByLibrary.simpleMessage(
             "In that case, please enter \nan email address so that we can contact you."),
         "copy_address": MessageLookupByLibrary.simpleMessage("Copy address"),
+        "copy_clipboard":
+            MessageLookupByLibrary.simpleMessage("Copy to Clipbaord"),
         "creating_wallet":
             MessageLookupByLibrary.simpleMessage("Creating a wallet."),
         "currency_dollar": m0,
@@ -138,10 +142,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "identity_verification_completed": MessageLookupByLibrary.simpleMessage(
             "Identity verification is complete."),
         "in_use": MessageLookupByLibrary.simpleMessage("In use"),
+        "incorrect_password":
+            MessageLookupByLibrary.simpleMessage("Password is incorrect"),
         "insufficient_char": MessageLookupByLibrary.simpleMessage(
             "Please enter at least 3 characters."),
         "insufficient_fee": MessageLookupByLibrary.simpleMessage(
             "Insufficient fees. Cannot proceed."),
+        "key_copied": MessageLookupByLibrary.simpleMessage("Copied"),
         "later": MessageLookupByLibrary.simpleMessage("Later"),
         "locked_up_token_no_detail": MessageLookupByLibrary.simpleMessage(
             "Token lockup does not provide detailed information."),
@@ -169,6 +176,10 @@ class MessageLookup extends MessageLookupByLibrary {
             "Update is needed for\nsmooth app usage."),
         "need_verification":
             MessageLookupByLibrary.simpleMessage("Verification is required."),
+        "never_share_key": MessageLookupByLibrary.simpleMessage(
+            "Never share your private key!"),
+        "never_share_key_desc": MessageLookupByLibrary.simpleMessage(
+            "If someone knows your private key,\nthey can have complete control of your account."),
         "news_event_notification": MessageLookupByLibrary.simpleMessage(
             "New app & event notification"),
         "next": MessageLookupByLibrary.simpleMessage("Next"),

@@ -72,7 +72,7 @@ class SendCoinCompletionView extends BaseViewWidget<SendCoinCompletionController
                         ),
                         const SizedBox(width: 6),
                         Text(
-                          '${controller.sendCoin.value} ${controller.priceEvent.value.walletItem.symbol!}',
+                          '${controller.sendCoin.value} ${controller.priceEvent.value.walletItem.symbol ?? ''}',
                           style: const TextStyle(fontSize: 26),
                         ),
                       ],

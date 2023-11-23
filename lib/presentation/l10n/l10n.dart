@@ -210,6 +210,16 @@ class Lang {
     );
   }
 
+  /// `비공개키 백업하기`
+  String get backup_key {
+    return Intl.message(
+      '비공개키 백업하기',
+      name: 'backup_key',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `잔액`
   String get balance {
     return Intl.message(
@@ -385,6 +395,16 @@ class Lang {
     return Intl.message(
       '주소 복사',
       name: 'copy_address',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `클립보드 복사`
+  String get copy_clipboard {
+    return Intl.message(
+      '클립보드 복사',
+      name: 'copy_clipboard',
       desc: '',
       args: [],
     );
@@ -732,6 +752,16 @@ class Lang {
     );
   }
 
+  /// `비밀번호가 틀렸습니다.`
+  String get incorrect_password {
+    return Intl.message(
+      '비밀번호가 틀렸습니다.',
+      name: 'incorrect_password',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `3자 이상 입력해주세요.`
   String get insufficient_char {
     return Intl.message(
@@ -757,6 +787,16 @@ class Lang {
     return Intl.message(
       '사용중',
       name: 'in_use',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `복사했습니다.`
+  String get key_copied {
+    return Intl.message(
+      '복사했습니다.',
+      name: 'key_copied',
       desc: '',
       args: [],
     );
@@ -937,6 +977,26 @@ class Lang {
     return Intl.message(
       '본인인증이 필요합니다',
       name: 'need_verification',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `비공개키를 절대 공유하지 마세요!`
+  String get never_share_key {
+    return Intl.message(
+      '비공개키를 절대 공유하지 마세요!',
+      name: 'never_share_key',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `누군가 귀하의 비공개키를 알면 귀하의 계정을\n완벽하게 제어할 수 있습니다.`
+  String get never_share_key_desc {
+    return Intl.message(
+      '누군가 귀하의 비공개키를 알면 귀하의 계정을\n완벽하게 제어할 수 있습니다.',
+      name: 'never_share_key_desc',
       desc: '',
       args: [],
     );

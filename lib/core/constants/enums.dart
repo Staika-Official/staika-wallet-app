@@ -148,7 +148,7 @@ enum ErrorViewType { normal, confirm }
 
 enum TokenType { sol, stik }
 
-enum Currency { krw, usd }
+enum Currency { usd, krw }
 
 //TODO. 삭제
 enum TransactionType { inbound, outbound, fee }

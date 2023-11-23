@@ -20,6 +20,7 @@ import 'package:staika_app/presentation/pages/preference/index.dart';
 import 'package:staika_app/presentation/pages/preference/my_page.dart';
 import 'package:staika_app/presentation/pages/preference/my_page_edit.dart';
 import 'package:staika_app/presentation/pages/preference/notification_alert.dart';
+import 'package:staika_app/presentation/pages/preference/seed_backup.dart';
 import 'package:staika_app/presentation/pages/preference/select_currency.dart';
 import 'package:staika_app/presentation/pages/preference/select_language.dart';
 import 'package:staika_app/presentation/pages/terms/index.dart';
@@ -65,6 +66,7 @@ class Routes {
   static const String preferenceLanguage = '/preferences/language';
   static const String preferenceCurrency = '/preferences/currency';
   static const String preferenceFavourite = '/preferences/favourite';
+  static const String preferenceSeedBackup = '/preferences/seed_backup';
   static const String preferenceFavouriteTabView = '/preferences/favourite/tab_view';
   static const String preferenceNotificationAlert = '/preferences/notification';
   static const String preferenceBoard = '/preferences/board/:boardType';
@@ -115,6 +117,7 @@ class Routes {
     GetPage(name: Routes.preferenceLanguage, page: () => _flavorBanner(child: SelectLanguage(), show: getShowPage())),
     GetPage(name: Routes.preferenceCurrency, page: () => _flavorBanner(child: SelectCurrency(), show: getShowPage())),
     GetPage(name: Routes.preferenceFavourite, page: () => _flavorBanner(child: Favourite(), show: getShowPage())),
+    GetPage(name: Routes.preferenceSeedBackup, page: () => _flavorBanner(child: SeedBackup(), show: getShowPage())),
     GetPage(name: Routes.preferenceBoard, page: () => _flavorBanner(child: AccordionBoard(), show: getShowPage())),
     GetPage(name: Routes.preferenceNotificationAlert, page: () => _flavorBanner(child: NotificationAlert(), show: getShowPage())),
     GetPage(name: Routes.myPage, page: () => _flavorBanner(child: MyPage(), show: getShowPage())),
