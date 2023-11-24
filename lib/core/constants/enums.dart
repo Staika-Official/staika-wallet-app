@@ -142,6 +142,7 @@ enum LoginStatus {
   terminationRequested,
   terminationCompleted,
   alreadyConnectedDevice,
+  termsNotAgreed,
 }
 
 enum ErrorViewType { normal, confirm }

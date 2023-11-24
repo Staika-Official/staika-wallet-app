@@ -360,6 +360,16 @@ class Lang {
     );
   }
 
+  /// `비밀번호 등록 전에 꼭 확인하세요!`
+  String get confirm_password_before_create {
+    return Intl.message(
+      '비밀번호 등록 전에 꼭 확인하세요!',
+      name: 'confirm_password_before_create',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `안전한 지갑 사용을 위해\n이체 비밀번호\n를 한번 확인합니다.`
   String get confirm_password_for_safety {
     return Intl.message(
@@ -1262,6 +1272,16 @@ class Lang {
     );
   }
 
+  /// `위 내용을 인지했다면 ‘확인했습니다’를 입력해주세요`
+  String get please_enter_confirmed {
+    return Intl.message(
+      '위 내용을 인지했다면 ‘확인했습니다’를 입력해주세요',
+      name: 'please_enter_confirmed',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `개인정보 처리방침`
   String get privacy_policy {
     return Intl.message(
@@ -1562,10 +1582,10 @@ class Lang {
     );
   }
 
-  /// `스타이카 월렛은\n탈중앙화 지갑\n이에요. \n이체 비밀번호\n는 "개인키"이므로 사용자 기기에만 저장되고 관련 정보를 중앙에 일체 저장하지 않고 있어요. \n등록한 이체 비밀번호를 꼭 안전한 곳에 기록하여 보관해주세요!`
+  /// `스타이카 월렛은 탈중앙화 지갑이에요. \n이체 비밀번호는 "개인키"이므로 저희 서비스에서는 일체 저장하지 않고 있어요.\n이체 비밀번호를 분실할 시, 계정을 복구할 수 없어요.\n이체 비밀번호를 꼭 안전한 곳에 기록하여 보관해주세요!`
   String get staika_wallet_decentralised_password_not_saved {
     return Intl.message(
-      '스타이카 월렛은\n탈중앙화 지갑\n이에요. \n이체 비밀번호\n는 "개인키"이므로 사용자 기기에만 저장되고 관련 정보를 중앙에 일체 저장하지 않고 있어요. \n등록한 이체 비밀번호를 꼭 안전한 곳에 기록하여 보관해주세요!',
+      '스타이카 월렛은 탈중앙화 지갑이에요. \n이체 비밀번호는 "개인키"이므로 저희 서비스에서는 일체 저장하지 않고 있어요.\n이체 비밀번호를 분실할 시, 계정을 복구할 수 없어요.\n이체 비밀번호를 꼭 안전한 곳에 기록하여 보관해주세요!',
       name: 'staika_wallet_decentralised_password_not_saved',
       desc: '',
       args: [],

@@ -17,7 +17,7 @@ import 'package:staika_app/presentation/manager/common/base_get_controller.dart'
 abstract class BaseCoinGetXController extends BaseGetXController {
   final LocalSaveUseCase _localSaveUseCase = LocalSaveUseCase();
   late OnEventCurrency _eventCurrency;
-  final Rx<Currency> appCurrencySetting = Rx(Currency.krw);
+  final Rx<Currency> appCurrencySetting = Get.locale?.languageCode == 'ko' ? Rx(Currency.krw) : Rx(Currency.usd);
   RxInt get currencyIndex {
     return RxInt(Currency.values.indexOf(appCurrencySetting.value));
   }

@@ -74,6 +74,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "commission": MessageLookupByLibrary.simpleMessage("Commission"),
         "complete": MessageLookupByLibrary.simpleMessage("Completed"),
         "confirm": MessageLookupByLibrary.simpleMessage("Confirm"),
+        "confirm_password_before_create": MessageLookupByLibrary.simpleMessage(
+            "Warning before registering password"),
         "confirm_password_for_safety": MessageLookupByLibrary.simpleMessage(
             "For the security of your wallet, \ntransfer password \nneeds to be verified."),
         "confirm_transfer_password":
@@ -222,6 +224,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "please_check":
             MessageLookupByLibrary.simpleMessage("Please, make sure to check!"),
         "please_confirm": MessageLookupByLibrary.simpleMessage("Please check"),
+        "please_enter_confirmed": MessageLookupByLibrary.simpleMessage(
+            "Please enter \'confirmed\' if you have acknowledged"),
         "privacy_policy":
             MessageLookupByLibrary.simpleMessage("Privacy Policy"),
         "proceed_account_restoration": MessageLookupByLibrary.simpleMessage(
@@ -270,7 +274,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "sns_login": MessageLookupByLibrary.simpleMessage("SNS login"),
         "staika_wallet_decentralised_password_not_saved":
             MessageLookupByLibrary.simpleMessage(
-                "Staika Wallet is a \ndecentralized wallet.\n \nThe transfer password\nis a \"private key\" and is only stored on the user\'s device, with no related information stored centrally. \nPlease be sure to record and store the registered transfer password in a secure place!"),
+                "Staika Wallet is a decentralized wallet.\nThe transfer password is a \"private key\" and is not stored anywhere in our service. \nThe wallet cannot be restored once password is lost.\nPlease be sure to record and store the transfer password in a secure place!"),
         "start": MessageLookupByLibrary.simpleMessage("Start"),
         "start_staika":
             MessageLookupByLibrary.simpleMessage("Start with Staika"),

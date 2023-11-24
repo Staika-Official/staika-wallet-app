@@ -1,3 +1,4 @@
+import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/services.dart';
 import 'package:staika_app/data/repositories/local_repository.dart';
@@ -133,7 +134,7 @@ class LocalSaveUseCase {
   }
 
   Future<Currency> loadDisplayCurrency() async {
-    return Currency.values.byName((await _localRepository.sharedPrefLoad(key: PrefKey.currency)) ?? Currency.krw.name);
+    return Currency.values.byName((await _localRepository.sharedPrefLoad(key: PrefKey.currency)) ?? (Get.locale?.languageCode == 'ko' ? Currency.krw.name : Currency.usd.name));
   }
 
   Future<bool> loadAlreadyAccessedPermissionOfCamera() async {

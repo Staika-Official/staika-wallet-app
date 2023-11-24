@@ -17,10 +17,10 @@ import 'package:staika_app/presentation/pages/event/event_invitation.dart';
 import 'package:staika_app/presentation/pages/preference/accordion_board.dart';
 import 'package:staika_app/presentation/pages/preference/favorite.dart';
 import 'package:staika_app/presentation/pages/preference/index.dart';
+import 'package:staika_app/presentation/pages/preference/key_backup.dart';
 import 'package:staika_app/presentation/pages/preference/my_page.dart';
 import 'package:staika_app/presentation/pages/preference/my_page_edit.dart';
 import 'package:staika_app/presentation/pages/preference/notification_alert.dart';
-import 'package:staika_app/presentation/pages/preference/seed_backup.dart';
 import 'package:staika_app/presentation/pages/preference/select_currency.dart';
 import 'package:staika_app/presentation/pages/preference/select_language.dart';
 import 'package:staika_app/presentation/pages/terms/index.dart';
@@ -117,7 +117,7 @@ class Routes {
     GetPage(name: Routes.preferenceLanguage, page: () => _flavorBanner(child: SelectLanguage(), show: getShowPage())),
     GetPage(name: Routes.preferenceCurrency, page: () => _flavorBanner(child: SelectCurrency(), show: getShowPage())),
     GetPage(name: Routes.preferenceFavourite, page: () => _flavorBanner(child: Favourite(), show: getShowPage())),
-    GetPage(name: Routes.preferenceSeedBackup, page: () => _flavorBanner(child: SeedBackup(), show: getShowPage())),
+    GetPage(name: Routes.preferenceSeedBackup, page: () => _flavorBanner(child: KeyBackup(), show: getShowPage())),
     GetPage(name: Routes.preferenceBoard, page: () => _flavorBanner(child: AccordionBoard(), show: getShowPage())),
     GetPage(name: Routes.preferenceNotificationAlert, page: () => _flavorBanner(child: NotificationAlert(), show: getShowPage())),
     GetPage(name: Routes.myPage, page: () => _flavorBanner(child: MyPage(), show: getShowPage())),

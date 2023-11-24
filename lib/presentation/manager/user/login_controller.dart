@@ -56,6 +56,10 @@ class LoginController extends BaseGetXController {
           localSaveUseCase.saveSignInStep(step: SignInStep.password);
           Get.offAllNamed(Routes.joinCreationWalletPassword);
           break;
+        case LoginStatus.termsNotAgreed:
+          localSaveUseCase.saveSignInStep(step: SignInStep.terms);
+          Get.offAllNamed(Routes.joinTerms);
+          break;
       }
       completer.complete(false);
     }, onError: (error) {

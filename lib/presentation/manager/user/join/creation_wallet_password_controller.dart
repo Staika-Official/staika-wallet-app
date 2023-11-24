@@ -3,6 +3,7 @@ import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/creation_wallet_password_usecase.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
 class CreationWalletPasswordController extends BaseGetXController {
@@ -11,7 +12,7 @@ class CreationWalletPasswordController extends BaseGetXController {
 
   final Rx<FormStatus> passwordFormStatus = Rx(FormStatus.empty);
   final Rx<FormStatus> confirmPasswordFormStatus = Rx(FormStatus.empty);
-  final RxBool hasCheckedWarning = RxBool(false);
+  final RxBool hasConfirmed = RxBool(false);
   final RxBool isEnableNext = false.obs;
   final Rx<ErrorStatus> errorMsg = Rx(ErrorStatus.basic);
   final RxBool isOneTime = false.obs;
@@ -54,8 +55,8 @@ class CreationWalletPasswordController extends BaseGetXController {
     confirmPasswordFormStatus.value = _useCase.updateConfirmPassword(password);
   }
 
-  toggleWarningCheckbox() {
-    hasCheckedWarning.value = !hasCheckedWarning.value;
+  updateConfirmation(String confirmation) {
+    hasConfirmed.value = confirmation == Lang.current.confirmed.toLowerCase();
   }
 
   void nextStep() {

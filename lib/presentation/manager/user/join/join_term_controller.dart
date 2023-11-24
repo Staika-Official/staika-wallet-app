@@ -44,7 +44,6 @@ class JoinTermController extends BaseGetXController {
     SignInStep step = SignInStep.password;
     String routeName = Routes.joinVerificationEmail;
     switch (AuthService.to.socialType.value) {
-      case SocialType.empty:
       case SocialType.test:
         routeName = Routes.joinVerificationEmail;
         break;
@@ -60,6 +59,7 @@ class JoinTermController extends BaseGetXController {
           );
         }
         break;
+      case SocialType.empty:
       case SocialType.google:
         step = SignInStep.password;
         routeName = Routes.joinCreationWalletPassword;

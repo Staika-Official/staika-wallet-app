@@ -7,7 +7,7 @@ import 'package:staika_app/domain/use_cases/verification_private_key_usecase.dar
 import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
-class SeedBackupController extends BaseGetXController {
+class KeyBackupController extends BaseGetXController {
   final LocalSaveUseCase _localSaveUseCase = LocalSaveUseCase();
   final VerificationPrivateKeyUseCase _verificationPrivateKeyUseCase = VerificationPrivateKeyUseCase();
   final TextEditingController passwordController = TextEditingController();

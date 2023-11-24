@@ -14,6 +14,7 @@ import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/domain/use_cases/member_usecase.dart';
 import 'package:staika_app/domain/use_cases/wallets_usecase.dart';
+import 'package:staika_app/presentation/common/number_format.dart';
 import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/base_coin_controller.dart';
 
@@ -35,7 +36,12 @@ class CoinComponentController extends BaseCoinGetXController {
     return RxBool(appCurrencySetting.value.name == 'krw');
   }
 
-  final RxString currentSumPriceUI = RxString('0');
+  RxString get currentSumPriceUI {
+    double sum = walletList.fold(0, (previousValue, WalletInfoModel token) => previousValue + (double.parse(token.uiAmountString!) * token.quotes![currencyIndex.value].price!));
+    print(sum);
+    return RxString(NumberFormatUtil.getNumberToCommaFromCurrency(sum, appCurrencySetting.value));
+  }
+
   late OnEventMemberUserModel _eventMemberUserModel;
   late OnEventSendCompletion _onEventSendCompletion;
 

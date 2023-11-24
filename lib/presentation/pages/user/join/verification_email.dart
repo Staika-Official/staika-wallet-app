@@ -69,7 +69,7 @@ class VerificationEmail extends BaseViewWidget<VerificationEmailController> {
                         ),
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      hintText: Lang.current.contactable_email,
+                      hintText: Lang.current.email_address,
                       hintStyle: const TextStyle(
                         color: Color(0xffcfcfcf),
                         fontSize: 20,

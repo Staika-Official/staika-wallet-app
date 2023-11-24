@@ -10,6 +10,7 @@ import 'package:staika_app/data/models/send_transfer_model.dart';
 import 'package:staika_app/data/models/sign_in_social_model.dart';
 import 'package:staika_app/data/models/sign_out_social_model.dart';
 import 'package:staika_app/data/models/sign_up_verify_email_model.dart';
+import 'package:staika_app/data/models/terms_history_item_model.dart';
 import 'package:staika_app/data/models/terms_history_model.dart';
 import 'package:staika_app/data/models/token_info_model.dart';
 import 'package:staika_app/data/models/transaction_info_model.dart';
@@ -163,6 +164,10 @@ abstract class RestClient {
   /// 1.2 이용약관 히스토리 등록
   @POST("/api/terms-histories/users/{userId}")
   Future<TermsHistoryEntity> postTerms(@CancelRequest() CancelToken cancelToken, @Path() String userId, @Body() List<TermsHistoryModel> termsHistoryList);
+
+  /// 1.3 이용약관 히스토리 조회
+  @GET("/api/terms-histories/users/{userId}/WALLET")
+  Future<List<TermsHistoryItemModel>> getTermsHistory(@CancelRequest() CancelToken cancelToken, @Path() String userId);
 
   /// 1.2.4 인증코드 메일 발송
   @POST("/api/sign-up/post-email")

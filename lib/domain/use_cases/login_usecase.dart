@@ -6,13 +6,16 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/response_status.dart';
 import 'package:staika_app/data/models/sign_in_social_model.dart';
+import 'package:staika_app/data/models/terms_history_item_model.dart';
 import 'package:staika_app/data/repositories/login_repo_impl.dart';
+import 'package:staika_app/data/repositories/term_repo_impl.dart';
 import 'package:staika_app/data/repositories/uaa_repo_impl.dart';
 import 'package:staika_app/data/repositories/wallets_repo_impl.dart';
 import 'package:staika_app/domain/entity/token_entity.dart';
 import 'package:staika_app/domain/entity/uaa_user_entity.dart';
 import 'package:staika_app/domain/entity/wallet_entity.dart';
 import 'package:staika_app/domain/repositories/login_repo.dart';
+import 'package:staika_app/domain/repositories/term_repo.dart';
 import 'package:staika_app/domain/repositories/wallets_repo.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
@@ -22,6 +25,7 @@ class LoginAndOutUseCase extends BaseUseCase {
   final LoginRepository repository = LoginRepositoryImpl();
   final UaaAccountRepoImpl _uaaAccountRepo = UaaAccountRepoImpl();
   final WalletRepository _walletRepository = WalletRepositoryImpl();
+  final TermPostRepository _termPostRepository = TermPostRepositoryImpl();
 
   String? _savedToken;
 
@@ -65,7 +69,7 @@ class LoginAndOutUseCase extends BaseUseCase {
           platform: Platform.isAndroid ? 'Android' : 'iOS',
           forceLogin: forceLogin);
 
-      getNetWorkHelper().syncExecute2<TokenEntity, UserEntity>((ct) => repository.sendToken(ct, signInSocialModel), (ct, tokenEntity) {
+      getNetWorkHelper().syncExecute3<TokenEntity, UserEntity, bool>((ct) => repository.sendToken(ct, signInSocialModel), (ct, tokenEntity) {
         localSaveUseCase.saveAccessToken(accessToken: tokenEntity.accessToken);
         localSaveUseCase.saveRefreshToken(refreshToken: tokenEntity.refreshToken);
 
@@ -86,7 +90,9 @@ class LoginAndOutUseCase extends BaseUseCase {
         }
         completer.future;
         return Future.delayed(const Duration());
-      }, (tokenEntity, userEntity) async {
+      }, (ct, tokenEntity, userEntity) async {
+        return await validateTermsAgreement(userEntity.id.toString());
+      }, (tokenEntity, userEntity, agreedToTerms) async {
         // 아이디, 이메일, 프로바이더, 인증여부 저장
         localSaveUseCase.saveUaaID(id: userEntity.id.toString());
         localSaveUseCase.saveNickname(nickname: userEntity.nickname);
@@ -97,17 +103,22 @@ class LoginAndOutUseCase extends BaseUseCase {
 
         // 기가입자
         if (tokenEntity.statusCode == ResponseStatus.success) {
-          getNetWorkHelper().execute<WalletEntity>((ct) => _walletRepository.getWallet(ct, userEntity.id.toString()), (WalletEntity model) {
-            localSaveUseCase.saveSecretKey(value: model.secretKey);
-            localSaveUseCase.savePublicKey(value: model.publicKey);
+          if (!agreedToTerms) {
+            completer.complete(LoginStatus.termsNotAgreed);
+          } else {
+            getNetWorkHelper().execute<WalletEntity>((ct) => _walletRepository.getWallet(ct, userEntity.id.toString()), (WalletEntity model) async {
+              localSaveUseCase.saveSecretKey(value: model.secretKey);
+              localSaveUseCase.savePublicKey(value: model.publicKey);
 
-            completer.complete(LoginStatus.success);
-          }, errorCallback: (error) {
-            if (error['errorCode'] == 'NOT_FOUND_WALLET') {
-              completer.complete(LoginStatus.successButNotWallet);
-            }
-            completer.complete(LoginStatus.failed);
-          });
+              completer.complete(LoginStatus.success);
+            }, errorCallback: (error) {
+              if (error['errorCode'] == 'NOT_FOUND_WALLET') {
+                completer.complete(LoginStatus.successButNotWallet);
+              } else {
+                completer.complete(LoginStatus.failed);
+              }
+            });
+          }
         }
         // 최초 생성
         else if (tokenEntity.statusCode == ResponseStatus.created) {
@@ -117,6 +128,26 @@ class LoginAndOutUseCase extends BaseUseCase {
         completer.complete(LoginStatus.failed);
       });
     }
+    return completer.future;
+  }
+
+  Future<bool> validateTermsAgreement(String userId) async {
+    Completer<bool> completer = Completer();
+    getNetWorkHelper().execute<List<TermsHistoryItemModel>>(
+      (ct) => _termPostRepository.getTermsHistory(cancelToken: ct, userId: userId),
+      (result) {
+        if (result.isNotEmpty &&
+            result.singleWhere((term) => term.boardType == 'TERMS', orElse: () => TermsHistoryItemModel(activated: false, boardType: 'TERMS')).activated &&
+            result.singleWhere((term) => term.boardType == 'PRIVACY', orElse: () => TermsHistoryItemModel(activated: false, boardType: 'PRIVACY')).activated) {
+          completer.complete(true);
+        }
+        completer.complete(false);
+      },
+      errorCallback: (error) {
+        completer.complete(false);
+      },
+    );
+
     return completer.future;
   }
 

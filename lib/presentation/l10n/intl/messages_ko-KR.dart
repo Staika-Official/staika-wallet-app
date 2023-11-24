@@ -69,6 +69,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "commission": MessageLookupByLibrary.simpleMessage("수수료"),
         "complete": MessageLookupByLibrary.simpleMessage("완료"),
         "confirm": MessageLookupByLibrary.simpleMessage("확인"),
+        "confirm_password_before_create":
+            MessageLookupByLibrary.simpleMessage("비밀번호 등록 전에 꼭 확인하세요!"),
         "confirm_password_for_safety": MessageLookupByLibrary.simpleMessage(
             "안전한 지갑 사용을 위해\n이체 비밀번호\n를 한번 확인합니다."),
         "confirm_transfer_password":
@@ -201,6 +203,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "photo_access": MessageLookupByLibrary.simpleMessage("사진 엑세스"),
         "please_check": MessageLookupByLibrary.simpleMessage("꼭, 확인해주세요!"),
         "please_confirm": MessageLookupByLibrary.simpleMessage("확인해주세요"),
+        "please_enter_confirmed": MessageLookupByLibrary.simpleMessage(
+            "위 내용을 인지했다면 ‘확인했습니다’를 입력해주세요"),
         "privacy_policy": MessageLookupByLibrary.simpleMessage("개인정보 처리방침"),
         "proceed_account_restoration":
             MessageLookupByLibrary.simpleMessage("계정 복구 진행"),
@@ -244,7 +248,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "sns_login": MessageLookupByLibrary.simpleMessage("SNS로그인"),
         "staika_wallet_decentralised_password_not_saved":
             MessageLookupByLibrary.simpleMessage(
-                "스타이카 월렛은\n탈중앙화 지갑\n이에요. \n이체 비밀번호\n는 \"개인키\"이므로 사용자 기기에만 저장되고 관련 정보를 중앙에 일체 저장하지 않고 있어요. \n등록한 이체 비밀번호를 꼭 안전한 곳에 기록하여 보관해주세요!"),
+                "스타이카 월렛은 탈중앙화 지갑이에요. \n이체 비밀번호는 \"개인키\"이므로 저희 서비스에서는 일체 저장하지 않고 있어요.\n이체 비밀번호를 분실할 시, 계정을 복구할 수 없어요.\n이체 비밀번호를 꼭 안전한 곳에 기록하여 보관해주세요!"),
         "start": MessageLookupByLibrary.simpleMessage("시작하기"),
         "start_staika": MessageLookupByLibrary.simpleMessage("스타이카 시작하기"),
         "terms_of_service": MessageLookupByLibrary.simpleMessage("이용약관"),
