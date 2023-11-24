@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -36,7 +37,8 @@ void main({isTest = false}) async {
 
     final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
     String? uuid = await localSaveUseCase.loadUuid();
-    String languageCode = await localSaveUseCase.loadLocaleLanguageCode() ?? 'en';
+    String defaultLocale = ['ko', 'en'].any((lang) => lang == Platform.localeName.split('_')[0]) ? Platform.localeName.split('_')[0] : 'en';
+    String languageCode = await localSaveUseCase.loadLocaleLanguageCode() ?? defaultLocale;
 
     SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
     if (uuid == null || uuid.isEmpty) {
