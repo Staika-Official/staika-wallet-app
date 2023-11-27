@@ -149,7 +149,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
             }),
           ),
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               PercentButton(
                 percentText: '25%',
@@ -515,6 +515,9 @@ class PercentButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      constraints: BoxConstraints(
+        maxWidth: 70,
+      ),
       margin: const EdgeInsets.only(top: 5.0, bottom: 10.0),
       child: Ink(
         width: 80,
