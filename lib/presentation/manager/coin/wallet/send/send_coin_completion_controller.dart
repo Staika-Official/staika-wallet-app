@@ -120,11 +120,11 @@ class SendCoinCompletionController extends BaseCoinGetXController implements OnE
     switch (tokenType) {
       case TokenType.sol:
         remainBalD = (double.parse(priceEvent.value.walletItem.uiAmountString!) - (priceEvent.value.amount + double.parse(priceEvent.value.feeEntity!.uiAmountString)));
-        remainBalance.value = '${remainBalD.toStringAsFixed(4)} ${priceEvent.value.walletItem.symbol}';
+        remainBalance.value = '${NumberFormatUtil.removeTrailingZero(NumberFormatUtil.getNumberToCommaFromDecimals(remainBalD.toString(), 9))} ${priceEvent.value.walletItem.symbol}';
         break;
       case TokenType.stik:
         remainBalD = (double.parse(priceEvent.value.walletItem.uiAmountString!) - priceEvent.value.amount);
-        remainBalance.value = '${remainBalD.toStringAsFixed(4)} ${tokenType.tokenName}';
+        remainBalance.value = '${NumberFormatUtil.removeTrailingZero(NumberFormatUtil.getNumberToCommaFromDecimals(remainBalD.toString(), 9))} ${tokenType.tokenName}';
         break;
     }
     final double tempPrice = priceEvent.value.walletItem.quotes!.isNotEmpty ? priceEvent.value.walletItem.quotes![currencyIndex.value].price! : 0;

@@ -95,4 +95,10 @@ class NumberFormatUtil {
       return '';
     }
   }
+
+  static String removeTrailingZero(String number) {
+    if (number == '0') return number;
+    RegExp regex = RegExp(r'\.?0*$');
+    return number.replaceAll(regex, '');
+  }
 }

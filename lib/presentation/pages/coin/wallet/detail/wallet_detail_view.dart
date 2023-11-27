@@ -123,7 +123,7 @@ class WalletDetailView extends BaseViewWidget<WalletDetailController> with Certi
                               height: 22,
                             ),
                             Text(
-                              '${controller.walletItem.value?.uiAmountString} ${controller.walletItem.value?.symbol}',
+                              '${NumberFormatUtil.removeTrailingZero(controller.walletItem.value?.uiAmountString ?? '0')} ${controller.walletItem.value?.symbol}',
                               style: const TextStyle(
                                 fontSize: 30,
                                 color: Colors.black,
@@ -248,7 +248,7 @@ class WalletDetailView extends BaseViewWidget<WalletDetailController> with Certi
                                             child: Container(
                                               margin: const EdgeInsets.only(right: 20),
                                               child: Text(
-                                                controller.geTransactionAmountString(controller.transactionList[index]),
+                                                (controller.geTransactionAmountString(controller.transactionList[index])),
                                                 textAlign: TextAlign.end,
                                               ),
                                             ),

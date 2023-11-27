@@ -114,9 +114,9 @@ abstract class BaseCoinGetXController extends BaseGetXController {
     if (wallet.symbol == 'SOL') {
       double balanceAfterFee = double.parse(wallet.uiAmountString!) - 0.000005;
       if (balanceAfterFee < 0) return '0';
-      return balanceAfterFee.toStringAsFixed(wallet.decimals!);
+      return NumberFormatUtil.removeTrailingZero(balanceAfterFee.toStringAsFixed(wallet.decimals!));
     } else {
-      return wallet.uiAmountString!;
+      return NumberFormatUtil.removeTrailingZero(wallet.uiAmountString!);
     }
   }
 }

@@ -7,6 +7,7 @@ import 'package:staika_app/data/models/wallet_info_model.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/domain/use_cases/wallets_usecase.dart';
+import 'package:staika_app/presentation/common/number_format.dart';
 import 'package:staika_app/presentation/components/mixin/scroll_controller_mixin.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/base_coin_controller.dart';
 
@@ -67,7 +68,7 @@ class WalletDetailController extends BaseCoinGetXController with ScrollControlle
     if (transaction.type == 'FEE') {
       return '${transaction.uiFeeString} ${transaction.symbol}';
     }
-    return '${transaction.uiAmountString} ${transaction.symbol}';
+    return '${NumberFormatUtil.removeTrailingZero(transaction.uiAmountString ?? '0')} ${transaction.symbol}';
   }
 
   String geTransactionAddress(TransactionInfoModel transaction) {

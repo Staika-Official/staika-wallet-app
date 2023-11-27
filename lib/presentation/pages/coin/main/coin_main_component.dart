@@ -4,6 +4,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/data/models/wallet_info_model.dart';
+import 'package:staika_app/presentation/common/number_format.dart';
 import 'package:staika_app/presentation/components/mixin/base_view_mixin.dart';
 import 'package:staika_app/presentation/manager/coin/main/coin_main_component_controller.dart';
 
@@ -254,7 +255,7 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
                         children: [
                           Expanded(
                             child: AutoSizeText(
-                              wallet.uiAmountString!,
+                              NumberFormatUtil.removeTrailingZero(wallet.uiAmountString!),
                               maxLines: 1,
                               minFontSize: 8,
                               textAlign: TextAlign.end,
