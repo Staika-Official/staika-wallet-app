@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:staika_app/core/firebase/remote_config.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:staika_app/core/firebase/remote_config.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 
 Future<void> showForceUpdateDialog(BuildContext context) async {
   dynamic remoteAppVersion = getConfig(dataType: ConfigType.string, configKey: 'minimum_app_version');
@@ -33,17 +34,17 @@ Future<void> showForceUpdateDialog(BuildContext context) async {
       barrierDismissible: false,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: const Text('업데이트가 필요합니다.'),
+          title: Text(Lang.current.need_update),
           content: SingleChildScrollView(
             child: ListBody(
-              children: const <Widget>[
-                Text('앱을 원활하게 사용하기 위해서\n업데이트가 필요합니다.'),
+              children: <Widget>[
+                Text(Lang.current.need_update_desc),
               ],
             ),
           ),
           actions: <Widget>[
             TextButton(
-              child: const Text('업데이트하기'),
+              child: Text(Lang.current.update),
               onPressed: () {
                 //TODO. 앱스토어로 이동하는 로직으로 대체 필요
                 Navigator.of(context).pop();

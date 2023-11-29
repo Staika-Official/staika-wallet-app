@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/event/event_main_controller.dart';
 
 /// app-flutter
@@ -16,7 +17,7 @@ class EventMainView extends BaseViewWidget<EventMainController> {
         );
 
   List<Widget> _renderEventList() {
-    return controller!.eventList.value
+    return controller!.eventList
         .map((event) => Padding(
               padding: const EdgeInsets.only(
                 top: 15,
@@ -59,7 +60,7 @@ class EventMainView extends BaseViewWidget<EventMainController> {
   @override
   Widget buildChildWidget(EventMainController? controller) {
     return Obx(() {
-      return controller!.eventList.value.length > 0
+      return controller!.eventList.isNotEmpty
           ? Column(
               children: [
                 ..._renderEventList(),
@@ -82,12 +83,12 @@ class EventMainView extends BaseViewWidget<EventMainController> {
                       ),
                     ),
                   ),
-                  const Padding(
-                    padding: EdgeInsets.only(top: 20),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 20),
                     child: Text(
-                      '이벤트를 준비중입니다',
+                      Lang.current.event_in_preparation.split('\n')[0],
                       textAlign: TextAlign.center,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.w500,
                         height: 26 / 20,
@@ -96,12 +97,12 @@ class EventMainView extends BaseViewWidget<EventMainController> {
                       ),
                     ),
                   ),
-                  const Padding(
-                    padding: EdgeInsets.only(top: 5),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 5),
                     child: Text(
-                      '조금만 기다려주세요!',
+                      Lang.current.event_in_preparation.split('\n')[1],
                       textAlign: TextAlign.center,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w500,
                         height: 26 / 16,

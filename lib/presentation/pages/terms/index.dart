@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/terms/terms_controller.dart';
 
 class Terms extends BaseViewWidget<TermsController> {
@@ -29,11 +30,11 @@ class Terms extends BaseViewWidget<TermsController> {
         children: [
           controller!.termType.value == 'MARKETING'
               ? Container(
-                  padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text('마케팅 정보 수신 동의'),
+                      Text(Lang.current.accept_marketing_info),
                       Switch.adaptive(
                         activeColor: const Color(0xffF97330),
                         activeTrackColor: const Color(0xffF97330),

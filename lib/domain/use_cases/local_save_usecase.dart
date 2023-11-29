@@ -1,3 +1,4 @@
+import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/services.dart';
 import 'package:staika_app/data/repositories/local_repository.dart';
@@ -54,7 +55,7 @@ class LocalSaveUseCase {
     AuthService.to.socialType.value = type;
   }
 
-  void saveAccessedPermissionOfCamera(){
+  void saveAccessedPermissionOfCamera() {
     _localRepository.sharedPrefSave(key: PrefKey.permissionCamera, value: 'TRUE');
   }
 
@@ -78,32 +79,40 @@ class LocalSaveUseCase {
     _localRepository.hiveSave(key: HiveKey.secretKey, value: value);
   }
 
-  Future<String?> loadUaaId() {
-    return _localRepository.sharedPrefLoad(key: PrefKey.uaaId);
+  void saveLocaleLanguageCode({required String value}) {
+    _localRepository.hiveSave(key: HiveKey.localeLanguageCode, value: value);
   }
 
-  Future<String?> loadFcmToken() {
-    return _localRepository.sharedPrefLoad(key: PrefKey.fcmToken);
+  void saveRPCRequestTime({required String dateTime}) {
+    _localRepository.hiveSave(key: HiveKey.rpcRequestTime, value: dateTime);
   }
 
-  Future<String?> loadAccessToken() {
-    return _localRepository.sharedPrefLoad(key: PrefKey.accessToken);
+  Future<String?> loadUaaId() async {
+    return await _localRepository.sharedPrefLoad(key: PrefKey.uaaId);
   }
 
-  Future<String?> loadRefreshToken() {
-    return _localRepository.sharedPrefLoad(key: PrefKey.refreshToken);
+  Future<String?> loadFcmToken() async {
+    return await _localRepository.sharedPrefLoad(key: PrefKey.fcmToken);
   }
 
-  Future<String?> loadNickName() {
-    return _localRepository.sharedPrefLoad(key: PrefKey.nickname);
+  Future<String?> loadAccessToken() async {
+    return await _localRepository.sharedPrefLoad(key: PrefKey.accessToken);
   }
 
-  Future<String?> loadProfileImage() {
-    return _localRepository.sharedPrefLoad(key: PrefKey.profileImage);
+  Future<String?> loadRefreshToken() async {
+    return await _localRepository.sharedPrefLoad(key: PrefKey.refreshToken);
   }
 
-  Future<String?> loadEmail() {
-    return _localRepository.sharedPrefLoad(key: PrefKey.email);
+  Future<String?> loadNickName() async {
+    return await _localRepository.sharedPrefLoad(key: PrefKey.nickname);
+  }
+
+  Future<String?> loadProfileImage() async {
+    return await _localRepository.sharedPrefLoad(key: PrefKey.profileImage);
+  }
+
+  Future<String?> loadEmail() async {
+    return await _localRepository.sharedPrefLoad(key: PrefKey.email);
   }
 
   Future<List<String>?> loadProviders() async {
@@ -116,37 +125,45 @@ class LocalSaveUseCase {
     return ((certified != null) && certified.contains('ROLE_CERTIFIED_USER'));
   }
 
-  Future<String?> loadSignInStep() {
-    return _localRepository.sharedPrefLoad(key: PrefKey.signInStep);
+  Future<String?> loadSignInStep() async {
+    return await _localRepository.sharedPrefLoad(key: PrefKey.signInStep);
   }
 
-  Future<String?> loadSocialType() {
-    return _localRepository.sharedPrefLoad(key: PrefKey.socialType);
+  Future<String?> loadSocialType() async {
+    return await _localRepository.sharedPrefLoad(key: PrefKey.socialType);
   }
 
   Future<Currency> loadDisplayCurrency() async {
-    return Currency.values.byName((await _localRepository.sharedPrefLoad(key: PrefKey.currency)) ?? Currency.krw.name);
+    return Currency.values.byName((await _localRepository.sharedPrefLoad(key: PrefKey.currency)) ?? (Get.locale?.languageCode == 'ko' ? Currency.krw.name : Currency.usd.name));
   }
 
-  Future<bool> loadAlreadyAccessedPermissionOfCamera() async{
+  Future<bool> loadAlreadyAccessedPermissionOfCamera() async {
     String? value = await _localRepository.sharedPrefLoad(key: PrefKey.permissionCamera);
     return (value != null) && (value == 'TRUE');
   }
 
-  Future<String?> loadUuid() {
-    return _localRepository.hiveLoad(key: HiveKey.uuid);
+  Future<String?> loadUuid() async {
+    return await _localRepository.hiveLoad(key: HiveKey.uuid);
   }
 
-  Future<String?> loadPassword() {
-    return _localRepository.hiveLoad(key: HiveKey.password);
+  Future<String?> loadPassword() async {
+    return await _localRepository.hiveLoad(key: HiveKey.password);
   }
 
-  Future<String?> loadSecretKey() {
-    return _localRepository.hiveLoad(key: HiveKey.secretKey);
+  Future<String?> loadSecretKey() async {
+    return await _localRepository.hiveLoad(key: HiveKey.secretKey);
   }
 
-  Future<String?> loadPublicKey() {
-    return _localRepository.hiveLoad(key: HiveKey.publicKey);
+  Future<String?> loadPublicKey() async {
+    return await _localRepository.hiveLoad(key: HiveKey.publicKey);
+  }
+
+  Future<String?> loadLocaleLanguageCode() async {
+    return await _localRepository.hiveLoad(key: HiveKey.localeLanguageCode);
+  }
+
+  Future<String?> loadRPCRequestTime() async {
+    return await _localRepository.hiveLoad(key: HiveKey.rpcRequestTime);
   }
 
   void removeAllData() {

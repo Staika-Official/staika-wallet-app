@@ -4,6 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/preference/preference_controller.dart';
 
 class Preferences extends BaseViewWidget<PreferenceController> {
@@ -22,11 +23,11 @@ class Preferences extends BaseViewWidget<PreferenceController> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Padding(
-                padding: EdgeInsets.all(36.0),
+              Padding(
+                padding: const EdgeInsets.all(36.0),
                 child: Text(
-                  '로그아웃 하시겠습니까?',
-                  style: TextStyle(
+                  Lang.current.want_to_logout,
+                  style: const TextStyle(
                     color: Colors.black,
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
@@ -53,9 +54,9 @@ class Preferences extends BaseViewWidget<PreferenceController> {
                         onPressed: () {
                           controller!.logout();
                         },
-                        child: const Text(
-                          '네',
-                          style: TextStyle(
+                        child: Text(
+                          Lang.current.yes,
+                          style: const TextStyle(
                             color: Color(0xff737373),
                             fontWeight: FontWeight.w500,
                             fontSize: 16,
@@ -78,9 +79,9 @@ class Preferences extends BaseViewWidget<PreferenceController> {
                           ),
                         ),
                         onPressed: () => Get.back(),
-                        child: const Text(
-                          '아니오',
-                          style: TextStyle(
+                        child: Text(
+                          Lang.current.no,
+                          style: const TextStyle(
                             color: Colors.white,
                             fontWeight: FontWeight.w500,
                             fontSize: 16,
@@ -100,9 +101,9 @@ class Preferences extends BaseViewWidget<PreferenceController> {
 
   @override
   Widget setAppbarTitleChildWidget(PreferenceController? controller) {
-    return const Text(
-      '설정',
-      style: TextStyle(
+    return Text(
+      Lang.current.settings,
+      style: const TextStyle(
         color: Colors.black,
         fontSize: 16,
         height: 18 / 16,
@@ -128,14 +129,13 @@ class Preferences extends BaseViewWidget<PreferenceController> {
                     return CircleAvatar(
                       radius: 22.5,
                       backgroundColor: Colors.white,
-                      foregroundImage: controller!.user.value.profileImageUrl
-                          .isNotEmpty
+                      foregroundImage: controller!.user.value.profileImageUrl.isNotEmpty
                           ? CachedNetworkImageProvider(
-                        controller.user.value.profileImageUrl,
-                      )
+                              controller.user.value.profileImageUrl,
+                            )
                           : const AssetImage(
-                        'assets/images/img_default_friends.png',
-                      ) as ImageProvider,
+                              'assets/images/img_default_friends.png',
+                            ) as ImageProvider,
                     );
                   }),
                   Expanded(
@@ -156,11 +156,11 @@ class Preferences extends BaseViewWidget<PreferenceController> {
                               ),
                             );
                           }),
-                          const Padding(
-                            padding: EdgeInsets.only(top: 8),
+                          Padding(
+                            padding: const EdgeInsets.only(top: 8),
                             child: Text(
-                              '계정 정보',
-                              style: TextStyle(
+                              Lang.current.account_info,
+                              style: const TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w500,
                                 height: 12 / 14,
@@ -173,8 +173,7 @@ class Preferences extends BaseViewWidget<PreferenceController> {
                       ),
                     ),
                   ),
-                  SvgPicture.asset(
-                      'assets/images/icons/icon_chevron_right_black.svg')
+                  SvgPicture.asset('assets/images/icons/icon_chevron_right_black.svg')
                 ],
               ),
             ),
@@ -194,27 +193,33 @@ class Preferences extends BaseViewWidget<PreferenceController> {
                 //   ),
                 // ),
                 PreferenceItem(
-                  title: '표시 통화 선택',
+                  title: Lang.current.select_language,
+                  onTap: () => Get.toNamed(Routes.preferenceLanguage),
+                ),
+                PreferenceItem(
+                  title: Lang.current.select_display_currency,
                   onTap: () => Get.toNamed(Routes.preferenceCurrency),
                 ),
                 PreferenceItem(
-                  title: '즐겨찾기',
+                  title: Lang.current.favourite,
                   onTap: () => Get.toNamed(Routes.preferenceFavourite),
                 ),
                 Obx(() {
                   return PreferenceItem(
-                    title: '본인인증',
-                    type: controller!.isCertified.value
-                        ? ItemType.descriptive
-                        : ItemType.functional,
+                    title: Lang.current.identity_verification,
+                    type: controller!.isCertified.value ? ItemType.descriptive : ItemType.functional,
                     onTap: () => Get.toNamed(Routes.verificationTerm),
-                    description: "인증 완료",
+                    description: Lang.current.verification_completed,
                   );
                 }),
                 // PreferenceItem(
                 //   title: '알림',
                 //   onTap: () => Get.toNamed(Routes.preferenceNotificationAlert),
                 // ),
+                PreferenceItem(
+                  title: Lang.current.backup_key,
+                  onTap: () => Get.toNamed(Routes.preferenceSeedBackup),
+                ),
               ],
             ),
           ),
@@ -222,34 +227,24 @@ class Preferences extends BaseViewWidget<PreferenceController> {
             child: Column(
               children: [
                 PreferenceItem(
-                  title: '공지사항',
-                  onTap: () =>
-                      Get.toNamed(Routes.preferenceBoard,
-                          arguments: {'boardType': 'NOTICE'}),
+                  title: Lang.current.notice,
+                  onTap: () => Get.toNamed(Routes.preferenceBoard, arguments: {'boardType': 'NOTICE'}),
                 ),
                 PreferenceItem(
                   title: 'FAQ',
-                  onTap: () =>
-                      Get.toNamed(Routes.preferenceBoard,
-                          arguments: {'boardType': 'FAQ'}),
+                  onTap: () => Get.toNamed(Routes.preferenceBoard, arguments: {'boardType': 'FAQ'}),
                 ),
                 PreferenceItem(
-                  title: '이용약관',
-                  onTap: () =>
-                      Get.toNamed(
-                          Routes.terms, arguments: {'termType': 'TERMS'}),
+                  title: Lang.current.terms_of_service,
+                  onTap: () => Get.toNamed(Routes.terms, arguments: {'termType': 'TERMS'}),
                 ),
                 PreferenceItem(
-                  title: '개인정보 처리방침',
-                  onTap: () =>
-                      Get.toNamed(
-                          Routes.terms, arguments: {'termType': 'PRIVACY'}),
+                  title: Lang.current.privacy_policy,
+                  onTap: () => Get.toNamed(Routes.terms, arguments: {'termType': 'PRIVACY'}),
                 ),
                 PreferenceItem(
-                  title: '마케팅 동의',
-                  onTap: () =>
-                      Get.toNamed(
-                          Routes.terms, arguments: {'termType': 'MARKETING'}),
+                  title: Lang.current.marketing_consent,
+                  onTap: () => Get.toNamed(Routes.terms, arguments: {'termType': 'MARKETING'}),
                 ),
               ],
             ),
@@ -258,12 +253,12 @@ class Preferences extends BaseViewWidget<PreferenceController> {
             child: Column(
               children: [
                 PreferenceItem(
-                  title: '로그아웃',
+                  title: Lang.current.logout,
                   onTap: () => showLogoutConfirmation(),
                 ),
                 Obx(() {
                   return PreferenceItem(
-                    title: '버전정보',
+                    title: Lang.current.version_info,
                     type: ItemType.descriptive,
                     description: controller!.version.value,
                   );
@@ -303,8 +298,7 @@ class PreferenceItem extends StatelessWidget {
   final VoidCallback? onTap;
   final String? description;
 
-  const PreferenceItem({Key? key, required this.title, this.type = ItemType
-      .functional, this.onTap, this.description}) : super(key: key);
+  const PreferenceItem({Key? key, required this.title, this.type = ItemType.functional, this.onTap, this.description}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -328,20 +322,19 @@ class PreferenceItem extends StatelessWidget {
                 ),
               ),
               type == ItemType.functional
-                  ? SvgPicture.asset(
-                  'assets/images/icons/icon_chevron_right_grey.svg')
+                  ? SvgPicture.asset('assets/images/icons/icon_chevron_right_grey.svg')
                   : Padding(
-                padding: const EdgeInsets.only(right: 5),
-                child: Text(
-                  description!,
-                  style: const TextStyle(
-                    color: Color(0xff878787),
-                    fontSize: 12,
-                    fontWeight: FontWeight.w500,
-                    height: 10 / 12,
-                  ),
-                ),
-              ),
+                      padding: const EdgeInsets.only(right: 5),
+                      child: Text(
+                        description!,
+                        style: const TextStyle(
+                          color: Color(0xff878787),
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                          height: 10 / 12,
+                        ),
+                      ),
+                    ),
             ],
           ),
         ),

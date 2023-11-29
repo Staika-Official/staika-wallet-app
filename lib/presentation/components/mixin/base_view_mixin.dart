@@ -8,6 +8,7 @@ import 'package:staika_app/core/event/event_model.dart';
 import 'package:staika_app/presentation/components/error_view_mixin.dart';
 import 'package:staika_app/presentation/components/mixin/network_data_helper.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
+
 /// app-flutter
 /// Created by Lim JaeHyo
 /// Date: 2022/06/23
@@ -60,19 +61,19 @@ mixin BaseViewMixin {
     _netWorkStateSubscription.value?.cancel();
     _netWorkStateSubscription.value = state.getNetWorkState().listen((state) {
       switch (state) {
-        case NetWorkState.Idle:
+        case NetWorkState.idle:
           _isErrorProgress.value = false;
           _isProgress.value = true;
           break;
-        case NetWorkState.Completion:
+        case NetWorkState.completion:
           _isProgress.value = false;
           _isErrorProgress.value = false;
           break;
-        case NetWorkState.Error:
+        case NetWorkState.error:
           _isProgress.value = false;
           _isErrorProgress.value = true;
           break;
-        case NetWorkState.Loading:
+        case NetWorkState.loading:
           _isProgress.value = true;
           _isErrorProgress.value = false;
           break;
@@ -108,8 +109,9 @@ mixin BaseViewMixin {
       Get.back();
     }
   }
-  void toast({required String msg}){
-   _fToast.value?.showToast(child: _showToast(msg));
+
+  void toast({required String msg}) {
+    _fToast.value?.showToast(child: _showToast(msg));
   }
 
   Widget _showToast(String msg) {
@@ -119,12 +121,14 @@ mixin BaseViewMixin {
         borderRadius: BorderRadius.circular(25.0),
         color: Colors.black,
       ),
-      child: Text(msg,style: const TextStyle(color: Colors.white),),
+      child: Text(
+        msg,
+        style: const TextStyle(color: Colors.white),
+      ),
     );
   }
 
   void showBottom({double? height, required Widget contentsWidget, bool isScrollControlled = true, bool isDismissible = false, bool enableDrag = true}) {
-
     Get.bottomSheet(
         Container(
           height: height,

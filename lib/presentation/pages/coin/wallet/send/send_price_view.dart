@@ -1,8 +1,10 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:staika_app/presentation/common/number_format.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/components/text_with_midellipsis.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/send_price_controller.dart';
 
 /// app-flutter
@@ -25,23 +27,23 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
-                '1 ${controller.symbol.value}',
+                '1 ${controller.walletItem.value?.symbol! ?? ''}',
                 style: const TextStyle(fontSize: 14, color: Color.fromARGB(255, 142, 142, 142)),
               ),
               Text(
-                ' ≈ ${controller.priceUI.value}',
+                ' ≈ ${controller.getOneTokenPriceString(controller.walletItem.value)}',
                 style: const TextStyle(fontSize: 14, color: Color.fromARGB(255, 142, 142, 142)),
               ),
               Text(
-                ' ${controller.increaseValue.value}',
+                ' ${controller.getPercentageChange(controller.walletItem.value)}%${controller.getUpDownCaret(controller.walletItem.value)}',
                 style: TextStyle(
                   fontSize: 14,
-                  color: controller.increaseColor.value,
+                  color: controller.getColor(controller.walletItem.value),
                 ),
               ),
             ],
           ),
-          Text(controller.marketCapDateTimeUI.value, style: const TextStyle(fontSize: 10, color: Colors.grey)),
+          Text(controller.getQuoteTime(controller.walletItem.value), style: const TextStyle(fontSize: 10, color: Colors.grey)),
         ],
       );
     });
@@ -61,7 +63,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: <Widget>[
                   Text(
-                    controller.resultRx.value,
+                    controller.calculatedUIAmount.value,
                     style: const TextStyle(
                       fontSize: 30,
                       color: Colors.black,
@@ -78,7 +80,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                   Container(
                     padding: const EdgeInsets.all(15),
                     decoration: BoxDecoration(color: const Color.fromARGB(255, 251, 238, 218), borderRadius: BorderRadius.circular(15.0)),
-                    child: Text('전송 가능 수량 : ${controller.amountTakeFeeUI.value}'),
+                    child: Text('${Lang.current.transferable_balance} : ${controller.getTransferableBalance(controller.walletItem.value)}'),
                   ),
                   Padding(
                     padding: const EdgeInsets.only(top: 5.0, bottom: 5.0),
@@ -107,11 +109,13 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                     height: 36,
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(36 / 2),
-                      child: controller.logoUrl.value.isNotEmpty && controller.logoUrl.value.startsWith('http') ? CachedNetworkImage(
-                        imageUrl: controller.logoUrl.value,
-                        placeholder: (context, url) => const CircularProgressIndicator(),
-                        errorWidget: (context, url, error) => const Icon(Icons.error),
-                      ) : const SizedBox(),
+                      child: controller.walletItem.value?.logoUrl != null && controller.walletItem.value!.logoUrl!.isNotEmpty && controller.walletItem.value!.logoUrl!.startsWith('http')
+                          ? CachedNetworkImage(
+                              imageUrl: controller.walletItem.value!.logoUrl!,
+                              placeholder: (context, url) => const CircularProgressIndicator(),
+                              errorWidget: (context, url, error) => const Icon(Icons.error),
+                            )
+                          : const SizedBox(),
                     ),
                   ),
                   Expanded(
@@ -122,17 +126,17 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
-                          const Text(
-                            '잔액',
-                            style: TextStyle(
+                          Text(
+                            Lang.current.balance,
+                            style: const TextStyle(
                               fontSize: 12,
                               color: Color.fromARGB(255, 142, 142, 142),
                             ),
                           ),
                           Text(controller.balanceTransaction.value),
-                          const Text(
-                            '수수료 | 0.000005 SOL',
-                            style: TextStyle(
+                          Text(
+                            '${Lang.current.commission} | 0.000005 SOL',
+                            style: const TextStyle(
                               fontSize: 12,
                               color: Color.fromARGB(255, 142, 142, 142),
                             ),
@@ -146,7 +150,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
             }),
           ),
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               PercentButton(
                 percentText: '25%',
@@ -256,7 +260,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       minimumSize: const Size(133, 50),
-                      primary: const Color.fromARGB(255, 240, 240, 240),
+                      backgroundColor: const Color.fromARGB(255, 240, 240, 240),
                       elevation: 0,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(10),
@@ -265,9 +269,9 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                     onPressed: () {
                       controller.initResultString();
                     },
-                    child: const Text(
-                      '초기화',
-                      style: TextStyle(color: Colors.black),
+                    child: Text(
+                      Lang.current.reset,
+                      style: const TextStyle(color: Colors.black),
                     ),
                   ),
                 ),
@@ -280,16 +284,16 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                     return ElevatedButton(
                       style: ElevatedButton.styleFrom(
                         minimumSize: const Size(133, 50),
-                        primary: Colors.black,
+                        backgroundColor: Colors.black,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10),
                         ),
                         elevation: 0,
                       ),
                       onPressed: controller.isFeeCheck.isTrue ? () => controller.inputPassword() : null,
-                      child: const Text(
-                        '보내기',
-                        style: TextStyle(color: Colors.white),
+                      child: Text(
+                        Lang.current.send,
+                        style: const TextStyle(color: Colors.white),
                       ),
                     );
                   }),
@@ -322,21 +326,25 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: <Widget>[
-                    Container(
-                      margin: const EdgeInsets.only(left: 12, right: 6),
-                      width: 36,
-                      height: 36,
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(20),
-                        child:  controller!.logoUrl.value.isNotEmpty &&  controller!.logoUrl.value.startsWith('http') ? CachedNetworkImage(
-                          imageUrl: controller!.logoUrl.value,
-                          placeholder: (context, url) => const CircularProgressIndicator(),
-                          errorWidget: (context, url, error) => const Icon(Icons.error),
-                        ) : const SizedBox(),
-                      ),
-                    ),
+                    Obx(() {
+                      return Container(
+                        margin: const EdgeInsets.only(left: 12, right: 6),
+                        width: 36,
+                        height: 36,
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(20),
+                          child: controller!.walletItem.value?.logoUrl != null && controller!.walletItem.value!.logoUrl!.isNotEmpty && controller!.walletItem.value!.logoUrl!.startsWith('http')
+                              ? CachedNetworkImage(
+                                  imageUrl: controller!.walletItem.value!.logoUrl!,
+                                  placeholder: (context, url) => const CircularProgressIndicator(),
+                                  errorWidget: (context, url, error) => const Icon(Icons.error),
+                                )
+                              : const SizedBox(),
+                        ),
+                      );
+                    }),
                     Text(
-                      '${controller!.resultRx.value} ${controller!.symbol.value}',
+                      '${controller!.calculatedUIAmount.value} ${controller!.walletItem.value!.symbol!}',
                       style: const TextStyle(fontSize: 26),
                     ),
                   ],
@@ -357,10 +365,10 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                     padding: const EdgeInsets.all(15),
                     decoration: BoxDecoration(color: const Color.fromARGB(255, 239, 239, 239), borderRadius: BorderRadius.circular(15.0)),
                     child: TextWithMidEllipsis(
-                      textAlign: TextAlign.start,
-                      isFirstAndLastBold: controller!.recipient.value.length > 10,
-                      style: const TextStyle(fontSize: 16),
                       controller!.recipient.value,
+                      textAlign: TextAlign.start,
+                      isFirstAndLastBold: !controller!.recipient.value.contains('@') && controller!.recipient.value.length > 10,
+                      style: const TextStyle(fontSize: 16),
                     ),
                   );
                 }),
@@ -369,20 +377,17 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: <Widget>[
-                      const Text(
-                        '예상 송금 수수료',
-                        style: TextStyle(fontSize: 14, color: Color.fromARGB(255, 123, 123, 123)),
+                      Text(
+                        Lang.current.estimated_transaction_fee,
+                        style: const TextStyle(fontSize: 14, color: Color.fromARGB(255, 123, 123, 123)),
                       ),
                       Text(
-                        controller!.fee.value,
+                        NumberFormatUtil.removeTrailingZero(controller!.fee.value),
                         style: const TextStyle(fontSize: 14, color: Color.fromARGB(255, 123, 123, 123)),
                       ),
                     ],
                   ),
                 ),
-                Obx(() {
-                  return _feeContainer();
-                }),
                 Obx(() {
                   return Visibility(
                     visible: controller!.isShortage.isTrue,
@@ -402,16 +407,15 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                     ),
                   );
                 }),
-
               ],
             ),
           ),
         ),
         Container(
             margin: const EdgeInsets.only(left: 20, right: 20, top: 20),
-            child: const Text(
-              '· 송금이 완료되면 취소할 수 없습니다.\n· 위 자산을 지원하지 않는 서비스로 보내거나 솔라나 외 다른 블록체인\n  주소로 보낼 시 자산을 복구할 수 없습니다.',
-              style: TextStyle(fontSize: 12, color: Color.fromARGB(255, 163, 163, 163)),
+            child: Text(
+              Lang.current.transfer_irreversible,
+              style: const TextStyle(fontSize: 12, color: Color.fromARGB(255, 163, 163, 163)),
               textAlign: TextAlign.start,
             )),
         SizedBox(
@@ -427,14 +431,14 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(
                           minimumSize: const Size(133, 45),
-                          primary: const Color.fromARGB(255, 240, 240, 240),
+                          backgroundColor: const Color.fromARGB(255, 240, 240, 240),
                         ),
                         onPressed: () {
                           Get.back();
                         },
-                        child: const Text(
-                          '취소',
-                          style: TextStyle(color: Colors.black),
+                        child: Text(
+                          Lang.current.cancel,
+                          style: const TextStyle(color: Colors.black),
                         ),
                       ),
                     ),
@@ -454,12 +458,12 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                             child: ElevatedButton(
                               style: ElevatedButton.styleFrom(
                                 minimumSize: const Size(133, 45),
-                                primary: Colors.black,
+                                backgroundColor: Colors.black,
                               ),
-                              onPressed: (controller!.isNotExist.isTrue && controller!.isAgreement.isTrue) || controller!.isNotExist.isFalse ? () => controller!.next() : null,
-                              child: const Text(
-                                '보내기',
-                                style: TextStyle(color: Colors.white),
+                              onPressed: () => controller!.next(),
+                              child: Text(
+                                Lang.current.send,
+                                style: const TextStyle(color: Colors.white),
                               ),
                             )),
                       );
@@ -472,70 +476,6 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
         )
       ],
     );
-  }
-
-  sendButtonFunction() {
-    if (controller!.isNotExist.isTrue && controller!.isAgreement.isTrue) {
-      controller?.next();
-    }
-    if (controller!.isNotExist.isFalse) {
-      controller?.next();
-    }
-    return null;
-  }
-
-  Widget _feeContainer() {
-    if (controller!.notExistMessage.isNotEmpty && controller!.isShortage.isFalse) {
-      return Container(
-        decoration: BoxDecoration(border: Border.all(width: 1, color: const Color.fromARGB(255, 239, 239, 239)), borderRadius: const BorderRadius.all(Radius.circular(5.0))),
-        margin: const EdgeInsets.all(20.0),
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(10.0),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: <Widget>[
-                  const Text(
-                    '계정 생성 수수료',
-                    style: TextStyle(fontSize: 14, color: Color.fromARGB(255, 231, 0, 0)),
-                  ),
-                  Text(
-                    controller!.creationDestinationFee.value,
-                    style: const TextStyle(fontSize: 14, color: Color.fromARGB(255, 231, 0, 0)),
-                  ),
-                ],
-              ),
-            ),
-            Container(
-              color: const Color.fromARGB(255, 241, 244, 245),
-              child: Row(
-                children: [
-                  Checkbox(
-                      value: controller!.isAgreement.value,
-                      onChanged: (value) {
-                        controller!.agreementCheck(value!);
-                      }),
-                  Expanded(
-                    child: Container(
-                      margin: const EdgeInsets.only(right: 10.0, top: 10.0, bottom: 10.0),
-                      child: Text(
-                        controller!.notExistMessage.value,
-                        style: const TextStyle(color: Color.fromARGB(255, 38, 38, 38), fontSize: 10),
-                      ),
-                    ),
-                  )
-                ],
-              ),
-            ),
-          ],
-        ),
-      );
-    } else {
-      return const SizedBox(
-        height: 70,
-      );
-    }
   }
 }
 
@@ -558,7 +498,7 @@ class NumberButton extends StatelessWidget {
             child: Center(
                 child: Text(
               numberText,
-              style: TextStyle(fontSize: 26),
+              style: const TextStyle(fontSize: 26),
             )),
           ),
         ),
@@ -576,6 +516,9 @@ class PercentButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      constraints: BoxConstraints(
+        maxWidth: 70,
+      ),
       margin: const EdgeInsets.only(top: 5.0, bottom: 10.0),
       child: Ink(
         width: 80,

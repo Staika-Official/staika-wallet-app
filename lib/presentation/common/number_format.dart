@@ -53,4 +53,52 @@ class NumberFormatUtil {
     }
     return format.format(double.parse(getDecimalNumber(int.parse(value), decimals)));
   }
+
+  static String formatDecimalPlaces(double val, int decimalPlaces, {RoundType roundType = RoundType.round, bool isAutoDecimal = false}) {
+    num mod = pow(10.0, decimalPlaces);
+
+    double? formattedNumber;
+    switch (roundType) {
+      case RoundType.round:
+        formattedNumber = ((val * mod).round().toDouble() / mod);
+        break;
+      case RoundType.ceil:
+        formattedNumber = ((val * mod).ceilToDouble() / mod);
+        break;
+      case RoundType.floor:
+        formattedNumber = ((val * mod).floorToDouble() / mod);
+        break;
+    }
+
+    NumberFormat formatter;
+    if (decimalPlaces != 0) {
+      if (val == 0) {
+        formatter = NumberFormat('0');
+      } else {
+        if (isAutoDecimal) {
+          formatter = NumberFormat('#,##0.${"#" * decimalPlaces}');
+        } else {
+          formatter = NumberFormat('#,##0.${"0" * decimalPlaces}');
+        }
+      }
+    } else {
+      formatter = NumberFormat('#,###');
+    }
+
+    return formatter.format(formattedNumber);
+  }
+
+  static String formatDate(String? isoDateString) {
+    if (isoDateString != null) {
+      return DateFormat("yyyy.MM.dd HH:mm:ss").format(DateTime.parse(isoDateString).toLocal());
+    } else {
+      return '';
+    }
+  }
+
+  static String removeTrailingZero(String number) {
+    if (number == '0') return number;
+    RegExp regex = RegExp(r'\.?0*$');
+    return number.replaceAll(regex, '');
+  }
 }

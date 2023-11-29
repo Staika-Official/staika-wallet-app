@@ -2,12 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
-import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/constants/test_name.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
+import 'package:staika_app/presentation/components/page_header_title.dart';
 import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/user/verification/verification_detail_controller.dart';
-import 'package:staika_app/presentation/components/page_header_title.dart';
 
 class VerificationDetail extends BaseViewWidget<VerificationDetailController> {
   VerificationDetail({Key? key}) : super(key: key, controller: VerificationDetailController());
@@ -17,7 +16,7 @@ class VerificationDetail extends BaseViewWidget<VerificationDetailController> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        PageHeaderTitle(Lang.of(getContext()).verification_detail_title),
+        PageHeaderTitle(Lang.current.verification_detail_title),
         Expanded(
           child: SingleChildScrollView(
             child: Padding(
@@ -25,11 +24,11 @@ class VerificationDetail extends BaseViewWidget<VerificationDetailController> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Padding(
-                    padding: EdgeInsets.all(8.0),
+                  Padding(
+                    padding: const EdgeInsets.all(8.0),
                     child: Text(
-                      '생년월일',
-                      style: TextStyle(
+                      Lang.current.date_of_birth,
+                      style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
                         height: 1,
@@ -81,11 +80,11 @@ class VerificationDetail extends BaseViewWidget<VerificationDetailController> {
                   const Divider(
                     height: 12,
                   ),
-                  const Padding(
-                    padding: EdgeInsets.all(8.0),
+                  Padding(
+                    padding: const EdgeInsets.all(8.0),
                     child: Text(
-                      '성별',
-                      style: TextStyle(
+                      Lang.current.gender,
+                      style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
                         height: 1,
@@ -119,7 +118,7 @@ class VerificationDetail extends BaseViewWidget<VerificationDetailController> {
                             ),
                             onPressed: () => controller.updateGender(Gender.male),
                             child: Text(
-                              '남성',
+                              Lang.current.male,
                               style: TextStyle(
                                 color: controller.userGender.value == Gender.male ? Colors.white : const Color(0xffb7b7b7),
                                 fontWeight: FontWeight.w500,
@@ -154,7 +153,7 @@ class VerificationDetail extends BaseViewWidget<VerificationDetailController> {
                             ),
                             onPressed: () => controller.updateGender(Gender.female),
                             child: Text(
-                              '여성',
+                              Lang.current.female,
                               style: TextStyle(
                                 color: controller.userGender.value == Gender.female ? Colors.white : const Color(0xffb7b7b7),
                                 fontWeight: FontWeight.w500,
@@ -186,12 +185,14 @@ class VerificationDetail extends BaseViewWidget<VerificationDetailController> {
                   Radius.circular(13),
                 ),
               ),
-              onPressed: controller.isValidNext.isTrue ? (){
-                FocusScope.of(getContext()).requestFocus(FocusNode());
-                controller.next();
-              } : null,
+              onPressed: controller.isValidNext.isTrue
+                  ? () {
+                      FocusScope.of(getContext()).requestFocus(FocusNode());
+                      controller.next();
+                    }
+                  : null,
               child: Text(
-                '다음',
+                Lang.current.next,
                 style: TextStyle(
                   color: controller.isValidNext.isTrue ? Colors.white : const Color(0xff737373),
                   fontWeight: FontWeight.w500,

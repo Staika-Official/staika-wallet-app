@@ -14,66 +14,68 @@ class JoinTermController extends BaseGetXController {
   final RxBool allAgreed = false.obs;
   final RxBool isRequiredAgreed = false.obs;
   final RxList<BoardPostsModel> terms = List<BoardPostsModel>.empty().obs;
-  final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
+  final LocalSaveUseCase _localSaveUseCase = LocalSaveUseCase();
 
   @override
   void onReady() async {
-    terms.value =
-        await _termsUseCase.getTermsList(boardTypes: 'TERMS,PRIVACY,MARKETING');
+    terms.value = await _termsUseCase.getTermsList(boardTypes: 'TERMS,PRIVACY,MARKETING');
   }
 
   void checkTerm(BoardPostsModel term) {
     terms.value = _termsUseCase.checkTerm(list: terms, selectTerm: term);
     allAgreed.value = terms.every((term) => term.isChecked);
-    isRequiredAgreed.value = terms.every((element) =>
-        !element.isRequired || (element.isRequired && element.isChecked));
+    isRequiredAgreed.value = terms.every((element) => !element.isRequired || (element.isRequired && element.isChecked));
   }
 
   void checkAll() {
-    terms.value =
-        _termsUseCase.checkAll(list: terms, allAgreed: allAgreed.value);
+    terms.value = _termsUseCase.checkAll(list: terms, allAgreed: allAgreed.value);
     allAgreed.value = !allAgreed.value;
     isRequiredAgreed.value = allAgreed.value;
   }
 
-  void agreeJoinTerms({Function(String)? error}) async {
-    if (await _termsUseCase.agreeJoinTerms(
-        terms
-            .map((model) => TermsHistoryModel(
-                terms: model.title,
-                postId: model.id,
-                activated: model.isChecked,
-                boardType: model.boardType))
-            .toList(),
-        error: error)) {
+  void agreeJoinTerms({Function(Map error)? error}) async {
+    if (await _termsUseCase.agreeJoinTerms(terms.map((model) => TermsHistoryModel(terms: model.title, postId: model.id, activated: model.isChecked, boardType: model.boardType)).toList(),
+        errorCallback: error)) {
       next();
+    }
+  }
+
+  Future<bool> checkHasWallet() async {
+    final String? userId = await _localSaveUseCase.loadUaaId();
+    if (userId != null) {
+      return await _termsUseCase.checkHasWallet(userId);
+    } else {
+      return Future(() => false);
     }
   }
 
   void next() async {
     SignInStep step = SignInStep.password;
     String routeName = Routes.joinVerificationEmail;
+    bool hasWallet = await checkHasWallet();
     switch (AuthService.to.socialType.value) {
-      case SocialType.EMPTY:
-      case SocialType.TEST:
+      case SocialType.test:
         routeName = Routes.joinVerificationEmail;
         break;
-      case SocialType.APPLE:
-        String? email = await localSaveUseCase.loadEmail();
+      case SocialType.apple:
+        String? email = await _localSaveUseCase.loadEmail();
         if (email != null) {
           step = SignInStep.password;
-          routeName = Routes.joinCreationWalletPassword;
+          routeName = hasWallet ? Routes.coinList : Routes.joinCreationWalletPassword;
         } else {
-          sendErrorMessage('Email must be not null!',
-              type: ErrorViewType.confirm);
+          sendErrorMessage(
+            'Email must be not null!',
+            type: ErrorViewType.confirm,
+          );
         }
         break;
-      case SocialType.GOOGLE:
+      case SocialType.empty:
+      case SocialType.google:
         step = SignInStep.password;
-        routeName = Routes.joinCreationWalletPassword;
+        routeName = hasWallet ? Routes.coinList : Routes.joinCreationWalletPassword;
         break;
     }
-    localSaveUseCase.saveSignInStep(step: step);
+    _localSaveUseCase.saveSignInStep(step: step);
     Get.toNamed(routeName);
   }
 

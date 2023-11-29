@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/preference/select_currency_controller.dart';
 
 class SelectCurrency extends BaseViewWidget<SelectCurrencyController> {
@@ -25,7 +26,7 @@ class SelectCurrency extends BaseViewWidget<SelectCurrencyController> {
                       ),
                     ),
                     Text(
-                      controller!.selectedCurrency.value.name == currency.name ? '사용중' : '',
+                      controller!.selectedCurrency.value.name == currency.name ? Lang.current.in_use : '',
                       style: const TextStyle(
                         color: Color(0xffa5a5a5),
                         fontSize: 16,
@@ -42,9 +43,9 @@ class SelectCurrency extends BaseViewWidget<SelectCurrencyController> {
 
   @override
   Widget setAppbarTitleChildWidget(SelectCurrencyController? controller) {
-    return const Text(
-      '표시 통화 선택',
-      style: TextStyle(
+    return Text(
+      Lang.current.select_display_currency,
+      style: const TextStyle(
         color: Colors.black,
         height: 18 / 16,
         fontWeight: FontWeight.w500,

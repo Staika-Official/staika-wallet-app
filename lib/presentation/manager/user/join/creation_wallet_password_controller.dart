@@ -1,10 +1,9 @@
-import 'dart:async';
-
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/creation_wallet_password_usecase.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
 class CreationWalletPasswordController extends BaseGetXController {
@@ -13,10 +12,10 @@ class CreationWalletPasswordController extends BaseGetXController {
 
   final Rx<FormStatus> passwordFormStatus = Rx(FormStatus.empty);
   final Rx<FormStatus> confirmPasswordFormStatus = Rx(FormStatus.empty);
+  final RxBool hasConfirmed = RxBool(false);
   final RxBool isEnableNext = false.obs;
   final Rx<ErrorStatus> errorMsg = Rx(ErrorStatus.basic);
   final RxBool isOneTime = false.obs;
-
 
   @override
   List<BaseUseCase> creationUseCase() {
@@ -26,12 +25,16 @@ class CreationWalletPasswordController extends BaseGetXController {
   @override
   void onInit() {
     super.onInit();
-    addStreamSubscription('isEnableNextStep', _useCase.isEnableNextStep().listen((isEnableNext) {
-      this.isEnableNext.value = isEnableNext;
-    }));
-    addStreamSubscription('getErrorStatus', _useCase.getErrorStatusStream().listen((event) {
-      errorMsg.value = event;
-    }));
+    addStreamSubscription(
+        'isEnableNextStep',
+        _useCase.isEnableNextStep().listen((isEnableNext) {
+          this.isEnableNext.value = isEnableNext;
+        }));
+    addStreamSubscription(
+        'getErrorStatus',
+        _useCase.getErrorStatusStream().listen((event) {
+          errorMsg.value = event;
+        }));
   }
 
   @override
@@ -52,11 +55,12 @@ class CreationWalletPasswordController extends BaseGetXController {
     confirmPasswordFormStatus.value = _useCase.updateConfirmPassword(password);
   }
 
+  updateConfirmation(String confirmation) {
+    hasConfirmed.value = confirmation == Lang.current.confirmed.toLowerCase();
+  }
+
   void nextStep() {
     _localSaveUseCase.savePassword(value: _useCase.getPassword());
     Get.offAllNamed(Routes.joinCreationWallet);
-
   }
-
-
 }

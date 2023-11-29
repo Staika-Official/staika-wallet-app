@@ -1,6 +1,7 @@
 import 'dart:async';
+
 import 'package:get/get.dart';
-import 'package:rxdart/rxdart.dart' as RX;
+import 'package:rxdart/rxdart.dart' as rx;
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/core/event/event_model.dart';
@@ -39,12 +40,7 @@ class VerificationCertCodeController extends BaseGetXController {
   void onInit() {
     super.onInit();
 
-    isFormValid.bindStream(RX.CombineLatestStream.combine2<String, Duration, bool>(
-        _certCode.stream,
-        countdownTime.stream,
-        (code, count) => (code.length == 6) && (count.inSeconds != 0)
-      )
-    );
+    isFormValid.bindStream(rx.CombineLatestStream.combine2<String, Duration, bool>(_certCode.stream, countdownTime.stream, (code, count) => (code.length == 6) && (count.inSeconds != 0)));
 
     _requestId = Get.arguments['requestId'];
   }
@@ -65,7 +61,7 @@ class VerificationCertCodeController extends BaseGetXController {
     _certCode.value = code;
   }
 
-  void next(successCallback){
+  void next(successCallback) {
     isFormValid.value = false;
 
     _verificationCertCodeUseCase.verifyIdentityCode(requestId: _requestId, code: _certCode.value).then((value) {
@@ -73,17 +69,17 @@ class VerificationCertCodeController extends BaseGetXController {
       successCallback();
       Get.until((route) => Get.currentRoute == Routes.verificationTerm);
       RxEventBus.getInstance().postEvent(SelfAuthenticationEvent());
-    }, onError: (err) {
-      sendErrorMessage(err);
+    }, onError: (error) {
+      sendErrorMessage(error['errorMessage']);
     });
   }
 
-  void resendIdentityCode(){
+  void resendIdentityCode() {
     _verificationMobileUseCase.sendIdentityCode(Get.arguments['model']).then((value) {
       _requestId = Get.arguments['requestId'];
       _startTimer();
-    }, onError: (err){
-      sendErrorMessage(err);
+    }, onError: (error) {
+      sendErrorMessage(error['errorMessage']);
     });
   }
 

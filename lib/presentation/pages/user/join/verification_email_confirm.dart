@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/constants/test_name.dart';
 import 'package:staika_app/core/event/event_model.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
-import 'package:staika_app/presentation/components/default_container.dart';
 import 'package:staika_app/presentation/components/error_view_mixin.dart';
-import 'package:staika_app/presentation/manager/user/join/verification_email_confirm_controller.dart';
 import 'package:staika_app/presentation/components/page_header_title.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
+import 'package:staika_app/presentation/manager/user/join/verification_email_confirm_controller.dart';
 
 class VerificationEmailConfirm extends BaseViewWidget<VerificationEmailConfirmController> {
   VerificationEmailConfirm({Key? key}) : super(key: key, controller: VerificationEmailConfirmController());
@@ -35,13 +34,13 @@ class VerificationEmailConfirm extends BaseViewWidget<VerificationEmailConfirmCo
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
                   Obx(() {
-                    return PageHeaderTitle('${controller.email}\n입력하신 메일 주소로\n인증코드가 발송 되었습니다.');
+                    return PageHeaderTitle('${controller.email}\n${Lang.current.verification_code_sent}');
                   }),
-                  const Padding(
-                    padding: EdgeInsets.only(left: 32.0, right: 16.0, top: 24.0),
+                  Padding(
+                    padding: const EdgeInsets.only(left: 32.0, right: 16.0, top: 24.0),
                     child: Text(
-                      '인증코드',
-                      style: TextStyle(
+                      Lang.current.verification_code,
+                      style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w400,
                         color: Color.fromARGB(255, 183, 183, 183),
@@ -79,7 +78,7 @@ class VerificationEmailConfirm extends BaseViewWidget<VerificationEmailConfirmCo
                                 ),
                                 borderRadius: BorderRadius.circular(10),
                               ),
-                              hintText: "인증코드 입력",
+                              hintText: Lang.current.enter_verification_code,
                               hintStyle: const TextStyle(
                                 color: Color(0xffcfcfcf),
                                 fontSize: 20,
@@ -124,10 +123,14 @@ class VerificationEmailConfirm extends BaseViewWidget<VerificationEmailConfirmCo
           children: [
             InkWell(
               key: const Key(TestNameKey.emailReInput),
-              child: const Text(
-                '이메일 다시 입력하기',
+              child: Text(
+                Lang.current.enter_email_again,
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 16, decoration: TextDecoration.underline, color: Color.fromARGB(255, 165, 165, 165)),
+                style: const TextStyle(
+                  fontSize: 16,
+                  decoration: TextDecoration.underline,
+                  color: Color.fromARGB(255, 165, 165, 165),
+                ),
               ),
               onTap: () {
                 Get.back();
@@ -144,22 +147,23 @@ class VerificationEmailConfirm extends BaseViewWidget<VerificationEmailConfirmCo
           height: 60,
           child: Obx(() {
             return ElevatedButton(
-                key: const Key(TestNameKey.nextButton),
-                style: ElevatedButton.styleFrom(
-                  onPrimary: Colors.white,
-                  primary: Colors.black,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  elevation: 0,
+              key: const Key(TestNameKey.nextButton),
+              style: ElevatedButton.styleFrom(
+                foregroundColor: Colors.white,
+                backgroundColor: Colors.black,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
                 ),
-                onPressed: controller.validConfirm.value
-                    ? () {
-                        FocusScope.of(getContext()).requestFocus(FocusNode());
-                        controller.confirmCode();
-                      }
-                    : null,
-                child: const Text('확인'));
+                elevation: 0,
+              ),
+              onPressed: controller.validConfirm.value
+                  ? () {
+                      FocusScope.of(getContext()).requestFocus(FocusNode());
+                      controller.confirmCode();
+                    }
+                  : null,
+              child: Text(Lang.current.confirm),
+            );
           }),
         ),
       ],

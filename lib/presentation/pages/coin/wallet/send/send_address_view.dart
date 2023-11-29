@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/presentation/components/mixin/base_view_mixin.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/send_address_component_controller.dart';
 
 /// app-flutter
@@ -24,14 +25,14 @@ class SendAddressView extends StatelessWidget with BaseViewMixin {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  '지갑 주소',
-                  style: TextStyle(fontSize: 12, color: Colors.grey),
+                Text(
+                  Lang.current.wallet_address,
+                  style: const TextStyle(fontSize: 12, color: Colors.grey),
                 ),
                 TextField(
                   cursorColor: Colors.black,
                   decoration: InputDecoration(
-                    hintText: '받는 주소를 입력해주세요',
+                    hintText: Lang.current.enter_receiving_address,
                     hintStyle: const TextStyle(
                       color: Color(0xffcfcfcf),
                       fontSize: 20,
@@ -85,8 +86,8 @@ class SendAddressView extends StatelessWidget with BaseViewMixin {
                       ),
                       onPressed: () => {logic.getClipboardData()},
                       child: Text(
-                        '주소 붙여넣기',
-                        style: TextStyle(
+                        Lang.current.paste_address,
+                        style: const TextStyle(
                           color: Color(0xff7b7b7b),
                           fontWeight: FontWeight.w500,
                           fontSize: 16,
@@ -103,20 +104,21 @@ class SendAddressView extends StatelessWidget with BaseViewMixin {
             height: 60,
             child: Obx(() {
               return ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    onPrimary: Colors.white,
-                    primary: Colors.black,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    elevation: 0,
+                style: ElevatedButton.styleFrom(
+                  foregroundColor: Colors.white,
+                  backgroundColor: Colors.black,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
                   ),
-                  onPressed: logic.address.value.isNotEmpty
-                      ? () {
-                          logic.next();
-                        }
-                      : null,
-                  child: const Text('다음'));
+                  elevation: 0,
+                ),
+                onPressed: logic.address.value.isNotEmpty
+                    ? () {
+                        logic.next();
+                      }
+                    : null,
+                child: Text(Lang.current.next),
+              );
             }),
           ),
         ],

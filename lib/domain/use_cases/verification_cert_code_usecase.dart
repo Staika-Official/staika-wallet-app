@@ -6,22 +6,23 @@ import 'package:staika_app/domain/entity/identity_entity.dart';
 import 'package:staika_app/domain/repositories/verification_mobile_repo.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 
-class VerificationCertCodeUseCase extends BaseUseCase{
+class VerificationCertCodeUseCase extends BaseUseCase {
   final VerificationMobileRepository _repository = VerificationMobileRepositoryImpl();
   final LocalSaveUseCase _localSaveUseCase = LocalSaveUseCase();
 
-  Future<IdentityEntity> verifyIdentityCode({required int requestId, required String code}) async{
+  Future<IdentityEntity> verifyIdentityCode({required int requestId, required String code}) async {
     Completer<IdentityEntity> completer = Completer();
     String? userId = await _localSaveUseCase.loadUaaId();
-    if(userId == null){
-      completer.completeError('유저 정보가 없습니다');
-    }else{
+    if (userId == null) {
+      completer.completeError(Lang.current.no_user_information);
+    } else {
       VerificationSMSModel model = VerificationSMSModel(requestId: requestId, code: code);
-      getNetWorkHelper().execute<IdentityEntity>((ct) => _repository.verifyMobileInfo(ct, userId, model), (result){
+      getNetWorkHelper().execute<IdentityEntity>((ct) => _repository.verifyMobileInfo(ct, userId, model), (result) {
         completer.complete(result);
-      }, error: (err) {
-        completer.completeError(err);
+      }, errorCallback: (error) {
+        completer.completeError(error);
       });
     }
     return completer.future;

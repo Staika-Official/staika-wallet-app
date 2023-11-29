@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/user/join/finish_join_controller.dart';
 
 class FinishJoin extends BaseViewWidget<FinishJoinController> {
@@ -22,7 +23,7 @@ class FinishJoin extends BaseViewWidget<FinishJoinController> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: <Widget>[
-                  Container(
+                  SizedBox(
                     width: double.infinity,
                     child: Stack(
                       clipBehavior: Clip.none,
@@ -53,15 +54,15 @@ class FinishJoin extends BaseViewWidget<FinishJoinController> {
                     ),
                   ),
                   const SizedBox(height: 24.0),
-                  const Text(
-                    '회원가입이 완료 되었습니다.',
-                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.w500),
+                  Text(
+                    Lang.current.sign_up_completed,
+                    style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w500),
                   ),
                   const SizedBox(height: 24.0),
-                  const Text(
-                    '이제 스타이카와 함께 편안한\n디지털 자산관리를 시작해보세요.',
+                  Text(
+                    Lang.current.asset_management_with_staika,
                     textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 16, color: Color.fromARGB(255, 165, 165, 165), fontWeight: FontWeight.w500),
+                    style: const TextStyle(fontSize: 16, color: Color.fromARGB(255, 165, 165, 165), fontWeight: FontWeight.w500),
                   ),
                   const SizedBox(height: 24.0),
                   Obx(() {
@@ -71,7 +72,7 @@ class FinishJoin extends BaseViewWidget<FinishJoinController> {
                         margin: const EdgeInsets.symmetric(horizontal: 43),
                         padding: const EdgeInsets.all(20),
                         decoration: BoxDecoration(color: const Color.fromARGB(255, 251, 238, 218), borderRadius: BorderRadius.circular(15.0)),
-                        child: const Text('기존에 가입된 회원정보가 있어 계정 연동이 완료 되었습니다. 연결된 계정은 \'계정 정보\'에서 확인 가능합니다.', textAlign: TextAlign.center),
+                        child: Text(Lang.current.account_already_exist, textAlign: TextAlign.center),
                       ),
                     );
                   }),
@@ -84,10 +85,10 @@ class FinishJoin extends BaseViewWidget<FinishJoinController> {
                 Visibility(
                   visible: false,
                   child: InkWell(
-                    child: const Text(
-                      '친구 초대코드 입력하러가기 >>',
+                    child: Text(
+                      Lang.current.enter_invitation_code,
                       textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500, color: Color.fromARGB(255, 58, 58, 58)),
+                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500, color: Color.fromARGB(255, 58, 58, 58)),
                     ),
                     onTap: () {
                       // tododo
@@ -116,9 +117,9 @@ class FinishJoin extends BaseViewWidget<FinishJoinController> {
                 onPressed: () {
                   controller!.next();
                 },
-                child: const Text(
-                  '시작하기',
-                  style: TextStyle(
+                child: Text(
+                  Lang.current.start,
+                  style: const TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.w500,
                     fontSize: 16,

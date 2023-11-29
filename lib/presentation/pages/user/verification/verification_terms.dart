@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/constants/test_name.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
-import 'package:staika_app/presentation/l10n/l10n.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:staika_app/presentation/components/page_header_title.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/user/verification/verification_terms_controller.dart';
 
 class VerificationTerms extends BaseViewWidget<VerificationTermsController> {
@@ -27,15 +27,17 @@ class VerificationTerms extends BaseViewWidget<VerificationTermsController> {
                   ),
                 ),
               ),
-              title: Text('[${term.isRequired ? '필수' : '선택'}] ${term.title}'),
+              title: Text('[${term.isRequired ? Lang.current.required : Lang.current.optional}] ${term.title}'),
               trailing: GestureDetector(
-                onTap : () => Get.toNamed(Routes.terms, arguments: {'term': term}),
+                onTap: () => Get.toNamed(Routes.terms, arguments: {'term': term}),
                 child: Container(
-                  width: 33,
-                  height: 33,
-                  color: Colors.transparent,
-                  child: SvgPicture.asset('assets/images/icons/icon_chevron_right_grey.svg', fit: BoxFit.scaleDown,)
-                ),
+                    width: 33,
+                    height: 33,
+                    color: Colors.transparent,
+                    child: SvgPicture.asset(
+                      'assets/images/icons/icon_chevron_right_grey.svg',
+                      fit: BoxFit.scaleDown,
+                    )),
               ),
             ),
           ),
@@ -50,7 +52,7 @@ class VerificationTerms extends BaseViewWidget<VerificationTermsController> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          PageHeaderTitle(Lang.of(getContext()).verification_terms_title),
+          PageHeaderTitle(Lang.current.verification_terms_title),
           Expanded(
             child: Column(
               children: [
@@ -74,7 +76,7 @@ class VerificationTerms extends BaseViewWidget<VerificationTermsController> {
                       ),
                     ),
                   ),
-                  title: const Text('필수항목 모두 동의하기'),
+                  title: Text(Lang.current.agree_to_required_items),
                 ),
                 ...renderTermsList(controller)
               ],
@@ -99,7 +101,7 @@ class VerificationTerms extends BaseViewWidget<VerificationTermsController> {
               ),
               onPressed: controller.isRequiredAgreed.value ? () => {controller.next()} : null,
               child: Text(
-                '다음',
+                Lang.current.next,
                 style: TextStyle(
                   color: controller.isRequiredAgreed.value ? Colors.white : const Color(0xff737373),
                   fontWeight: FontWeight.w500,

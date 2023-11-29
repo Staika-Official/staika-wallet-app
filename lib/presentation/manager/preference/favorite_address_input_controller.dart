@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:rxdart/rxdart.dart' as rx;
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/core/event/event_model.dart';
@@ -9,13 +10,12 @@ import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/send_usecase.dart';
 import 'package:staika_app/presentation/components/mixin/keyboard_visibility_mixin.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
-import 'package:rxdart/rxdart.dart' as RX;
 
 /// app-flutter
 /// Created by Lim JaeHyo
 /// Date: 2022/09/02
 /// Time: 2:49 오후
-class FavoriteAddressInputController extends BaseGetXController with KeyboardVisibilityMixin implements OnEventListener<PreferenceSearchMemberSelectEvent>{
+class FavoriteAddressInputController extends BaseGetXController with KeyboardVisibilityMixin implements OnEventListener<PreferenceSearchMemberSelectEvent> {
   final TextEditingController addressController = TextEditingController();
   final TextEditingController favoriteNameController = TextEditingController();
   final RxString favoriteName = ''.obs;
@@ -36,17 +36,17 @@ class FavoriteAddressInputController extends BaseGetXController with KeyboardVis
   void onInit() {
     super.onInit();
     RxEventBus.getInstance().oneEventRegisterListener(this);
-    isValid.bindStream(RX.CombineLatestStream.combine2<String, String, bool>(walletAddress.stream, favoriteName.stream, (address, name) {
+    isValid.bindStream(rx.CombineLatestStream.combine2<String, String, bool>(walletAddress.stream, favoriteName.stream, (address, name) {
       return address.isNotEmpty && name.isNotEmpty;
     }));
     onPreferenceSearchMemberSelect = OnPreferenceSearchMemberSelect(selectEvent);
     onPreferenceSearchMemberTabSelectEvent = OnPreferenceSearchMemberTabSelectEvent(isSelect);
     addStreamSubscription('keybord', initKeyboardVisibilityListener(isKeyboardVisible));
 
-    addRxItems([isValid, favoriteName, walletAddress ,isKeyboardVisible]);
+    addRxItems([isValid, favoriteName, walletAddress, isKeyboardVisible]);
 
     isSelect.listen((value) {
-      final PreferenceSearchMemberSelectEvent  event = PreferenceSearchMemberSelectEvent(SendModel());
+      final PreferenceSearchMemberSelectEvent event = PreferenceSearchMemberSelectEvent(SendModel());
       _setAddressAndName(event);
     });
 
@@ -64,27 +64,29 @@ class FavoriteAddressInputController extends BaseGetXController with KeyboardVis
   }
 
   void addToFavourite() {
-    _sendUseCase.addFavorite(walletAddress.value, favoriteName.value).then((value) {
-      final PreferenceSearchMemberSelectEvent selectEvent = PreferenceSearchMemberSelectEvent(SendModel());
-      RxEventBus.getInstance().postOneEvent(selectEvent);
-      Get.back();
-      final SendModel model = SendModel(
-        publicKey: value.publicKey,
-        userId: value.userId,
-        favoritesName: value.favoritesName,
-        email: value.email,
-        favoritesId: value.favoritesId,
-        nickname: value.nickname,
-        profileImageUrl: value.profileImageUrl,
-        walletId: value.walletId,
-        isFavorite: value.favoritesName.isNotEmpty,
-        whereType: WhereFromSelectMemberType.favorite,
-        walletName: value.walletName,
-        viewType: 3,
-      );
-      final AddToFavouriteCompletionEvent event = AddToFavouriteCompletionEvent(item: model);
-      RxEventBus.getInstance().postEvent(event);
-    }, onError: (error) => {sendErrorMessage(error)});
+    _sendUseCase.addFavorite(walletAddress.value, favoriteName.value).then(
+      (value) {
+        final PreferenceSearchMemberSelectEvent selectEvent = PreferenceSearchMemberSelectEvent(SendModel());
+        RxEventBus.getInstance().postOneEvent(selectEvent);
+        Get.back();
+        final SendModel model = SendModel(
+          publicKey: value.address!,
+          favoriteName: value.favoriteName,
+          email: value.email ?? '',
+          favoriteId: value.favoriteId,
+          nickname: value.nickname ?? '',
+          profileImageUrl: value.profileImageUrl ?? '',
+          isFavorite: value.favoriteId != null,
+          whereType: WhereFromSelectMemberType.favorite,
+          viewType: 3,
+        );
+        final AddToFavouriteCompletionEvent event = AddToFavouriteCompletionEvent(item: model);
+        RxEventBus.getInstance().postEvent(event);
+      },
+      onError: (error) => {
+        sendErrorMessage(error),
+      },
+    );
   }
 
   @override
@@ -101,9 +103,8 @@ class FavoriteAddressInputController extends BaseGetXController with KeyboardVis
   }
 
   void _setAddressAndName(PreferenceSearchMemberSelectEvent e) {
-     addressController.text = e.model.publicKey;
+    addressController.text = e.model.publicKey;
     addressUpdateText(addressController.text);
     favoriteNameUpdateText(favoriteNameController.text);
   }
-
 }

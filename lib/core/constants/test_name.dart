@@ -1,8 +1,8 @@
 /// app-flutter
-/// Created by Lim JaeHyo 
+/// Created by Lim JaeHyo
 /// Date: 2022/07/01
 /// Time: 5:44 오후
-class TestNameKey{
+class TestNameKey {
   static const String nextButton = 'next';
   static const String backButton = 'backButton';
   static const String skipButton = 'skip';
@@ -11,7 +11,7 @@ class TestNameKey{
   static const String certifiedButton = 'certified';
   static const String manButton = 'manButton';
   static const String femaleButton = 'femaleButton';
-  static const String MobileButton = 'mobileButton';
+  static const String mobileButton = 'mobileButton';
 
   static const String input = 'input';
   static const String birthdayInput = 'birthdayInput';
@@ -28,6 +28,4 @@ class TestNameKey{
   static const String sliderName = 'Slider';
   static const String list = 'list';
   static const String tapView = 'tap_view';
-
-
 }

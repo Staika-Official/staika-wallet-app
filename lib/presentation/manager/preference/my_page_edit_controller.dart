@@ -1,5 +1,5 @@
 import 'dart:io';
-import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -11,10 +11,10 @@ import 'package:staika_app/data/models/member_user_model.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/member_usecase.dart';
 import 'package:staika_app/presentation/components/mixin/keyboard_visibility_mixin.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
-
-class MyPageEditController extends BaseGetXController with KeyboardVisibilityMixin implements OnEventListener<MemberUserModel>{
+class MyPageEditController extends BaseGetXController with KeyboardVisibilityMixin implements OnEventListener<MemberUserModel> {
   final ImagePicker _picker = ImagePicker();
   final Rx<XFile?> pickedImage = Rx(null);
   final Rx<MemberUserModel> user = Rx(MemberUserModel(id: -1));
@@ -41,7 +41,6 @@ class MyPageEditController extends BaseGetXController with KeyboardVisibilityMix
     super.onClose();
   }
 
-
   void pickImage(Function(String msg) noImageCallback) async {
     try {
       XFile? image = await _picker.pickImage(
@@ -51,39 +50,42 @@ class MyPageEditController extends BaseGetXController with KeyboardVisibilityMix
         imageQuality: 100,
       );
 
-      if(image == null){
-        noImageCallback('선택 된 사진이 없습니다.');
+      if (image == null) {
+        noImageCallback(Lang.current.no_photo_picked);
         return;
       }
 
       Uint8List size = await image.readAsBytes();
       double mb = size.lengthInBytes / (1024 * 1024);
-      if(mb > 2){
-        sendErrorMessage('해당 파일은 업로드 제한 용량을 초과하였습니다.');
+      if (mb > 2) {
+        sendErrorMessage(Lang.current.exceeded_file_size);
         return;
       }
 
       pickedImage.value = image;
-    }catch(e){
-      if(e is PlatformException && e.code == 'photo_access_denied'){
-        sendErrorMessage('사진을 변경하시려면 사진 접근을 허용해주세요.\n지금 설정 하시겠습니까?', type: ErrorViewType.normal, title: '사진 액세스');
+    } catch (e) {
+      if (e is PlatformException && e.code == 'photo_access_denied') {
+        sendErrorMessage(Lang.current.allow_photo_access, type: ErrorViewType.normal, title: Lang.current.photo_access);
       }
     }
   }
+
   void updateNickName(nickname) {
     user.update((user) {
       _isModified = true;
       user!.nickname = nickname;
     });
   }
-  void _uploadImage(){
+
+  void _uploadImage() {
     File file = File(pickedImage.value!.path);
     _memberUseCase.postProfileImage(user.value, file).then((value) {
       user.value.profileImageUrl = value.profileImageUrl;
       _updateMember();
     }, onError: (error) => sendErrorMessage(error));
   }
-  void _updateMember(){
+
+  void _updateMember() {
     MemberUpdateModel updateUserModel = MemberUpdateModel.fromJson(user.value.toJson());
 
     updateUserModel.nickname = user.value.nickname;
@@ -92,18 +94,18 @@ class MyPageEditController extends BaseGetXController with KeyboardVisibilityMix
       Get.back();
     }, onError: (errMsg) => sendErrorMessage(errMsg));
   }
+
   void updateMemberInfo(Function(String msg) errorFunc) async {
     if (user.value.nickname.length < 3) {
-      errorFunc('닉네임은 3글자 이상 입력해 주세요.');
+      errorFunc(Lang.current.nickname_more_char);
       return;
     }
 
-    if(pickedImage.value != null){
+    if (pickedImage.value != null) {
       _uploadImage();
-    }else if(_isModified){
+    } else if (_isModified) {
       _updateMember();
-    }else{
-      print('변경점 없음');
+    } else {
       Get.back();
     }
   }

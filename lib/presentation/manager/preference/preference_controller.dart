@@ -11,10 +11,9 @@ import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/domain/use_cases/login_usecase.dart';
 import 'package:staika_app/domain/use_cases/member_usecase.dart';
-import 'package:staika_app/domain/use_cases/social_login.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
-class PreferenceController extends BaseGetXController implements OnEventListener<SelfAuthenticationEvent>{
+class PreferenceController extends BaseGetXController implements OnEventListener<SelfAuthenticationEvent> {
   final MemberUseCase _memberUseCase = MemberUseCase();
   final LocalSaveUseCase _localSaveUseCase = LocalSaveUseCase();
   final RxBool isCertified = false.obs;
@@ -42,7 +41,7 @@ class PreferenceController extends BaseGetXController implements OnEventListener
     super.onClose();
   }
 
-  _getVersion() async{
+  _getVersion() async {
     PackageInfo info = await PackageInfo.fromPlatform();
     version.value = 'v${info.version}';
   }
@@ -58,10 +57,10 @@ class PreferenceController extends BaseGetXController implements OnEventListener
   }
 
   logout() async {
-    _memberUseCase.signOut().then((value) async{
+    _memberUseCase.signOut().then((value) async {
       final LoginAndOutUseCase useCase = LoginAndOutUseCase();
       useCase.logout().then((value) {
-        if(value){
+        if (value) {
           AuthService.to.signInStep.value = SignInStep.init;
           Get.offAllNamed(Routes.init);
         }

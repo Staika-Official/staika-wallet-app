@@ -1,24 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
-import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/constants/test_name.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
+import 'package:staika_app/presentation/components/page_header_title.dart';
 import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/user/verification/verification_cert_code_controller.dart';
-import 'package:staika_app/presentation/components/page_header_title.dart';
 
-class VerificationCertCode
-    extends BaseViewWidget<VerificationCertCodeController> {
-  VerificationCertCode({Key? key})
-      : super(key: key, controller: VerificationCertCodeController());
+class VerificationCertCode extends BaseViewWidget<VerificationCertCodeController> {
+  VerificationCertCode({Key? key}) : super(key: key, controller: VerificationCertCodeController());
 
   void showConfirmationSnackbar() {
-    Fluttertoast.showToast(msg: '인증코드가 재전송 되었습니다.');
+    Fluttertoast.showToast(msg: Lang.current.verification_code_sent_again);
   }
 
   void showVerificationResult() {
-    Fluttertoast.showToast(msg: '\u{1F389} 본인인증이 완료되었습니다. \u{1F389}', toastLength: Toast.LENGTH_LONG);
+    Fluttertoast.showToast(msg: '\u{1F389} ${Lang.current.identity_verification_completed} \u{1F389}', toastLength: Toast.LENGTH_LONG);
     // Get.offAllNamed(Routes.preferences);
   }
 
@@ -27,20 +24,18 @@ class VerificationCertCode
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        PageHeaderTitle(Lang
-            .of(getContext())
-            .verification_cert_code_title),
+        PageHeaderTitle(Lang.current.verification_cert_code_title),
         Expanded(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Padding(
-                  padding: EdgeInsets.all(8.0),
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
                   child: Text(
-                    '인증코드',
-                    style: TextStyle(
+                    Lang.current.verification_code,
+                    style: const TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w500,
                       height: 1,
@@ -51,9 +46,7 @@ class VerificationCertCode
                   return Container(
                     decoration: BoxDecoration(
                       border: Border.all(
-                        color: controller!.countdownTime.value.inSeconds == 0
-                            ? const Color(0xffEF0000)
-                            : const Color(0xffe7e7e7),
+                        color: controller!.countdownTime.value.inSeconds == 0 ? const Color(0xffEF0000) : const Color(0xffe7e7e7),
                         style: BorderStyle.solid,
                         width: 2,
                       ),
@@ -65,13 +58,13 @@ class VerificationCertCode
                         Expanded(
                           child: TextField(
                             key: const Key(TestNameKey.input),
-                            decoration: const InputDecoration(
+                            decoration: InputDecoration(
                               border: InputBorder.none,
-                              hintText: '인증 코드 입력',
-                              hintStyle: TextStyle(
+                              hintText: Lang.current.enter_verification_code,
+                              hintStyle: const TextStyle(
                                 color: Color(0xffcfcfcf),
                               ),
-                              contentPadding: EdgeInsets.symmetric(
+                              contentPadding: const EdgeInsets.symmetric(
                                 horizontal: 15,
                                 vertical: 0,
                               ),
@@ -115,13 +108,13 @@ class VerificationCertCode
                                   borderRadius: BorderRadius.circular(6),
                                 ),
                                 onPressed: () {
-                                  if(finished){
+                                  if (finished) {
                                     showConfirmationSnackbar();
                                     controller.resendIdentityCode();
                                   }
                                 },
                                 child: Text(
-                                  '재전송',
+                                  Lang.current.resend,
                                   style: TextStyle(
                                     color: finished ? const Color.fromARGB(255, 255, 255, 255) : const Color.fromARGB(255, 255, 255, 255),
                                     fontSize: 14,
@@ -170,12 +163,14 @@ class VerificationCertCode
                   Radius.circular(13),
                 ),
               ),
-              onPressed: controller!.isFormValid.isTrue ? () {
-                FocusScope.of(getContext()).requestFocus(FocusNode());
-                controller.next(showVerificationResult);
-              } : null,
+              onPressed: controller!.isFormValid.isTrue
+                  ? () {
+                      FocusScope.of(getContext()).requestFocus(FocusNode());
+                      controller.next(showVerificationResult);
+                    }
+                  : null,
               child: Text(
-                '확인',
+                Lang.current.confirm,
                 style: TextStyle(
                   color: controller.isFormValid.isTrue ? Colors.white : const Color(0xff737373),
                   fontWeight: FontWeight.w500,

@@ -1,17 +1,21 @@
 import 'dart:async';
 import 'dart:developer';
 import 'dart:io';
+
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/response_status.dart';
 import 'package:staika_app/data/models/sign_in_social_model.dart';
+import 'package:staika_app/data/models/terms_history_item_model.dart';
 import 'package:staika_app/data/repositories/login_repo_impl.dart';
+import 'package:staika_app/data/repositories/term_repo_impl.dart';
 import 'package:staika_app/data/repositories/uaa_repo_impl.dart';
 import 'package:staika_app/data/repositories/wallets_repo_impl.dart';
 import 'package:staika_app/domain/entity/token_entity.dart';
 import 'package:staika_app/domain/entity/uaa_user_entity.dart';
 import 'package:staika_app/domain/entity/wallet_entity.dart';
 import 'package:staika_app/domain/repositories/login_repo.dart';
+import 'package:staika_app/domain/repositories/term_repo.dart';
 import 'package:staika_app/domain/repositories/wallets_repo.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
@@ -20,16 +24,17 @@ import 'package:staika_app/domain/use_cases/social_login.dart';
 class LoginAndOutUseCase extends BaseUseCase {
   final LoginRepository repository = LoginRepositoryImpl();
   final UaaAccountRepoImpl _uaaAccountRepo = UaaAccountRepoImpl();
-  final GetWalletSecretKeyRepository getWalletSecretKeyRepository = GetWalletSecretKeyRepositoryImpl();
+  final WalletRepository _walletRepository = WalletRepositoryImpl();
+  final TermPostRepository _termPostRepository = TermPostRepositoryImpl();
 
   String? _savedToken;
 
   Future<LoginStatus> login(SocialType type, LocalSaveUseCase localSaveUseCase, bool forceLogin) async {
     String token;
-    if(_savedToken != null && forceLogin){
+    if (_savedToken != null && forceLogin) {
       token = _savedToken!;
       _savedToken = null;
-    }else{
+    } else {
       token = await SocialLoginAndOutFactory().getSocialObject(type).getToken();
       _savedToken = token;
     }
@@ -39,9 +44,9 @@ class LoginAndOutUseCase extends BaseUseCase {
       String? fcmToken = await localSaveUseCase.loadFcmToken();
       log('id = $token');
 
-      if (type == SocialType.TEST) {
-        localSaveUseCase.saveAccessToken(accessToken: SocialType.TEST.accessToken);
-        localSaveUseCase.saveRefreshToken(refreshToken: SocialType.TEST.refreshToken);
+      if (type == SocialType.test) {
+        localSaveUseCase.saveAccessToken(accessToken: SocialType.test.accessToken);
+        localSaveUseCase.saveRefreshToken(refreshToken: SocialType.test.refreshToken);
         getNetWorkHelper().execute<UserEntity>((cancelToken) => _uaaAccountRepo.getUaaAccount(cancelToken), (value) {
           localSaveUseCase.saveUaaID(id: value.id.toString());
           localSaveUseCase.saveNickname(nickname: value.nickname.toString());
@@ -56,9 +61,15 @@ class LoginAndOutUseCase extends BaseUseCase {
       PackageInfo info = await PackageInfo.fromPlatform();
       String? deviceId = await localSaveUseCase.loadUuid();
       final SignInSocialModel signInSocialModel = SignInSocialModel(
-          fcmToken: fcmToken ??= '', provider: type.name, token: token, deviceId: deviceId ?? 'deviceId', appVersion: info.version, platform: Platform.isAndroid ? 'Android' : 'iOS', forceLogin: forceLogin);
+          fcmToken: fcmToken ??= '',
+          provider: type.name,
+          token: token,
+          deviceId: deviceId ?? 'deviceId',
+          appVersion: info.version,
+          platform: Platform.isAndroid ? 'Android' : 'iOS',
+          forceLogin: forceLogin);
 
-      getNetWorkHelper().syncExecute2<TokenEntity, UserEntity>((ct) => repository.sendToken(ct, signInSocialModel), (ct, tokenEntity) {
+      getNetWorkHelper().syncExecute3<TokenEntity, UserEntity, bool>((ct) => repository.sendToken(ct, signInSocialModel), (ct, tokenEntity) {
         localSaveUseCase.saveAccessToken(accessToken: tokenEntity.accessToken);
         localSaveUseCase.saveRefreshToken(refreshToken: tokenEntity.refreshToken);
 
@@ -66,21 +77,22 @@ class LoginAndOutUseCase extends BaseUseCase {
 
         if (status == 'NORMAL') {
           return _uaaAccountRepo.getUaaAccount(ct);
-        }
-        else if(status.startsWith('TERMINATION')){
-          completer.complete(status.endsWith('REQUESTED') ?
-              LoginStatus.terminationRequested : // 탈퇴 요청 후, 14일 이내
-              LoginStatus.terminationCompleted // 탈퇴 요청 후, 15일 이후
-          );
-        }
-        else if(status == 'ALREADY_CONNECTED_DEVICE'){
+        } else if (status.startsWith('TERMINATION')) {
+          completer.complete(status.endsWith('REQUESTED')
+                  ? LoginStatus.terminationRequested
+                  : // 탈퇴 요청 후, 14일 이내
+                  LoginStatus.terminationCompleted // 탈퇴 요청 후, 15일 이후
+              );
+        } else if (status == 'ALREADY_CONNECTED_DEVICE') {
           completer.complete(LoginStatus.alreadyConnectedDevice);
-        }else{
+        } else {
           completer.complete(LoginStatus.failed);
         }
         completer.future;
         return Future.delayed(const Duration());
-      }, (tokenEntity, userEntity) async {
+      }, (ct, tokenEntity, userEntity) async {
+        return await validateTermsAgreement(userEntity.id.toString());
+      }, (tokenEntity, userEntity, agreedToTerms) async {
         // 아이디, 이메일, 프로바이더, 인증여부 저장
         localSaveUseCase.saveUaaID(id: userEntity.id.toString());
         localSaveUseCase.saveNickname(nickname: userEntity.nickname);
@@ -91,44 +103,69 @@ class LoginAndOutUseCase extends BaseUseCase {
 
         // 기가입자
         if (tokenEntity.statusCode == ResponseStatus.success) {
-          getNetWorkHelper().execute<WalletEntity>((ct) => getWalletSecretKeyRepository.getWalletSecretKey(ct), (WalletEntity model) {
-            if (model.publicKey.isEmpty) {
-              completer.complete(LoginStatus.successButNotWallet);
-            }
-            localSaveUseCase.saveSecretKey(value: model.secretKey);
-            localSaveUseCase.savePublicKey(value: model.publicKey);
+          if (!agreedToTerms) {
+            completer.complete(LoginStatus.termsNotAgreed);
+          } else {
+            getNetWorkHelper().execute<WalletEntity>((ct) => _walletRepository.getWallet(ct, userEntity.id.toString()), (WalletEntity model) async {
+              localSaveUseCase.saveSecretKey(value: model.secretKey);
+              localSaveUseCase.savePublicKey(value: model.publicKey);
 
-            completer.complete(LoginStatus.success);
-          }, error: (err) {
-            completer.complete(LoginStatus.failed);
-          });
+              completer.complete(LoginStatus.success);
+            }, errorCallback: (error) {
+              if (error['errorCode'] == 'NOT_FOUND_WALLET') {
+                completer.complete(LoginStatus.successButNotWallet);
+              } else {
+                completer.complete(LoginStatus.failed);
+              }
+            });
+          }
         }
         // 최초 생성
         else if (tokenEntity.statusCode == ResponseStatus.created) {
           completer.complete(LoginStatus.created);
         }
-      }, error: (err) {
+      }, errorCallback: (err) {
         completer.complete(LoginStatus.failed);
       });
     }
     return completer.future;
   }
-  Future<bool> logout({SocialType type = SocialType.GOOGLE}) async{
+
+  Future<bool> validateTermsAgreement(String userId) async {
+    Completer<bool> completer = Completer();
+    getNetWorkHelper().execute<List<TermsHistoryItemModel>>(
+      (ct) => _termPostRepository.getTermsHistory(cancelToken: ct, userId: userId),
+      (result) {
+        if (result.isNotEmpty &&
+            result.singleWhere((term) => term.boardType == 'TERMS', orElse: () => TermsHistoryItemModel(activated: false, boardType: 'TERMS')).activated &&
+            result.singleWhere((term) => term.boardType == 'PRIVACY', orElse: () => TermsHistoryItemModel(activated: false, boardType: 'PRIVACY')).activated) {
+          completer.complete(true);
+        }
+        completer.complete(false);
+      },
+      errorCallback: (error) {
+        completer.complete(false);
+      },
+    );
+
+    return completer.future;
+  }
+
+  Future<bool> logout({SocialType type = SocialType.google}) async {
     final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
     localSaveUseCase.removeData();
     String? socialTypeStr = await localSaveUseCase.loadSocialType();
-    if(socialTypeStr != null && socialTypeStr.isNotEmpty){
+    if (socialTypeStr != null && socialTypeStr.isNotEmpty) {
       try {
         final SocialType socialType = SocialType.values.where((element) => element.name == socialTypeStr).first;
         await SocialLoginAndOutFactory().getSocialObject(socialType).logout();
       } catch (e) {
-        await SocialLoginAndOutFactory().getSocialObject(SocialType.GOOGLE).logout();
+        await SocialLoginAndOutFactory().getSocialObject(SocialType.google).logout();
       }
-    }else{
+    } else {
       await SocialLoginAndOutFactory().getSocialObject(type).logout();
     }
     localSaveUseCase.saveSignInStep(step: SignInStep.init);
     return Future.value(true);
-
   }
 }

@@ -21,8 +21,8 @@ class VerificationEmailUseCase extends BaseUseCase {
     SignUpVerifyEmailModel signUpVerifyEmailModel = SignUpVerifyEmailModel(email: _email);
     getNetWorkHelper().execute<SignUpVerifyEmailEntity>((ct) => _repository.postEmail(ct, signUpVerifyEmailModel), (signUpVerifyEmailEntity) {
       completer.complete(signUpVerifyEmailEntity.remainingSeconds);
-    }, error: (err) {
-      completer.completeError(err);
+    }, errorCallback: (error) {
+      completer.completeError(error);
     });
 
     return completer.future;

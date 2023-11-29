@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/recive/coin_receive_controller.dart';
 
 /// app-flutter
@@ -19,7 +20,7 @@ class WalletReceive extends BaseViewWidget<CoinReceiveController> {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        QrImage(
+        QrImageView(
           data: controller.publicKey.value,
           version: QrVersions.auto,
           size: 165,
@@ -28,7 +29,7 @@ class WalletReceive extends BaseViewWidget<CoinReceiveController> {
           padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 20),
           child: Text(
             controller.publicKey.value,
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w500,
               height: 20 / 14,
@@ -40,7 +41,7 @@ class WalletReceive extends BaseViewWidget<CoinReceiveController> {
         MaterialButton(
           height: 48,
           elevation: 0,
-          color: Color(0xfff4f4f4),
+          color: const Color(0xfff4f4f4),
           shape: const RoundedRectangleBorder(
             borderRadius: BorderRadius.all(
               Radius.circular(10),
@@ -49,7 +50,7 @@ class WalletReceive extends BaseViewWidget<CoinReceiveController> {
           onPressed: () {
             Clipboard.setData(ClipboardData(text: controller.publicKey.value));
             showSnackBar(
-              contentText: '주소가 복사 되었습니다.',
+              contentText: Lang.current.address_copied,
             );
             // Get.snackbar('', '주소가 복사 되었습니다.',snackPosition: SnackPosition.BOTTOM);
           },
@@ -57,9 +58,9 @@ class WalletReceive extends BaseViewWidget<CoinReceiveController> {
             mainAxisSize: MainAxisSize.min,
             children: [
               SvgPicture.asset('assets/images/icons/icon_copy.svg'),
-              const Text(
-                '주소 복사',
-                style: TextStyle(color: Color(0xff7b7b7b), fontSize: 16, fontWeight: FontWeight.w500),
+              Text(
+                Lang.current.copy_address,
+                style: const TextStyle(color: Color(0xff7b7b7b), fontSize: 16, fontWeight: FontWeight.w500),
               ),
             ],
           ),
@@ -101,9 +102,9 @@ class WalletReceive extends BaseViewWidget<CoinReceiveController> {
                     sharePositionOrigin: box!.localToGlobal(Offset.zero) & box.size,
                   );
                 },
-                child: const Text(
-                  '주소 공유',
-                  style: TextStyle(
+                child: Text(
+                  Lang.current.share_address,
+                  style: const TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.w500,
                     fontSize: 16,
@@ -119,9 +120,9 @@ class WalletReceive extends BaseViewWidget<CoinReceiveController> {
 
   @override
   Widget setAppbarTitleChildWidget(CoinReceiveController? controller) {
-    return const Text(
-      '받기',
-      style: TextStyle(color: Colors.black),
+    return Text(
+      Lang.current.receive,
+      style: const TextStyle(color: Colors.black),
     );
   }
 }

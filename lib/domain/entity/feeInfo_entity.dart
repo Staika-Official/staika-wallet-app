@@ -1,5 +1,4 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:staika_app/domain/entity/amount_entity.dart';
 
 part 'feeInfo_entity.freezed.dart';
 part 'feeInfo_entity.g.dart';

@@ -1,5 +1,3 @@
-import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/presentation/common/number_format.dart';
 
@@ -13,9 +11,10 @@ class PriceCalculatorUseCase {
     dot = dot == -1 ? 0 : dot;
 
     if (double.parse(percent) == 100) {
-      return maxPrice;
+      return NumberFormatUtil.removeTrailingZero(maxPrice);
     }
-    return (double.parse(maxPrice) * (double.parse(percent) / 100)).toStringAsFixed(dot);
+
+    return NumberFormatUtil.removeTrailingZero((double.parse(maxPrice) * (double.parse(percent) / 100)).toStringAsFixed(9));
   }
 
   String dotCalculator({required String currentValue}) {
@@ -36,41 +35,40 @@ class PriceCalculatorUseCase {
     return tempValue.isEmpty ? '0' : tempValue;
   }
 
-  String addStringNumber(
-      {required String maxValue, required String currentValue, required String inputValue ,required int decimals}) {
-    
+  String addStringNumber({required String transferableBalance, required String currentValue, required String inputValue, required int decimals}) {
     if (currentValue == '0') {
-      if(double.parse(maxValue) >= double.parse(inputValue)){
+      if (double.parse(transferableBalance) >= double.parse(inputValue)) {
         return inputValue;
       }
-      return maxValue;
+      return transferableBalance;
     }
 
     ///현재 값이 최대값 보다 클때
     final String sumValue = '$currentValue$inputValue';
-    var decimalCount = (maxValue.indexOf('.') + decimals) +1;
-    if (double.parse(maxValue) <= (double.parse(sumValue))) {
-        return maxValue;
+    var decimalCount = (transferableBalance.indexOf('.') + decimals) + 1;
+    if (double.parse(transferableBalance) <= (double.parse(sumValue))) {
+      return transferableBalance;
     }
 
     try {
-      return sumValue.substring(0,decimalCount);
+      return sumValue.substring(0, decimalCount);
     } catch (e) {
       return sumValue;
     }
   }
-  String priceTransaction({required String currentValue , required String onePrice, required Currency currency}){
-    if(double.parse(currentValue) == 0) {
+
+  String priceTransaction({required String currentValue, required String oneTokenPrice, required Currency currency}) {
+    if (double.parse(currentValue) == 0) {
       return '0';
     }
-    return NumberFormatUtil.getNumberToCommaFromCurrency((double.parse(currentValue) * double.parse(onePrice)),currency);
+    return NumberFormatUtil.getNumberToCommaFromCurrency((double.parse(currentValue) * double.parse(oneTokenPrice.replaceAll(',', ''))), currency);
   }
 
-  String balanceTransaction({required String amountTakeFee , required String initAmount , required String currentValue ,required int decimals}){
-    if(double.parse(currentValue) == 0) {
-      return initAmount;
+  String balanceTransaction({required String transferableBalance, required String initAmount, required String currentValue, required int decimals}) {
+    if (double.parse(currentValue) == 0) {
+      return NumberFormatUtil.getNumberToCommaFromDecimals(initAmount, decimals);
     }
-    final result = (double.parse(amountTakeFee) - double.parse(currentValue));
-    return NumberFormatUtil.getNumberToCommaFromDecimals(result.toString(),decimals);
+    final result = (double.parse(transferableBalance) - double.parse(currentValue));
+    return NumberFormatUtil.getNumberToCommaFromDecimals(result.toString(), decimals);
   }
 }

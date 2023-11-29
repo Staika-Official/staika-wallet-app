@@ -1,8 +1,9 @@
 import 'dart:async';
 
 import 'package:get/get.dart';
-import 'package:rxdart/rxdart.dart' as RX;
+import 'package:rxdart/rxdart.dart' as rx;
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 
 enum FormStatus { empty, insufficient, sufficient }
 
@@ -13,13 +14,13 @@ extension ErrorStatusExtension on ErrorStatus {
     // tododo
     switch (this) {
       case ErrorStatus.basic:
-        return '8~16자로 영문, 숫자, 특수문자를 조합해주세요.';
+        return Lang.current.password_validation_info;
       case ErrorStatus.insufficient:
-        return '8~16자로 영문, 숫자, 특수문자를 조합해주세요.';
+        return Lang.current.password_validation_info;
       case ErrorStatus.notSame:
-        return '8~16자로 영문, 숫자, 특수문자를 조합해주세요.';
+        return Lang.current.password_validation_info;
       case ErrorStatus.sufficient:
-        return '8~16자로 영문, 숫자, 특수문자를 조합해주세요.';
+        return Lang.current.password_validation_info;
     }
   }
 
@@ -48,11 +49,11 @@ class CreationWalletPasswordUseCase extends BaseUseCase {
   late Stream<bool> _isSamePassword;
 
   CreationWalletPasswordUseCase() {
-    _isSamePassword = RX.CombineLatestStream.combine2<String, String, bool>(_password.stream, _confirmPassword.stream, (a, b) => a == b);
+    _isSamePassword = rx.CombineLatestStream.combine2<String, String, bool>(_password.stream, _confirmPassword.stream, (a, b) => a == b);
   }
 
   Stream<bool> isEnableNextStep() {
-    return RX.CombineLatestStream.combine2<FormStatus, bool, bool>(_passwordFormStatus.stream, _isSamePassword, (status, isSame) {
+    return rx.CombineLatestStream.combine2<FormStatus, bool, bool>(_passwordFormStatus.stream, _isSamePassword, (status, isSame) {
       _setErrorState(isSame, status);
       return status == FormStatus.sufficient && isSame;
     });
@@ -92,6 +93,7 @@ class CreationWalletPasswordUseCase extends BaseUseCase {
 
   FormStatus updateConfirmPassword(String password) {
     _confirmPassword.value = password;
+    if (_password.value != _confirmPassword.value) return FormStatus.insufficient;
     return _verifyPassword(password);
   }
 

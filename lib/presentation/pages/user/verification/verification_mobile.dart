@@ -7,86 +7,85 @@ import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/constants/test_name.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
+import 'package:staika_app/presentation/components/page_header_title.dart';
 import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/user/verification/verification_mobile_controller.dart';
-import 'package:staika_app/presentation/components/page_header_title.dart';
 
 class VerificationMobile extends BaseViewWidget<VerificationMobileController> {
   VerificationMobile({Key? key}) : super(key: key, controller: VerificationMobileController());
 
   List<Widget> renderTelecomList() {
-    return MobileCompany.values
-        .map(
-          (telecom) {
-            return SizedBox(
-              width: double.infinity,
-              child: MaterialButton(
-                padding: const EdgeInsets.all(20),
-                textColor: const Color(0xff7b7b7b),
-                onPressed: () => controller!.updateTelecom(telecom),
-                child: Text(
-                  telecom.mobileCompanyName,
-                  style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w500,
-                    height: 1,
-                  ),
-                ),
-              ),
-            );
-          }
-        )
-        .toList();
-  }
-
-  void showTelecomList(){
-    showModalBottomSheet(context: getContext(), backgroundColor: Colors.transparent, builder: (_){
-      return FractionallySizedBox(
-        heightFactor: 1.2,
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 20),
-          decoration: const BoxDecoration(
-            borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(20),
-              topRight: Radius.circular(20),
+    return MobileCompany.values.map((telecom) {
+      return SizedBox(
+        width: double.infinity,
+        child: MaterialButton(
+          padding: const EdgeInsets.all(20),
+          textColor: const Color(0xff7b7b7b),
+          onPressed: () => controller!.updateTelecom(telecom),
+          child: Text(
+            telecom.mobileCompanyName,
+            style: const TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.w500,
+              height: 1,
             ),
-            color: Colors.white,
-          ),
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(top: 12, bottom: 32),
-                child: Container(
-                  width: 40,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: const Color(0xffd9d9d9),
-                    borderRadius: BorderRadius.circular(50),
-                  ),
-                ),
-              ),
-              const Padding(
-                padding: EdgeInsets.only(bottom: 20),
-                child: Text(
-                  '통신사 선택',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
-                ),
-              ),
-              Expanded(
-                child: SingleChildScrollView(
-                  physics: const ClampingScrollPhysics(),
-                  child: Column(
-                    children: [
-                      ...renderTelecomList(),
-                    ],
-                  ),
-                ),
-              )
-            ],
           ),
         ),
       );
-    });
+    }).toList();
+  }
+
+  void showTelecomList() {
+    showModalBottomSheet(
+        context: getContext(),
+        backgroundColor: Colors.transparent,
+        builder: (_) {
+          return FractionallySizedBox(
+            heightFactor: 1.2,
+            child: Container(
+              padding: const EdgeInsets.symmetric(vertical: 20),
+              decoration: const BoxDecoration(
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(20),
+                  topRight: Radius.circular(20),
+                ),
+                color: Colors.white,
+              ),
+              child: Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(top: 12, bottom: 32),
+                    child: Container(
+                      width: 40,
+                      height: 4,
+                      decoration: BoxDecoration(
+                        color: const Color(0xffd9d9d9),
+                        borderRadius: BorderRadius.circular(50),
+                      ),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 20),
+                    child: Text(
+                      Lang.current.select_carrier,
+                      style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
+                    ),
+                  ),
+                  Expanded(
+                    child: SingleChildScrollView(
+                      physics: const ClampingScrollPhysics(),
+                      child: Column(
+                        children: [
+                          ...renderTelecomList(),
+                        ],
+                      ),
+                    ),
+                  )
+                ],
+              ),
+            ),
+          );
+        });
   }
 
   @override
@@ -94,7 +93,7 @@ class VerificationMobile extends BaseViewWidget<VerificationMobileController> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        PageHeaderTitle(Lang.of(getContext()).verification_detail_title),
+        PageHeaderTitle(Lang.current.verification_detail_title),
         Expanded(
           child: SingleChildScrollView(
             child: Padding(
@@ -102,11 +101,11 @@ class VerificationMobile extends BaseViewWidget<VerificationMobileController> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Padding(
-                    padding: EdgeInsets.all(8.0),
+                  Padding(
+                    padding: const EdgeInsets.all(8.0),
                     child: Text(
-                      '전화번호',
-                      style: TextStyle(
+                      Lang.current.phone_number,
+                      style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
                         height: 1,
@@ -126,7 +125,7 @@ class VerificationMobile extends BaseViewWidget<VerificationMobileController> {
                       mainAxisSize: MainAxisSize.max,
                       children: [
                         GestureDetector(
-                          key: const Key(TestNameKey.MobileButton),
+                          key: const Key(TestNameKey.mobileButton),
                           behavior: HitTestBehavior.translucent,
                           onTap: showTelecomList,
                           child: Container(
@@ -142,27 +141,27 @@ class VerificationMobile extends BaseViewWidget<VerificationMobileController> {
                                       minWidth: 70,
                                     ),
                                     child: Obx(() {
-                                      return controller!.mobileCompany.value == null ?
-                                      const AutoSizeText(
-                                          '통신사',
-                                          style: TextStyle(
-                                            color: Colors.black,
-                                            fontSize: 20,
-                                            fontWeight: FontWeight.w500,
-                                            height: 1,
-                                          ),
-                                        ) :
-                                      AutoSizeText(
-                                        controller.mobileCompany.value!.mobileCompanyName,
-                                        maxLines: 1,
-                                        style: const TextStyle(
-                                        color: Colors.black,
-                                        fontSize: 20,
-                                        fontWeight: FontWeight.w500,
-                                        height: 1,
-                                      ),
-                                      overflow: TextOverflow.ellipsis,
-                                      );
+                                      return controller!.mobileCompany.value == null
+                                          ? AutoSizeText(
+                                              Lang.current.carrier,
+                                              style: const TextStyle(
+                                                color: Colors.black,
+                                                fontSize: 20,
+                                                fontWeight: FontWeight.w500,
+                                                height: 1,
+                                              ),
+                                            )
+                                          : AutoSizeText(
+                                              controller.mobileCompany.value!.mobileCompanyName,
+                                              maxLines: 1,
+                                              style: const TextStyle(
+                                                color: Colors.black,
+                                                fontSize: 20,
+                                                fontWeight: FontWeight.w500,
+                                                height: 1,
+                                              ),
+                                              overflow: TextOverflow.ellipsis,
+                                            );
                                     }),
                                   ),
                                 ),
@@ -174,17 +173,17 @@ class VerificationMobile extends BaseViewWidget<VerificationMobileController> {
                         Expanded(
                           child: TextField(
                             key: const Key(TestNameKey.input),
-                            decoration: const InputDecoration(
+                            decoration: InputDecoration(
                               border: InputBorder.none,
-                              hintText: '-없이 입력',
-                              hintStyle: TextStyle(
+                              hintText: Lang.current.enter_without_hyphenes,
+                              hintStyle: const TextStyle(
                                 color: Color(0xffcfcfcf),
                                 fontSize: 20,
                                 fontWeight: FontWeight.w500,
                                 height: 1,
                                 letterSpacing: -0.5,
                               ),
-                              contentPadding: EdgeInsets.symmetric(
+                              contentPadding: const EdgeInsets.symmetric(
                                 horizontal: 15,
                                 vertical: 18,
                               ),
@@ -230,12 +229,14 @@ class VerificationMobile extends BaseViewWidget<VerificationMobileController> {
                   Radius.circular(13),
                 ),
               ),
-              onPressed: controller.isFormValid.isTrue ? () {
-                FocusScope.of(getContext()).requestFocus(FocusNode());
-                controller.sendIdentityCode(showInvalidInformationBS);
-              } : null,
+              onPressed: controller.isFormValid.isTrue
+                  ? () {
+                      FocusScope.of(getContext()).requestFocus(FocusNode());
+                      controller.sendIdentityCode(showInvalidInformationBS);
+                    }
+                  : null,
               child: Text(
-                '인증코드 발송',
+                Lang.current.send_verification_code,
                 style: TextStyle(
                   color: controller.isFormValid.isTrue ? Colors.white : const Color(0xff737373),
                   fontWeight: FontWeight.w500,
@@ -249,7 +250,7 @@ class VerificationMobile extends BaseViewWidget<VerificationMobileController> {
     );
   }
 
-  void showInvalidInformationBS(String msg){
+  void showInvalidInformationBS(String msg) {
     showBottom(
       height: 280,
       isScrollControlled: false,
@@ -297,9 +298,9 @@ class VerificationMobile extends BaseViewWidget<VerificationMobileController> {
                 ),
               ),
               textColor: const Color(0xffE80000),
-              child: const Text(
-                '확인',
-                style: TextStyle(
+              child: Text(
+                Lang.current.confirm,
+                style: const TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w500,
                   height: 1,

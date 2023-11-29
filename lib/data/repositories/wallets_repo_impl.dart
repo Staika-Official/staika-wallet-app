@@ -1,16 +1,16 @@
 import 'package:dio/dio.dart';
+import 'package:staika_app/data/models/estimated_fee_info_model.dart';
+import 'package:staika_app/data/models/price_info_model.dart';
 import 'package:staika_app/data/models/send_favorite_model.dart';
-import 'package:staika_app/data/models/send_transfer_model.dart';
-import 'package:staika_app/data/models/wallet_secretkey_model.dart';
+import 'package:staika_app/data/models/token_info_model.dart';
+import 'package:staika_app/data/models/transaction_info_model.dart';
+import 'package:staika_app/data/models/wallet_key_pair_model.dart';
+import 'package:staika_app/data/models/wallet_member_model.dart';
+import 'package:staika_app/data/models/wallet_solana_transfer_model.dart';
+import 'package:staika_app/data/models/wallet_solana_transfer_response_model.dart';
 import 'package:staika_app/data/repositories/base_repository_impl.dart';
-import 'package:staika_app/domain/entity/account_info_entity.dart';
 import 'package:staika_app/domain/entity/lock_wallet_info_entity.dart';
-import 'package:staika_app/domain/entity/price_Info_entity.dart';
-import 'package:staika_app/domain/entity/transaction_entity.dart';
 import 'package:staika_app/domain/entity/wallet_entity.dart';
-import 'package:staika_app/domain/entity/wallet_fee_entity.dart';
-import 'package:staika_app/domain/entity/wallet_member_search_entity.dart';
-import 'package:staika_app/domain/entity/wallet_transfer_entity.dart';
 import 'package:staika_app/domain/repositories/wallets_repo.dart';
 
 /// app-flutter
@@ -18,135 +18,130 @@ import 'package:staika_app/domain/repositories/wallets_repo.dart';
 /// Date: 2022/06/07
 /// Time: 3:54 오후
 
-class GetSearchMemberRepositoryImpl extends BaseRepository implements GetSearchMemberRepository {
+class SearchMemberRepositoryImpl extends BaseRepository implements SearchMemberRepository {
   @override
-  BaseUrl baseUrl = BaseUrl.wallet;
+  BaseUrl baseUrl = BaseUrl.walletGo;
 
   @override
-  Future<List<WalletMemberEntity>> searchMember(CancelToken token, Map<String, dynamic> model) {
-    return getAPIClient().searchMember(token, model);
+  Future<List<WalletMemberModel>> searchMemberByNickname(CancelToken token, String nickname) {
+    return getAPIClient().searchMemberByNickname(token, 'solana', nickname, 0, 30);
   }
 }
 
-class GetWalletSecretKeyRepositoryImpl extends BaseRepository implements GetWalletSecretKeyRepository {
+class WalletRepositoryImpl extends BaseRepository implements WalletRepository {
   @override
-  BaseUrl baseUrl = BaseUrl.wallet;
+  BaseUrl baseUrl = BaseUrl.walletGo;
 
   @override
-  Future<WalletEntity> getWalletSecretKey(CancelToken token) {
-    return getAPIClient().getSecretKey(token);
+  Future<WalletEntity> createWallet(CancelToken token, String userId, WalletKeyPairModel keyPair) {
+    return getAPIClient().createWallet(token, 'solana', userId, keyPair);
+  }
+
+  @override
+  Future<WalletEntity> getWallet(CancelToken token, String userId) {
+    return getAPIClient().getWallet(token, 'solana', userId);
   }
 }
 
-class PostWalletSecretKeyRepositoryImpl extends BaseRepository implements PostWalletSecretKeyRepository {
+class TokenInfoRepositoryImpl extends BaseRepository implements GetTokenRepository {
   @override
-  BaseUrl baseUrl = BaseUrl.wallet;
+  BaseUrl baseUrl = BaseUrl.walletGo;
 
   @override
-  Future<void> postWalletSecretKey(CancelToken token, WalletSecretKeyModel model) {
-    return getAPIClient().postSecretKey(token, model);
+  Future<List<TokenInfoModel>> getTokenList(CancelToken token, String userId) {
+    return getAPIClient().getTokenList(token, 'solana', userId);
+  }
+
+  @override
+  Future<TokenInfoModel> getTokenBalance(CancelToken token, String symbol, String userId) {
+    return getAPIClient().getTokenBalance(token, 'solana', symbol, userId);
   }
 }
 
-class CreateWalletRepositoryImpl extends BaseRepository implements CreateWalletRepository {
+class TokenPriceRepositoryImpl extends BaseRepository implements GetTokenPriceInfoRepository {
   @override
-  BaseUrl baseUrl = BaseUrl.wallet;
+  BaseUrl baseUrl = BaseUrl.walletGo;
 
   @override
-  Future<WalletEntity> createWallet(CancelToken token) {
-    return getAPIClient().postWallet(token);
+  Future<List<PriceInfoModel>> getPriceInfoList(CancelToken token) {
+    return getAPIClient().getPriceInfoList(token, 'cmc', 'solana');
+  }
+
+  @override
+  Future<PriceInfoModel> getPriceInfoBySymbol(CancelToken token, String symbol) {
+    return getAPIClient().getPriceInfoBySymbol(token, 'cmc', 'solana', symbol);
   }
 }
 
-class WalletAccountInfoRepositoryImpl extends BaseRepository implements GetAccountInfoRepository {
+class WalletTransactionHistoryRepositoryImpl extends BaseRepository implements GetTransactionHistoryRepository {
   @override
-  BaseUrl baseUrl = BaseUrl.wallet;
+  BaseUrl baseUrl = BaseUrl.walletGo;
 
   @override
-  Future<List<AccountInfoEntity>> getAccountInfo(CancelToken token, String wallet) {
-    return getAPIClient().getWalletAccount(token, wallet);
+  Future<List<TransactionInfoModel>> getTransactionHistory(CancelToken token, String symbol, String userId) {
+    return getAPIClient().getTransactionHistory(token, 'solana', symbol, userId, 'WALLET');
   }
 }
 
-class WalletPriceRepositoryImpl extends BaseRepository implements GetPriceInfoRepository {
+class RecentUserImpl extends BaseRepository implements GetRecentUserRepository {
   @override
-  BaseUrl baseUrl = BaseUrl.wallet;
-
-  @override
-  Future<List<PriceInfoEntity>> getPriceInfo(CancelToken token, String mint) {
-    return getAPIClient().getPriceInfo(token, mint);
-  }
-}
-
-class WalletTransactionRepositoryImpl extends BaseRepository implements GetTransactionRepository {
-  @override
-  BaseUrl baseUrl = BaseUrl.wallet;
-
-  @override
-  Future<List<TransactionEntity>> getTransactions(CancelToken token, String wallet, String account, Map<String, dynamic> queries) {
-    return getAPIClient().getTransaction(token, wallet, account, queries);
-  }
-}
-
-class RecentListImpl extends BaseRepository implements GetRecentRepository {
-  @override
-  BaseUrl baseUrl = BaseUrl.wallet;
+  BaseUrl baseUrl = BaseUrl.walletGo;
 
   ///최근 조회 UI에 사용될 모델
   @override
-  Future<List<WalletMemberEntity>> getRecentList(CancelToken token) {
-    return getAPIClient().getRecentMember(token);
+  Future<List<WalletMemberModel>> getRecentUser(CancelToken token, String userId) {
+    return getAPIClient().getRecentUser(token, 'solana', userId, 0, 30);
   }
 }
 
 class FavoriteListRepositoryImpl extends BaseRepository implements FavoriteRepository {
   @override
-  BaseUrl baseUrl = BaseUrl.wallet;
+  BaseUrl baseUrl = BaseUrl.walletGo;
 
   @override
-  Future<List<WalletMemberEntity>> getFavoriteList(CancelToken token) {
-    return getAPIClient().getFavorites(token);
+  Future<List<WalletMemberModel>> getFavoriteList(CancelToken token, String userId) {
+    return getAPIClient().getFavorites(token, userId);
   }
 
   @override
-  Future<void> deleteFavorite(CancelToken token, int id) {
-    return getAPIClient().deleteFavorite(token, id);
+  Future<void> deleteFavorite(CancelToken token, String userId, int id) {
+    return getAPIClient().deleteFavorite(token, userId, id);
   }
 
   @override
-  Future<WalletMemberEntity> postFavorite(CancelToken token, SendFavoriteModel favorite) {
-    return getAPIClient().postFavorite(token, favorite);
+  Future<WalletMemberModel> postFavorite(CancelToken token, String userId, SendFavoriteModel favorite) {
+    return getAPIClient().postFavorite(token, userId, favorite);
   }
 
   @override
-  Future<WalletMemberEntity> patchFavorite(CancelToken token, SendFavoriteModel favorite, int id) {
-    return getAPIClient().patchFavorite(token, favorite, id);
-  }
-}
-
-class GetFeeInfoRepositoryImpl extends BaseRepository implements GetFeeInfoRepository {
-  @override
-  BaseUrl baseUrl = BaseUrl.wallet;
-
-  @override
-  Future<WalletFeeEntity> getFee(CancelToken token, String wallet, String account, SendTransferModel model) {
-    return getAPIClient().postFee(token, wallet, account, model);
+  Future<WalletMemberModel> patchFavorite(CancelToken token, String userId, int id, SendFavoriteModel favorite) {
+    return getAPIClient().patchFavorite(token, userId, id, favorite);
   }
 }
 
-class PostTransferRepositoryImpl extends BaseRepository implements PostTransferRepository {
+class GetEstimatedFeeInfoRepositoryImpl extends BaseRepository implements GetEstimatedFeeInfoRepository {
   @override
-  BaseUrl baseUrl = BaseUrl.wallet;
+  BaseUrl baseUrl = BaseUrl.walletGo;
 
   @override
-  Future<WalletTransferEntity> postTransfer(CancelToken token, String wallet, String account, SendTransferModel model) {
-    return getAPIClient().postTransfer(token, wallet, account, model);
+  Future<EstimatedFeeInfoModel> getEstimatedFee(CancelToken token, String symbol, String destination) {
+    return getAPIClient().getEstimatedFee(token, 'solana', symbol, destination);
+  }
+}
+
+class RequestTransferRepositoryImpl extends BaseRepository implements RequestTransferRepository {
+  @override
+  BaseUrl baseUrl = BaseUrl.walletGo;
+
+  @override
+  Future<WalletSolanaTransferResponseModel> requestTransfer(CancelToken token, String symbol, String userId, WalletSolanaTransferModel transferModel) {
+    return getAPIClient().requestTransfer(token, 'solana', symbol, userId, transferModel);
   }
 }
 
 class LockWalletInfoRepositoryImpl extends BaseRepository implements LockWalletInfoRepository {
   @override
-  BaseUrl baseUrl = BaseUrl.welletGo;
+  BaseUrl baseUrl = BaseUrl.walletGo;
 
   @override
   Future<List<LockWalletInfoEntity>> getLockWalletInfo(CancelToken token, String walletAddress) {

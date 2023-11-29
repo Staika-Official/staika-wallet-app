@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:dio/dio.dart';
 import 'package:staika_app/data/models/member_update_model.dart';
 import 'package:staika_app/data/models/member_user_model.dart';
 import 'package:staika_app/data/models/sign_out_social_model.dart';
@@ -10,6 +9,7 @@ import 'package:staika_app/data/repositories/uaa_repo_impl.dart';
 import 'package:staika_app/domain/entity/member_user_entity.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
@@ -22,8 +22,8 @@ class MemberUseCase extends BaseUseCase {
 
   Future<String> get nickname async {
     String? nickname = await _localSaveUseCase.loadNickName();
-    String? email = await _localSaveUseCase.loadEmail();
-    return (nickname == '' || nickname == null || nickname == email) ? '사용자' : nickname;
+    String email = await _localSaveUseCase.loadEmail() ?? '';
+    return (nickname == '' || nickname == null || nickname == email) ? email.substring(0, email.indexOf('@')) : nickname;
   }
 
   Future<String> get profileImageUrl async {
@@ -36,7 +36,7 @@ class MemberUseCase extends BaseUseCase {
     String? id = await _localSaveUseCase.loadUaaId();
     getNetWorkHelper().execute<MemberUserEntity>((cancelToken) => _memberUserImpl.getMemberInfo(cancelToken, id ?? ""), (user) {
       return completer.complete(MemberUserModel.fromJson(user.toJson()));
-    }, error: (error) => completer.completeError(error));
+    }, errorCallback: (error) => completer.completeError(error['errorMessage']));
     return completer.future;
   }
 
@@ -50,8 +50,8 @@ class MemberUseCase extends BaseUseCase {
           completer.complete(user);
         },
         isOverLapCheck: false,
-        error: (errMsg) {
-          completer.completeError(errMsg);
+        errorCallback: (error) {
+          completer.completeError(error['errorMessage']);
         });
     return completer.future;
   }
@@ -60,7 +60,7 @@ class MemberUseCase extends BaseUseCase {
     final Completer<MemberUserEntity> completer = Completer();
     getNetWorkHelper().execute<MemberUserEntity>((cancelToken) => _accountRepoImpl.postProfileImage(cancelToken, user.id.toString(), file), (user) {
       completer.complete(user);
-    }, error: (error) => completer.completeError(error));
+    }, errorCallback: (error) => completer.completeError(error['errorMessage']));
     return completer.future;
   }
 
@@ -68,10 +68,11 @@ class MemberUseCase extends BaseUseCase {
     final Completer<void> completer = Completer();
     String? deviceId = await _localSaveUseCase.loadUuid();
     if (deviceId == null || deviceId.isEmpty) {
-      completer.completeError('DeviceId가 없습니다');
+      completer.completeError(Lang.current.no_device_id);
     }
     SignOutSocialModel model = SignOutSocialModel(deviceId: deviceId!);
-    getNetWorkHelper().execute<void>((cancelToken) => _accountRepoImpl.signOut(cancelToken, model), (isSuccess) => completer.complete(), error: (error) => completer.completeError(error));
+    getNetWorkHelper()
+        .execute<void>((cancelToken) => _accountRepoImpl.signOut(cancelToken, model), (isSuccess) => completer.complete(), errorCallback: (error) => completer.completeError(error['errorMessage']));
     return completer.future;
   }
 }

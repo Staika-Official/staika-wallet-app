@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -8,10 +9,10 @@ import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/event/event_model.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/components/error_view_mixin.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/preference/my_page_edit_controller.dart';
 
-
-class MyPageEdit extends BaseViewWidget<MyPageEditController>{
+class MyPageEdit extends BaseViewWidget<MyPageEditController> {
   static const maxNicknameLength = 20;
 
   MyPageEdit({Key? key}) : super(key: key, controller: MyPageEditController(), disableSafeArea: false, backgroundColor: const Color(0xffF6F7F7));
@@ -39,22 +40,23 @@ class MyPageEdit extends BaseViewWidget<MyPageEditController>{
                           CircleAvatar(
                             radius: 35,
                             backgroundColor: Colors.white,
-                            foregroundImage: controller.pickedImage.value != null ? FileImage(
-                              File(controller.pickedImage.value!.path),
-                            )
+                            foregroundImage: controller.pickedImage.value != null
+                                ? FileImage(
+                                    File(controller.pickedImage.value!.path),
+                                  )
                                 : controller.user.value.profileImageUrl.isNotEmpty && controller.user.value.profileImageUrl.startsWith('http')
-                                ? CachedNetworkImageProvider(
-                              controller.user.value.profileImageUrl,
-                            )
-                                : const AssetImage(
-                              'assets/images/img_default_friends.png',
-                            ) as ImageProvider,
+                                    ? CachedNetworkImageProvider(
+                                        controller.user.value.profileImageUrl,
+                                      )
+                                    : const AssetImage(
+                                        'assets/images/img_default_friends.png',
+                                      ) as ImageProvider,
                           ),
                           SizedBox(
-                              width: 18,
-                              height: 18,
-                              child: SvgPicture.asset('assets/images/icons/icon_camera.svg'),
-                            ),
+                            width: 18,
+                            height: 18,
+                            child: SvgPicture.asset('assets/images/icons/icon_camera.svg'),
+                          ),
                         ],
                       ),
                     ),
@@ -128,43 +130,44 @@ class MyPageEdit extends BaseViewWidget<MyPageEditController>{
           ),
         ),
         Expanded(
-            child: Container(
-              color: Colors.white,
-              child: Align(
-                alignment: Alignment.bottomCenter,
-                child: Obx(() {
-                  return Container(
-                    width: double.infinity,
-                    padding: controller.isKeyboardVisible.value ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
-                    child: MaterialButton(
-                      height: 60,
-                      elevation: 0,
-                      color: Colors.black,
-                      disabledColor: const Color(0xffe8e8e8),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: controller.isKeyboardVisible.value ? BorderRadius.zero :
-                        const BorderRadius.all(
-                          Radius.circular(13),
-                        ),
-                      ),
-                      onPressed: () {
-                        FocusScope.of(getContext()).requestFocus(FocusNode());
-                        controller.updateMemberInfo((msg) => showSnackBar(contentText: msg));
-                      },
-                      child: const Text(
-                        '확인',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w500,
-                          fontSize: 16,
-                        ),
+          child: Container(
+            color: Colors.white,
+            child: Align(
+              alignment: Alignment.bottomCenter,
+              child: Obx(() {
+                return Container(
+                  width: double.infinity,
+                  padding: controller.isKeyboardVisible.value ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+                  child: MaterialButton(
+                    height: 60,
+                    elevation: 0,
+                    color: Colors.black,
+                    disabledColor: const Color(0xffe8e8e8),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: controller.isKeyboardVisible.value
+                          ? BorderRadius.zero
+                          : const BorderRadius.all(
+                              Radius.circular(13),
+                            ),
+                    ),
+                    onPressed: () {
+                      FocusScope.of(getContext()).requestFocus(FocusNode());
+                      controller.updateMemberInfo((msg) => showSnackBar(contentText: msg));
+                    },
+                    child: Text(
+                      Lang.current.confirm,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w500,
+                        fontSize: 16,
                       ),
                     ),
-                  );
-                }),
-              ),
+                  ),
+                );
+              }),
             ),
           ),
+        ),
       ],
     );
   }
@@ -173,25 +176,29 @@ class MyPageEdit extends BaseViewWidget<MyPageEditController>{
   bool setIsLeadingShow({bool isLeadingShow = true}) {
     return false;
   }
+
   @override
   Widget setAppbarTrailingChildWidget(MyPageEditController? controller) {
     return SizedBox(
       width: 18,
       height: 18,
       child: InkWell(
-          onTap: () => Get.back(),
-          child: SvgPicture.asset('assets/images/icons/icon_close.svg'),
+        onTap: () => Get.back(),
+        child: SvgPicture.asset('assets/images/icons/icon_close.svg'),
       ),
     );
   }
+
   @override
   void showErrorMessage(ErrorMessageEvent event, ErrorView view) {
-    switch(event.type){
+    switch (event.type) {
       case ErrorViewType.normal:
-        showBottom(height : getContext().height * 0.35, contentsWidget: view.defaultErrorBottomWidget(event.message, () {
-          Get.back();
-          openAppSettings();
-        }, () => Get.back(), title: event.title));
+        showBottom(
+            height: getContext().height * 0.35,
+            contentsWidget: view.defaultErrorBottomWidget(event.message, () {
+              Get.back();
+              openAppSettings();
+            }, () => Get.back(), title: event.title));
         break;
       case ErrorViewType.confirm:
         super.showErrorMessage(event, view);

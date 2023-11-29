@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 
 class WithdrawComplete extends StatelessWidget {
   const WithdrawComplete({Key? key}) : super(key: key);
@@ -19,11 +20,11 @@ class WithdrawComplete extends StatelessWidget {
                 child: Center(
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
-                    children: const [
+                    children: [
                       Text(
-                        '회원 탈퇴 완료',
+                        Lang.current.withdrawal_completed,
                         textAlign: TextAlign.center,
-                        style: TextStyle(
+                        style: const TextStyle(
                           color: Colors.black,
                           fontSize: 22,
                           fontWeight: FontWeight.w600,
@@ -31,11 +32,11 @@ class WithdrawComplete extends StatelessWidget {
                         ),
                       ),
                       Padding(
-                        padding: EdgeInsets.only(top: 20),
+                        padding: const EdgeInsets.only(top: 20),
                         child: Text(
-                          '그동안 이용해주셔서 감사합니다.\n다시 만나요!',
+                          Lang.current.thank_you_for_using,
                           textAlign: TextAlign.center,
-                          style: TextStyle(
+                          style: const TextStyle(
                             color: Color(0xff565656),
                             fontSize: 16,
                             fontWeight: FontWeight.w500,
@@ -63,9 +64,9 @@ class WithdrawComplete extends StatelessWidget {
                     ),
                   ),
                   onPressed: () => {Get.offAllNamed(Routes.login)},
-                  child: const Text(
-                    '확인',
-                    style: TextStyle(
+                  child: Text(
+                    Lang.current.confirm,
+                    style: const TextStyle(
                       color: Colors.white,
                       fontWeight: FontWeight.w500,
                       fontSize: 16,

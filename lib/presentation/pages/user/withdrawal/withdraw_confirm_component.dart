@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/data/models/board_post_model.dart';
 import 'package:staika_app/presentation/components/page_header_title.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/user/withdraw_account_controller.dart';
 
 class WithdrawConfirm extends StatelessWidget {
   final WithdrawAccountController controller;
 
-  WithdrawConfirm({Key? key, required this.controller}) : super(key: key);
+  const WithdrawConfirm({Key? key, required this.controller}) : super(key: key);
 
   List<Widget> renderWithdrawInfoList() {
     return controller.withdrawInfoList.value
@@ -27,7 +27,7 @@ class WithdrawConfirm extends StatelessWidget {
       isDismissible: false,
       Container(
         width: double.infinity,
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.only(topLeft: Radius.circular(20), topRight: Radius.circular(20)),
         ),
@@ -35,11 +35,11 @@ class WithdrawConfirm extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Padding(
-                padding: EdgeInsets.all(36.0),
+              Padding(
+                padding: const EdgeInsets.all(36.0),
                 child: Text(
-                  '탈퇴에 최종 동의하십니까?',
-                  style: TextStyle(
+                  Lang.current.agree_to_withdraw,
+                  style: const TextStyle(
                     color: Colors.black,
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
@@ -64,9 +64,9 @@ class WithdrawConfirm extends StatelessWidget {
                           ),
                         ),
                         onPressed: () => controller.withdrawAccount(),
-                        child: const Text(
-                          '네',
-                          style: TextStyle(
+                        child: Text(
+                          Lang.current.yes,
+                          style: const TextStyle(
                             color: Color(0xff737373),
                             fontWeight: FontWeight.w500,
                             fontSize: 16,
@@ -89,9 +89,9 @@ class WithdrawConfirm extends StatelessWidget {
                           ),
                         ),
                         onPressed: () => Get.back(),
-                        child: const Text(
-                          '아니오',
-                          style: TextStyle(
+                        child: Text(
+                          Lang.current.no,
+                          style: const TextStyle(
                             color: Colors.white,
                             fontWeight: FontWeight.w500,
                             fontSize: 16,
@@ -113,7 +113,7 @@ class WithdrawConfirm extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        const PageHeaderTitle('스타이카에서 제공하는\n모든 혜택이 사라지게됩니다.\n\n정말 탈퇴 하시겠어요?'),
+        PageHeaderTitle(Lang.current.all_benefits_disappear),
         Expanded(
           child: Padding(
             padding: const EdgeInsets.only(
@@ -131,11 +131,11 @@ class WithdrawConfirm extends StatelessWidget {
                           SvgPicture.asset(
                             controller.checkAll.value ? 'assets/images/icons/icon_check_all_checked.svg' : 'assets/images/icons/icon_check_all_unchecked.svg',
                           ),
-                          const Padding(
-                            padding: EdgeInsets.only(left: 6),
+                          Padding(
+                            padding: const EdgeInsets.only(left: 6),
                             child: Text(
-                              '탈퇴 전 꼭 확인해주세요.',
-                              style: TextStyle(
+                              Lang.current.check_before_withdraw,
+                              style: const TextStyle(
                                 color: Colors.black,
                                 fontSize: 14,
                                 fontWeight: FontWeight.w500,
@@ -187,7 +187,7 @@ class WithdrawConfirm extends StatelessWidget {
               ),
               onPressed: controller.checkAll.value ? () => showConfirmation() : null,
               child: Text(
-                '다음',
+                Lang.current.next,
                 style: TextStyle(
                   color: controller.checkAll.value ? Colors.white : const Color(0xff737373),
                   fontWeight: FontWeight.w500,
@@ -208,7 +208,7 @@ class WithdrawInfoListItem extends StatelessWidget {
   final String withdrawText;
   final BoardPostsModel term;
 
-  WithdrawInfoListItem({
+  const WithdrawInfoListItem({
     Key? key,
     required this.term,
     required this.controller,

@@ -2,18 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/components/mixin/send_list_tile_mixin.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/preference/favorite_controller.dart';
 
 class Favourite extends BaseViewWidget<FavoriteController> with SendListTileMixin {
-
   Favourite({Key? key}) : super(key: key, controller: FavoriteController());
-
 
   @override
   Widget setAppbarTitleChildWidget(FavoriteController? controller) {
-    return const Text(
-      '즐겨찾기',
-      style: TextStyle(
+    return Text(
+      Lang.current.favourite,
+      style: const TextStyle(
         color: Colors.black,
         height: 18 / 16,
         fontWeight: FontWeight.w500,
@@ -28,8 +27,8 @@ class Favourite extends BaseViewWidget<FavoriteController> with SendListTileMixi
       // onTap: () => showAddFavourite(controller!),
       onTap: () => controller!.addFavoriteView(getContext()),
       child: Row(
-        children: const [
-          SizedBox(
+        children: [
+          const SizedBox(
             height: 24,
             width: 24,
             child: Icon(
@@ -39,8 +38,8 @@ class Favourite extends BaseViewWidget<FavoriteController> with SendListTileMixi
             ),
           ),
           Text(
-            '추가',
-            style: TextStyle(
+            Lang.current.add,
+            style: const TextStyle(
               color: Color(0xff7b7b7b),
               fontSize: 14,
               fontWeight: FontWeight.w500,
@@ -79,10 +78,10 @@ class Favourite extends BaseViewWidget<FavoriteController> with SendListTileMixi
                   margin: const EdgeInsets.only(top: 70),
                   child: Image.asset('assets/images/ic_bookmark.png'),
                 ),
-                const Center(
+                Center(
                   child: Text(
-                    '자주쓰는 주소를 즐겨찾기에 등록해보세요 ',
-                    style: TextStyle(fontSize: 18, color: Color.fromARGB(255, 165, 165, 165)),
+                    Lang.current.add_address_to_favourite,
+                    style: const TextStyle(fontSize: 18, color: Color.fromARGB(255, 165, 165, 165)),
                   ),
                 ),
               ],

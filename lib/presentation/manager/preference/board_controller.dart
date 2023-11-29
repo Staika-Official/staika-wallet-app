@@ -1,9 +1,9 @@
 import 'package:dio/dio.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/data/repositories/board_post_impl.dart';
-
 import 'package:staika_app/domain/entity/board_posts_entity.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
 class BoardController extends BaseGetXController {
@@ -12,7 +12,7 @@ class BoardController extends BaseGetXController {
   final RxInt selectedItem = 0.obs;
   RxString get boardName {
     if (boardType.value == 'NOTICE') {
-      return '공지사항'.obs;
+      return Lang.current.notice.obs;
     } else {
       return 'FAQ'.obs;
     }
@@ -40,7 +40,8 @@ class BoardController extends BaseGetXController {
 
   void getPostList() {
     CancelToken cancelToken = CancelToken();
-    _boardPostImpl.getPosts(token: cancelToken, boardTypes: boardType.value).then((list) => boardList.value = list, onError: (error) => sendErrorMessage(error));
+    String lang = Get.locale!.languageCode;
+    _boardPostImpl.getPosts(token: cancelToken, boardTypes: boardType.value, lang: lang).then((list) => boardList.value = list, onError: (error) => sendErrorMessage(error));
   }
 
   void toggleItems(newState, index) {

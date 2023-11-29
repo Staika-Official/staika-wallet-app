@@ -17,22 +17,22 @@ import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 /// https://mings.in/retrofit.dart/ 참고
 class NetworkDataHelper {
   final Logger _logger = Logger();
-  final Rx<NetWorkState> _networkState = NetWorkState.Idle.obs;
+  final Rx<NetWorkState> _networkState = NetWorkState.idle.obs;
   final List<NetWorkState> _tempProgressList = [];
   final Map<String, CancelToken> _cancelToken = HashMap();
 
   _setState(NetWorkState state) {
     switch (state) {
-      case NetWorkState.Idle:
+      case NetWorkState.idle:
         _networkState.value = state;
         break;
-      case NetWorkState.Loading:
+      case NetWorkState.loading:
         _tempProgressList.add(state);
         _networkState.value = state;
         break;
-      case NetWorkState.Completion:
-      case NetWorkState.Error:
-        final int index = _tempProgressList.indexOf(NetWorkState.Loading);
+      case NetWorkState.completion:
+      case NetWorkState.error:
+        final int index = _tempProgressList.indexOf(NetWorkState.loading);
         if (index != -1) _tempProgressList.removeAt(index);
         if (_tempProgressList.isEmpty) {
           _networkState.value = state;
@@ -56,8 +56,8 @@ class NetworkDataHelper {
     );
   }
 
-  execute<T>(Future<T> Function(CancelToken ct) item, Function(T) data, {bool isOverLapCheck = true, bool isShowProgress = true, Function(String err)? error}) {
-    _baseExecute(item, data: data, error: error, isShowProgress: isShowProgress, isOverLapCheck: isOverLapCheck);
+  execute<T>(Future<T> Function(CancelToken ct) item, Function(T) data, {bool isOverLapCheck = true, bool isShowProgress = true, Function(Map err)? errorCallback}) {
+    _baseExecute(item, data: data, errorCallback: errorCallback, isShowProgress: isShowProgress, isOverLapCheck: isOverLapCheck);
   }
 
   /// ex) helper.syncExecute2<List<AccountInfoEntity>,List<PriceInfoEntity>,List<WalletModel>>((cancelToken) => _getInfo(), (cancelToken, item) {
@@ -74,9 +74,9 @@ class NetworkDataHelper {
   ///     }
   ///     );
   syncExecute2<A, B>(Future<A> Function(CancelToken ct) item, Future<B> Function(CancelToken ct, A a) item2, Function(A a, B b) data2,
-      {bool isOverLapCheck = true, bool isShowProgress = true, Function(String err)? error}) async {
+      {bool isOverLapCheck = true, bool isShowProgress = true, Function(Map err)? errorCallback}) async {
     ///중복 호출 방지용
-    _baseExecute(item, item2: item2, data2: data2, error: error, isShowProgress: isOverLapCheck, isOverLapCheck: isOverLapCheck);
+    _baseExecute(item, item2: item2, data2: data2, errorCallback: errorCallback, isShowProgress: isOverLapCheck, isOverLapCheck: isOverLapCheck);
   }
 
   syncExecute3<A, B, C>(
@@ -86,9 +86,9 @@ class NetworkDataHelper {
     Function(A a, B b, C c) data3, {
     bool isOverLapCheck = true,
     bool isShowProgress = true,
-    Function(String err)? error,
+    Function(Map error)? errorCallback,
   }) {
-    _baseExecute(item, item2: item2, item3: item3, data3: data3, error: error, isShowProgress: isOverLapCheck, isOverLapCheck: isOverLapCheck);
+    _baseExecute(item, item2: item2, item3: item3, data3: data3, errorCallback: errorCallback, isShowProgress: isOverLapCheck, isOverLapCheck: isOverLapCheck);
   }
 
   /// ex)  helper.multiExecute((cancelToken) {
@@ -99,7 +99,8 @@ class NetworkDataHelper {
   ///     },(p0) async{
   ///     log(p0.toString());
   ///     },);
-  multiExecute(List<Future<dynamic>> Function(CancelToken ct) item, Function(List<dynamic>) data, {bool isOverLapCheck = true, bool isShowProgress = true, Function(String err)? error}) async {
+  multiExecute(List<Future<dynamic>> Function(CancelToken ct) item, Function(List<dynamic>) data,
+      {bool isOverLapCheck = true, bool isShowProgress = true, Function(Map errorResponse)? errorCallback}) async {
     ///중복 호출 방지용
     if (isOverLapCheck) {
       if (_hasCancelTokenRegister(item.runtimeType.toString())) {
@@ -107,8 +108,8 @@ class NetworkDataHelper {
       }
     }
     if (isShowProgress) {
-      _setState(NetWorkState.Idle);
-      _setState(NetWorkState.Loading);
+      _setState(NetWorkState.idle);
+      _setState(NetWorkState.loading);
     }
     var cancelToken = CancelToken();
 
@@ -119,16 +120,16 @@ class NetworkDataHelper {
     await Future.wait(item(cancelToken)).then((value) {
       _logger.log(Level.debug, value.toString());
       if (isShowProgress) {
-        _setState(NetWorkState.Completion);
+        _setState(NetWorkState.completion);
       }
       data(value);
     }).catchError((Object obj) {
       _logger.log(Level.error, obj.toString());
       if (isShowProgress) {
-        _setState(NetWorkState.Error);
+        _setState(NetWorkState.error);
       }
       _removeCancelToken(item.runtimeType.toString());
-      _errorHandler(_logger, obj, error: error);
+      _errorHandler(_logger, obj, errorCallback: errorCallback);
     });
   }
 
@@ -140,7 +141,7 @@ class NetworkDataHelper {
       Future<C> Function(CancelToken ct, A a, B b)? item3,
       Function(A a, B b, C c)? data3,
       bool isShowProgress = true,
-      Function(String err)? error}) async {
+      Function(Map err)? errorCallback}) async {
     ///중복 호출 방지용
     if (isOverLapCheck) {
       if (_hasCancelTokenRegister(item.runtimeType.toString())) {
@@ -148,8 +149,8 @@ class NetworkDataHelper {
       }
     }
     if (isShowProgress) {
-      _setState(NetWorkState.Idle);
-      _setState(NetWorkState.Loading);
+      _setState(NetWorkState.idle);
+      _setState(NetWorkState.loading);
     }
     try {
       var cancelToken = _cancelTokenRegister(item.runtimeType.toString());
@@ -159,7 +160,7 @@ class NetworkDataHelper {
       _removeCancelToken(item.runtimeType.toString());
       if (item2 == null) {
         if (isShowProgress) {
-          _setState(NetWorkState.Completion);
+          _setState(NetWorkState.completion);
         }
         if (data != null) {
           data(tempItem);
@@ -173,7 +174,7 @@ class NetworkDataHelper {
       _removeCancelToken(item2.runtimeType.toString());
       if (item3 == null) {
         if (isShowProgress) {
-          _setState(NetWorkState.Completion);
+          _setState(NetWorkState.completion);
         }
         data2!(tempItem, temp2Item);
         return;
@@ -184,17 +185,17 @@ class NetworkDataHelper {
       _logger.log(Level.debug, temp3Item);
       data3!(tempItem, temp2Item, temp3Item);
       if (isShowProgress) {
-        _setState(NetWorkState.Completion);
+        _setState(NetWorkState.completion);
       }
       _removeCancelToken(item3.runtimeType.toString());
-      _setState(NetWorkState.Completion);
+      _setState(NetWorkState.completion);
     } catch (obj) {
       _logger.log(Level.error, obj.toString());
       if (isShowProgress) {
-        _setState(NetWorkState.Error);
+        _setState(NetWorkState.error);
       }
       _removeCancelToken(item.runtimeType.toString());
-      _errorHandler(_logger, obj, error: error);
+      _errorHandler(_logger, obj, errorCallback: errorCallback);
     }
   }
 
@@ -208,10 +209,10 @@ class NetworkDataHelper {
     return cancelToken;
   }
 
-  _errorHandler(Logger logger, Object obj, {Function(String err)? error}) {
-    switch (obj.runtimeType) {
-      case DioError:
-        final res = (obj as DioError).response;
+  _errorHandler(Logger logger, Object error, {Function(Map errorResponse)? errorCallback}) {
+    switch (error.runtimeType) {
+      case DioException:
+        final res = (error as DioException).response;
         _logger.log(Level.error, 'Got error : ${res?.statusCode} -> ${res?.statusMessage}');
         if (res?.statusCode == ResponseStatus.reLogin && res?.statusMessage == 'reLogin') {
           final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
@@ -220,11 +221,11 @@ class NetworkDataHelper {
           Get.offAllNamed(Routes.init);
           return;
         }
-        if (error != null) {
+        if (errorCallback != null) {
           if (res?.data is Map<String, dynamic>) {
-            error(res?.data['errorMessage'] ??= res.statusMessage ?? 'UnknownError');
+            errorCallback(res!.data ?? {'errorMessage': 'Unknown Error'});
           } else {
-            error(res?.statusMessage ?? 'UnknownError');
+            errorCallback({'errorMessage': 'Unknown Error'});
           }
         }
         break;

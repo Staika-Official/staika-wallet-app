@@ -3,10 +3,9 @@ import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/test_name.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
+import 'package:staika_app/presentation/components/page_header_title.dart';
 import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/user/verification/verification_name_controller.dart';
-
-import 'package:staika_app/presentation/components/page_header_title.dart';
 
 class VerificationName extends BaseViewWidget<VerificationNameController> {
   VerificationName({Key? key}) : super(key: key, controller: VerificationNameController());
@@ -16,7 +15,7 @@ class VerificationName extends BaseViewWidget<VerificationNameController> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        PageHeaderTitle(Lang.of(getContext()).verification_detail_title),
+        PageHeaderTitle(Lang.current.verification_detail_title),
         Expanded(
           child: SingleChildScrollView(
             child: Padding(
@@ -24,11 +23,11 @@ class VerificationName extends BaseViewWidget<VerificationNameController> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Padding(
-                    padding: EdgeInsets.all(8.0),
+                  Padding(
+                    padding: const EdgeInsets.all(8.0),
                     child: Text(
-                      '이름',
-                      style: TextStyle(
+                      Lang.current.name,
+                      style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
                         height: 1,
@@ -58,7 +57,7 @@ class VerificationName extends BaseViewWidget<VerificationNameController> {
                         ),
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      hintText: "이름을 입력해주세요",
+                      hintText: Lang.current.enter_name,
                       hintStyle: const TextStyle(
                         color: Color(0xffcfcfcf),
                         fontSize: 20,
@@ -73,11 +72,11 @@ class VerificationName extends BaseViewWidget<VerificationNameController> {
                   const Divider(
                     height: 12,
                   ),
-                  const Padding(
-                    padding: EdgeInsets.all(8.0),
+                  Padding(
+                    padding: const EdgeInsets.all(8.0),
                     child: Text(
-                      '국적',
-                      style: TextStyle(
+                      Lang.current.nationality,
+                      style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
                         height: 1,
@@ -104,14 +103,14 @@ class VerificationName extends BaseViewWidget<VerificationNameController> {
                               side: controller.nationality.value == Nationality.local
                                   ? BorderSide.none
                                   : const BorderSide(
-                                color: Color(0xffe7e7e7),
-                                width: 2,
-                                style: BorderStyle.solid,
-                              ),
+                                      color: Color(0xffe7e7e7),
+                                      width: 2,
+                                      style: BorderStyle.solid,
+                                    ),
                             ),
                             onPressed: () => controller.updateNationality(Nationality.local),
                             child: Text(
-                              '내국인',
+                              Lang.current.domestic,
                               style: TextStyle(
                                 color: controller.nationality.value == Nationality.local ? Colors.white : const Color(0xffb7b7b7),
                                 fontWeight: FontWeight.w500,
@@ -139,14 +138,14 @@ class VerificationName extends BaseViewWidget<VerificationNameController> {
                               side: controller.nationality.value == Nationality.foreigner
                                   ? BorderSide.none
                                   : const BorderSide(
-                                color: Color(0xffe7e7e7),
-                                width: 2,
-                                style: BorderStyle.solid,
-                              ),
+                                      color: Color(0xffe7e7e7),
+                                      width: 2,
+                                      style: BorderStyle.solid,
+                                    ),
                             ),
                             onPressed: () => controller.updateNationality(Nationality.foreigner),
                             child: Text(
-                              '외국인',
+                              Lang.current.foreign,
                               style: TextStyle(
                                 color: controller.nationality.value == Nationality.foreigner ? Colors.white : const Color(0xffb7b7b7),
                                 fontWeight: FontWeight.w500,
@@ -178,12 +177,14 @@ class VerificationName extends BaseViewWidget<VerificationNameController> {
                   Radius.circular(13),
                 ),
               ),
-              onPressed: controller!.isValidNext.isTrue ? (){
-                FocusScope.of(getContext()).requestFocus(FocusNode());
-                controller.next();
-              } : null,
+              onPressed: controller!.isValidNext.isTrue
+                  ? () {
+                      FocusScope.of(getContext()).requestFocus(FocusNode());
+                      controller.next();
+                    }
+                  : null,
               child: Text(
-                '다음',
+                Lang.current.next,
                 style: TextStyle(
                   color: controller.isValidNext.isTrue ? Colors.white : const Color(0xff737373),
                   fontWeight: FontWeight.w500,

@@ -15,7 +15,7 @@ abstract class BaseRepository {
   }
 }
 
-enum BaseUrl { wallet, uaa, board, member, welletGo }
+enum BaseUrl { wallet, uaa, board, member, walletGo }
 
 extension UrlExtension on BaseUrl {
   String get value {
@@ -28,7 +28,7 @@ extension UrlExtension on BaseUrl {
         return '${F.appFlavor!.serverUrl}/services/board';
       case BaseUrl.member:
         return '${F.appFlavor!.serverUrl}/services/member';
-      case BaseUrl.welletGo:
+      case BaseUrl.walletGo:
         return '${F.appFlavor!.serverUrl}/services/wallet-go';
     }
   }

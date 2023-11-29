@@ -1,39 +1,41 @@
+import 'package:staika_app/presentation/l10n/l10n.dart';
+
 import 'route_names.dart';
 
-enum SocialType { EMPTY, GOOGLE, APPLE, TEST }
+enum SocialType { empty, google, apple, test }
 
 extension SocialTypeName on SocialType {
   String get name {
     switch (this) {
-      case SocialType.GOOGLE:
+      case SocialType.google:
         return 'GOOGLE';
-      case SocialType.APPLE:
+      case SocialType.apple:
         return 'APPLE';
-      case SocialType.TEST:
+      case SocialType.test:
         return 'TEST';
-      case SocialType.EMPTY:
+      case SocialType.empty:
         return 'EMPTY';
     }
   }
 
   String get accessToken {
     switch (this) {
-      case SocialType.EMPTY:
-      case SocialType.GOOGLE:
-      case SocialType.APPLE:
+      case SocialType.empty:
+      case SocialType.google:
+      case SocialType.apple:
         return '';
-      case SocialType.TEST:
+      case SocialType.test:
         return 'eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJleGl0MTE5MEBlenRlY2hmaW4uY28ua3IiLCJhdXRoIjoiUk9MRV9VU0VSIiwiZXhwIjoxNjU3MjY5MDc1LCJ1c2VySWQiOiI5In0.Ns-r8LGKQ3_JtdaYoy_9U4e0gCsj-Ogtr-LGlLBKhqOiRJFozgaIWXq05OmwpdsGwz5tD-cJrL1MyIlbD4bxOA';
     }
   }
 
   String get refreshToken {
     switch (this) {
-      case SocialType.EMPTY:
-      case SocialType.GOOGLE:
-      case SocialType.APPLE:
+      case SocialType.empty:
+      case SocialType.google:
+      case SocialType.apple:
         return '';
-      case SocialType.TEST:
+      case SocialType.test:
         return 'eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJleGl0MTE5MEBlenRlY2hmaW4uY28ua3IiLCJhdXRoIjoiUk9MRV9VU0VSIiwiZXhwIjoxNjU5Nzc0Njc1LCJ1c2VySWQiOiI5In0.eDRog8hQEpDROTf2MHWDjx_xgwxaQRUCgRcbQZk-tuYhvarU0vGgegfv2KnW34rI2wI9TJwXNrg2-2sPXxR77Q';
     }
   }
@@ -73,7 +75,7 @@ enum PrefKey {
   provider,
   certified,
   currency,
-  permissionCamera
+  permissionCamera,
 }
 
 extension PrefKeyName on PrefKey {
@@ -109,7 +111,7 @@ extension PrefKeyName on PrefKey {
   }
 }
 
-enum HiveKey { password, publicKey, secretKey, uuid }
+enum HiveKey { password, publicKey, secretKey, uuid, localeLanguageCode, rpcRequestTime }
 
 extension HiveKeyName on HiveKey {
   String get name {
@@ -122,11 +124,15 @@ extension HiveKeyName on HiveKey {
         return "secretKey";
       case HiveKey.uuid:
         return "uuid";
+      case HiveKey.localeLanguageCode:
+        return "localeLanguageCode";
+      case HiveKey.rpcRequestTime:
+        return "rpcRequestTime";
     }
   }
 }
 
-enum NetWorkState { Idle, Loading, Completion, Error }
+enum NetWorkState { idle, loading, completion, error }
 
 enum LoginStatus {
   created,
@@ -135,18 +141,18 @@ enum LoginStatus {
   failed,
   terminationRequested,
   terminationCompleted,
-  alreadyConnectedDevice
+  alreadyConnectedDevice,
+  termsNotAgreed,
 }
-
-enum FeeState { available, notExist, notAvailable, unknown }
 
 enum ErrorViewType { normal, confirm }
 
-enum TokenType { sol, ezt, stik }
+enum TokenType { sol, stik }
 
-enum Currency { krw, usd }
+enum Currency { usd, krw }
 
-enum TransactionType { IN, Ining, OUT, outing, FEE, UNKNOWN, error }
+//TODO. 삭제
+enum TransactionType { inbound, outbound, fee }
 
 enum WhereFromSelectMemberType { none, memberSearch, recent, favorite, address }
 
@@ -154,40 +160,27 @@ enum Nationality { local, foreigner, none }
 
 enum Gender { male, female, none }
 
-enum MobileCompany { sk, kt, lg, sk_cheap, kt_cheap, lg_cheap }
+enum MobileCompany { sk, kt, lg, skCheap, ktCheap, lgCheap }
 
 extension TransactionName on TransactionType {
   String get text {
     switch (this) {
-      case TransactionType.IN:
-        return "받기";
-      case TransactionType.OUT:
-        return "보내기";
-      case TransactionType.FEE:
-        return "수수료 지불";
-      case TransactionType.UNKNOWN:
-        return "UNKNOWN";
-      case TransactionType.Ining:
-        return "진행중";
-      case TransactionType.outing:
-        return "진행중";
-      case TransactionType.error:
-        return '실패';
+      case TransactionType.inbound:
+        return Lang.current.receive;
+      case TransactionType.outbound:
+        return Lang.current.send;
+      case TransactionType.fee:
+        return Lang.current.transaction_type_fee;
     }
   }
 
   String get imagePath {
     switch (this) {
-      case TransactionType.IN:
-      case TransactionType.Ining:
-        return "assets/images/wallet_detail_list_recive.png";
-      case TransactionType.OUT:
-      case TransactionType.outing:
+      case TransactionType.inbound:
+        return "assets/images/wallet_detail_list_receive.png";
+      case TransactionType.outbound:
         return "assets/images/wallet_detail_list_send.png";
-      case TransactionType.FEE:
-        return "assets/images/ic_commission.png";
-      case TransactionType.UNKNOWN:
-      case TransactionType.error:
+      case TransactionType.fee:
         return "assets/images/ic_commission.png";
     }
   }
@@ -198,38 +191,8 @@ extension TokenName on TokenType {
     switch (this) {
       case TokenType.sol:
         return "SOL";
-      case TokenType.ezt:
-        return "EZT";
       case TokenType.stik:
         return "STIK";
-    }
-  }
-}
-
-extension FeeStateName on FeeState {
-  String get stateName {
-    switch (this) {
-      case FeeState.available:
-        return "AVAILABLE";
-      case FeeState.notExist:
-        return "NOT_EXIST";
-      case FeeState.notAvailable:
-        return "NOT_AVAILABLE";
-      case FeeState.unknown:
-        return "UNKNOWN";
-    }
-  }
-
-  String get description {
-    switch (this) {
-      case FeeState.available:
-        return "유효한 계정";
-      case FeeState.notExist:
-        return "받는 분께서 토큰 계정을 가지고 있지 않아 계정 생성 비용이 발생하며, 이를 이해하고 진행을 원합니다.";
-      case FeeState.notAvailable:
-        return "받는 분 주소에 오류가 있어 진행할 수 없습니다.";
-      case FeeState.unknown:
-        return "UNKNOWN";
     }
   }
 }
@@ -268,12 +231,18 @@ extension MobileCompanyName on MobileCompany {
         return 'KT';
       case MobileCompany.lg:
         return 'LG U+';
-      case MobileCompany.sk_cheap:
+      case MobileCompany.skCheap:
         return 'SKT 알뜰폰';
-      case MobileCompany.kt_cheap:
+      case MobileCompany.ktCheap:
         return 'KT 알뜰폰';
-      case MobileCompany.lg_cheap:
+      case MobileCompany.lgCheap:
         return 'LG U+ 알뜰폰';
     }
   }
+}
+
+enum RoundType {
+  round,
+  ceil,
+  floor,
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/send_password_confirm_controller.dart';
 
 /// app-flutter
@@ -22,8 +23,8 @@ class SendPassWordConfirmView extends BaseViewWidget<SendPasswordConfirmControll
             horizontal: 20,
           ),
           child: RichText(
-            text: const TextSpan(
-              style: TextStyle(
+            text: TextSpan(
+              style: const TextStyle(
                 color: Colors.black,
                 fontWeight: FontWeight.w600,
                 letterSpacing: -0.8,
@@ -32,14 +33,14 @@ class SendPassWordConfirmView extends BaseViewWidget<SendPasswordConfirmControll
               ),
               children: [
                 TextSpan(
-                  text: '안전한 지갑 사용을 위해\n',
+                  text: '${Lang.current.confirm_password_for_safety.split('\n')[0]}\n',
                 ),
                 TextSpan(
-                  text: '이체 비밀번호',
-                  style: TextStyle(color: Color(0xFFF97330)),
+                  text: Lang.current.confirm_password_for_safety.split('\n')[1],
+                  style: const TextStyle(color: Color(0xFFF97330)),
                 ),
                 TextSpan(
-                  text: '를 한번 확인합니다.',
+                  text: Lang.current.confirm_password_for_safety.split('\n')[2],
                 ),
               ],
             ),
@@ -61,9 +62,9 @@ class SendPassWordConfirmView extends BaseViewWidget<SendPasswordConfirmControll
                     enableSuggestions: false,
                     autocorrect: false,
                     onChanged: (value) => controller.setTextPassWord(value),
-                    decoration: const InputDecoration(
-                      hintText: '이체 비밀번호를 입력해주세요',
-                      hintStyle: TextStyle(
+                    decoration: InputDecoration(
+                      hintText: Lang.current.enter_transfer_password,
+                      hintStyle: const TextStyle(
                         color: Color(0xffcfcfcf),
                         fontSize: 20,
                         fontWeight: FontWeight.w500,
@@ -93,8 +94,8 @@ class SendPassWordConfirmView extends BaseViewWidget<SendPasswordConfirmControll
           child: Obx(() {
             return ElevatedButton(
               style: ElevatedButton.styleFrom(
-                onPrimary: Colors.white,
-                primary: Colors.black,
+                foregroundColor: Colors.white,
+                backgroundColor: Colors.black,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10),
                 ),
@@ -105,7 +106,7 @@ class SendPassWordConfirmView extends BaseViewWidget<SendPasswordConfirmControll
                   : () {
                       controller.isConfirmPassword(errorMessage);
                     },
-              child: const Text('확인'),
+              child: Text(Lang.current.confirm),
             );
           }),
         ),

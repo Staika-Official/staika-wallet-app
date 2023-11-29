@@ -4,6 +4,7 @@ import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/send_main_controller.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/send/send_address_view.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/send/send_favorite_component.dart';
@@ -25,7 +26,7 @@ class SendMainView extends BaseTabViewWidget<SendMainController> {
           height: 47,
           margin: const EdgeInsets.only(left: 20, right: 20),
           decoration: BoxDecoration(
-            color: Color(0xffF0F0F0),
+            color: const Color(0xffF0F0F0),
             borderRadius: BorderRadius.circular(25.0),
           ),
           child: TabBar(
@@ -46,34 +47,12 @@ class SendMainView extends BaseTabViewWidget<SendMainController> {
               ],
             ),
             labelColor: Colors.black,
-            unselectedLabelColor: Color(0xffA5A5A5),
+            unselectedLabelColor: const Color(0xffA5A5A5),
             labelStyle: const TextStyle(fontSize: 12),
             tabs: [
               Tab(
-                child: Text(
-                  '회원',
-                  style: TextStyle(
-                    fontSize: 16,
-                    height: Platform.isAndroid ? 1 : 1.5,
-                    fontWeight: FontWeight.w500,
-                    letterSpacing: -0.5,
-                  ),
-                ),
-              ),
-              Tab(
-                child: Text(
-                  '최근',
-                  style: TextStyle(
-                    fontSize: 16,
-                    height: Platform.isAndroid ? 1 : 1.5,
-                    fontWeight: FontWeight.w500,
-                    letterSpacing: -0.5,
-                  ),
-                ),
-              ),
-              Tab(
                 child: AutoSizeText(
-                  '즐겨찾기',
+                  Lang.current.member,
                   minFontSize: 10,
                   maxLines: 1,
                   style: TextStyle(
@@ -85,8 +64,36 @@ class SendMainView extends BaseTabViewWidget<SendMainController> {
                 ),
               ),
               Tab(
-                child: Text(
-                  '주소',
+                child: AutoSizeText(
+                  Lang.current.recent,
+                  minFontSize: 10,
+                  maxLines: 1,
+                  style: TextStyle(
+                    fontSize: 16,
+                    height: Platform.isAndroid ? 1 : 1.5,
+                    fontWeight: FontWeight.w500,
+                    letterSpacing: -0.5,
+                  ),
+                ),
+              ),
+              Tab(
+                child: AutoSizeText(
+                  Lang.current.favourite,
+                  minFontSize: 10,
+                  maxLines: 1,
+                  style: TextStyle(
+                    fontSize: 16,
+                    height: Platform.isAndroid ? 1 : 1.5,
+                    fontWeight: FontWeight.w500,
+                    letterSpacing: -0.5,
+                  ),
+                ),
+              ),
+              Tab(
+                child: AutoSizeText(
+                  Lang.current.address,
+                  minFontSize: 10,
+                  maxLines: 1,
                   style: TextStyle(
                     fontSize: 16,
                     height: Platform.isAndroid ? 1 : 1.5,
@@ -115,9 +122,9 @@ class SendMainView extends BaseTabViewWidget<SendMainController> {
 
   @override
   Widget setAppbarTitleChildWidget(GetxController? controller) {
-    return const Text(
-      '보내기',
-      style: TextStyle(color: Colors.black, fontSize: 16),
+    return Text(
+      Lang.current.send,
+      style: const TextStyle(color: Colors.black, fontSize: 16),
       textAlign: TextAlign.center,
     );
   }

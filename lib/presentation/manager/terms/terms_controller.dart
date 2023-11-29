@@ -14,7 +14,7 @@ class TermsController extends BaseGetXController {
   final TermsUseCase _termsUseCase = TermsUseCase();
   final MemberUseCase _memberUseCase = MemberUseCase();
   final RxString termType = ''.obs;
-  final Rx<BoardPostsEntity> term = Rx(BoardPostsEntity(id: -1, title: '', content: ''));
+  final Rx<BoardPostsEntity> term = Rx(const BoardPostsEntity(id: -1, title: '', content: ''));
   final RxBool agreeMarketing = false.obs;
 
   @override
@@ -36,7 +36,9 @@ class TermsController extends BaseGetXController {
       this.term.value = term;
     } else {
       CancelToken cancelToken = CancelToken();
-      _boardPostRepositoryImpl.getPosts(token: cancelToken, boardTypes: termType.value).then(
+      String lang = Get.locale!.languageCode;
+
+      _boardPostRepositoryImpl.getPosts(token: cancelToken, boardTypes: termType.value, lang: lang).then(
           (term) => this.term.update((termContents) {
                 this.term.value = term.first;
               }),
@@ -49,8 +51,8 @@ class TermsController extends BaseGetXController {
     agreeMarketing.value = userModel.marketingChecked;
   }
 
-  void toggleSwitch(val, {Function(String)? error}) async {
+  void toggleSwitch(val, {Function(Map error)? errorCallback}) async {
     agreeMarketing.value = val;
-    await _termsUseCase.agreeJoinTerms([TermsHistoryModel(terms: term.value.title, postId: term.value.id, activated: val, boardType: term.value.boardType)], error: error);
+    await _termsUseCase.agreeJoinTerms([TermsHistoryModel(terms: term.value.title, postId: term.value.id, activated: val, boardType: term.value.boardType)], errorCallback: errorCallback);
   }
 }

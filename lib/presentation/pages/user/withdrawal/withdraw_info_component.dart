@@ -2,20 +2,21 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/presentation/components/page_header_title.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/user/withdraw_account_controller.dart';
 
 class WithdrawInfo extends StatelessWidget {
   final WithdrawAccountController controller;
 
-  WithdrawInfo({Key? key, required this.controller}) : super(key: key);
+  const WithdrawInfo({Key? key, required this.controller}) : super(key: key);
 
   List<Widget> renderAccountInfoList() {
-    return controller.accounts.value
-        .map((account) => AccountInfoComponent(
-              coinImage: account.tokenInfo.logoUrl,
-              coinName: account.tokenInfo.name,
-              amount: account.balance.uiAmountString,
-              symbol: account.tokenInfo.symbol,
+    return controller.tokenList
+        .map((token) => AccountInfoComponent(
+              coinImage: token.logoUrl!,
+              coinName: token.name!,
+              amount: token.uiAmountString!,
+              symbol: token.symbol!,
             ))
         .toList();
   }
@@ -25,7 +26,7 @@ class WithdrawInfo extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const PageHeaderTitle('가지고 계신 코인을\n모두 소진한 후 탈퇴가 가능합니다.'),
+        PageHeaderTitle(Lang.current.wallet_need_to_be_empty),
         Padding(
           padding: const EdgeInsets.only(
             top: 120,
@@ -35,9 +36,9 @@ class WithdrawInfo extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                '코인 별 잔여 잔고는 아래와 같습니다.',
-                style: TextStyle(
+              Text(
+                Lang.current.balance_by_coin,
+                style: const TextStyle(
                   color: Colors.black,
                   fontSize: 14,
                   fontWeight: FontWeight.w500,

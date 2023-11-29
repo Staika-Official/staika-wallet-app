@@ -30,9 +30,9 @@ class WalletItemModel {
   WalletInfoEntity owner;
   TokenInfoEntity tokenInfo;
   AmountEntity balance;
-  List<PriceInfoModel> priceInfo;
+  List<WalletPriceInfoModel> priceInfo;
   AmountEntity solBalance;
-  List<PriceInfoModel> solPriceInfo;
+  List<WalletPriceInfoModel> solPriceInfo;
   bool isNew;
   Currency currency = Currency.krw;
 
@@ -53,7 +53,7 @@ class WalletItemModel {
 }
 
 @JsonSerializable()
-class PriceInfoModel {
+class WalletPriceInfoModel {
   final String currency;
   final double price;
   final double volume24h;
@@ -70,7 +70,7 @@ class PriceInfoModel {
   final String marketCapDateTimeUI;
   final bool isUp;
 
-  PriceInfoModel(
+  WalletPriceInfoModel(
       {this.currency = '',
       this.price = 0,
       this.volume24h = 0,
@@ -87,9 +87,9 @@ class PriceInfoModel {
       this.marketCapDateTimeUI = '',
       this.isUp = false});
 
-  factory PriceInfoModel.fromJson(Map<String, Object?> json) => _$PriceInfoModelFromJson(json);
+  factory WalletPriceInfoModel.fromJson(Map<String, Object?> json) => _$WalletPriceInfoModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$PriceInfoModelToJson(this);
+  Map<String, dynamic> toJson() => _$WalletPriceInfoModelToJson(this);
 }
 
 @JsonSerializable()
@@ -112,7 +112,6 @@ class TransactionModel {
   String nickNameUI;
   String publicKeyUI;
 
-
   TransactionModel(
       {this.signature = '',
       this.timestamp = '',
@@ -130,7 +129,7 @@ class TransactionModel {
       this.amount = const AmountEntity(),
       this.postBalance = const AmountEntity(),
       this.fee = const FeeInfoEntity(),
-      this.transactionType = TransactionType.UNKNOWN});
+      this.transactionType = TransactionType.inbound});
 
   factory TransactionModel.fromJson(Map<String, dynamic> json) => _$TransactionModelFromJson(json);
 

@@ -6,18 +6,17 @@ import 'package:staika_app/data/models/send_model.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/send_usecase.dart';
 import 'package:staika_app/presentation/components/mixin/scroll_controller_mixin.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/select_favorite_imp.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 import 'package:staika_app/presentation/pages/preference/favorite_edit_view.dart';
 import 'package:staika_app/presentation/pages/preference/favorite_tab_view.dart';
 
-class FavoriteController extends BaseGetXController
-    with  ScrollControllerMixIn, GetSingleTickerProviderStateMixin
-    implements SelectFavoriteImp<SendModel> {
+class FavoriteController extends BaseGetXController with ScrollControllerMixIn, GetSingleTickerProviderStateMixin implements SelectFavoriteImp<SendModel> {
   final SendUseCase _sendUseCase = SendUseCase();
   final RxList<SendModel> friends = List<SendModel>.empty().obs;
   final Rx<AddToFavouriteCompletionEvent> isReloading = Rx(AddToFavouriteCompletionEvent(item: SendModel()));
-  late OnPreferenceAddToFavouriteCompletionEvent  onPreferenceAddToFavouriteCompletionEvent;
+  late OnPreferenceAddToFavouriteCompletionEvent onPreferenceAddToFavouriteCompletionEvent;
 
   @override
   List<BaseUseCase> creationUseCase() {
@@ -64,14 +63,13 @@ class FavoriteController extends BaseGetXController
       //   friends.refresh();
       // }
 
-
       // friends.add(event.item);
     });
   }
 
   @override
   selectMember(SendModel member) {
-    Get.to(()=> FavoriteEditView(model: member),opaque: false,transition: Transition.downToUp,fullscreenDialog: true);
+    Get.to(() => FavoriteEditView(model: member), opaque: false, transition: Transition.downToUp, fullscreenDialog: true);
     // Get.bottomSheet(isScrollControlled: true,FavoriteEditView(model: member));
   }
 
@@ -81,22 +79,16 @@ class FavoriteController extends BaseGetXController
     onPreferenceAddToFavouriteCompletionEvent.unRegisterListener();
   }
 
-
-
-
   getFavoriteList() {
-    _sendUseCase
-        .getFavoriteList()
-        .then((value) => friends.value = value, onError: (error) => sendErrorMessage(error));
+    _sendUseCase.getFavoriteList().then((value) => friends.value = value, onError: (error) => sendErrorMessage(error));
   }
-
 
   updateText(String text, RxString target) {
     target.value = text;
   }
 
   void addFavoriteView(BuildContext context) {
-    Get.to(()=> FavoriteTabView(),opaque: false,transition: Transition.downToUp,fullscreenDialog: true);
+    Get.to(() => FavoriteTabView(), opaque: false, transition: Transition.downToUp, fullscreenDialog: true);
     // Get.bottomSheet(isScrollControlled: true,
     //     FavoriteTabView()
     // );
@@ -104,11 +96,11 @@ class FavoriteController extends BaseGetXController
 
   @override
   selectFavorite(SendModel item, {Function({required String msg})? toast}) {
-      _sendUseCase.selectFavorite(friends, item).then((value) {
-        if (toast != null) {
-          toast(msg: item.isFavorite ? '즐겨찾기가 추가 되었습니다.' : '즐겨찾기가 해제 되었습니다.');
-        }
-        friends.value = value;
-      }, onError: (error) => sendErrorMessage(error));
-    }
+    _sendUseCase.selectFavorite(friends, item).then((value) {
+      if (toast != null) {
+        toast(msg: item.isFavorite ? Lang.current.favourite_added : Lang.current.favourite_removed);
+      }
+      friends.value = value;
+    }, onError: (error) => sendErrorMessage(error));
+  }
 }
