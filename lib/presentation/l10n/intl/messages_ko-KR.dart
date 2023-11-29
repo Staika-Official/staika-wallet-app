@@ -146,6 +146,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "logged_in_another_device": MessageLookupByLibrary.simpleMessage(
             "동일한 아이디로 중복 로그인하여 사용 중인 다른 기기는 자동 로그아웃 처리 되었습니다."),
         "login_failed": MessageLookupByLibrary.simpleMessage("로그인에 실패하였습니다."),
+        "login_with_apple": MessageLookupByLibrary.simpleMessage("Apple로 로그인"),
+        "login_with_google":
+            MessageLookupByLibrary.simpleMessage("Google로 로그인"),
         "logout": MessageLookupByLibrary.simpleMessage("로그아웃"),
         "main_tab_menu_coin": MessageLookupByLibrary.simpleMessage("코인"),
         "main_tab_menu_event": MessageLookupByLibrary.simpleMessage("이벤트"),

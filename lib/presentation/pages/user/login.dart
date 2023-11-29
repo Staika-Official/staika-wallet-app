@@ -72,7 +72,7 @@ class Login extends BaseViewWidget<LoginController> {
                         visible: Platform.isIOS,
                         child: LoginButton(
                             key: const Key(TestNameKey.appleLogin),
-                            filename: 'social_login_apple',
+                            type: SocialType.apple,
                             onTap: () {
                               _login(SocialType.apple);
                               // controller!.login(SocialType.APPLE);
@@ -83,7 +83,7 @@ class Login extends BaseViewWidget<LoginController> {
                       padding: const EdgeInsets.only(top: 16, bottom: 20),
                       child: LoginButton(
                           key: const Key(TestNameKey.googleLogin),
-                          filename: 'social_login_google',
+                          type: SocialType.google,
                           onTap: () {
                             _login(SocialType.google);
                             // controller!.login(SocialType.GOOGLE);
@@ -198,23 +198,44 @@ class Login extends BaseViewWidget<LoginController> {
 }
 
 class LoginButton extends StatelessWidget {
-  const LoginButton({Key? key, required this.filename, required this.onTap}) : super(key: key);
-  final String filename;
+  const LoginButton({Key? key, required this.onTap, required this.type}) : super(key: key);
   final GestureTapCallback onTap;
+  final SocialType type;
 
   @override
   Widget build(BuildContext context) {
     return Material(
       color: Colors.transparent,
-      child: Ink.image(
+      child: Ink(
         width: double.infinity,
         height: 60,
-        image: AssetImage(
-          'assets/images/$filename.png',
+        decoration: BoxDecoration(
+          color: type == SocialType.google ? Colors.white : Colors.black,
+          borderRadius: BorderRadius.circular(10),
         ),
         child: InkWell(
           onTap: onTap,
           borderRadius: BorderRadius.circular(10),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              SvgPicture.asset(
+                'assets/images/icons/${type == SocialType.google ? 'icon_google' : 'icon_apple_white'}.svg',
+              ),
+              Padding(
+                padding: const EdgeInsets.only(left: 6),
+                child: Text(
+                  type == SocialType.google ? Lang.current.login_with_google : Lang.current.login_with_apple,
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
+                    color: type == SocialType.google ? Colors.black : Colors.white,
+                  ),
+                ),
+              )
+            ],
+          ),
         ),
       ),
     );

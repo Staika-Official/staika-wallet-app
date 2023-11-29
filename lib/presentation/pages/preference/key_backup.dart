@@ -27,7 +27,7 @@ class KeyBackup extends BaseViewWidget<KeyBackupController> {
       physics: const ClampingScrollPhysics(),
       child: ConstrainedBox(
         constraints: BoxConstraints(
-          maxHeight: MediaQuery.of(getContext()).size.height - 80,
+          maxHeight: MediaQuery.of(getContext()).size.height - (MediaQuery.of(getContext()).padding.top + MediaQuery.of(getContext()).padding.bottom + 80),
         ),
         child: GestureDetector(
           onTap: () => FocusManager.instance.primaryFocus?.unfocus(),

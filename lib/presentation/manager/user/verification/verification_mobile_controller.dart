@@ -31,10 +31,7 @@ class VerificationMobileController extends BaseGetXController {
     _model = Get.arguments['model'];
 
     isFormValid.bindStream(CombineLatestStream.combine2<MobileCompany?, String, bool>(
-      mobileCompany.stream,
-      userMobileNumber.stream,
-      (mobileCompany, number) => (userMobileNumber.value.length == 11) && (mobileCompany != null)
-    ));
+        mobileCompany.stream, userMobileNumber.stream, (mobileCompany, number) => (userMobileNumber.value.length == 11) && (mobileCompany != null)));
 
     userMobileNumber.value = _model.mobileNumber;
     textEditingController.text = userMobileNumber.value;
@@ -52,14 +49,14 @@ class VerificationMobileController extends BaseGetXController {
     Get.back();
   }
 
-  sendIdentityCode(invalidInformationCallback){
+  sendIdentityCode(invalidInformationCallback) {
     _model.mobileCompany = mobileCompany.value!.name.toUpperCase();
     _model.mobileNumber = userMobileNumber.value;
 
-    _useCase.sendIdentityCode(_model).then((value){
-      Get.toNamed(Routes.verificationCertCode, arguments: { 'requestId': value.requestId, 'model': _model});
+    _useCase.sendIdentityCode(_model).then((value) {
+      Get.toNamed(Routes.verificationCertCode, arguments: {'requestId': value.requestId, 'model': _model});
     }, onError: (err) {
-      invalidInformationCallback(err.toString());
+      invalidInformationCallback(err['errorMessage'].toString());
     });
   }
 }

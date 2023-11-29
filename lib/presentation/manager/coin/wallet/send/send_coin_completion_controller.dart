@@ -112,7 +112,7 @@ class SendCoinCompletionController extends BaseCoinGetXController implements OnE
   _setUIData() {
     address.value = getPriorityRecipientType(priceEvent.value.sendModel);
 
-    sendFee.value = "${priceEvent.value.feeEntity!.uiAmountString} SOL";
+    sendFee.value = "${NumberFormatUtil.removeTrailingZero(priceEvent.value.feeEntity!.uiAmountString)} SOL";
 
     TokenType tokenType = TokenType.values.singleWhere((element) => element.tokenName == priceEvent.value.walletItem.symbol!);
     double remainBalD = 0.0;

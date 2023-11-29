@@ -852,6 +852,26 @@ class Lang {
     );
   }
 
+  /// `Apple로 로그인`
+  String get login_with_apple {
+    return Intl.message(
+      'Apple로 로그인',
+      name: 'login_with_apple',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Google로 로그인`
+  String get login_with_google {
+    return Intl.message(
+      'Google로 로그인',
+      name: 'login_with_google',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `로그아웃`
   String get logout {
     return Intl.message(

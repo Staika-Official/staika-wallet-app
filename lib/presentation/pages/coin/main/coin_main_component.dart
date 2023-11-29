@@ -81,7 +81,11 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
                 ),
                 Obx(() {
                   return Text(
-                    controller.user.value.nickname == '' || controller.user.value.nickname == controller.user.value.email ? '사용자' : controller.user.value.nickname,
+                    controller.user.value.id == 0
+                        ? ''
+                        : controller.user.value.nickname == '' || controller.user.value.nickname == controller.user.value.email
+                            ? controller.user.value.email.substring(0, controller.user.value.email.indexOf('@'))
+                            : controller.user.value.nickname,
                     style: const TextStyle(fontSize: 14, color: Colors.grey),
                   );
                 }),

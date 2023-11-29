@@ -83,7 +83,11 @@ class MyPage extends BaseViewWidget<MyPageController> {
                           child: SvgPicture.asset('assets/images/icons/icon_edit_empty.svg'),
                         ),
                         Text(
-                          controller.user.value.nickname == '' || controller.user.value.nickname == controller.user.value.email ? '사용자' : controller.user.value.nickname,
+                          controller.user.value.id == -1
+                              ? ''
+                              : controller.user.value.nickname == '' || controller.user.value.nickname == controller.user.value.email
+                                  ? controller.user.value.email.substring(0, controller.user.value.email.indexOf('@'))
+                                  : controller.user.value.nickname,
                           style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
                         ),
                         InkWell(

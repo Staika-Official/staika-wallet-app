@@ -22,8 +22,8 @@ class MemberUseCase extends BaseUseCase {
 
   Future<String> get nickname async {
     String? nickname = await _localSaveUseCase.loadNickName();
-    String? email = await _localSaveUseCase.loadEmail();
-    return (nickname == '' || nickname == null || nickname == email) ? '사용자' : nickname;
+    String email = await _localSaveUseCase.loadEmail() ?? '';
+    return (nickname == '' || nickname == null || nickname == email) ? email.substring(0, email.indexOf('@')) : nickname;
   }
 
   Future<String> get profileImageUrl async {

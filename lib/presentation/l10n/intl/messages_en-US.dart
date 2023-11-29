@@ -157,6 +157,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "logged_in_another_device": MessageLookupByLibrary.simpleMessage(
             "Other devices using the same ID for duplicate login have been automatically logged out. Please check."),
         "login_failed": MessageLookupByLibrary.simpleMessage("Login failed."),
+        "login_with_apple":
+            MessageLookupByLibrary.simpleMessage("Sign in with Apple"),
+        "login_with_google":
+            MessageLookupByLibrary.simpleMessage("Sign in with Google"),
         "logout": MessageLookupByLibrary.simpleMessage("Log out"),
         "main_tab_menu_coin": MessageLookupByLibrary.simpleMessage("Coin"),
         "main_tab_menu_event": MessageLookupByLibrary.simpleMessage("Event"),

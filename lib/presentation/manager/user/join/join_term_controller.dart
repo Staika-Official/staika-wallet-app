@@ -14,7 +14,7 @@ class JoinTermController extends BaseGetXController {
   final RxBool allAgreed = false.obs;
   final RxBool isRequiredAgreed = false.obs;
   final RxList<BoardPostsModel> terms = List<BoardPostsModel>.empty().obs;
-  final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
+  final LocalSaveUseCase _localSaveUseCase = LocalSaveUseCase();
 
   @override
   void onReady() async {
@@ -40,18 +40,28 @@ class JoinTermController extends BaseGetXController {
     }
   }
 
+  Future<bool> checkHasWallet() async {
+    final String? userId = await _localSaveUseCase.loadUaaId();
+    if (userId != null) {
+      return await _termsUseCase.checkHasWallet(userId);
+    } else {
+      return Future(() => false);
+    }
+  }
+
   void next() async {
     SignInStep step = SignInStep.password;
     String routeName = Routes.joinVerificationEmail;
+    bool hasWallet = await checkHasWallet();
     switch (AuthService.to.socialType.value) {
       case SocialType.test:
         routeName = Routes.joinVerificationEmail;
         break;
       case SocialType.apple:
-        String? email = await localSaveUseCase.loadEmail();
+        String? email = await _localSaveUseCase.loadEmail();
         if (email != null) {
           step = SignInStep.password;
-          routeName = Routes.joinCreationWalletPassword;
+          routeName = hasWallet ? Routes.coinList : Routes.joinCreationWalletPassword;
         } else {
           sendErrorMessage(
             'Email must be not null!',
@@ -62,10 +72,10 @@ class JoinTermController extends BaseGetXController {
       case SocialType.empty:
       case SocialType.google:
         step = SignInStep.password;
-        routeName = Routes.joinCreationWalletPassword;
+        routeName = hasWallet ? Routes.coinList : Routes.joinCreationWalletPassword;
         break;
     }
-    localSaveUseCase.saveSignInStep(step: step);
+    _localSaveUseCase.saveSignInStep(step: step);
     Get.toNamed(routeName);
   }
 

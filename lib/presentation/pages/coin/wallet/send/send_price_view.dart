@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:staika_app/presentation/common/number_format.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/components/text_with_midellipsis.dart';
 import 'package:staika_app/presentation/l10n/l10n.dart';
@@ -381,7 +382,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                         style: const TextStyle(fontSize: 14, color: Color.fromARGB(255, 123, 123, 123)),
                       ),
                       Text(
-                        controller!.fee.value,
+                        NumberFormatUtil.removeTrailingZero(controller!.fee.value),
                         style: const TextStyle(fontSize: 14, color: Color.fromARGB(255, 123, 123, 123)),
                       ),
                     ],

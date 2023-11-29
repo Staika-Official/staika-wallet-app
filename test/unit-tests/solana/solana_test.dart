@@ -59,17 +59,17 @@ void main() {
   final wallet = Keypair.generateSync();
   Logger _logger = Logger();
 
-  String email = 'iwpark@eztechfin.co.kr';
-  String walletPassword = 'Eztechfin!@34';
-  String testEmail = '82mt6rd86r@privaterelay.appleid.com';
+  String email = 'zicnet004@gmail.com';
+  String walletPassword = '!!qhd0328';
+  String testEmail = 'zicnet004@gmail.com';
   // 82mt6rd86r@privaterelay.appleid.com wfNI5FyPy45L4e++c8KHxMV+fLAVB+2Id1a+MsGgZz0K3DGED1m6+5OzL1ffyo1DHWBWpsUdxQqAhdIIwHRYZyzXfl8+rWbzqxNUyai1BzVw1trWz/7RaRSWyruHdQ9i
   // zicnet004@gmail.com LTYYb5Fl7tzSW+8td1FUDdd2VVhD6ZuSY8N1YEWQcRL/e/Kq+zL2Fs9uZ4LEAqsF2pa+RyCXB6GJRpoDHnzhoxrwg9IaUS7AQ2MHAz1p4mrUY0dbd67RaRx9kCMyj8KE
-  String testWalletPassword = 'Park12!@#\$%&*';
+  String testWalletPassword = '!!qhd0328';
 
   // 암호화된 시크릿키
   String encryptedSecretKey = encrypt(base58.encode(wallet.secretKey), testEmail, testWalletPassword);
   String? decryptedSecretKey =
-      decrypt('wfNI5FyPy45L4e++c8KHxMV+fLAVB+2Id1a+MsGgZz0K3DGED1m6+5OzL1ffyo1DHWBWpsUdxQqAhdIIwHRYZyzXfl8+rWbzqxNUyai1BzVw1trWz/7RaRSWyruHdQ9i', testEmail, testWalletPassword);
+      decrypt('LTYYb5Fl7tzSW+8td1FUDdd2VVhD6ZuSY8N1YEWQcRL/e/Kq+zL2Fs9uZ4LEAqsF2pa+RyCXB6GJRpoDHnzhoxrwg9IaUS7AQ2MHAz1p4mrUY0dbd67RaRx9kCMyj8KE', testEmail, testWalletPassword);
   _logger.i(
     'pub key: ${wallet.publicKey.toBase58()}'
     '\nsecret key: ${base58.encode(wallet.secretKey)}'

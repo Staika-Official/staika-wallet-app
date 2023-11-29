@@ -13,7 +13,8 @@ class PriceCalculatorUseCase {
     if (double.parse(percent) == 100) {
       return NumberFormatUtil.removeTrailingZero(maxPrice);
     }
-    return (double.parse(maxPrice) * (double.parse(percent) / 100)).toStringAsFixed(dot);
+
+    return NumberFormatUtil.removeTrailingZero((double.parse(maxPrice) * (double.parse(percent) / 100)).toStringAsFixed(9));
   }
 
   String dotCalculator({required String currentValue}) {
