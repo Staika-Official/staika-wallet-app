@@ -22,7 +22,7 @@ class SendCoinCompletionController extends BaseCoinGetXController implements OnE
   final WalletsUseCase _walletsUseCase = WalletsUseCase();
   Rx<PriceEvent> priceEvent = Rx(PriceEvent(secretKey: '', sendModel: SendModel(), walletItem: WalletInfoModel()));
   RxBool finishNetwork = RxBool(false);
-  RxString resultMessage = RxString('전송중');
+  RxString resultMessage = RxString(Lang.current.transaction_in_progress);
   Rx<Color> resultColor = Rx(Colors.black);
   RxString animationSrc = RxString('assets/images/coin_success.json');
   RxString address = RxString('');

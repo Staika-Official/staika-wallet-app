@@ -189,13 +189,13 @@ class NetworkDataHelper {
       }
       _removeCancelToken(item3.runtimeType.toString());
       _setState(NetWorkState.completion);
-    } catch (obj) {
-      _logger.log(Level.error, obj.toString());
+    } catch (error, stacktrace) {
+      _logger.log(Level.error, error.toString(), error, stacktrace);
       if (isShowProgress) {
         _setState(NetWorkState.error);
       }
       _removeCancelToken(item.runtimeType.toString());
-      _errorHandler(_logger, obj, errorCallback: errorCallback);
+      _errorHandler(_logger, error, errorCallback: errorCallback);
     }
   }
 

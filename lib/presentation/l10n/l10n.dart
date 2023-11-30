@@ -1672,6 +1672,16 @@ class Lang {
     );
   }
 
+  /// `전송중`
+  String get transaction_in_progress {
+    return Intl.message(
+      '전송중',
+      name: 'transaction_in_progress',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `같은 주소로 보내기 또는 받기를 할 수 없습니다.`
   String get transaction_same_address_error {
     return Intl.message(

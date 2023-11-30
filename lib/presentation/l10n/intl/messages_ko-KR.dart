@@ -260,6 +260,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("그동안 이용해주셔서 감사합니다.\n다시 만나요!"),
         "token_address_invalid_desc":
             MessageLookupByLibrary.simpleMessage("받는 분 주소에 오류가 있어 진행할 수 없습니다."),
+        "transaction_in_progress": MessageLookupByLibrary.simpleMessage("전송중"),
         "transaction_same_address_error":
             MessageLookupByLibrary.simpleMessage("같은 주소로 보내기 또는 받기를 할 수 없습니다."),
         "transaction_type_failure": MessageLookupByLibrary.simpleMessage("실패"),

@@ -27,10 +27,11 @@ class AccountActivation extends BaseViewWidget<AccountActivationController> {
                     child: Image.asset("assets/images/ic_activation.png"),
                   ),
                   Container(
-                    margin: const EdgeInsets.only(top: 18),
+                    margin: const EdgeInsets.only(top: 18, left: 20, right: 20),
                     child: Text(
                       Lang.current.recover_account,
                       style: const TextStyle(fontSize: 22, color: Colors.black),
+                      textAlign: TextAlign.center,
                     ),
                   ),
                   Container(
