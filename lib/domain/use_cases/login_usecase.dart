@@ -60,6 +60,8 @@ class LoginAndOutUseCase extends BaseUseCase {
 
       PackageInfo info = await PackageInfo.fromPlatform();
       String? deviceId = await localSaveUseCase.loadUuid();
+      LoginStatus loginStatus = LoginStatus.failed;
+
       final SignInSocialModel signInSocialModel = SignInSocialModel(
           fcmToken: fcmToken ??= '',
           provider: type.name,
@@ -69,65 +71,76 @@ class LoginAndOutUseCase extends BaseUseCase {
           platform: Platform.isAndroid ? 'Android' : 'iOS',
           forceLogin: forceLogin);
 
-      getNetWorkHelper().syncExecute3<TokenEntity, UserEntity, bool>((ct) => repository.sendToken(ct, signInSocialModel), (ct, tokenEntity) {
+      getNetWorkHelper().syncExecute3<TokenEntity, UserEntity?, bool>((ct) => repository.sendToken(ct, signInSocialModel), (ct, tokenEntity) {
         localSaveUseCase.saveAccessToken(accessToken: tokenEntity.accessToken);
         localSaveUseCase.saveRefreshToken(refreshToken: tokenEntity.refreshToken);
 
         final String status = tokenEntity.accountStatus;
 
         if (status == 'NORMAL') {
+          loginStatus = LoginStatus.success;
           return _uaaAccountRepo.getUaaAccount(ct);
         } else if (status.startsWith('TERMINATION')) {
-          completer.complete(status.endsWith('REQUESTED')
-                  ? LoginStatus.terminationRequested
-                  : // 탈퇴 요청 후, 14일 이내
-                  LoginStatus.terminationCompleted // 탈퇴 요청 후, 15일 이후
-              );
+          loginStatus = status.endsWith('REQUESTED')
+                  ? LoginStatus.terminationRequested // 탈퇴 요청 후, 14일 이내
+                  : LoginStatus.terminationCompleted // 탈퇴 요청 후, 15일 이후
+              ;
         } else if (status == 'ALREADY_CONNECTED_DEVICE') {
-          completer.complete(LoginStatus.alreadyConnectedDevice);
+          loginStatus = LoginStatus.alreadyConnectedDevice;
         } else {
-          completer.complete(LoginStatus.failed);
+          loginStatus = LoginStatus.failed;
         }
-        completer.future;
-        return Future.delayed(const Duration());
+
+        return Future(() => null);
       }, (ct, tokenEntity, userEntity) async {
-        return await validateTermsAgreement(userEntity.id.toString());
+        if (userEntity != null) {
+          return await validateTermsAgreement(userEntity.id.toString());
+        } else {
+          return false;
+        }
       }, (tokenEntity, userEntity, agreedToTerms) async {
         // 아이디, 이메일, 프로바이더, 인증여부 저장
-        localSaveUseCase.saveUaaID(id: userEntity.id.toString());
-        localSaveUseCase.saveNickname(nickname: userEntity.nickname);
-        localSaveUseCase.saveProfileImage(profileImageUrl: userEntity.profileImageUrl);
-        localSaveUseCase.saveEmail(email: userEntity.email);
-        localSaveUseCase.saveIsCertified(authorities: userEntity.authorities);
-        localSaveUseCase.saveProviders(providers: userEntity.provider);
+        if (userEntity != null) {
+          localSaveUseCase.saveUaaID(id: userEntity.id.toString());
+          localSaveUseCase.saveNickname(nickname: userEntity.nickname);
+          localSaveUseCase.saveProfileImage(profileImageUrl: userEntity.profileImageUrl);
+          localSaveUseCase.saveEmail(email: userEntity.email);
+          localSaveUseCase.saveIsCertified(authorities: userEntity.authorities);
+          localSaveUseCase.saveProviders(providers: userEntity.provider);
+        }
 
         // 기가입자
         if (tokenEntity.statusCode == ResponseStatus.success) {
-          if (!agreedToTerms) {
-            completer.complete(LoginStatus.termsNotAgreed);
-          } else {
-            getNetWorkHelper().execute<WalletEntity>((ct) => _walletRepository.getWallet(ct, userEntity.id.toString()), (WalletEntity model) async {
-              localSaveUseCase.saveSecretKey(value: model.secretKey);
-              localSaveUseCase.savePublicKey(value: model.publicKey);
+          if (userEntity != null) {
+            if (!agreedToTerms) {
+              loginStatus = LoginStatus.termsNotAgreed;
+            } else {
+              getNetWorkHelper().execute<WalletEntity>((ct) => _walletRepository.getWallet(ct, userEntity.id.toString()), (WalletEntity model) async {
+                localSaveUseCase.saveSecretKey(value: model.secretKey);
+                localSaveUseCase.savePublicKey(value: model.publicKey);
 
-              completer.complete(LoginStatus.success);
-            }, errorCallback: (error) {
-              if (error['errorCode'] == 'NOT_FOUND_WALLET') {
-                completer.complete(LoginStatus.successButNotWallet);
-              } else {
-                completer.complete(LoginStatus.failed);
-              }
-            });
+                loginStatus = (LoginStatus.success);
+              }, errorCallback: (error) {
+                if (error['errorCode'] == 'NOT_FOUND_WALLET') {
+                  loginStatus = LoginStatus.successButNotWallet;
+                } else {
+                  loginStatus = LoginStatus.failed;
+                }
+              });
+            }
           }
         }
         // 최초 생성
         else if (tokenEntity.statusCode == ResponseStatus.created) {
-          completer.complete(LoginStatus.created);
+          loginStatus = LoginStatus.created;
         }
+        completer.complete(loginStatus);
       }, errorCallback: (err) {
-        completer.complete(LoginStatus.failed);
+        loginStatus = LoginStatus.failed;
+        completer.complete(loginStatus);
       });
     }
+
     return completer.future;
   }
 
@@ -140,6 +153,7 @@ class LoginAndOutUseCase extends BaseUseCase {
             result.singleWhere((term) => term.boardType == 'TERMS', orElse: () => TermsHistoryItemModel(activated: false, boardType: 'TERMS')).activated &&
             result.singleWhere((term) => term.boardType == 'PRIVACY', orElse: () => TermsHistoryItemModel(activated: false, boardType: 'PRIVACY')).activated) {
           completer.complete(true);
+          return;
         }
         completer.complete(false);
       },

@@ -54,7 +54,7 @@ class APIClient {
 
   requestInterceptor(RequestOptions options, RequestInterceptorHandler handler, bool needToken) async {
     var logger = Logger();
-    String headerLang = getx.Get.locale!.languageCode == 'ko' ? 'ko_KR' : 'en_US';
+    String headerLang = getx.Get.locale!.languageCode == 'ko' ? 'ko-KR' : 'en-US';
     options.headers.addAll({"Accept-Language": headerLang});
     final StringBuffer buffer = StringBuffer();
     buffer.write("--> ${options.method.toUpperCase()}");

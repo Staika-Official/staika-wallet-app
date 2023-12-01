@@ -232,8 +232,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "Please enter \'confirmed\' if you have acknowledged"),
         "privacy_policy":
             MessageLookupByLibrary.simpleMessage("Privacy Policy"),
-        "proceed_account_restoration": MessageLookupByLibrary.simpleMessage(
-            "Proceed with account restoration"),
+        "proceed_account_restoration":
+            MessageLookupByLibrary.simpleMessage("Proceed"),
         "quick_transaction": MessageLookupByLibrary.simpleMessage(
             "Fast and secure digital asset transfer"),
         "receive": MessageLookupByLibrary.simpleMessage("Receive"),
@@ -289,6 +289,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "Thank you for using our service. See you again!"),
         "token_address_invalid_desc": MessageLookupByLibrary.simpleMessage(
             "There is an error in the recipient\'s address. Unable to proceed."),
+        "transaction_in_progress":
+            MessageLookupByLibrary.simpleMessage("Sending"),
         "transaction_same_address_error": MessageLookupByLibrary.simpleMessage(
             "You cannot send or receive to the same address."),
         "transaction_type_failure":
