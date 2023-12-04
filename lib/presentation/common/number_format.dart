@@ -98,7 +98,13 @@ class NumberFormatUtil {
 
   static String removeTrailingZero(String number) {
     if (number == '0') return number;
-    RegExp regex = RegExp(r'\.?0*$');
-    return number.replaceAll(regex, '');
+    if (number.contains('.')) {
+      List<String> parts = number.split('.');
+      if (parts.length == 2) {
+        String decimalPart = parts[1].replaceAll(RegExp(r'0+$'), '');
+        return '${parts[0]}.${decimalPart.isEmpty ? '0' : decimalPart}';
+      }
+    }
+    return number;
   }
 }

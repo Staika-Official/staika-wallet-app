@@ -86,6 +86,8 @@ class FavoriteTabView extends BaseViewWidget<FavoriteTabController> {
                         child: TabBar(
                           controller: controller!.tabController,
                           splashBorderRadius: BorderRadius.circular(25.0),
+                          dividerColor: Colors.transparent,
+                          indicatorSize: TabBarIndicatorSize.tab,
                           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 5),
                           indicator: BoxDecoration(
                             color: Colors.white,
