@@ -17,6 +17,7 @@ class Terms extends BaseViewWidget<TermsController> {
           fontSize: 16,
           fontWeight: FontWeight.w500,
           height: 18 / 16,
+          overflow: TextOverflow.ellipsis,
         ),
       );
     });

@@ -3,9 +3,11 @@
 <plist version="1.0">
 <dict>
 	<key>CLIENT_ID</key>
-	<string>725823838069-tdns3uvqnpk3m9tgsv2mgkinv2n5kslk.apps.googleusercontent.com</string>
+	<string>725823838069-22s6ngnd01lqcl5q1t24774u8413s80e.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.725823838069-tdns3uvqnpk3m9tgsv2mgkinv2n5kslk</string>
+	<string>com.googleusercontent.apps.725823838069-22s6ngnd01lqcl5q1t24774u8413s80e</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>725823838069-0ub3c3lf3s5v87rpu89hdnqk3oaeeeve.apps.googleusercontent.com</string>
 	<key>API_KEY</key>
 	<string>AIzaSyBPjZ5sZGGVNbSCgGn1xN6q74GAvb7MiKE</string>
 	<key>GCM_SENDER_ID</key>

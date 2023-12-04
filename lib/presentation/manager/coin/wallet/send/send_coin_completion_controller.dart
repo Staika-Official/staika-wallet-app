@@ -76,8 +76,6 @@ class SendCoinCompletionController extends BaseCoinGetXController implements OnE
       message = await getSplTransferMessage(solanaClient, sender, receiver, mint, sendAmount);
     }
 
-    print('sender: ${sender.address}');
-
     final recentBlockhash = await solanaClient.rpcClient.getLatestBlockhash(commitment: solana.Commitment.confirmed);
     final CompiledMessage compiledMessage = message.compile(
       recentBlockhash: recentBlockhash.value.blockhash,

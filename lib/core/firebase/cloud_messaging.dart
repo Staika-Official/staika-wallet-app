@@ -12,7 +12,6 @@ Future<void> initFcm() async {
 
   await FirebaseMessaging.instance.getToken().then((value) {
     if (value != null && value.isNotEmpty) {
-      print('get fcmToken : $value');
       SharedPref.getInstance().saveData(PrefKey.fcmToken, value);
     }
   });
@@ -21,11 +20,8 @@ Future<void> initFcm() async {
     if (fcmToken.isNotEmpty) {
       SharedPref.getInstance().saveData(PrefKey.fcmToken, fcmToken);
     }
-    print('refresh fcmToken : $fcmToken');
     // Note: 이 콜백은 매번 앱이 실행되거나 새로운 토큰이 생성되었을 때 실행된다.
-  }).onError((err) {
-    print('onTokenRefreshErr $err');
-  });
+  }).onError((err) {});
 
   await setForegroundConfig();
   handleMessage();

@@ -14,6 +14,70 @@
       },
       "oauth_client": [
         {
+          "client_id": "725823838069-0ub3c3lf3s5v87rpu89hdnqk3oaeeeve.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "kr.co.eztechfin.staika_app.dev",
+            "certificate_hash": "09e7e02ee0b9ef6f6062fd8e80a5d4c491971850"
+          }
+        },
+        {
+          "client_id": "725823838069-4rjit17he6oajff2b9u32nt4mim8nect.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "kr.co.eztechfin.staika_app.dev",
+            "certificate_hash": "ce26823f32733671b67ed60d44264e89021590e5"
+          }
+        },
+        {
+          "client_id": "725823838069-a3c1esplvbmr8pe8e84gvit5mi9f619l.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "kr.co.eztechfin.staika_app.dev",
+            "certificate_hash": "c5576cfbd23e87b508d8dcbf1c0346d94a71657f"
+          }
+        },
+        {
+          "client_id": "725823838069-am0e46t8cmn45523rmddkjpb703igkve.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "kr.co.eztechfin.staika_app.dev",
+            "certificate_hash": "acb43b009c4bc14afe1a51b7c78154dab21bec2c"
+          }
+        },
+        {
+          "client_id": "725823838069-aq802e47igfupipei6vdbfkestroc0r3.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "kr.co.eztechfin.staika_app.dev",
+            "certificate_hash": "f2af0eb98fd77960cfc438c580a47f58c2c09ff5"
+          }
+        },
+        {
+          "client_id": "725823838069-d1eggbhpuqmqei999ijj8qf2580mp2gs.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "kr.co.eztechfin.staika_app.dev",
+            "certificate_hash": "7caed55f2435244de64e88a8642f3cf278781cde"
+          }
+        },
+        {
+          "client_id": "725823838069-d3nq0697qj5i0jobir9uq9s1odbkc2si.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "kr.co.eztechfin.staika_app.dev",
+            "certificate_hash": "cf4ad01d0bd221692f6fd8a88a85f3c72b06f21d"
+          }
+        },
+        {
+          "client_id": "725823838069-t0l9rnrb0vm64b58h1nh6rg4qjmabp8g.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "kr.co.eztechfin.staika_app.dev",
+            "certificate_hash": "e4b1ab7b05bbe56bab9049735070141bca09cab0"
+          }
+        },
+        {
           "client_id": "725823838069-tjjkd6266i3ec9v1i4useb9tg3ruh2st.apps.googleusercontent.com",
           "client_type": 3
         }
@@ -31,10 +95,11 @@
               "client_type": 3
             },
             {
-              "client_id": "725823838069-c11ml84eps8250f4oicmk4e225of2suh.apps.googleusercontent.com",
+              "client_id": "725823838069-22s6ngnd01lqcl5q1t24774u8413s80e.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "kr.co.eztechfin.staikaApp"
+                "bundle_id": "kr.co.eztechfin.staika-app.dev",
+                "app_store_id": "1629354110"
               }
             }
           ]
