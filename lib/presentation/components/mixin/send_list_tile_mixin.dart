@@ -33,6 +33,7 @@ mixin SendListTileMixin {
     GestureTapCallback? onClick,
     Function({required String msg})? toast,
   ) {
+    print(item.toJson());
     return ListTile(
       leading: _getProfileImageAsset(item.profileImageUrl),
       horizontalTitleGap: 0,

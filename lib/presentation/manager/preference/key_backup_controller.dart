@@ -39,6 +39,7 @@ class KeyBackupController extends BaseGetXController {
     }
     String encryptedSecretKey = await _localSaveUseCase.loadSecretKey() ?? '';
     String email = await _localSaveUseCase.loadEmail() ?? '';
+    print(encryptedSecretKey);
     String? _decryptedKey = _verificationPrivateKeyUseCase.decrypt(encryptedSecretKey, email, _password.value);
     if (_decryptedKey == null) {
       sendErrorMessage(Lang.current.incorrect_password);

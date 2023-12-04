@@ -42,6 +42,9 @@ Future<Message> getSplTransferMessage(SolanaClient solanaClient, Ed25519HDKeyPai
     commitment: commitment,
   );
 
+  print('associatedSenderAccount: ${associatedSenderAccount.pubkey}');
+  print('associatedRecipientAccount: ${associatedRecipientAccount.pubkey}');
+
   final instruction = TokenInstruction.transfer(
     source: Ed25519HDPublicKey.fromBase58(associatedSenderAccount.pubkey),
     destination: Ed25519HDPublicKey.fromBase58(associatedRecipientAccount.pubkey),

@@ -38,6 +38,7 @@ class CoinComponentController extends BaseCoinGetXController {
 
   RxString get currentSumPriceUI {
     double sum = walletList.fold(0, (previousValue, WalletInfoModel token) => previousValue + (double.parse(token.uiAmountString!) * token.quotes![currencyIndex.value].price!));
+    print(sum);
     return RxString(NumberFormatUtil.getNumberToCommaFromCurrency(sum, appCurrencySetting.value));
   }
 

@@ -68,12 +68,7 @@ class DefaultContainer extends StatelessWidget {
                   ),
                 ),
               ),
-              ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxWidth: MediaQuery.of(context).size.width * 0.8,
-                ),
-                child: titleChild,
-              ),
+              titleChild,
               Positioned(
                 right: 15,
                 child: trailingChild ?? Container(),
