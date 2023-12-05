@@ -77,22 +77,22 @@ class MyPageEditController extends BaseGetXController with KeyboardVisibilityMix
     });
   }
 
-  void _uploadImage() {
+  void _uploadImage(Function(String msg) errorFunc) {
     File file = File(pickedImage.value!.path);
     _memberUseCase.postProfileImage(user.value, file).then((value) {
       user.value.profileImageUrl = value.profileImageUrl;
-      _updateMember();
+      _updateMember(errorFunc);
     }, onError: (error) => sendErrorMessage(error));
   }
 
-  void _updateMember() {
+  void _updateMember(Function(String msg) errorFunc) {
     MemberUpdateModel updateUserModel = MemberUpdateModel.fromJson(user.value.toJson());
 
     updateUserModel.nickname = user.value.nickname;
     _memberUseCase.updateMemberInfo(updateUserModel).then((value) {
       RxEventBus.getInstance().postEvent(MemberUserModel.fromJson(value.toJson()));
       Get.back();
-    }, onError: (errMsg) => sendErrorMessage(errMsg));
+    }, onError: (errMsg) => errorFunc(errMsg));
   }
 
   void updateMemberInfo(Function(String msg) errorFunc) async {
@@ -102,9 +102,9 @@ class MyPageEditController extends BaseGetXController with KeyboardVisibilityMix
     }
 
     if (pickedImage.value != null) {
-      _uploadImage();
+      _uploadImage(errorFunc);
     } else if (_isModified) {
-      _updateMember();
+      _updateMember(errorFunc);
     } else {
       Get.back();
     }

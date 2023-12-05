@@ -42,13 +42,16 @@ class GoogleLoginAndOut implements SocialLoginAndOut {
 
     GoogleSignInAuthentication? authentication = await _currentUser?.authentication;
 
+    if (authentication == null) return '';
+
     final credential = GoogleAuthProvider.credential(
-      accessToken: authentication?.accessToken,
-      idToken: authentication?.idToken,
+      accessToken: authentication.accessToken,
+      idToken: authentication.idToken,
     );
 
     await FirebaseAuth.instance.signInWithCredential(credential);
-    String? idToken = authentication?.idToken;
+
+    String? idToken = authentication.idToken;
     return idToken ??= '';
   }
 

@@ -57,6 +57,7 @@ class CoinComponentController extends BaseCoinGetXController {
         Get.offAllNamed(Routes.joinCreationWalletPassword);
         return;
       }
+      print(error);
       sendErrorMessage(error['errorMessage']);
     }).then((List<WalletInfoModel>? list) {
       if (list != null) {

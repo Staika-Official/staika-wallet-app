@@ -32,8 +32,10 @@ class SendMainView extends BaseTabViewWidget<SendMainController> {
           child: TabBar(
             controller: controller!.tabController,
             splashBorderRadius: BorderRadius.circular(25.0),
+            dividerColor: Colors.transparent,
             indicatorColor: Colors.transparent,
             padding: const EdgeInsets.all(4),
+            indicatorSize: TabBarIndicatorSize.tab,
             indicator: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(25.0),

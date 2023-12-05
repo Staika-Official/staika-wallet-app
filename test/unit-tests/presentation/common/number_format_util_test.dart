@@ -1,10 +1,18 @@
-import 'package:staika_app/presentation/common/number_format.dart';
-import 'package:test/test.dart';
+String removeTrailingZero(String number) {
+  if (number == '0') return number;
+  if (number.contains('.')) {
+    List<String> parts = number.split('.');
+    if (parts.length == 2) {
+      String decimalPart = parts[1].replaceAll(RegExp(r'0+$'), '');
+      return '${parts[0]}.${decimalPart.isEmpty ? '0' : decimalPart}';
+    }
+  }
+  return number;
+}
 
 void main() {
-  test('소수점 테스트', () {
-    var a = NumberFormatUtil();
-    // expect('50019.275753394875', a.getNumberToWon(double.parse('0')+ 50019.275753394875, 4));
-    // expect(true, 0.0 == 0);
-  });
+  print(removeTrailingZero('50.124300123400000'));
+  print(removeTrailingZero('50.000'));
+  print(removeTrailingZero('50.010'));
+  print(removeTrailingZero('50'));
 }

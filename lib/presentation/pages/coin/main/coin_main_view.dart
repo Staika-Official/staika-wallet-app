@@ -83,6 +83,8 @@ class CoinMainView extends StatelessWidget {
                       ),
                     ],
                   ),
+                  dividerColor: Colors.transparent,
+                  indicatorSize: TabBarIndicatorSize.tab,
                   labelColor: Colors.black,
                   unselectedLabelColor: const Color(0xffA5A5A5),
                   labelStyle: const TextStyle(fontSize: 18),

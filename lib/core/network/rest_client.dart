@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:dio/dio.dart';
+import 'package:dio/dio.dart' hide Headers;
 import 'package:retrofit/retrofit.dart';
 import 'package:staika_app/data/models/estimated_fee_info_model.dart';
 import 'package:staika_app/data/models/member_update_model.dart';
@@ -48,6 +48,9 @@ abstract class RestClient {
 
   //v2 지갑생성
   @POST("/api/on-chains/{platform}/wallets/users/{userId}")
+  @Headers(<String, dynamic>{
+    'Content-Type': 'application/json; charset=utf-8',
+  })
   Future<WalletEntity> createWallet(@CancelRequest() CancelToken cancelToken, @Path() String platform, @Path() String userId, @Body() WalletKeyPairModel keyPair);
 
   //v2 지갑조회
