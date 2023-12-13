@@ -4,6 +4,7 @@ import 'package:dio/dio.dart' hide Headers;
 import 'package:retrofit/retrofit.dart';
 import 'package:staika_app/data/models/estimated_fee_info_model.dart';
 import 'package:staika_app/data/models/member_update_model.dart';
+import 'package:staika_app/data/models/patch_favorite_model.dart';
 import 'package:staika_app/data/models/price_info_model.dart';
 import 'package:staika_app/data/models/send_favorite_model.dart';
 import 'package:staika_app/data/models/send_transfer_model.dart';
@@ -116,7 +117,7 @@ abstract class RestClient {
 
   // v2 즐겨찾기 수정
   @PATCH("/api/favorites/user/{userId}")
-  Future<WalletMemberModel> patchFavorite(@CancelRequest() CancelToken cancelToken, @Path() String userId, @Path() int id, @Body() SendFavoriteModel favorite);
+  Future<WalletMemberModel> patchFavorite(@CancelRequest() CancelToken cancelToken, @Path() String userId, @Path() int id, @Body() PatchFavoriteModel favorite);
 
   ///소셜 로그인
   @POST("/api/sign-in/social")

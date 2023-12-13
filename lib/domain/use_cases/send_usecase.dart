@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:staika_app/core/constants/enums.dart';
+import 'package:staika_app/data/models/patch_favorite_model.dart';
 import 'package:staika_app/data/models/send_favorite_model.dart';
 import 'package:staika_app/data/models/send_model.dart';
 import 'package:staika_app/data/models/wallet_member_model.dart';
@@ -176,8 +177,8 @@ class SendUseCase extends BaseUseCase {
   Future<WalletMemberModel> editFavorite(int id, String address, String favoritesName) async {
     final Completer<WalletMemberModel> completer = Completer();
     String? userId = await LocalSaveUseCase().loadUaaId();
-    final SendFavoriteModel model = SendFavoriteModel(userId: userId!, address: address, favoriteName: favoritesName);
-    getNetWorkHelper().execute<WalletMemberModel>((ct) => _favoriteRepositoryImpl.patchFavorite(ct, userId, id, model), (value) => completer.complete(value),
+    final PatchFavoriteModel model = PatchFavoriteModel(favoriteId: id.toString(), address: address, favoriteName: favoritesName);
+    getNetWorkHelper().execute<WalletMemberModel>((ct) => _favoriteRepositoryImpl.patchFavorite(ct, userId!, id, model), (value) => completer.complete(value),
         errorCallback: (error) => completer.completeError(error['errorMessage']));
     return completer.future;
   }

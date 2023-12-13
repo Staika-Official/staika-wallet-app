@@ -83,7 +83,7 @@ class LocalSaveUseCase {
     _localRepository.hiveSave(key: HiveKey.localeLanguageCode, value: value);
   }
 
-  void saveRPCRequestTime({required String dateTime}) {
+  void saveRPCRequestTime({String? dateTime}) {
     _localRepository.hiveSave(key: HiveKey.rpcRequestTime, value: dateTime);
   }
 
