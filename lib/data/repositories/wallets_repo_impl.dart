@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:staika_app/data/models/estimated_fee_info_model.dart';
+import 'package:staika_app/data/models/patch_favorite_model.dart';
 import 'package:staika_app/data/models/price_info_model.dart';
 import 'package:staika_app/data/models/send_favorite_model.dart';
 import 'package:staika_app/data/models/token_info_model.dart';
@@ -114,7 +115,7 @@ class FavoriteListRepositoryImpl extends BaseRepository implements FavoriteRepos
   }
 
   @override
-  Future<WalletMemberModel> patchFavorite(CancelToken token, String userId, int id, SendFavoriteModel favorite) {
+  Future<WalletMemberModel> patchFavorite(CancelToken token, String userId, int id, PatchFavoriteModel favorite) {
     return getAPIClient().patchFavorite(token, userId, id, favorite);
   }
 }

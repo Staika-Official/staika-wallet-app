@@ -19,6 +19,7 @@ import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:uuid/uuid.dart';
 
 import 'flavors.dart';
+import 'presentation/manager/global_controller.dart';
 
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await initFirebase();
@@ -64,6 +65,8 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Get.put(GlobalController());
+
     return LocalizelyInContextEditing(
       enabled: false,
       child: GetMaterialApp(

@@ -15,7 +15,7 @@ class LocalRepository {
     return await SharedPref.getInstance().loadData(key);
   }
 
-  Future<void> hiveSave({required HiveKey key, required String value}) async {
+  Future<void> hiveSave({required HiveKey key, String? value}) async {
     final Box box = await Hive.openBox('user');
     await box.put(key.name, value);
   }

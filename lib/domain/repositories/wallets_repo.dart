@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:staika_app/data/models/estimated_fee_info_model.dart';
+import 'package:staika_app/data/models/patch_favorite_model.dart';
 import 'package:staika_app/data/models/price_info_model.dart';
 import 'package:staika_app/data/models/send_favorite_model.dart';
 import 'package:staika_app/data/models/token_info_model.dart';
@@ -55,7 +56,7 @@ abstract class FavoriteRepository {
   Future<List<WalletMemberModel>> getFavoriteList(CancelToken token, String userId);
   Future<WalletMemberModel> postFavorite(CancelToken token, String userId, SendFavoriteModel favorite);
   Future<void> deleteFavorite(CancelToken token, String userId, int id);
-  Future<WalletMemberModel> patchFavorite(CancelToken cancelToken, String userId, int id, SendFavoriteModel favorite);
+  Future<WalletMemberModel> patchFavorite(CancelToken cancelToken, String userId, int id, PatchFavoriteModel favorite);
 }
 
 abstract class LockWalletInfoRepository {
