@@ -85,44 +85,44 @@ class WalletsUseCase extends BaseUseCase {
     final String publicKey = await _getLocalPublicKey();
     if (publicKey.isEmpty) {
       completer.completeError(Lang.current.no_wallet_error);
+    } else {
+      getNetWorkHelper().syncExecute3<List<TokenInfoModel>, List<TokenInfoModel>, List<PriceInfoModel>>(
+        (cancelToken) => _getTokenList(cancelToken),
+        (cancelToken, tokenList) async {
+          List<TokenInfoModel> lockedUpTokenList = [];
+
+          final List<LockWalletItemModel> list = await getLockWalletModels();
+          for (var i = 0; i < list.length; i++) {
+            lockedUpTokenList.add(TokenInfoModel(
+              logoUrl: 'https://www.arweave.net/Mxb5JuKq8ZKAzWryrxn76e87cKlA89R-HeE0kFCh878?ext=png',
+              decimals: 9,
+              name: 'Staika Lockup #${i + 1}',
+              symbol: 'STIK',
+              amount: list[i].amount,
+              tokenAddress: list[i].address,
+              uiAmountString: NumberFormatUtil.getDecimalNumber(list[i].amount, 9),
+            ));
+          }
+
+          return lockedUpTokenList;
+        },
+        (cancelToken, tokenList, lockedUpTokenList) {
+          return _getPriceInfoList(cancelToken);
+        },
+        (tokenList, lockedUpTokenList, priceInfoList) {
+          final List<TokenInfoModel> mergedList = List.from(tokenList)..addAll(lockedUpTokenList);
+
+          List<WalletInfoModel> walletList = mergedList.map((token) {
+            WalletInfoModel wallet = WalletInfoModel.fromJson(token.toJson());
+            wallet.quotes = priceInfoList.singleWhere((priceInfo) => priceInfo.symbol == token.symbol).quotes;
+            return wallet;
+          }).toList();
+
+          completer.complete(walletList);
+        },
+        errorCallback: errorCallback,
+      );
     }
-
-    getNetWorkHelper().syncExecute3<List<TokenInfoModel>, List<TokenInfoModel>, List<PriceInfoModel>>(
-      (cancelToken) => _getTokenList(cancelToken),
-      (cancelToken, tokenList) async {
-        List<TokenInfoModel> lockedUpTokenList = [];
-
-        final List<LockWalletItemModel> list = await getLockWalletModels();
-        for (var i = 0; i < list.length; i++) {
-          lockedUpTokenList.add(TokenInfoModel(
-            logoUrl: 'https://www.arweave.net/Mxb5JuKq8ZKAzWryrxn76e87cKlA89R-HeE0kFCh878?ext=png',
-            decimals: 9,
-            name: 'Staika Lockup #${i + 1}',
-            symbol: 'STIK',
-            amount: list[i].amount,
-            tokenAddress: list[i].address,
-            uiAmountString: NumberFormatUtil.getDecimalNumber(list[i].amount, 9),
-          ));
-        }
-
-        return lockedUpTokenList;
-      },
-      (cancelToken, tokenList, lockedUpTokenList) {
-        return _getPriceInfoList(cancelToken);
-      },
-      (tokenList, lockedUpTokenList, priceInfoList) {
-        final List<TokenInfoModel> mergedList = List.from(tokenList)..addAll(lockedUpTokenList);
-
-        List<WalletInfoModel> walletList = mergedList.map((token) {
-          WalletInfoModel wallet = WalletInfoModel.fromJson(token.toJson());
-          wallet.quotes = priceInfoList.singleWhere((priceInfo) => priceInfo.symbol == token.symbol).quotes;
-          return wallet;
-        }).toList();
-
-        completer.complete(walletList);
-      },
-      errorCallback: errorCallback,
-    );
 
     return completer.future;
   }

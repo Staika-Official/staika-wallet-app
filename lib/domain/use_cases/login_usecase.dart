@@ -41,7 +41,7 @@ class LoginAndOutUseCase extends BaseUseCase {
     final Completer<LoginStatus> completer = Completer();
 
     if (token.isNotEmpty) {
-      String? fcmToken = await localSaveUseCase.loadFcmToken();
+      String fcmToken = await localSaveUseCase.loadFcmToken() ?? '';
       log('id = $token');
 
       if (type == SocialType.test) {
@@ -59,17 +59,18 @@ class LoginAndOutUseCase extends BaseUseCase {
       }
 
       PackageInfo info = await PackageInfo.fromPlatform();
-      String? deviceId = await localSaveUseCase.loadUuid();
+      String deviceId = await localSaveUseCase.loadUuid() ?? '';
       LoginStatus loginStatus = LoginStatus.failed;
 
       final SignInSocialModel signInSocialModel = SignInSocialModel(
-          fcmToken: fcmToken ??= '',
-          provider: type.name,
-          token: token,
-          deviceId: deviceId ?? 'deviceId',
-          appVersion: info.version,
-          platform: Platform.isAndroid ? 'Android' : 'iOS',
-          forceLogin: forceLogin);
+        fcmToken: fcmToken,
+        provider: type.name,
+        token: token,
+        deviceId: deviceId,
+        appVersion: info.version,
+        platform: Platform.isAndroid ? 'Android' : 'iOS',
+        forceLogin: forceLogin,
+      );
 
       getNetWorkHelper().syncExecute3<TokenEntity, UserEntity?, bool>((ct) => repository.sendToken(ct, signInSocialModel), (ct, tokenEntity) {
         localSaveUseCase.saveAccessToken(accessToken: tokenEntity.accessToken);

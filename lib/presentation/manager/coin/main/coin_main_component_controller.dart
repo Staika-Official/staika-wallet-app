@@ -51,17 +51,18 @@ class CoinComponentController extends BaseCoinGetXController {
 
   Future<void> getWallets() async {
     _walletsUseCase.getWalletModels(errorCallback: (error) {
-      if (error['errorMessage'] == Lang.current.no_wallet_error) {
-        _localSaveUseCase.saveSignInStep(step: SignInStep.password);
-        Get.offAllNamed(Routes.joinCreationWalletPassword);
-        return;
-      }
       print(error);
-      sendErrorMessage(error['errorMessage']);
+      sendErrorMessage(error['message']);
     }).then((List<WalletInfoModel>? list) {
       if (list != null) {
         walletList.clear();
         walletList.addAll(list);
+      }
+    }).catchError((error) {
+      if (error == Lang.current.no_wallet_error) {
+        _localSaveUseCase.saveSignInStep(step: SignInStep.password);
+        Get.offAllNamed(Routes.joinCreationWalletPassword);
+        return;
       }
     });
   }

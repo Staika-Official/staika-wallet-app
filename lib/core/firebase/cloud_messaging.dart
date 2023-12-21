@@ -10,16 +10,16 @@ late FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin;
 Future<void> initFcm() async {
   await requestPermission();
 
-  await FirebaseMessaging.instance.getToken().then((value) {
+  await FirebaseMessaging.instance.getToken().then((value) async {
     if (value != null && value.isNotEmpty) {
       print('get fcmToken : $value');
-      SharedPref.getInstance().saveData(PrefKey.fcmToken, value);
+      await SharedPref.getInstance().saveData(PrefKey.fcmToken, value);
     }
   });
 
-  FirebaseMessaging.instance.onTokenRefresh.listen((fcmToken) {
+  FirebaseMessaging.instance.onTokenRefresh.listen((fcmToken) async {
     if (fcmToken.isNotEmpty) {
-      SharedPref.getInstance().saveData(PrefKey.fcmToken, fcmToken);
+      await SharedPref.getInstance().saveData(PrefKey.fcmToken, fcmToken);
     }
     print('refresh fcmToken : $fcmToken');
     // Note: 이 콜백은 매번 앱이 실행되거나 새로운 토큰이 생성되었을 때 실행된다.

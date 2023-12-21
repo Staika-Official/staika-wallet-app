@@ -27,12 +27,12 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   //TODO. message 처리 필요
 }
 
-void main({isTest = false}) async {
+void main() async {
   await runZonedGuarded(() async {
     WidgetsFlutterBinding.ensureInitialized(); // async로 할 때 반드시 호출
     initLocalizely();
     await initFirebase();
-    await initFirebasePackages(isTest: isTest);
+    await initFirebasePackages();
     await Hive.initFlutter();
     FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
 
@@ -42,7 +42,7 @@ void main({isTest = false}) async {
     String languageCode = await localSaveUseCase.loadLocaleLanguageCode() ?? defaultLocale;
 
     SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
-    if (uuid == null || uuid.isEmpty) {
+    if (uuid == 'deviceId' || uuid == null || uuid.isEmpty) {
       localSaveUseCase.saveUuid(uuid: const Uuid().v4());
     }
 
@@ -71,7 +71,7 @@ class MyApp extends StatelessWidget {
       enabled: false,
       child: GetMaterialApp(
         builder: (context, child) {
-          return MediaQuery(data: MediaQuery.of(context).copyWith(textScaleFactor: 1), child: child!);
+          return MediaQuery(data: MediaQuery.of(context).copyWith(textScaler: const TextScaler.linear(1)), child: child!);
         },
         title: F.appFlavor!.projectName,
         theme: ThemeData(
