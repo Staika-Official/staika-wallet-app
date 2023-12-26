@@ -15,10 +15,11 @@ class WalletModelEvent {
 
 class ErrorMessageEvent {
   final String message;
+  final Function()? onConfirm;
   final ErrorViewType type;
   final String title;
 
-  ErrorMessageEvent(this.message, {this.type = ErrorViewType.normal, this.title = ''});
+  ErrorMessageEvent(this.message, {this.onConfirm, this.type = ErrorViewType.normal, this.title = ''});
 }
 
 class SocialTypeEvent {

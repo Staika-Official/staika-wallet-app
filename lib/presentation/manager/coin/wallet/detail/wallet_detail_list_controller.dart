@@ -38,6 +38,11 @@ class WalletDetailController extends BaseCoinGetXController with ScrollControlle
 
   Future<void> getTransactionList() async {
     await _walletsUseCase.getTransactionHistoryList(walletItem.value!.symbol!, (error) {
+      print(error);
+      if (error['status'] == 520) {
+        sendErrorMessage(error['errorCode']);
+        return;
+      }
       sendErrorMessage(error['errorMessage']);
     }).then((List<TransactionInfoModel> transactionHistory) {
       transactionList.clear();

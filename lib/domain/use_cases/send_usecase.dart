@@ -2,10 +2,13 @@ import 'dart:async';
 
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/data/models/patch_favorite_model.dart';
+import 'package:staika_app/data/models/platform_users_model.dart';
 import 'package:staika_app/data/models/send_favorite_model.dart';
 import 'package:staika_app/data/models/send_model.dart';
 import 'package:staika_app/data/models/wallet_member_model.dart';
+import 'package:staika_app/data/repositories/uaa_repo_impl.dart';
 import 'package:staika_app/data/repositories/wallets_repo_impl.dart';
+import 'package:staika_app/domain/entity/wallet_entity.dart';
 import 'package:staika_app/domain/repositories/wallets_repo.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
@@ -17,7 +20,9 @@ import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 class SendUseCase extends BaseUseCase {
   final RecentUserImpl _recentUserImpl = RecentUserImpl();
   final SearchMemberRepositoryImpl _searchMemberRepositoryImpl = SearchMemberRepositoryImpl();
+  final UaaAccountRepoImpl _uaaAccountRepoImpl = UaaAccountRepoImpl();
   final FavoriteRepository _favoriteRepositoryImpl = FavoriteListRepositoryImpl();
+  final WalletRepository _walletRepositoryImpl = WalletRepositoryImpl();
 
   Future<List<SendModel>> getFavoriteList() async {
     final Completer<List<SendModel>> completer = Completer();
@@ -102,6 +107,36 @@ class SendUseCase extends BaseUseCase {
       });
       completer.complete(tempList);
     }, errorCallback: (error) => completer.completeError(error['errorMessage']), isOverLapCheck: isOverLapCheck);
+    return completer.future;
+  }
+
+  Future<List<PlatformUsersModel>> searchNickname({required String nickname, required bool isOverLapCheck}) {
+    final Completer<List<PlatformUsersModel>> completer = Completer();
+    getNetWorkHelper().execute<List<PlatformUsersModel>>((ct) => _uaaAccountRepoImpl.searchNickname(ct, nickname), (memberList) {
+      final List<PlatformUsersModel> tempList = [];
+      // memberList.asMap().forEach((index, member) {
+      //   final SendModel model = SendModel(
+      //     email: member.email,
+      //     nickname: member.nickname!,
+      //     profileImageUrl: member.profileImageUrl!,
+      //     whereType: WhereFromSelectMemberType.memberSearch,
+      //     viewType: 3,
+      //     idx: index,
+      //   );
+      //   tempList.add(model);
+      // });
+      completer.complete(memberList);
+    }, errorCallback: (error) => completer.completeError(error['errorMessage']), isOverLapCheck: isOverLapCheck);
+    return completer.future;
+  }
+
+  Future<WalletEntity> getAddress(String userId) {
+    final Completer<WalletEntity> completer = Completer();
+    getNetWorkHelper().execute<WalletEntity>((ct) => _walletRepositoryImpl.getAddress(ct, userId), (wallet) {
+      print(wallet.toJson());
+      completer.complete(wallet);
+    }, errorCallback: (error) => completer.completeError(error['errorMessage']), isOverLapCheck: true);
+
     return completer.future;
   }
 
