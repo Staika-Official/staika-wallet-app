@@ -14,10 +14,11 @@ class WithdrawAccountController extends BaseGetXController {
   final RxList<TokenInfoModel> tokenList = RxList.empty();
   final Rx<List<BoardPostsModel>> withdrawInfoList = Rx([]);
   final RxBool isLoading = RxBool(true);
+  final RxBool isWithdrawable = RxBool(true);
 
-  RxBool get isWithdrawable {
-    return tokenList.every((token) => token.amount == 0).obs;
-  }
+  // RxBool get isWithdrawable {
+  //   return tokenList.every((token) => token.amount == 0).obs;
+  // }
 
   RxBool get checkAll {
     return withdrawInfoList.value.every((term) => term.isChecked == true).obs;
@@ -31,7 +32,7 @@ class WithdrawAccountController extends BaseGetXController {
   @override
   void onInit() async {
     super.onInit();
-    tokenList.addAll(await _withdrawUseCase.getTokenList());
+    // tokenList.addAll(await _withdrawUseCase.getTokenList());
     withdrawInfoList.value = await _withdrawUseCase.getWithdrawInfo();
     isLoading.value = false;
   }
@@ -61,6 +62,12 @@ class WithdrawAccountController extends BaseGetXController {
           Get.offAllNamed(Routes.init);
         }
       });
+    }).onError((error, stackTrace) {
+      final errorMap = error as Map;
+      if (errorMap['status'] == 422) {
+        Get.back();
+        sendErrorMessage(errorMap['errorMessage']);
+      }
     });
   }
 }

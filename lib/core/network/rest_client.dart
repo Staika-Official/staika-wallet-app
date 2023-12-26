@@ -150,12 +150,12 @@ abstract class RestClient {
   Future<MemberUserEntity> postProfileImage(@CancelRequest() CancelToken cancelToken, @Path() String id, @Part() File profileImage);
 
   /// 1.4 회원 탈퇴
-  @PUT("/api/account/termination")
-  Future<void> withdrawAccount(@CancelRequest() CancelToken cancelToken, @Body() Map<String, dynamic> model);
+  @PUT("/api/account/users/{userId}/termination")
+  Future<void> withdrawAccount(@CancelRequest() CancelToken cancelToken, @Path() String userId, @Body() Map<String, dynamic> model);
 
   /// 1.5 회원 탈퇴 철회
-  @PUT("/api/account/activation")
-  Future<void> activationAccount(@CancelRequest() CancelToken cancelToken);
+  @PUT("/api/account/users/{userId}/activation?clientId=WALLET")
+  Future<void> activationAccount(@CancelRequest() CancelToken cancelToken, @Path() String userId);
 
   ///보드 로드
   @GET("/api/{client}/posts/list")

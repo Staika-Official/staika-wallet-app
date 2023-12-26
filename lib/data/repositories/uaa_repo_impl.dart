@@ -37,9 +37,11 @@ class UaaAccountRepoImpl extends BaseRepository implements UaaAccountRepository 
   }
 
   @override
-  Future<void> withdrawAccount(CancelToken token) {
+  Future<void> withdrawAccount(CancelToken token, String userId) {
     final map = queriesMap;
+    map['userId'] = userId;
     map['reason'] = 'APP_WITHDRAW';
-    return getAPIClient().withdrawAccount(token, map);
+    map['clientId'] = 'WALLET';
+    return getAPIClient().withdrawAccount(token, userId, map);
   }
 }

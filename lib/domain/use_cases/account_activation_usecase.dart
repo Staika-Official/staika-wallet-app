@@ -21,7 +21,7 @@ class AccountActivationUseCase extends BaseUseCase {
     final String? userId = await _localSaveUseCase.loadUaaId();
 
     getNetWorkHelper().syncExecute3<void, WalletEntity, UserEntity>(
-      (ct) => _accountActivationRepository.activationAccount(ct),
+      (ct) => _accountActivationRepository.activationAccount(ct, userId!),
       (ct, voidResult) => _walletRepository.getWallet(ct, userId!),
       (ct, voidResult, WalletEntity wallet) => _uaaAccountRepoImpl.getUaaAccount(ct),
       (voidResult, WalletEntity model, UserEntity user) {

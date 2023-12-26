@@ -7,5 +7,5 @@ abstract class LoginRepository {
 }
 
 abstract class AccountActivationRepository {
-  Future<void> activationAccount(CancelToken cancelToken);
+  Future<void> activationAccount(CancelToken cancelToken, String userId);
 }
