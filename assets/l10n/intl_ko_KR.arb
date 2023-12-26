@@ -346,6 +346,8 @@
   "@try_again_later": {},
   "try_later": "나중에 다시하기",
   "@try_later": {},
+  "under_14_not_allowed": "14세 미만 사용자는 본인인증 서비스를\n이용할 수 없습니다.",
+  "@under_14_not_allowed": {},
   "update": "업데이트하기",
   "@update": {},
   "update_notification": "업데이트 알림",

@@ -276,6 +276,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "try_again_later":
             MessageLookupByLibrary.simpleMessage("잠시 후 다시 시도해 주세요."),
         "try_later": MessageLookupByLibrary.simpleMessage("나중에 다시하기"),
+        "under_14_not_allowed": MessageLookupByLibrary.simpleMessage(
+            "14세 미만 사용자는 본인인증 서비스를\n이용할 수 없습니다."),
         "update": MessageLookupByLibrary.simpleMessage("업데이트하기"),
         "update_notification": MessageLookupByLibrary.simpleMessage("업데이트 알림"),
         "update_word": MessageLookupByLibrary.simpleMessage("업데이트"),

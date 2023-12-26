@@ -1782,6 +1782,16 @@ class Lang {
     );
   }
 
+  /// `14세 미만 사용자는 본인인증 서비스를\n이용할 수 없습니다.`
+  String get under_14_not_allowed {
+    return Intl.message(
+      '14세 미만 사용자는 본인인증 서비스를\n이용할 수 없습니다.',
+      name: 'under_14_not_allowed',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `업데이트하기`
   String get update {
     return Intl.message(

@@ -310,6 +310,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "try_again_later":
             MessageLookupByLibrary.simpleMessage("Please try again later."),
         "try_later": MessageLookupByLibrary.simpleMessage("Try again later"),
+        "under_14_not_allowed": MessageLookupByLibrary.simpleMessage(
+            "Users under the age of 14 are unable to \nuse the authentication service."),
         "update": MessageLookupByLibrary.simpleMessage("Update"),
         "update_notification":
             MessageLookupByLibrary.simpleMessage("Update notification"),
