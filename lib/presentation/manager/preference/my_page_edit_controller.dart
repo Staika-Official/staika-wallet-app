@@ -88,11 +88,15 @@ class MyPageEditController extends BaseGetXController with KeyboardVisibilityMix
   void _updateMember(Function(String msg) errorFunc) {
     MemberUpdateModel updateUserModel = MemberUpdateModel.fromJson(user.value.toJson());
 
-    updateUserModel.nickname = user.value.nickname;
-    _memberUseCase.updateMemberInfo(updateUserModel).then((value) {
-      RxEventBus.getInstance().postEvent(MemberUserModel.fromJson(value.toJson()));
-      Get.back();
-    }, onError: (errMsg) => errorFunc(errMsg));
+    if (user.value.nickname.length < 3) {
+      errorFunc(Lang.current.more_char);
+    } else {
+      updateUserModel.nickname = user.value.nickname;
+      _memberUseCase.updateMemberInfo(updateUserModel).then((value) {
+        RxEventBus.getInstance().postEvent(MemberUserModel.fromJson(value.toJson()));
+        Get.back();
+      }, onError: (errMsg) => errorFunc(errMsg));
+    }
   }
 
   void updateMemberInfo(Function(String msg) errorFunc) async {
