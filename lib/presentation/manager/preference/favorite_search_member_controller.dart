@@ -1,6 +1,7 @@
 import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/core/event/event_model.dart';
 import 'package:staika_app/data/models/send_model.dart';
+import 'package:staika_app/data/models/user_model.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/send_member_component_controller.dart';
 
 /// app-flutter
@@ -23,6 +24,14 @@ class FavoriteSearchMemberController extends SendMemberComponentController {
     }, onError: (error) {
       sendErrorMessage(error);
     });
+  }
+
+  @override
+  selectFavoriteFromSearch(UserModel item) {
+    getSendIseCase().selectFavoriteSearch(platformUsers, item).then((value) {
+      super.platformUsers.value = value;
+      favoriteChangItem(SendModel.fromJson(item.toJson()));
+    }, onError: (error) => sendErrorMessage(error));
   }
 
   void favoriteChangItem(SendModel item) {

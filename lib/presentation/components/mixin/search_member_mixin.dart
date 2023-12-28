@@ -204,6 +204,7 @@ mixin SearchMemberMixin {
                                         ),
                                       ...element.userInfos!
                                           .map((user) => ListTile(
+                                                onTap: () => controller.selectMemberFromSearch(user),
                                                 leading: SizedBox(
                                                   width: 36,
                                                   height: 36,
@@ -251,7 +252,22 @@ mixin SearchMemberMixin {
                                                     ],
                                                   ),
                                                 ),
-                                                onTap: () => controller.selectNickname(user),
+                                                trailing: SizedBox(
+                                                  width: 30,
+                                                  height: 30,
+                                                  // margin: const EdgeInsets.only(left: 20),
+                                                  child: InkWell(
+                                                    borderRadius: BorderRadius.circular(24),
+                                                    onTap: () => controller.selectFavoriteFromSearch(user),
+                                                    child: SizedBox(
+                                                      width: 30,
+                                                      height: 30,
+                                                      child: Image.asset(
+                                                        user.favoriteId != null ? 'assets/images/ic_bookmark_on.png' : 'assets/images/ic_bookmark_off.png',
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ),
                                               ))
                                           .toList()
                                     ],

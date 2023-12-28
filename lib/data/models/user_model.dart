@@ -8,12 +8,16 @@ class UserModel {
   String email;
   String nickname;
   String profileImageUrl;
+  int? favoriteId;
+  String? favoriteName;
 
   UserModel({
     required this.userId,
     this.email = '',
     this.nickname = '',
     this.profileImageUrl = '',
+    this.favoriteId,
+    this.favoriteName,
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) => _$UserModelFromJson(json);

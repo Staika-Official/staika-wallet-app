@@ -94,6 +94,12 @@ class SendMemberComponentController extends BaseGetXController with ScrollContro
     }, onError: (error) => sendErrorMessage(error));
   }
 
+  selectFavoriteFromSearch(UserModel item) {
+    _sendUseCase.selectFavoriteSearch(platformUsers, item).then((value) {
+      platformUsers.value = value;
+    }, onError: (error) => sendErrorMessage(error));
+  }
+
   @override
   selectMember(SendModel model) async {
     isSamePublicKey(model).then((value) {
@@ -102,7 +108,7 @@ class SendMemberComponentController extends BaseGetXController with ScrollContro
     }, onError: (error) => sendErrorMessage(error));
   }
 
-  selectNickname(UserModel model) async {
+  selectMemberFromSearch(UserModel model) async {
     SendModel sendModel = SendModel.fromJson(model.toJson());
     await _sendUseCase.getAddress(model.userId.toString()).then((wallet) {
       sendModel.publicKey = wallet.publicKey;
