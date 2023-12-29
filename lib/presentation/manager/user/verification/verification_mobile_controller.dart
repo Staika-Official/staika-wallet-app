@@ -50,7 +50,7 @@ class VerificationMobileController extends BaseGetXController {
   }
 
   sendIdentityCode(invalidInformationCallback) {
-    _model.mobileCompany = mobileCompany.value!.name.toUpperCase();
+    _model.mobileCompany = mobileCompany.value!.code;
     _model.mobileNumber = userMobileNumber.value;
 
     _useCase.sendIdentityCode(_model).then((value) {
