@@ -20,19 +20,20 @@ class SendModel {
   String profileImageUrl;
   String publicKey;
   WhereFromSelectMemberType whereType;
+  String? platform;
 
-  SendModel({
-    this.idx = -1,
-    this.viewType = 0,
-    this.isFavorite = false,
-    this.favoriteId,
-    this.favoriteName,
-    this.email = '',
-    this.nickname = '',
-    this.profileImageUrl = '',
-    this.publicKey = '',
-    this.whereType = WhereFromSelectMemberType.none,
-  });
+  SendModel(
+      {this.idx = -1,
+      this.viewType = 0,
+      this.isFavorite = false,
+      this.favoriteId,
+      this.favoriteName,
+      this.email = '',
+      this.nickname = '',
+      this.profileImageUrl = '',
+      this.publicKey = '',
+      this.whereType = WhereFromSelectMemberType.none,
+      this.platform = 'WALLET'});
 
   factory SendModel.fromJson(Map<String, dynamic> json) => _$SendModelFromJson(json);
   Map<String, dynamic> toJson() => _$SendModelToJson(this);

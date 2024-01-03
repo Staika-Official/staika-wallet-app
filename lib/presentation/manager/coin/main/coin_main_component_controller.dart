@@ -51,7 +51,6 @@ class CoinComponentController extends BaseCoinGetXController {
 
   Future<void> getWallets() async {
     _walletsUseCase.getWalletModels(errorCallback: (error) {
-      print(error);
       sendErrorMessage(error['message']);
     }).then((List<WalletInfoModel>? list) {
       if (list != null) {

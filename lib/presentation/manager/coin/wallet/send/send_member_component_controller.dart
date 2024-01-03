@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
@@ -12,7 +13,6 @@ import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/send_usecase.dart';
 import 'package:staika_app/presentation/components/mixin/same_public_key_mixin.dart';
 import 'package:staika_app/presentation/components/mixin/scroll_controller_mixin.dart';
-import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/select_favorite_imp.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
@@ -30,6 +30,8 @@ class SendMemberComponentController extends BaseGetXController with ScrollContro
   late OnEventSendMainViewTabIndex _onEventSendMainViewTabIndex;
   final TextEditingController textEditingController = TextEditingController();
   final RxBool isNextSearch = RxBool(true);
+  final RxBool isShowConfirmSelection = RxBool(false);
+  final Rxn<SendModel> selectedSendModel = Rxn();
 
   @override
   List<BaseUseCase> creationUseCase() {
@@ -48,10 +50,10 @@ class SendMemberComponentController extends BaseGetXController with ScrollContro
       setEditText(textEditingController.text);
     });
     _onEventSendMainViewTabIndex = OnEventSendMainViewTabIndex(_event, WhereFromSelectMemberType.memberSearch);
-    addStreamSubscription('searchMember_index', _event.stream.listen((index) {
-      friends.clear();
-      clearText();
-    }));
+    // addStreamSubscription('searchMember_index', _event.stream.listen((index) {
+    //   friends.clear();
+    //   clearText();
+    // }));
   }
 
   @override
@@ -70,20 +72,20 @@ class SendMemberComponentController extends BaseGetXController with ScrollContro
   }
 
   searchMember({isDone = false, Function(String errorMsg)? error}) async {
-    if (searchKeyword.value.isEmpty || searchKeyword.value.length < 3) {
-      if (error != null) {
-        error(Lang.current.more_char);
-      }
+    if (searchKeyword.value.isEmpty) {
+      // if (error != null) {
+      //   error(Lang.current.more_char);
+      // }
       return;
     }
     if (isDone) {
-      friends.clear();
+      // friends.clear();
       platformUsers.clear();
     }
 
-    final List<SendModel> tempList = await _sendUseCase.searchMemberByNickname(nickname: searchKeyword.value, isOverLapCheck: true);
+    // final List<SendModel> tempList = await _sendUseCase.searchMemberByNickname(nickname: searchKeyword.value, isOverLapCheck: true);
     final List<PlatformUsersModel> platformUserList = await _sendUseCase.searchNickname(nickname: searchKeyword.value, isOverLapCheck: true);
-    friends.addAll(tempList);
+    // friends.addAll(tempList);
     platformUsers.addAll(platformUserList);
   }
 
@@ -108,15 +110,56 @@ class SendMemberComponentController extends BaseGetXController with ScrollContro
     }, onError: (error) => sendErrorMessage(error));
   }
 
-  selectMemberFromSearch(UserModel model) async {
+  void selectMemberFromSearch(String platform, UserModel model) async {
     SendModel sendModel = SendModel.fromJson(model.toJson());
+    sendModel.whereType = WhereFromSelectMemberType.memberSearch;
+    sendModel.platform = platform;
     await _sendUseCase.getAddress(model.userId.toString()).then((wallet) {
       sendModel.publicKey = wallet.publicKey;
+      isSamePublicKey(sendModel).then((value) {
+        isShowConfirmSelection.value = true;
+        selectedSendModel.value = sendModel;
+      }, onError: (error) => sendErrorMessage(error));
     }).catchError((errorMessage) => sendErrorMessage(errorMessage));
+  }
 
-    isSamePublicKey(sendModel).then((value) {
-      RxEventBus.getInstance().postOneEvent(model);
-      Get.toNamed(Routes.coinPrice);
-    }, onError: (error) => sendErrorMessage(error));
+  void confirmSelection() {
+    RxEventBus.getInstance().postOneEvent(selectedSendModel.value!);
+    Get.toNamed(Routes.coinPrice);
+  }
+
+  void copyWalletAddress() {
+    Clipboard.setData(ClipboardData(text: selectedSendModel.value!.publicKey));
+  }
+
+  String getClientName(String clientId) {
+    Locale? locale = Get.locale;
+    String clientName = '';
+    if (locale?.languageCode == 'ko') {
+      switch (clientId) {
+        case 'DEFENGO':
+          clientName = '디펭고';
+          break;
+        case 'WALLET':
+          clientName = '스타이카';
+          break;
+        case 'GAZAGO':
+          clientName = '가자고';
+          break;
+      }
+    } else {
+      switch (clientId) {
+        case 'DEFENGO':
+          clientName = 'Defengo';
+          break;
+        case 'WALLET':
+          clientName = 'Staika';
+          break;
+        case 'GAZAGO':
+          clientName = 'Gazago';
+          break;
+      }
+    }
+    return clientName;
   }
 }

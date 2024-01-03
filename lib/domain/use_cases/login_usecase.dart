@@ -72,7 +72,7 @@ class LoginAndOutUseCase extends BaseUseCase {
         forceLogin: forceLogin,
       );
 
-      getNetWorkHelper().syncExecute3<TokenEntity, UserEntity?, bool>((ct) => repository.sendToken(ct, signInSocialModel), (ct, tokenEntity) {
+      getNetWorkHelper().syncExecute3<TokenEntity, UserEntity?, bool>((ct) => repository.sendToken(ct, signInSocialModel), (ct, tokenEntity) async {
         localSaveUseCase.saveAccessToken(accessToken: tokenEntity.accessToken);
         localSaveUseCase.saveRefreshToken(refreshToken: tokenEntity.refreshToken);
 
@@ -82,6 +82,10 @@ class LoginAndOutUseCase extends BaseUseCase {
           loginStatus = LoginStatus.success;
           return _uaaAccountRepo.getUaaAccount(ct);
         } else if (status.startsWith('TERMINATION')) {
+          await _uaaAccountRepo.getUaaAccount(ct).then((userEntity) {
+            localSaveUseCase.saveUaaID(id: userEntity.id.toString());
+          });
+
           loginStatus = status.endsWith('REQUESTED')
                   ? LoginStatus.terminationRequested // 탈퇴 요청 후, 14일 이내
                   : LoginStatus.terminationCompleted // 탈퇴 요청 후, 15일 이후

@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/services.dart';
@@ -55,18 +56,25 @@ class WithdrawAccountController extends BaseGetXController {
 
   void withdrawAccount() async {
     _withdrawUseCase.withdrawAccount().then((value) async {
-      final LoginAndOutUseCase useCase = LoginAndOutUseCase();
-      useCase.logout().then((value) {
-        if (value) {
-          AuthService.to.signInStep.value = SignInStep.init;
-          Get.offAllNamed(Routes.init);
-        }
-      });
+      Get.offAllNamed(Routes.withdrawComplete);
     }).onError((error, stackTrace) {
       final errorMap = error as Map;
       if (errorMap['status'] == 422) {
         Get.back();
         sendErrorMessage(errorMap['errorMessage']);
+      }
+    });
+  }
+
+  void logout() {
+    final LoginAndOutUseCase useCase = LoginAndOutUseCase();
+    useCase.logout().then((value) async {
+      if (value) {
+        if (await GoogleSignIn().isSignedIn()) {
+          GoogleSignIn().signOut();
+        }
+        AuthService.to.signInStep.value = SignInStep.init;
+        Get.offAllNamed(Routes.init);
       }
     });
   }

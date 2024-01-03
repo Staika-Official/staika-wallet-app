@@ -380,6 +380,16 @@ class Lang {
     );
   }
 
+  /// `받는 사람을 확인해주세요`
+  String get confirm_recipient {
+    return Intl.message(
+      '받는 사람을 확인해주세요',
+      name: 'confirm_recipient',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `이체 비밀번호 확인`
   String get confirm_transfer_password {
     return Intl.message(
@@ -1267,6 +1277,16 @@ class Lang {
     return Intl.message(
       '사진 엑세스',
       name: 'photo_access',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `서비스`
+  String get platform {
+    return Intl.message(
+      '서비스',
+      name: 'platform',
       desc: '',
       args: [],
     );

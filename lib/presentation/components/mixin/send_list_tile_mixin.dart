@@ -33,7 +33,6 @@ mixin SendListTileMixin {
     GestureTapCallback? onClick,
     Function({required String msg})? toast,
   ) {
-    print(item.toJson());
     return ListTile(
       leading: _getProfileImageAsset(item.profileImageUrl),
       horizontalTitleGap: 0,
@@ -44,7 +43,7 @@ mixin SendListTileMixin {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              item.whereType == WhereFromSelectMemberType.favorite || item.whereType == WhereFromSelectMemberType.recent ? item.favoriteName! : item.nickname,
+              item.whereType == WhereFromSelectMemberType.favorite || item.whereType == WhereFromSelectMemberType.recent ? item.favoriteName ?? item.nickname : item.nickname,
               overflow: TextOverflow.ellipsis,
             ),
             TextWithMidEllipsis(

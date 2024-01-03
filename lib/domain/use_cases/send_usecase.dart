@@ -68,20 +68,20 @@ class SendUseCase extends BaseUseCase {
           final SendModel model = SendModel(
             publicKey: member.address!,
             favoriteName: member.favoriteName,
-            email: member.email!,
+            email: member.email ?? '',
             favoriteId: member.favoriteId,
-            nickname: member.nickname!,
-            profileImageUrl: member.profileImageUrl!,
+            nickname: member.nickname ?? '',
+            profileImageUrl: member.profileImageUrl ?? '',
             isFavorite: member.favoriteId != null,
-            whereType: WhereFromSelectMemberType.memberSearch,
-            viewType: 3,
+            whereType: WhereFromSelectMemberType.recent,
+            viewType: member.nickname == null && member.favoriteName == null ? 2 : 3,
             idx: index,
           );
           tempList.add(model);
         });
         completer.complete(tempList);
       },
-      errorCallback: (error) => completer.completeError(error['errorMessage']),
+      errorCallback: (error) => completer.completeError(error['message']),
     );
 
     return completer.future;
@@ -140,7 +140,13 @@ class SendUseCase extends BaseUseCase {
     final Completer<WalletEntity> completer = Completer();
     getNetWorkHelper().execute<WalletEntity>((ct) => _walletRepositoryImpl.getAddress(ct, userId), (wallet) {
       completer.complete(wallet);
-    }, errorCallback: (error) => completer.completeError(error['errorMessage']), isOverLapCheck: true);
+    }, errorCallback: (error) {
+      if (error['errorMessage'] == null) {
+        completer.completeError(error['message']);
+      } else {
+        completer.completeError(error['errorMessage']);
+      }
+    }, isOverLapCheck: true);
 
     return completer.future;
   }

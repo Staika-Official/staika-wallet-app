@@ -78,6 +78,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "Warning before registering password"),
         "confirm_password_for_safety": MessageLookupByLibrary.simpleMessage(
             "For the security of your wallet, \ntransfer password \nneeds to be verified."),
+        "confirm_recipient": MessageLookupByLibrary.simpleMessage(
+            "Please confirm the recipient"),
         "confirm_transfer_password":
             MessageLookupByLibrary.simpleMessage("Confirm transfer password"),
         "confirmed": MessageLookupByLibrary.simpleMessage("Confirmed"),
@@ -225,6 +227,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "paste_address": MessageLookupByLibrary.simpleMessage("Paste address"),
         "phone_number": MessageLookupByLibrary.simpleMessage("Phone number"),
         "photo_access": MessageLookupByLibrary.simpleMessage("Photo Access"),
+        "platform": MessageLookupByLibrary.simpleMessage("Platform"),
         "please_check":
             MessageLookupByLibrary.simpleMessage("Please, make sure to check!"),
         "please_confirm": MessageLookupByLibrary.simpleMessage("Please check"),

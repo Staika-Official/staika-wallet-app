@@ -3,6 +3,7 @@ import 'dart:collection';
 
 import 'package:dio/dio.dart';
 import 'package:get/get.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:logger/logger.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/response_status.dart';
@@ -209,7 +210,7 @@ class NetworkDataHelper {
     return cancelToken;
   }
 
-  _errorHandler(Logger logger, Object error, {Function(Map errorResponse)? errorCallback}) {
+  _errorHandler(Logger logger, Object error, {Function(Map errorResponse)? errorCallback}) async {
     switch (error.runtimeType) {
       case DioException:
         final res = (error as DioException).response;
@@ -217,6 +218,9 @@ class NetworkDataHelper {
         if (res?.statusCode == ResponseStatus.reLogin && res?.statusMessage == 'reLogin') {
           final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
           localSaveUseCase.removeAllData();
+          if (await GoogleSignIn().isSignedIn()) {
+            GoogleSignIn().signOut();
+          }
           AuthService.to.signInStep.value = SignInStep.init;
           Get.offAllNamed(Routes.init);
           return;

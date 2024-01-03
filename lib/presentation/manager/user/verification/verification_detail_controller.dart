@@ -56,7 +56,7 @@ class VerificationDetailController extends BaseGetXController {
       _model.gender = userGender.value.genderValue;
       Get.toNamed(Routes.verificationMobile, arguments: {'model': _model});
     } else {
-      sendErrorMessage(Lang.current.under_14_not_allowed, onConfirm: () => Get.until((route) => Get.currentRoute == Routes.preferences));
+      sendErrorMessage(Lang.current.under_14_not_allowed, onConfirm: () => Get.until((route) => [Routes.preferences, Routes.coinDetail].any((route) => route == Get.currentRoute)));
     }
   }
 

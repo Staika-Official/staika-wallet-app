@@ -193,7 +193,7 @@ mixin SearchMemberMixin {
                                         Padding(
                                           padding: const EdgeInsets.only(left: 20, right: 20, bottom: 10),
                                           child: Text(
-                                            element.clientId,
+                                            controller.getClientName(element.clientId),
                                             style: const TextStyle(
                                               fontSize: 16,
                                               fontWeight: FontWeight.w500,
@@ -204,7 +204,7 @@ mixin SearchMemberMixin {
                                         ),
                                       ...element.userInfos!
                                           .map((user) => ListTile(
-                                                onTap: () => controller.selectMemberFromSearch(user),
+                                                onTap: () => controller.selectMemberFromSearch(element.clientId, user),
                                                 leading: SizedBox(
                                                   width: 36,
                                                   height: 36,
@@ -279,7 +279,7 @@ mixin SearchMemberMixin {
                   ),
                 ),
                 Visibility(
-                  visible: controller.platformUsers.isEmpty && controller.textEditingController.text.isNotEmpty,
+                  visible: controller.platformUsers.expand((element) => element.userInfos!).isEmpty && controller.textEditingController.text.isNotEmpty,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: <Widget>[
