@@ -75,7 +75,7 @@ class JoinTermController extends BaseGetXController {
         routeName = hasWallet ? Routes.coinList : Routes.joinCreationWalletPassword;
         break;
     }
-    _localSaveUseCase.saveSignInStep(step: step);
+    await _localSaveUseCase.saveSignInStep(step: step);
     Get.toNamed(routeName);
   }
 

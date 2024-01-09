@@ -21,9 +21,9 @@ class CreationWalletController extends BaseGetXController {
   }
 
   createWallet() {
-    _useCase.createWallet().then((value) {
+    _useCase.createWallet().then((value) async {
       if (value) {
-        LocalSaveUseCase().saveSignInStep(step: SignInStep.finish);
+        await LocalSaveUseCase().saveSignInStep(step: SignInStep.finish);
         Get.offAllNamed(Routes.joinFinish);
       } else {
         getNetWorkState().value = NetWorkState.error;

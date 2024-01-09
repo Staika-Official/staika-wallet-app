@@ -39,8 +39,8 @@ class CreationWalletUseCase extends BaseUseCase {
     getNetWorkHelper().syncExecute2<WalletEntity, void>(
       (cancelToken) => _createWalletRepository.createWallet(cancelToken, userId!, keyPairModel),
       (cancelToken, itemA) async {
-        _localSaveUseCase.savePublicKey(value: itemA.publicKey);
-        _localSaveUseCase.saveSecretKey(value: itemA.secretKey);
+        await _localSaveUseCase.savePublicKey(value: itemA.publicKey);
+        await _localSaveUseCase.saveSecretKey(value: itemA.secretKey);
       },
       (itemA, itemB) => completer.complete(true),
     );

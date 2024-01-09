@@ -20,6 +20,8 @@ class SendFavoriteComponentController extends BaseGetXController with SamePublic
   final SendUseCase _sendUseCase = SendUseCase();
   final Rx<SendMainViewIndexEvent> _event = Rx(SendMainViewIndexEvent());
   late OnEventSendMainViewTabIndex _onEventSendMainViewTabIndex;
+  final RxBool isShowConfirmSelection = RxBool(false);
+  final Rxn<SendModel> selectedSendModel = Rxn();
 
   @override
   List<BaseUseCase> creationUseCase() {
@@ -64,8 +66,13 @@ class SendFavoriteComponentController extends BaseGetXController with SamePublic
   @override
   selectMember(SendModel model) async {
     isSamePublicKey(model).then((value) {
-      RxEventBus.getInstance().postOneEvent(model);
-      Get.toNamed(Routes.coinPrice);
+      selectedSendModel.value = model;
+      isShowConfirmSelection.value = true;
     }, onError: (error) => sendErrorMessage(error));
+  }
+
+  void confirmSelection() {
+    RxEventBus.getInstance().postOneEvent(selectedSendModel.value!);
+    Get.toNamed(Routes.coinPrice);
   }
 }

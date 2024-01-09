@@ -59,7 +59,7 @@ class VerificationDetail extends BaseViewWidget<VerificationDetailController> {
                         ),
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      hintText: "00000000",
+                      hintText: "yyyyMMdd",
                       hintStyle: const TextStyle(
                         color: Color(0xffcfcfcf),
                         fontSize: 20,

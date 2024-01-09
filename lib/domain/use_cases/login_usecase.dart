@@ -45,13 +45,13 @@ class LoginAndOutUseCase extends BaseUseCase {
       log('id = $token');
 
       if (type == SocialType.test) {
-        localSaveUseCase.saveAccessToken(accessToken: SocialType.test.accessToken);
-        localSaveUseCase.saveRefreshToken(refreshToken: SocialType.test.refreshToken);
-        getNetWorkHelper().execute<UserEntity>((cancelToken) => _uaaAccountRepo.getUaaAccount(cancelToken), (value) {
-          localSaveUseCase.saveUaaID(id: value.id.toString());
-          localSaveUseCase.saveNickname(nickname: value.nickname.toString());
-          localSaveUseCase.saveProfileImage(profileImageUrl: value.profileImageUrl);
-          localSaveUseCase.saveEmail(email: value.email.toString());
+        await localSaveUseCase.saveAccessToken(accessToken: SocialType.test.accessToken);
+        await localSaveUseCase.saveRefreshToken(refreshToken: SocialType.test.refreshToken);
+        getNetWorkHelper().execute<UserEntity>((cancelToken) => _uaaAccountRepo.getUaaAccount(cancelToken), (value) async {
+          await localSaveUseCase.saveUaaID(id: value.id.toString());
+          await localSaveUseCase.saveNickname(nickname: value.nickname.toString());
+          await localSaveUseCase.saveProfileImage(profileImageUrl: value.profileImageUrl);
+          await localSaveUseCase.saveEmail(email: value.email.toString());
           completer.complete(LoginStatus.created);
         });
 
@@ -73,8 +73,8 @@ class LoginAndOutUseCase extends BaseUseCase {
       );
 
       getNetWorkHelper().syncExecute3<TokenEntity, UserEntity?, bool>((ct) => repository.sendToken(ct, signInSocialModel), (ct, tokenEntity) async {
-        localSaveUseCase.saveAccessToken(accessToken: tokenEntity.accessToken);
-        localSaveUseCase.saveRefreshToken(refreshToken: tokenEntity.refreshToken);
+        await localSaveUseCase.saveAccessToken(accessToken: tokenEntity.accessToken);
+        await localSaveUseCase.saveRefreshToken(refreshToken: tokenEntity.refreshToken);
 
         final String status = tokenEntity.accountStatus;
 
@@ -82,8 +82,8 @@ class LoginAndOutUseCase extends BaseUseCase {
           loginStatus = LoginStatus.success;
           return _uaaAccountRepo.getUaaAccount(ct);
         } else if (status.startsWith('TERMINATION')) {
-          await _uaaAccountRepo.getUaaAccount(ct).then((userEntity) {
-            localSaveUseCase.saveUaaID(id: userEntity.id.toString());
+          await _uaaAccountRepo.getUaaAccount(ct).then((userEntity) async {
+            await localSaveUseCase.saveUaaID(id: userEntity.id.toString());
           });
 
           loginStatus = status.endsWith('REQUESTED')
@@ -106,12 +106,12 @@ class LoginAndOutUseCase extends BaseUseCase {
       }, (tokenEntity, userEntity, agreedToTerms) async {
         // 아이디, 이메일, 프로바이더, 인증여부 저장
         if (userEntity != null) {
-          localSaveUseCase.saveUaaID(id: userEntity.id.toString());
-          localSaveUseCase.saveNickname(nickname: userEntity.nickname);
-          localSaveUseCase.saveProfileImage(profileImageUrl: userEntity.profileImageUrl);
-          localSaveUseCase.saveEmail(email: userEntity.email);
-          localSaveUseCase.saveIsCertified(authorities: userEntity.authorities);
-          localSaveUseCase.saveProviders(providers: userEntity.provider);
+          await localSaveUseCase.saveUaaID(id: userEntity.id.toString());
+          await localSaveUseCase.saveNickname(nickname: userEntity.nickname);
+          await localSaveUseCase.saveProfileImage(profileImageUrl: userEntity.profileImageUrl);
+          await localSaveUseCase.saveEmail(email: userEntity.email);
+          await localSaveUseCase.saveIsCertified(authorities: userEntity.authorities);
+          await localSaveUseCase.saveProviders(providers: userEntity.provider);
         }
 
         // 기가입자
@@ -121,8 +121,8 @@ class LoginAndOutUseCase extends BaseUseCase {
               loginStatus = LoginStatus.termsNotAgreed;
             } else {
               getNetWorkHelper().execute<WalletEntity>((ct) => _walletRepository.getWallet(ct, userEntity.id.toString()), (WalletEntity model) async {
-                localSaveUseCase.saveSecretKey(value: model.secretKey);
-                localSaveUseCase.savePublicKey(value: model.publicKey);
+                await localSaveUseCase.saveSecretKey(value: model.secretKey);
+                await localSaveUseCase.savePublicKey(value: model.publicKey);
 
                 loginStatus = (LoginStatus.success);
               }, errorCallback: (error) {
@@ -184,7 +184,7 @@ class LoginAndOutUseCase extends BaseUseCase {
     } else {
       await SocialLoginAndOutFactory().getSocialObject(type).logout();
     }
-    localSaveUseCase.saveSignInStep(step: SignInStep.init);
+    await localSaveUseCase.saveSignInStep(step: SignInStep.init);
     return Future.value(true);
   }
 }

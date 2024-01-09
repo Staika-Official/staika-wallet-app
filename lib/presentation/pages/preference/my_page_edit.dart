@@ -107,7 +107,7 @@ class MyPageEdit extends BaseViewWidget<MyPageEditController> {
                             ),
                             children: [
                               TextSpan(
-                                text: controller.user.value.nickname.length.toString(),
+                                text: controller.user.value.nickname == '' ? controller.nicknameController.text.length.toString() : controller.user.value.nickname.length.toString(),
                                 style: const TextStyle(
                                   color: Colors.black,
                                   fontSize: 13,

@@ -42,7 +42,7 @@ class SendQrCodeController extends BaseGetXController with GetSingleTickerProvid
               }
               // aOS(다시보지않기) / iOS(거절)
               else {
-                _useCase.saveAccessedPermissionOfCamera();
+                await _useCase.saveAccessedPermissionOfCamera();
                 Get.back();
               }
             }

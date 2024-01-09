@@ -60,7 +60,7 @@ class MyPage extends BaseViewWidget<MyPageController> {
                                 ? FileImage(
                                     File(controller.pickedImage.value!.path),
                                   )
-                                : controller.user.value.profileImageUrl.isNotEmpty && controller.user.value.profileImageUrl.startsWith('http')
+                                : controller.user.value.profileImageUrl.isNotEmpty && controller.user.value.profileImageUrl != '' && controller.user.value.profileImageUrl.startsWith('http')
                                     ? CachedNetworkImageProvider(
                                         controller.user.value.profileImageUrl,
                                       )

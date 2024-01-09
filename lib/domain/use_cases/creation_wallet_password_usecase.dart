@@ -2,7 +2,12 @@ import 'dart:async';
 
 import 'package:get/get.dart';
 import 'package:rxdart/rxdart.dart' as rx;
+import 'package:staika_app/core/constants/enums.dart';
+import 'package:staika_app/data/repositories/wallets_repo_impl.dart';
+import 'package:staika_app/domain/entity/wallet_entity.dart';
+import 'package:staika_app/domain/repositories/wallets_repo.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
+import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/presentation/l10n/l10n.dart';
 
 enum FormStatus { empty, insufficient, sufficient }
@@ -45,6 +50,8 @@ class CreationWalletPasswordUseCase extends BaseUseCase {
   final RxString _confirmPassword = ''.obs;
   final Rx<FormStatus> _passwordFormStatus = Rx(FormStatus.empty);
   final Rx<ErrorStatus> _errorStatus = Rx(ErrorStatus.basic);
+  final WalletRepository _walletRepository = WalletRepositoryImpl();
+  final LocalSaveUseCase _localSaveUseCase = LocalSaveUseCase();
 
   late Stream<bool> _isSamePassword;
 
@@ -105,5 +112,18 @@ class CreationWalletPasswordUseCase extends BaseUseCase {
       return FormStatus.insufficient;
     }
     return FormStatus.sufficient;
+  }
+
+  Future<bool> checkWallet() async {
+    Completer<bool> completer = Completer();
+    String? userId = await _localSaveUseCase.loadUaaId();
+    getNetWorkHelper().execute<WalletEntity>((ct) => _walletRepository.getWallet(ct, userId!), (WalletEntity model) async {
+      await _localSaveUseCase.saveSignInStep(step: SignInStep.init);
+      completer.complete(true);
+    }, errorCallback: (error) {
+      completer.complete(false);
+    });
+
+    return completer.future;
   }
 }

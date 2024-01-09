@@ -24,16 +24,16 @@ class AccountActivationUseCase extends BaseUseCase {
       (ct) => _accountActivationRepository.activationAccount(ct, userId!),
       (ct, voidResult) => _walletRepository.getWallet(ct, userId!),
       (ct, voidResult, WalletEntity wallet) => _uaaAccountRepoImpl.getUaaAccount(ct),
-      (voidResult, WalletEntity model, UserEntity user) {
-        _localSaveUseCase.saveSecretKey(value: model.secretKey);
-        _localSaveUseCase.savePublicKey(value: model.publicKey);
+      (voidResult, WalletEntity model, UserEntity user) async {
+        await _localSaveUseCase.saveSecretKey(value: model.secretKey);
+        await _localSaveUseCase.savePublicKey(value: model.publicKey);
 
-        _localSaveUseCase.saveUaaID(id: user.id.toString());
-        _localSaveUseCase.saveNickname(nickname: user.nickname);
-        _localSaveUseCase.saveProfileImage(profileImageUrl: user.profileImageUrl);
-        _localSaveUseCase.saveEmail(email: user.email);
-        _localSaveUseCase.saveIsCertified(authorities: user.authorities);
-        _localSaveUseCase.saveProviders(providers: user.provider);
+        await _localSaveUseCase.saveUaaID(id: user.id.toString());
+        await _localSaveUseCase.saveNickname(nickname: user.nickname);
+        await _localSaveUseCase.saveProfileImage(profileImageUrl: user.profileImageUrl);
+        await _localSaveUseCase.saveEmail(email: user.email);
+        await _localSaveUseCase.saveIsCertified(authorities: user.authorities);
+        await _localSaveUseCase.saveProviders(providers: user.provider);
 
         completer.complete(true);
       },

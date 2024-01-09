@@ -117,6 +117,6 @@ class MyPageEditController extends BaseGetXController with KeyboardVisibilityMix
   @override
   void onEvent(MemberUserModel e) {
     user.value = e;
-    nicknameController.text = user.value.nickname;
+    nicknameController.text = user.value.nickname == '' || user.value.nickname == user.value.email ? user.value.email.substring(0, user.value.email.indexOf('@')) : user.value.nickname;
   }
 }

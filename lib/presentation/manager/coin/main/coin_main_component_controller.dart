@@ -57,9 +57,9 @@ class CoinComponentController extends BaseCoinGetXController {
         walletList.clear();
         walletList.addAll(list);
       }
-    }).catchError((error) {
+    }).catchError((error) async {
       if (error == Lang.current.no_wallet_error) {
-        _localSaveUseCase.saveSignInStep(step: SignInStep.password);
+        await _localSaveUseCase.saveSignInStep(step: SignInStep.password);
         Get.offAllNamed(Routes.joinCreationWalletPassword);
         return;
       }
@@ -92,9 +92,9 @@ class CoinComponentController extends BaseCoinGetXController {
     super.onClose();
   }
 
-  void setSwitchValue(bool value) {
+  void setSwitchValue(bool value) async {
     appCurrencySetting.value = value ? Currency.krw : Currency.usd;
-    _localSaveUseCase.saveDisplayCurrency(currency: appCurrencySetting.value);
+    await _localSaveUseCase.saveDisplayCurrency(currency: appCurrencySetting.value);
     switchAnimation.value?.reset();
     switchAnimation.value?.forward();
   }

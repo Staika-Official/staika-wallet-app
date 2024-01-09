@@ -23,7 +23,7 @@ class CreationWalletPasswordController extends BaseGetXController {
   }
 
   @override
-  void onInit() {
+  void onInit() async {
     super.onInit();
     addStreamSubscription(
         'isEnableNextStep',
@@ -35,6 +35,11 @@ class CreationWalletPasswordController extends BaseGetXController {
         _useCase.getErrorStatusStream().listen((event) {
           errorMsg.value = event;
         }));
+
+    bool hasWallet = await _useCase.checkWallet();
+    if (hasWallet) {
+      Get.offAllNamed(Routes.coinList);
+    }
   }
 
   @override
@@ -46,6 +51,8 @@ class CreationWalletPasswordController extends BaseGetXController {
   void onClose() {
     isOneTime.value = false;
   }
+
+  checkWallet() {}
 
   updatePassword(String password) {
     passwordFormStatus.value = _useCase.updatePassword(password);

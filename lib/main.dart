@@ -43,7 +43,7 @@ void main() async {
 
     SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
     if (uuid == 'deviceId' || uuid == null || uuid.isEmpty) {
-      localSaveUseCase.saveUuid(uuid: const Uuid().v4());
+      await localSaveUseCase.saveUuid(uuid: const Uuid().v4());
     }
 
     Get.put(AuthService());

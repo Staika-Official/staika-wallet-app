@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
@@ -117,8 +116,8 @@ class SendMemberComponentController extends BaseGetXController with ScrollContro
     await _sendUseCase.getAddress(model.userId.toString()).then((wallet) {
       sendModel.publicKey = wallet.publicKey;
       isSamePublicKey(sendModel).then((value) {
-        isShowConfirmSelection.value = true;
         selectedSendModel.value = sendModel;
+        isShowConfirmSelection.value = true;
       }, onError: (error) => sendErrorMessage(error));
     }).catchError((errorMessage) => sendErrorMessage(errorMessage));
   }
@@ -126,10 +125,6 @@ class SendMemberComponentController extends BaseGetXController with ScrollContro
   void confirmSelection() {
     RxEventBus.getInstance().postOneEvent(selectedSendModel.value!);
     Get.toNamed(Routes.coinPrice);
-  }
-
-  void copyWalletAddress() {
-    Clipboard.setData(ClipboardData(text: selectedSendModel.value!.publicKey));
   }
 
   String getClientName(String clientId) {

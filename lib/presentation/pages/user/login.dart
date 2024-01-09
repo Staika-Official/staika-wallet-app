@@ -103,10 +103,13 @@ class Login extends BaseViewWidget<LoginController> {
     bool? overwrite = await controller?.login(socialType, forceLogin: forceLogin);
     if (overwrite != null && overwrite) {
       if (forceLogin) {
-        showBottom(
-            height: getContext().size!.height * 0.35,
-            enableDrag: false,
-            contentsWidget: ErrorView().singleErrorBottomWidget(Lang.current.logged_in_another_device, () => Get.offAllNamed(Routes.coinList), title: Lang.current.alert));
+        await Future.delayed(
+            const Duration(milliseconds: 500),
+            () => showBottom(
+                height: getContext().size!.height * 0.35,
+                enableDrag: false,
+                contentsWidget: ErrorView().singleErrorBottomWidget(Lang.current.logged_in_another_device, () => Get.offAllNamed(Routes.coinList), title: Lang.current.alert)));
+
         return;
       }
 
@@ -148,6 +151,7 @@ class Login extends BaseViewWidget<LoginController> {
                         flex: 133,
                         child: MaterialButton(
                           onPressed: () {
+                            controller!.cancelForceLogin();
                             Get.back();
                           },
                           height: 55,

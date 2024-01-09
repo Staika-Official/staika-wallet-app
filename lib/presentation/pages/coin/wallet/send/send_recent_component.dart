@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
+import 'package:staika_app/presentation/components/confirm_selection_dialog.dart';
 import 'package:staika_app/presentation/components/mixin/send_list_tile_mixin.dart';
 import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/send_recent_component_controller.dart';
@@ -15,6 +16,28 @@ class SendRecentComponent extends BaseViewWidget<SendRecentComponentController> 
   @override
   Widget buildChildWidget(SendRecentComponentController? controller) {
     controller!;
+
+    controller.addStreamSubscription('isTrigger', controller.isShowConfirmSelection.listen((isTrue) {
+      if (isTrue) {
+        double height = getContext().size!.height * 0.9;
+        showBottom(
+          height: height,
+          contentsWidget: showConfirmSelectionDialog(
+            selectedSendModel: controller.selectedSendModel.value,
+            onCancel: () {
+              controller.isShowConfirmSelection.value = false;
+              Get.back();
+            },
+            onConfirm: () {
+              controller.isShowConfirmSelection.value = false;
+              Get.back();
+              controller.confirmSelection();
+            },
+          ),
+        );
+      }
+    }));
+
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 20),
       child: Obx(

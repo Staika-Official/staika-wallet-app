@@ -80,7 +80,7 @@ class WalletsUseCase extends BaseUseCase {
     String? requestedDateTime = await _localSaveUseCase.loadRPCRequestTime();
     if (requestedDateTime != null && DateTime.now().isBefore(DateTime.parse(requestedDateTime).add(const Duration(seconds: 10)))) return null;
 
-    _localSaveUseCase.saveRPCRequestTime(dateTime: DateTime.now().toString());
+    await _localSaveUseCase.saveRPCRequestTime(dateTime: DateTime.now().toString());
     Completer<List<WalletInfoModel>> completer = Completer();
     final String publicKey = await _getLocalPublicKey();
     if (publicKey.isEmpty) {

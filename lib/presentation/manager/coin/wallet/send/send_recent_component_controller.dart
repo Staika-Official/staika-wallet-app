@@ -20,6 +20,8 @@ class SendRecentComponentController extends BaseGetXController with SamePublicKe
   final SendUseCase _sendUseCase = SendUseCase();
   final Rx<SendMainViewIndexEvent> _event = Rx(SendMainViewIndexEvent());
   late OnEventSendMainViewTabIndex _onEventSendMainViewTabIndex;
+  final RxBool isShowConfirmSelection = RxBool(false);
+  final Rxn<SendModel> selectedSendModel = Rxn();
 
   @override
   List<BaseUseCase> creationUseCase() {
@@ -30,9 +32,11 @@ class SendRecentComponentController extends BaseGetXController with SamePublicKe
   void onInit() {
     super.onInit();
     _onEventSendMainViewTabIndex = OnEventSendMainViewTabIndex(_event, WhereFromSelectMemberType.recent);
-    addStreamSubscription('recent_index', _event.stream.skip(1).listen((index) {
-      _getRecentList();
-    }));
+    addStreamSubscription(
+        'recent_index',
+        _event.stream.skip(1).listen((index) {
+          _getRecentList();
+        }));
   }
 
   @override
@@ -55,16 +59,19 @@ class SendRecentComponentController extends BaseGetXController with SamePublicKe
   selectFavorite(SendModel item, {Function({required String msg})? toast}) {
     _sendUseCase.selectFavorite(recentList, item).then((value) {
       recentList.value = value;
-    },onError: (error) => sendErrorMessage(error));
+    }, onError: (error) => sendErrorMessage(error));
   }
 
   @override
   selectMember(SendModel member) {
     isSamePublicKey(member).then((value) {
-      RxEventBus.getInstance().postOneEvent(member);
-      Get.toNamed(Routes.coinPrice);
-    },onError: (error) => sendErrorMessage(error));
+      selectedSendModel.value = member;
+      isShowConfirmSelection.value = true;
+    }, onError: (error) => sendErrorMessage(error));
+  }
 
-
+  void confirmSelection() {
+    RxEventBus.getInstance().postOneEvent(selectedSendModel.value!);
+    Get.toNamed(Routes.coinPrice);
   }
 }

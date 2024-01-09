@@ -34,7 +34,9 @@ class MemberUseCase extends BaseUseCase {
   Future<MemberUserModel> getMemberUserInfo() async {
     final Completer<MemberUserModel> completer = Completer();
     String? id = await _localSaveUseCase.loadUaaId();
-    getNetWorkHelper().execute<MemberUserEntity>((cancelToken) => _memberUserImpl.getMemberInfo(cancelToken, id ?? ""), (user) {
+    getNetWorkHelper().execute<MemberUserEntity>((cancelToken) => _memberUserImpl.getMemberInfo(cancelToken, id ?? ""), (user) async {
+      await _localSaveUseCase.saveNickname(nickname: user.nickname);
+      await _localSaveUseCase.saveProfileImage(profileImageUrl: user.profileImageUrl);
       return completer.complete(MemberUserModel.fromJson(user.toJson()));
     }, errorCallback: (error) => completer.completeError(error['errorMessage']));
     return completer.future;
@@ -44,9 +46,9 @@ class MemberUseCase extends BaseUseCase {
     final Completer<MemberUserEntity> completer = Completer();
     getNetWorkHelper().execute<MemberUserEntity>(
         (cancelToken) => _accountRepoImpl.updateMemberInfo(cancelToken, user.id.toString(), user),
-        (user) {
-          _localSaveUseCase.saveNickname(nickname: user.nickname);
-          _localSaveUseCase.saveProfileImage(profileImageUrl: user.profileImageUrl);
+        (user) async {
+          await _localSaveUseCase.saveNickname(nickname: user.nickname);
+          await _localSaveUseCase.saveProfileImage(profileImageUrl: user.profileImageUrl);
           completer.complete(user);
         },
         isOverLapCheck: false,

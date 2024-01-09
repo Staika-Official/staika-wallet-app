@@ -71,26 +71,26 @@ class VerificationEmailConfirmUseCase extends BaseUseCase {
 
     getNetWorkHelper().execute<TokenEntity>(
       (ct) => _signUpVerifyEmailConfirmRepository.verifyEmail(ct, signUpVerifyEmailModel),
-      (tokenEntity) {
+      (tokenEntity) async {
         final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
-        localSaveUseCase.saveEmail(email: email);
+        await localSaveUseCase.saveEmail(email: email);
         switch (tokenEntity.statusCode) {
           case ResponseStatus.success:
-            localSaveUseCase.saveAccessToken(accessToken: tokenEntity.accessToken);
-            localSaveUseCase.saveRefreshToken(refreshToken: tokenEntity.refreshToken);
+            await localSaveUseCase.saveAccessToken(accessToken: tokenEntity.accessToken);
+            await localSaveUseCase.saveRefreshToken(refreshToken: tokenEntity.refreshToken);
             getNetWorkHelper().multiExecute(
               (ct) => [_walletRepository.getWallet(ct, userId!), _uaaAccountRepo.getUaaAccount(ct)],
-              (list) {
+              (list) async {
                 WalletEntity walletEntity = (list[0] as WalletEntity);
-                localSaveUseCase.saveSecretKey(value: walletEntity.secretKey);
-                localSaveUseCase.savePublicKey(value: walletEntity.publicKey);
+                await localSaveUseCase.saveSecretKey(value: walletEntity.secretKey);
+                await localSaveUseCase.savePublicKey(value: walletEntity.publicKey);
 
                 UserEntity userEntity = (list[1] as UserEntity);
-                localSaveUseCase.saveUaaID(id: userEntity.id.toString());
-                localSaveUseCase.saveNickname(nickname: userEntity.nickname);
-                localSaveUseCase.saveProfileImage(profileImageUrl: userEntity.profileImageUrl);
-                localSaveUseCase.saveIsCertified(authorities: userEntity.authorities);
-                localSaveUseCase.saveProviders(providers: userEntity.provider);
+                await localSaveUseCase.saveUaaID(id: userEntity.id.toString());
+                await localSaveUseCase.saveNickname(nickname: userEntity.nickname);
+                await localSaveUseCase.saveProfileImage(profileImageUrl: userEntity.profileImageUrl);
+                await localSaveUseCase.saveIsCertified(authorities: userEntity.authorities);
+                await localSaveUseCase.saveProviders(providers: userEntity.provider);
                 completer.complete(tokenEntity.statusCode);
               },
               errorCallback: (error) {
