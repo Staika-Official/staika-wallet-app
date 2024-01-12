@@ -8,13 +8,16 @@ import 'package:staika_app/core/constants/response_status.dart';
 import 'package:staika_app/data/models/sign_in_social_model.dart';
 import 'package:staika_app/data/models/terms_history_item_model.dart';
 import 'package:staika_app/data/repositories/login_repo_impl.dart';
+import 'package:staika_app/data/repositories/member_repo_impl.dart';
 import 'package:staika_app/data/repositories/term_repo_impl.dart';
 import 'package:staika_app/data/repositories/uaa_repo_impl.dart';
 import 'package:staika_app/data/repositories/wallets_repo_impl.dart';
+import 'package:staika_app/domain/entity/member_user_entity.dart';
 import 'package:staika_app/domain/entity/token_entity.dart';
 import 'package:staika_app/domain/entity/uaa_user_entity.dart';
 import 'package:staika_app/domain/entity/wallet_entity.dart';
 import 'package:staika_app/domain/repositories/login_repo.dart';
+import 'package:staika_app/domain/repositories/member_repo.dart';
 import 'package:staika_app/domain/repositories/term_repo.dart';
 import 'package:staika_app/domain/repositories/wallets_repo.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
@@ -24,6 +27,7 @@ import 'package:staika_app/domain/use_cases/social_login.dart';
 class LoginAndOutUseCase extends BaseUseCase {
   final LoginRepository repository = LoginRepositoryImpl();
   final UaaAccountRepoImpl _uaaAccountRepo = UaaAccountRepoImpl();
+  final MemberRepository _memberRepository = MemberRepositoryImpl();
   final WalletRepository _walletRepository = WalletRepositoryImpl();
   final TermPostRepository _termPostRepository = TermPostRepositoryImpl();
 
@@ -47,11 +51,12 @@ class LoginAndOutUseCase extends BaseUseCase {
       if (type == SocialType.test) {
         await localSaveUseCase.saveAccessToken(accessToken: SocialType.test.accessToken);
         await localSaveUseCase.saveRefreshToken(refreshToken: SocialType.test.refreshToken);
-        getNetWorkHelper().execute<UserEntity>((cancelToken) => _uaaAccountRepo.getUaaAccount(cancelToken), (value) async {
-          await localSaveUseCase.saveUaaID(id: value.id.toString());
-          await localSaveUseCase.saveNickname(nickname: value.nickname.toString());
-          await localSaveUseCase.saveProfileImage(profileImageUrl: value.profileImageUrl);
-          await localSaveUseCase.saveEmail(email: value.email.toString());
+        getNetWorkHelper().syncExecute2<UserEntity, MemberUserEntity>(
+            (cancelToken) => _uaaAccountRepo.getUaaAccount(cancelToken), (ct, user) => _memberRepository.getMemberInfo(ct, user.id.toString()), (user, member) async {
+          await localSaveUseCase.saveUaaID(id: user.id.toString());
+          await localSaveUseCase.saveNickname(nickname: member.nickname.toString());
+          await localSaveUseCase.saveProfileImage(profileImageUrl: member.profileImageUrl);
+          await localSaveUseCase.saveEmail(email: user.email.toString());
           completer.complete(LoginStatus.created);
         });
 
@@ -72,7 +77,7 @@ class LoginAndOutUseCase extends BaseUseCase {
         forceLogin: forceLogin,
       );
 
-      getNetWorkHelper().syncExecute3<TokenEntity, UserEntity?, bool>((ct) => repository.sendToken(ct, signInSocialModel), (ct, tokenEntity) async {
+      getNetWorkHelper().syncExecute4<TokenEntity, UserEntity?, bool, MemberUserEntity?>((ct) => repository.sendToken(ct, signInSocialModel), (ct, tokenEntity) async {
         await localSaveUseCase.saveAccessToken(accessToken: tokenEntity.accessToken);
         await localSaveUseCase.saveRefreshToken(refreshToken: tokenEntity.refreshToken);
 
@@ -103,15 +108,21 @@ class LoginAndOutUseCase extends BaseUseCase {
         } else {
           return false;
         }
-      }, (tokenEntity, userEntity, agreedToTerms) async {
-        // 아이디, 이메일, 프로바이더, 인증여부 저장
+      }, (ct, tokenEntity, userEntity, agreedToTerms) async {
         if (userEntity != null) {
+          return await _memberRepository.getMemberInfo(ct, userEntity!.id.toString());
+        } else {
+          return null;
+        }
+      }, (tokenEntity, userEntity, agreedToTerms, memberEntity) async {
+        // 아이디, 이메일, 프로바이더, 인증여부 저장
+        if (userEntity != null && memberEntity != null) {
           await localSaveUseCase.saveUaaID(id: userEntity.id.toString());
-          await localSaveUseCase.saveNickname(nickname: userEntity.nickname);
-          await localSaveUseCase.saveProfileImage(profileImageUrl: userEntity.profileImageUrl);
+          await localSaveUseCase.saveNickname(nickname: memberEntity.nickname);
+          await localSaveUseCase.saveProfileImage(profileImageUrl: memberEntity.profileImageUrl);
           await localSaveUseCase.saveEmail(email: userEntity.email);
           await localSaveUseCase.saveIsCertified(authorities: userEntity.authorities);
-          await localSaveUseCase.saveProviders(providers: userEntity.provider);
+          await localSaveUseCase.saveProviders(providers: memberEntity.provider);
         }
 
         // 기가입자
