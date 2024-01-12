@@ -115,7 +115,7 @@ class CreationWallet extends BaseViewWidget<CreationWalletController> {
                               ),
                             ),
                             onPressed: () {
-                              controller!.createWallet();
+                              controller!.safeCreateWallet(1);
                             },
                             child: Text(
                               Lang.current.retry,

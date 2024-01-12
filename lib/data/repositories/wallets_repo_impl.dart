@@ -47,6 +47,21 @@ class WalletRepositoryImpl extends BaseRepository implements WalletRepository {
   Future<WalletEntity> getAddress(CancelToken token, String userId) {
     return getAPIClient().getAddress(token, 'solana', userId);
   }
+
+  @override
+  Future<void> disableWallet(CancelToken token, String userId) {
+    return getAPIClient().disableWallet(token, 'solana', userId);
+  }
+
+  @override
+  Future<void> createTestWallet(CancelToken token, WalletKeyPairModel keyPair) {
+    return getAPIClient().createTestWallet(token, keyPair);
+  }
+
+  @override
+  Future<WalletEntity> getTestWallet(CancelToken token, int id) {
+    return getAPIClient().getTestWallet(token, id);
+  }
 }
 
 class TokenInfoRepositoryImpl extends BaseRepository implements GetTokenRepository {

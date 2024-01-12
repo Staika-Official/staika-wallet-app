@@ -52,8 +52,6 @@ class CreationWalletPasswordController extends BaseGetXController {
     isOneTime.value = false;
   }
 
-  checkWallet() {}
-
   updatePassword(String password) {
     passwordFormStatus.value = _useCase.updatePassword(password);
   }

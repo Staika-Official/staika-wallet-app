@@ -60,6 +60,21 @@ abstract class RestClient {
   @GET("/api/on-chains/{platform}/wallets/address")
   Future<WalletEntity> getAddress(@CancelRequest() CancelToken cancelToken, @Path() String platform, @Query('userId') String userId);
 
+  //지갑 비활성화
+  @PATCH("/api/on-chains/{platform}/wallets/users/{userId}/disable")
+  Future<void> disableWallet(@CancelRequest() CancelToken cancelToken, @Path() String platform, @Path() String userId);
+
+  //테스트 지갑생성
+  @POST("/api/on-chains/test-wallets")
+  @Headers(<String, dynamic>{
+    'Content-Type': 'application/json; charset=utf-8',
+  })
+  Future<WalletEntity> createTestWallet(@CancelRequest() CancelToken cancelToken, @Body() WalletKeyPairModel keyPair);
+
+  //테스트 지갑조회
+  @GET("/api/on-chains/test-wallets/{id}")
+  Future<WalletEntity> getTestWallet(@CancelRequest() CancelToken cancelToken, @Path() int id);
+
   //v2 시세 조회
   @GET("/api/on-chains/quotes/markets/{market}/{platform}")
   Future<List<PriceInfoModel>> getPriceInfoList(@CancelRequest() CancelToken cancelToken, @Path() String market, @Path() String platform);
