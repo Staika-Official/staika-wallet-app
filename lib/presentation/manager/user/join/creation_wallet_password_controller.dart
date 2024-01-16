@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/creation_wallet_password_usecase.dart';
@@ -36,10 +37,15 @@ class CreationWalletPasswordController extends BaseGetXController {
           errorMsg.value = event;
         }));
 
-    bool hasWallet = await _useCase.checkWallet();
-    if (hasWallet) {
+    await _useCase.checkWallet().then((_) {
       Get.offAllNamed(Routes.coinList);
-    }
+    }).onError((error, stackTrace) async {
+      Map<String, dynamic> e = error as Map<String, dynamic>;
+      if (e['errorCode'] == 'NOT_SUPPORT_WALLET') {
+        await _localSaveUseCase.saveSignInStep(step: SignInStep.init);
+        Get.offAllNamed(Routes.coinList);
+      }
+    });
   }
 
   @override

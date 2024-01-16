@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/data/models/send_model.dart';
 import 'package:staika_app/presentation/components/text_with_midellipsis.dart';
 import 'package:staika_app/presentation/l10n/l10n.dart';
@@ -33,6 +34,7 @@ Widget showConfirmSelectionDialog({required SendModel? selectedSendModel, String
                             imageUrl: selectedSendModel.profileImageUrl,
                             placeholder: (context, url) => const CircularProgressIndicator(),
                             errorWidget: (context, url, error) => const Icon(Icons.error),
+                            fit: BoxFit.fill,
                           )
                         : Image.asset(
                             'assets/images/img_default_friends.png',
@@ -47,7 +49,9 @@ Widget showConfirmSelectionDialog({required SendModel? selectedSendModel, String
                 padding: const EdgeInsets.all(15),
                 decoration: BoxDecoration(color: const Color.fromARGB(255, 239, 239, 239), borderRadius: BorderRadius.circular(15.0)),
                 child: TextWithMidEllipsis(
-                  selectedSendModel!.nickname,
+                  selectedSendModel.whereType == WhereFromSelectMemberType.favorite || selectedSendModel.whereType == WhereFromSelectMemberType.recent
+                      ? selectedSendModel.favoriteName ?? selectedSendModel.nickname
+                      : selectedSendModel.nickname,
                   textAlign: TextAlign.start,
                   isFirstAndLastBold: false,
                   style: const TextStyle(fontSize: 16),

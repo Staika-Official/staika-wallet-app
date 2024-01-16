@@ -10,6 +10,7 @@ import 'package:staika_app/data/models/wallet_solana_transfer_model.dart';
 import 'package:staika_app/data/models/wallet_solana_transfer_response_model.dart';
 import 'package:staika_app/data/repositories/wallets_repo_impl.dart';
 import 'package:staika_app/domain/entity/lock_wallet_info_entity.dart';
+import 'package:staika_app/domain/entity/wallet_entity.dart';
 import 'package:staika_app/domain/repositories/wallets_repo.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
@@ -26,6 +27,7 @@ class WalletsUseCase extends BaseUseCase {
   final GetTokenPriceInfoRepository _tokenPriceInfoRepository = TokenPriceRepositoryImpl();
   final GetTransactionHistoryRepository _transactionHistoryRepository = WalletTransactionHistoryRepositoryImpl();
   final LockWalletInfoRepository _lock = LockWalletInfoRepositoryImpl();
+  final WalletRepository _walletRepository = WalletRepositoryImpl();
   final LocalSaveUseCase _localSaveUseCase = LocalSaveUseCase();
 
   Future<List<TokenInfoModel>> _getTokenList(CancelToken token) async {
@@ -84,7 +86,11 @@ class WalletsUseCase extends BaseUseCase {
     Completer<List<WalletInfoModel>> completer = Completer();
     final String publicKey = await _getLocalPublicKey();
     if (publicKey.isEmpty) {
-      completer.completeError(Lang.current.no_wallet_error);
+      final String? userId = await _localSaveUseCase.loadUaaId();
+      getNetWorkHelper().execute<WalletEntity>((ct) => _walletRepository.getWallet(ct, userId!), (_) {}, errorCallback: (error) {
+        Map<String, dynamic> e = error as Map<String, dynamic>;
+        completer.completeError(error);
+      });
     } else {
       getNetWorkHelper().syncExecute3<List<TokenInfoModel>, List<TokenInfoModel>, List<PriceInfoModel>>(
         (cancelToken) => _getTokenList(cancelToken),

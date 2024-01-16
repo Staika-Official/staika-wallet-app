@@ -121,7 +121,7 @@ class CreationWalletPasswordUseCase extends BaseUseCase {
       await _localSaveUseCase.saveSignInStep(step: SignInStep.init);
       completer.complete(true);
     }, errorCallback: (error) {
-      completer.complete(false);
+      completer.completeError(error);
     });
 
     return completer.future;

@@ -21,6 +21,8 @@ class SendRecentComponent extends BaseViewWidget<SendRecentComponentController> 
       if (isTrue) {
         double height = getContext().size!.height * 0.9;
         showBottom(
+          isDismissible: false,
+          enableDrag: false,
           height: height,
           contentsWidget: showConfirmSelectionDialog(
             selectedSendModel: controller.selectedSendModel.value,
