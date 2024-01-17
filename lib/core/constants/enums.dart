@@ -241,6 +241,25 @@ extension MobileCompanyName on MobileCompany {
   }
 }
 
+extension MobileCompanyCode on MobileCompany {
+  String get code {
+    switch (this) {
+      case MobileCompany.sk:
+        return 'SK';
+      case MobileCompany.kt:
+        return 'KT';
+      case MobileCompany.lg:
+        return 'LG';
+      case MobileCompany.skCheap:
+        return 'SK_CHEAP';
+      case MobileCompany.ktCheap:
+        return 'KT_CHEAP';
+      case MobileCompany.lgCheap:
+        return 'LG_CHEAP';
+    }
+  }
+}
+
 enum RoundType {
   round,
   ceil,

@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
+import 'package:staika_app/presentation/components/confirm_selection_dialog.dart';
 import 'package:staika_app/presentation/components/mixin/send_list_tile_mixin.dart';
 import 'package:staika_app/presentation/l10n/l10n.dart';
-import 'package:staika_app/presentation/manager/coin/wallet/send/send_favorite_componet_controller.dart';
+import 'package:staika_app/presentation/manager/coin/wallet/send/send_favorite_component_controller.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
@@ -15,6 +16,30 @@ class SendFavoriteComponent extends BaseViewWidget<SendFavoriteComponentControll
   @override
   Widget buildChildWidget(SendFavoriteComponentController? controller) {
     controller!;
+
+    controller.addStreamSubscription('isTrigger', controller.isShowConfirmSelection.listen((isTrue) {
+      if (isTrue) {
+        double height = getContext().size!.height * 0.9;
+        showBottom(
+          isDismissible: false,
+          enableDrag: false,
+          height: height,
+          contentsWidget: showConfirmSelectionDialog(
+            selectedSendModel: controller.selectedSendModel.value,
+            onCancel: () {
+              controller.isShowConfirmSelection.value = false;
+              Get.back();
+            },
+            onConfirm: () {
+              controller.isShowConfirmSelection.value = false;
+              Get.back();
+              controller.confirmSelection();
+            },
+          ),
+        );
+      }
+    }));
+
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 20),
       child: Obx(
@@ -57,7 +82,8 @@ class SendFavoriteComponent extends BaseViewWidget<SendFavoriteComponentControll
                   //     elevation: 0,
                   //     minimumSize: const Size(0, 55),
                   //     primary: const Color.fromARGB(255, 244, 244, 244),
-                  //   ),onPressed: ()=>{}, child: const Text('즐겨찾기 등록',style: TextStyle(color:  Color.fromARGB(255, 123, 123, 123)),),
+                  //   ),onPressed: ()=>{}, child: cons
+                  //   t Text('즐겨찾기 등록',style: TextStyle(color:  Color.fromARGB(255, 123, 123, 123)),),
                   //   ),
                   // )
                 ],

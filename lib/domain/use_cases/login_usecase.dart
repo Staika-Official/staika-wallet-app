@@ -8,13 +8,16 @@ import 'package:staika_app/core/constants/response_status.dart';
 import 'package:staika_app/data/models/sign_in_social_model.dart';
 import 'package:staika_app/data/models/terms_history_item_model.dart';
 import 'package:staika_app/data/repositories/login_repo_impl.dart';
+import 'package:staika_app/data/repositories/member_repo_impl.dart';
 import 'package:staika_app/data/repositories/term_repo_impl.dart';
 import 'package:staika_app/data/repositories/uaa_repo_impl.dart';
 import 'package:staika_app/data/repositories/wallets_repo_impl.dart';
+import 'package:staika_app/domain/entity/member_user_entity.dart';
 import 'package:staika_app/domain/entity/token_entity.dart';
 import 'package:staika_app/domain/entity/uaa_user_entity.dart';
 import 'package:staika_app/domain/entity/wallet_entity.dart';
 import 'package:staika_app/domain/repositories/login_repo.dart';
+import 'package:staika_app/domain/repositories/member_repo.dart';
 import 'package:staika_app/domain/repositories/term_repo.dart';
 import 'package:staika_app/domain/repositories/wallets_repo.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
@@ -24,6 +27,7 @@ import 'package:staika_app/domain/use_cases/social_login.dart';
 class LoginAndOutUseCase extends BaseUseCase {
   final LoginRepository repository = LoginRepositoryImpl();
   final UaaAccountRepoImpl _uaaAccountRepo = UaaAccountRepoImpl();
+  final MemberRepository _memberRepository = MemberRepositoryImpl();
   final WalletRepository _walletRepository = WalletRepositoryImpl();
   final TermPostRepository _termPostRepository = TermPostRepositoryImpl();
 
@@ -41,17 +45,18 @@ class LoginAndOutUseCase extends BaseUseCase {
     final Completer<LoginStatus> completer = Completer();
 
     if (token.isNotEmpty) {
-      String? fcmToken = await localSaveUseCase.loadFcmToken();
+      String fcmToken = await localSaveUseCase.loadFcmToken() ?? '';
       log('id = $token');
 
       if (type == SocialType.test) {
-        localSaveUseCase.saveAccessToken(accessToken: SocialType.test.accessToken);
-        localSaveUseCase.saveRefreshToken(refreshToken: SocialType.test.refreshToken);
-        getNetWorkHelper().execute<UserEntity>((cancelToken) => _uaaAccountRepo.getUaaAccount(cancelToken), (value) {
-          localSaveUseCase.saveUaaID(id: value.id.toString());
-          localSaveUseCase.saveNickname(nickname: value.nickname.toString());
-          localSaveUseCase.saveProfileImage(profileImageUrl: value.profileImageUrl);
-          localSaveUseCase.saveEmail(email: value.email.toString());
+        await localSaveUseCase.saveAccessToken(accessToken: SocialType.test.accessToken);
+        await localSaveUseCase.saveRefreshToken(refreshToken: SocialType.test.refreshToken);
+        getNetWorkHelper().syncExecute2<UserEntity, MemberUserEntity>(
+            (cancelToken) => _uaaAccountRepo.getUaaAccount(cancelToken), (ct, user) => _memberRepository.getMemberInfo(ct, user.id.toString()), (user, member) async {
+          await localSaveUseCase.saveUaaID(id: user.id.toString());
+          await localSaveUseCase.saveNickname(nickname: member.nickname.toString());
+          await localSaveUseCase.saveProfileImage(profileImageUrl: member.profileImageUrl);
+          await localSaveUseCase.saveEmail(email: user.email.toString());
           completer.complete(LoginStatus.created);
         });
 
@@ -59,21 +64,22 @@ class LoginAndOutUseCase extends BaseUseCase {
       }
 
       PackageInfo info = await PackageInfo.fromPlatform();
-      String? deviceId = await localSaveUseCase.loadUuid();
+      String deviceId = await localSaveUseCase.loadUuid() ?? '';
       LoginStatus loginStatus = LoginStatus.failed;
 
       final SignInSocialModel signInSocialModel = SignInSocialModel(
-          fcmToken: fcmToken ??= '',
-          provider: type.name,
-          token: token,
-          deviceId: deviceId ?? 'deviceId',
-          appVersion: info.version,
-          platform: Platform.isAndroid ? 'Android' : 'iOS',
-          forceLogin: forceLogin);
+        fcmToken: fcmToken,
+        provider: type.name,
+        token: token,
+        deviceId: deviceId,
+        appVersion: info.version,
+        platform: Platform.isAndroid ? 'Android' : 'iOS',
+        forceLogin: forceLogin,
+      );
 
-      getNetWorkHelper().syncExecute3<TokenEntity, UserEntity?, bool>((ct) => repository.sendToken(ct, signInSocialModel), (ct, tokenEntity) {
-        localSaveUseCase.saveAccessToken(accessToken: tokenEntity.accessToken);
-        localSaveUseCase.saveRefreshToken(refreshToken: tokenEntity.refreshToken);
+      getNetWorkHelper().syncExecute4<TokenEntity, UserEntity?, bool, MemberUserEntity?>((ct) => repository.sendToken(ct, signInSocialModel), (ct, tokenEntity) async {
+        await localSaveUseCase.saveAccessToken(accessToken: tokenEntity.accessToken);
+        await localSaveUseCase.saveRefreshToken(refreshToken: tokenEntity.refreshToken);
 
         final String status = tokenEntity.accountStatus;
 
@@ -81,6 +87,10 @@ class LoginAndOutUseCase extends BaseUseCase {
           loginStatus = LoginStatus.success;
           return _uaaAccountRepo.getUaaAccount(ct);
         } else if (status.startsWith('TERMINATION')) {
+          await _uaaAccountRepo.getUaaAccount(ct).then((userEntity) async {
+            await localSaveUseCase.saveUaaID(id: userEntity.id.toString());
+          });
+
           loginStatus = status.endsWith('REQUESTED')
                   ? LoginStatus.terminationRequested // 탈퇴 요청 후, 14일 이내
                   : LoginStatus.terminationCompleted // 탈퇴 요청 후, 15일 이후
@@ -98,15 +108,21 @@ class LoginAndOutUseCase extends BaseUseCase {
         } else {
           return false;
         }
-      }, (tokenEntity, userEntity, agreedToTerms) async {
-        // 아이디, 이메일, 프로바이더, 인증여부 저장
+      }, (ct, tokenEntity, userEntity, agreedToTerms) async {
         if (userEntity != null) {
-          localSaveUseCase.saveUaaID(id: userEntity.id.toString());
-          localSaveUseCase.saveNickname(nickname: userEntity.nickname);
-          localSaveUseCase.saveProfileImage(profileImageUrl: userEntity.profileImageUrl);
-          localSaveUseCase.saveEmail(email: userEntity.email);
-          localSaveUseCase.saveIsCertified(authorities: userEntity.authorities);
-          localSaveUseCase.saveProviders(providers: userEntity.provider);
+          return await _memberRepository.getMemberInfo(ct, userEntity!.id.toString());
+        } else {
+          return null;
+        }
+      }, (tokenEntity, userEntity, agreedToTerms, memberEntity) async {
+        // 아이디, 이메일, 프로바이더, 인증여부 저장
+        if (userEntity != null && memberEntity != null) {
+          await localSaveUseCase.saveUaaID(id: userEntity.id.toString());
+          await localSaveUseCase.saveNickname(nickname: memberEntity.nickname);
+          await localSaveUseCase.saveProfileImage(profileImageUrl: memberEntity.profileImageUrl);
+          await localSaveUseCase.saveEmail(email: userEntity.email);
+          await localSaveUseCase.saveIsCertified(authorities: userEntity.authorities);
+          await localSaveUseCase.saveProviders(providers: memberEntity.provider);
         }
 
         // 기가입자
@@ -116,8 +132,8 @@ class LoginAndOutUseCase extends BaseUseCase {
               loginStatus = LoginStatus.termsNotAgreed;
             } else {
               getNetWorkHelper().execute<WalletEntity>((ct) => _walletRepository.getWallet(ct, userEntity.id.toString()), (WalletEntity model) async {
-                localSaveUseCase.saveSecretKey(value: model.secretKey);
-                localSaveUseCase.savePublicKey(value: model.publicKey);
+                await localSaveUseCase.saveSecretKey(value: model.secretKey);
+                await localSaveUseCase.savePublicKey(value: model.publicKey);
 
                 loginStatus = (LoginStatus.success);
               }, errorCallback: (error) {
@@ -179,7 +195,7 @@ class LoginAndOutUseCase extends BaseUseCase {
     } else {
       await SocialLoginAndOutFactory().getSocialObject(type).logout();
     }
-    localSaveUseCase.saveSignInStep(step: SignInStep.init);
+    await localSaveUseCase.saveSignInStep(step: SignInStep.init);
     return Future.value(true);
   }
 }

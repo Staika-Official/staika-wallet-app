@@ -2,10 +2,14 @@ import 'dart:async';
 
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/data/models/patch_favorite_model.dart';
+import 'package:staika_app/data/models/platform_users_model.dart';
 import 'package:staika_app/data/models/send_favorite_model.dart';
 import 'package:staika_app/data/models/send_model.dart';
+import 'package:staika_app/data/models/user_model.dart';
 import 'package:staika_app/data/models/wallet_member_model.dart';
+import 'package:staika_app/data/repositories/uaa_repo_impl.dart';
 import 'package:staika_app/data/repositories/wallets_repo_impl.dart';
+import 'package:staika_app/domain/entity/wallet_entity.dart';
 import 'package:staika_app/domain/repositories/wallets_repo.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
@@ -17,7 +21,9 @@ import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 class SendUseCase extends BaseUseCase {
   final RecentUserImpl _recentUserImpl = RecentUserImpl();
   final SearchMemberRepositoryImpl _searchMemberRepositoryImpl = SearchMemberRepositoryImpl();
+  final UaaAccountRepoImpl _uaaAccountRepoImpl = UaaAccountRepoImpl();
   final FavoriteRepository _favoriteRepositoryImpl = FavoriteListRepositoryImpl();
+  final WalletRepository _walletRepositoryImpl = WalletRepositoryImpl();
 
   Future<List<SendModel>> getFavoriteList() async {
     final Completer<List<SendModel>> completer = Completer();
@@ -62,20 +68,20 @@ class SendUseCase extends BaseUseCase {
           final SendModel model = SendModel(
             publicKey: member.address!,
             favoriteName: member.favoriteName,
-            email: member.email!,
+            email: member.email ?? '',
             favoriteId: member.favoriteId,
-            nickname: member.nickname!,
-            profileImageUrl: member.profileImageUrl!,
+            nickname: member.nickname ?? '',
+            profileImageUrl: member.profileImageUrl ?? '',
             isFavorite: member.favoriteId != null,
-            whereType: WhereFromSelectMemberType.memberSearch,
-            viewType: 3,
+            whereType: WhereFromSelectMemberType.recent,
+            viewType: member.nickname == null && member.favoriteName == null ? 2 : 3,
             idx: index,
           );
           tempList.add(model);
         });
         completer.complete(tempList);
       },
-      errorCallback: (error) => completer.completeError(error['errorMessage']),
+      errorCallback: (error) => completer.completeError(error['message']),
     );
 
     return completer.future;
@@ -105,6 +111,46 @@ class SendUseCase extends BaseUseCase {
     return completer.future;
   }
 
+  Future<List<PlatformUsersModel>> searchNickname({required String nickname, required bool isOverLapCheck}) async {
+    final Completer<List<PlatformUsersModel>> completer = Completer();
+    String? userId = await LocalSaveUseCase().loadUaaId();
+    getNetWorkHelper().syncExecute2<List<PlatformUsersModel>, List<WalletMemberModel>>(
+        (ct) => _uaaAccountRepoImpl.searchNickname(ct, nickname), (ct, platformList) => _favoriteRepositoryImpl.getFavoriteList(ct, userId!), (platformList, favouriteList) {
+      final List<PlatformUsersModel> tempList = [];
+
+      for (PlatformUsersModel platform in platformList) {
+        if (platform.userInfos != null && platform.userInfos!.isNotEmpty) {
+          for (UserModel userInfo in platform.userInfos!) {
+            for (WalletMemberModel item in favouriteList) {
+              if (item.favoriteUserId == userInfo.userId) {
+                userInfo.favoriteId = item.favoriteId!;
+                userInfo.favoriteName = item.favoriteName!;
+              }
+            }
+          }
+        }
+        tempList.add(platform);
+      }
+      completer.complete(platformList);
+    }, errorCallback: (error) => completer.completeError(error['errorMessage']), isOverLapCheck: isOverLapCheck);
+    return completer.future;
+  }
+
+  Future<WalletEntity> getAddress(String userId) {
+    final Completer<WalletEntity> completer = Completer();
+    getNetWorkHelper().execute<WalletEntity>((ct) => _walletRepositoryImpl.getAddress(ct, userId), (wallet) {
+      completer.complete(wallet);
+    }, errorCallback: (error) {
+      if (error['errorMessage'] == null) {
+        completer.completeError(error['message']);
+      } else {
+        completer.completeError(error['errorMessage']);
+      }
+    }, isOverLapCheck: true);
+
+    return completer.future;
+  }
+
   Future<List<SendModel>> selectFavorite(List<SendModel> lists, SendModel item) async {
     final Completer<List<SendModel>> completer = Completer();
 
@@ -116,6 +162,54 @@ class SendUseCase extends BaseUseCase {
         : addFavorite(item.publicKey, _getFavoritesName(item)).then((value) {
             completer.complete(_chgFavoriteList(_chgFavoriteId(lists, value), item));
           }, onError: (message) => completer.completeError(message));
+
+    return completer.future;
+  }
+
+  Future<List<PlatformUsersModel>> selectFavoriteSearch(List<PlatformUsersModel> lists, UserModel item) async {
+    final Completer<List<PlatformUsersModel>> completer = Completer();
+
+    List<PlatformUsersModel> platformList = lists;
+    UserModel user = item;
+
+    ///API 통신 데이터 전송
+    if (item.favoriteId != null) {
+      _removeFavorite(item.favoriteId!).then((value) {
+        List<PlatformUsersModel> tempList = [];
+        for (PlatformUsersModel platform in platformList) {
+          if (platform.userInfos != null && platform.userInfos!.isNotEmpty) {
+            for (UserModel userInfo in platform.userInfos!) {
+              if (user.userId == userInfo.userId) {
+                userInfo.favoriteId = null;
+                userInfo.favoriteName = null;
+              }
+            }
+          }
+          tempList.add(platform);
+        }
+        completer.complete(tempList);
+      }, onError: (message) => completer.completeError(message));
+    } else {
+      getAddress(user.userId.toString()).then((wallet) {
+        addFavorite(wallet.publicKey, user.nickname).then((value) {
+          List<PlatformUsersModel> tempList = [];
+          for (PlatformUsersModel platform in platformList) {
+            if (platform.userInfos != null && platform.userInfos!.isNotEmpty) {
+              for (UserModel userInfo in platform.userInfos!) {
+                if (user.userId == userInfo.userId) {
+                  userInfo.favoriteId = value.favoriteId;
+                  userInfo.favoriteName = value.favoriteName;
+                }
+              }
+            }
+            tempList.add(platform);
+          }
+          completer.complete(tempList);
+        }, onError: (message) => completer.completeError(message));
+      }).catchError((errorMessage) {
+        completer.completeError(errorMessage);
+      });
+    }
 
     return completer.future;
   }

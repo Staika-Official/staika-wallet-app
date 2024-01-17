@@ -20,15 +20,50 @@ class CreationWalletController extends BaseGetXController {
     return [_useCase];
   }
 
-  createWallet() {
-    _useCase.createWallet().then((value) {
-      if (value) {
-        LocalSaveUseCase().saveSignInStep(step: SignInStep.finish);
+  Future<void> createWallet() async {
+    await _useCase.createWallet().then(
+      (value) async {
+        if (value) {
+          // await LocalSaveUseCase().saveSignInStep(step: SignInStep.finish);
+          // Get.offAllNamed(Routes.joinFinish);
+        } else {
+          getNetWorkState().value = NetWorkState.error;
+        }
+      },
+      onError: (message) {
+        sendErrorMessage(message);
+      },
+    );
+  }
+
+  Future<bool> keyIsValid() async {
+    return await _useCase.encryptionIsValid();
+  }
+
+  Future<void> disableWallet() async {
+    await _useCase.disableWallet().then(
+          (_) {},
+          onError: (message) => sendErrorMessage(message),
+        );
+  }
+
+  Future<void> safeCreateWallet(int retryAttempt) async {
+    await createWallet();
+    if (retryAttempt < 3) {
+      if (await keyIsValid()) {
+        await LocalSaveUseCase().saveSignInStep(step: SignInStep.finish);
         Get.offAllNamed(Routes.joinFinish);
       } else {
-        getNetWorkState().value = NetWorkState.error;
+        await disableWallet();
+        if (retryAttempt == 1) {
+          await safeCreateWallet(retryAttempt + 1);
+        } else {
+          getNetWorkState().value = NetWorkState.error;
+        }
       }
-    });
+    } else {
+      getNetWorkState().value = NetWorkState.error;
+    }
   }
 
   void laterReTry() {
@@ -39,8 +74,8 @@ class CreationWalletController extends BaseGetXController {
   }
 
   @override
-  void onReady() {
+  void onReady() async {
     super.onReady();
-    createWallet();
+    await safeCreateWallet(1);
   }
 }

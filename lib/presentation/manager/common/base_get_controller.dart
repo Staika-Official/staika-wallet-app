@@ -12,7 +12,7 @@ import 'package:staika_app/presentation/components/mixin/network_data_helper.dar
 /// Created by Lim JaeHyo
 /// Date: 2022/06/24
 /// Time: 10:50 오전
-abstract class BaseGetXController extends GetxController with NetworkState  {
+abstract class BaseGetXController extends GetxController with NetworkState {
   final List<BaseUseCase> _useCases = [];
   final Rxn<StreamSubscription> _keyboardSubscription = Rxn();
   final Rxn<ScrollController> _listScrollController = Rxn();
@@ -22,34 +22,35 @@ abstract class BaseGetXController extends GetxController with NetworkState  {
 
   List<BaseUseCase> creationUseCase();
 
-  void registerKeyboardSubscription(StreamSubscription subscription){
+  void registerKeyboardSubscription(StreamSubscription subscription) {
     _keyboardSubscription.value = subscription;
   }
 
-  void registerListScrollController(ScrollController scrollController){
+  void registerListScrollController(ScrollController scrollController) {
     _listScrollController.value = scrollController;
   }
-  void addRxItems(List<NotifyManager> item){
+
+  void addRxItems(List<NotifyManager> item) {
     item.map((e) => _rxItems.add(e));
   }
 
-  ScrollController? getScrollController(){
+  ScrollController? getScrollController() {
     return _listScrollController.value;
   }
 
-  void addStreamSubscription(String registerKey, StreamSubscription subscription){
+  void addStreamSubscription(String registerKey, StreamSubscription subscription) {
     if (_streamSubscriptionMap.containsKey(registerKey)) {
       _streamSubscriptionMap[registerKey]!.cancel();
     }
     _streamSubscriptionMap[registerKey] = subscription;
   }
 
-  sendErrorMessage(String message , {ErrorViewType type = ErrorViewType.confirm, String title = ''}){
-    final ErrorMessageEvent event = ErrorMessageEvent(message ,type: type, title: title);
+  sendErrorMessage(String message, {Function()? onConfirm, ErrorViewType type = ErrorViewType.confirm, String title = ''}) {
+    final ErrorMessageEvent event = ErrorMessageEvent(message, onConfirm: onConfirm, type: type, title: title);
     _errorEvent.value = event;
   }
 
-  Rx<ErrorMessageEvent> getErrorMessageEvent(){
+  Rx<ErrorMessageEvent> getErrorMessageEvent() {
     return _errorEvent;
   }
 
@@ -60,7 +61,9 @@ abstract class BaseGetXController extends GetxController with NetworkState  {
     for (var element in _useCases) {
       element.setNetWorkDataHelper(getNetworkDataHelper());
     }
-    addRxItems([_errorEvent,]);
+    addRxItems([
+      _errorEvent,
+    ]);
   }
 
   @override
@@ -72,15 +75,15 @@ abstract class BaseGetXController extends GetxController with NetworkState  {
     _streamSubscriptionMap.forEach((key, value) {
       value.cancel();
     });
-    for (var element in _useCases) {element.onClose();}
+    for (var element in _useCases) {
+      element.onClose();
+    }
     for (var element in _rxItems) {
-      if(!element.subject.isClosed){
+      if (!element.subject.isClosed) {
         element.close();
       }
     }
     _rxItems.clear();
     _useCases.clear();
-
   }
-
 }

@@ -187,7 +187,7 @@ class WithdrawConfirm extends StatelessWidget {
               ),
               onPressed: controller.checkAll.value ? () => showConfirmation() : null,
               child: Text(
-                Lang.current.next,
+                Lang.current.confirm,
                 style: TextStyle(
                   color: controller.checkAll.value ? Colors.white : const Color(0xff737373),
                   fontWeight: FontWeight.w500,

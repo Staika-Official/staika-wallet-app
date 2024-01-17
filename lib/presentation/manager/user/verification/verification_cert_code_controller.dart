@@ -64,8 +64,8 @@ class VerificationCertCodeController extends BaseGetXController {
   void next(successCallback) {
     isFormValid.value = false;
 
-    _verificationCertCodeUseCase.verifyIdentityCode(requestId: _requestId, code: _certCode.value).then((value) {
-      _localSaveUseCase.saveIsCertified(authorities: ['ROLE_CERTIFIED_USER']);
+    _verificationCertCodeUseCase.verifyIdentityCode(requestId: _requestId, code: _certCode.value).then((value) async {
+      await _localSaveUseCase.saveIsCertified(authorities: ['ROLE_CERTIFIED_USER']);
       successCallback();
       Get.until((route) => Get.currentRoute == Routes.verificationTerm);
       RxEventBus.getInstance().postEvent(SelfAuthenticationEvent());

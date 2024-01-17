@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:staika_app/data/models/member_update_model.dart';
+import 'package:staika_app/data/models/platform_users_model.dart';
 import 'package:staika_app/data/models/sign_out_social_model.dart';
 import 'package:staika_app/data/repositories/base_repository_impl.dart';
 import 'package:staika_app/domain/entity/member_user_entity.dart';
@@ -22,6 +23,11 @@ class UaaAccountRepoImpl extends BaseRepository implements UaaAccountRepository 
   }
 
   @override
+  Future<List<PlatformUsersModel>> searchNickname(CancelToken token, String nickname) {
+    return getAPIClient().searchNickname(token, nickname);
+  }
+
+  @override
   Future<MemberUserEntity> updateMemberInfo(CancelToken token, String id, MemberUpdateModel memberUpdateModel) {
     return getAPIClient().updateMemberInfo(token, id, memberUpdateModel);
   }
@@ -37,9 +43,11 @@ class UaaAccountRepoImpl extends BaseRepository implements UaaAccountRepository 
   }
 
   @override
-  Future<void> withdrawAccount(CancelToken token) {
+  Future<void> withdrawAccount(CancelToken token, String userId) {
     final map = queriesMap;
+    map['userId'] = userId;
     map['reason'] = 'APP_WITHDRAW';
-    return getAPIClient().withdrawAccount(token, map);
+    map['clientId'] = 'WALLET';
+    return getAPIClient().withdrawAccount(token, userId, map);
   }
 }

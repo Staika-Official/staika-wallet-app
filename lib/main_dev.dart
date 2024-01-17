@@ -1,7 +1,7 @@
 import 'flavors.dart';
 import 'main.dart' as main_;
 
-void main({isTest = false}) {
+void main() {
   F.appFlavor = Flavor.dev;
-  main_.main(isTest: isTest);
+  main_.main();
 }

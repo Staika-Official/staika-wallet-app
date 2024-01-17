@@ -6,7 +6,7 @@ import 'main.dart' as main_;
 /// Created by Lim JaeHyo
 /// Date: 2022/08/08
 /// Time: 2:06 오후
-void main({isTest = false}) {
+void main() {
   F.appFlavor = Flavor.stage;
-  main_.main(isTest: isTest);
+  main_.main();
 }

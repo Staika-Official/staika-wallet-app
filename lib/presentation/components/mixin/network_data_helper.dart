@@ -3,6 +3,7 @@ import 'dart:collection';
 
 import 'package:dio/dio.dart';
 import 'package:get/get.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:logger/logger.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/response_status.dart';
@@ -56,8 +57,20 @@ class NetworkDataHelper {
     );
   }
 
-  execute<T>(Future<T> Function(CancelToken ct) item, Function(T) data, {bool isOverLapCheck = true, bool isShowProgress = true, Function(Map err)? errorCallback}) {
-    _baseExecute(item, data: data, errorCallback: errorCallback, isShowProgress: isShowProgress, isOverLapCheck: isOverLapCheck);
+  execute<T>(
+    Future<T> Function(CancelToken ct) item,
+    Function(T) data, {
+    bool isOverLapCheck = true,
+    bool isShowProgress = true,
+    Function(Map err)? errorCallback,
+  }) {
+    _baseExecute(
+      item,
+      data: data,
+      errorCallback: errorCallback,
+      isShowProgress: isShowProgress,
+      isOverLapCheck: isOverLapCheck,
+    );
   }
 
   /// ex) helper.syncExecute2<List<AccountInfoEntity>,List<PriceInfoEntity>,List<WalletModel>>((cancelToken) => _getInfo(), (cancelToken, item) {
@@ -73,8 +86,14 @@ class NetworkDataHelper {
   ///       log(item2.toString());
   ///     }
   ///     );
-  syncExecute2<A, B>(Future<A> Function(CancelToken ct) item, Future<B> Function(CancelToken ct, A a) item2, Function(A a, B b) data2,
-      {bool isOverLapCheck = true, bool isShowProgress = true, Function(Map err)? errorCallback}) async {
+  syncExecute2<A, B>(
+    Future<A> Function(CancelToken ct) item,
+    Future<B> Function(CancelToken ct, A a) item2,
+    Function(A a, B b) data2, {
+    bool isOverLapCheck = true,
+    bool isShowProgress = true,
+    Function(Map err)? errorCallback,
+  }) async {
     ///중복 호출 방지용
     _baseExecute(item, item2: item2, data2: data2, errorCallback: errorCallback, isShowProgress: isOverLapCheck, isOverLapCheck: isOverLapCheck);
   }
@@ -89,6 +108,19 @@ class NetworkDataHelper {
     Function(Map error)? errorCallback,
   }) {
     _baseExecute(item, item2: item2, item3: item3, data3: data3, errorCallback: errorCallback, isShowProgress: isOverLapCheck, isOverLapCheck: isOverLapCheck);
+  }
+
+  syncExecute4<A, B, C, D>(
+    Future<A> Function(CancelToken ct) item,
+    Future<B> Function(CancelToken ct, A a) item2,
+    Future<C> Function(CancelToken ct, A a, B b) item3,
+    Future<D> Function(CancelToken ct, A a, B b, C c) item4,
+    Function(A a, B b, C c, D d) data4, {
+    bool isOverLapCheck = true,
+    bool isShowProgress = true,
+    Function(Map error)? errorCallback,
+  }) {
+    _baseExecute(item, item2: item2, item3: item3, item4: item4, data4: data4, errorCallback: errorCallback, isShowProgress: isOverLapCheck, isOverLapCheck: isOverLapCheck);
   }
 
   /// ex)  helper.multiExecute((cancelToken) {
@@ -133,13 +165,15 @@ class NetworkDataHelper {
     });
   }
 
-  _baseExecute<A, B, C>(Future<A> Function(CancelToken ct) item,
+  _baseExecute<A, B, C, D>(Future<A> Function(CancelToken ct) item,
       {Function(A)? data,
       bool isOverLapCheck = true,
       Future<B> Function(CancelToken ct, A a)? item2,
       Function(A a, B b)? data2,
       Future<C> Function(CancelToken ct, A a, B b)? item3,
       Function(A a, B b, C c)? data3,
+      Future<D> Function(CancelToken ct, A a, B b, C c)? item4,
+      Function(A a, B b, C c, D d)? data4,
       bool isShowProgress = true,
       Function(Map err)? errorCallback}) async {
     ///중복 호출 방지용
@@ -165,9 +199,9 @@ class NetworkDataHelper {
         if (data != null) {
           data(tempItem);
         }
-
         return;
       }
+
       cancelToken = _cancelTokenRegister(item2.runtimeType.toString());
       var temp2Item = await item2(cancelToken, tempItem);
       _logger.log(Level.debug, temp2Item);
@@ -176,18 +210,34 @@ class NetworkDataHelper {
         if (isShowProgress) {
           _setState(NetWorkState.completion);
         }
-        data2!(tempItem, temp2Item);
+        if (data2 != null) {
+          data2(tempItem, temp2Item);
+        }
         return;
       }
 
       cancelToken = _cancelTokenRegister(item3.runtimeType.toString());
       var temp3Item = await item3(cancelToken, tempItem, temp2Item);
       _logger.log(Level.debug, temp3Item);
-      data3!(tempItem, temp2Item, temp3Item);
+      _removeCancelToken(item3.runtimeType.toString());
+      if (item4 == null) {
+        if (isShowProgress) {
+          _setState(NetWorkState.completion);
+        }
+        if (data3 != null) {
+          data3(tempItem, temp2Item, temp3Item);
+        }
+        return;
+      }
+
+      cancelToken = _cancelTokenRegister(item4.runtimeType.toString());
+      var temp4Item = await item4(cancelToken, tempItem, temp2Item, temp3Item);
+      _logger.log(Level.debug, temp3Item);
+      _removeCancelToken(item4.runtimeType.toString());
+      data4!(tempItem, temp2Item, temp3Item, temp4Item);
       if (isShowProgress) {
         _setState(NetWorkState.completion);
       }
-      _removeCancelToken(item3.runtimeType.toString());
       _setState(NetWorkState.completion);
     } catch (error, stacktrace) {
       _logger.log(Level.error, error.toString(), error, stacktrace);
@@ -209,7 +259,7 @@ class NetworkDataHelper {
     return cancelToken;
   }
 
-  _errorHandler(Logger logger, Object error, {Function(Map errorResponse)? errorCallback}) {
+  _errorHandler(Logger logger, Object error, {Function(Map errorResponse)? errorCallback}) async {
     switch (error.runtimeType) {
       case DioException:
         final res = (error as DioException).response;
@@ -217,6 +267,9 @@ class NetworkDataHelper {
         if (res?.statusCode == ResponseStatus.reLogin && res?.statusMessage == 'reLogin') {
           final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
           localSaveUseCase.removeAllData();
+          if (await GoogleSignIn().isSignedIn()) {
+            GoogleSignIn().signOut();
+          }
           AuthService.to.signInStep.value = SignInStep.init;
           Get.offAllNamed(Routes.init);
           return;

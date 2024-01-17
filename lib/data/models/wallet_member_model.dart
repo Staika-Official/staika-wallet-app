@@ -4,6 +4,7 @@ part 'wallet_member_model.g.dart';
 
 @JsonSerializable(explicitToJson: true)
 class WalletMemberModel {
+  int? favoriteUserId;
   int? favoriteId;
   String? favoriteName;
   String? address;
@@ -12,6 +13,7 @@ class WalletMemberModel {
   String? profileImageUrl;
 
   WalletMemberModel({
+    this.favoriteUserId,
     this.favoriteId,
     this.favoriteName,
     this.address,

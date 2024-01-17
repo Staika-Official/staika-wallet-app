@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:get/get.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
@@ -20,11 +21,11 @@ class LoginController extends BaseGetXController {
 
   Future<bool> login(SocialType socialType, {bool forceLogin = false}) async {
     final Completer<bool> completer = Completer();
-    useCase.login(socialType, localSaveUseCase, forceLogin).then((loginStatus) {
+    useCase.login(socialType, localSaveUseCase, forceLogin).then((loginStatus) async {
       switch (loginStatus) {
         case LoginStatus.created:
-          localSaveUseCase.saveSocialType(type: socialType);
-          localSaveUseCase.saveSignInStep(step: SignInStep.board);
+          await localSaveUseCase.saveSocialType(type: socialType);
+          await localSaveUseCase.saveSignInStep(step: SignInStep.board);
           Get.offAllNamed(Routes.joinOnboard);
           break;
         case LoginStatus.terminationRequested:
@@ -39,23 +40,23 @@ class LoginController extends BaseGetXController {
           sendErrorMessage(Lang.current.login_failed);
           break;
         case LoginStatus.success:
-          localSaveUseCase.saveSocialType(type: socialType);
-          localSaveUseCase.saveSignInStep(step: SignInStep.complete);
+          await localSaveUseCase.saveSocialType(type: socialType);
+          await localSaveUseCase.saveSignInStep(step: SignInStep.complete);
           if (!forceLogin) {
             Get.offAllNamed(Routes.coinList);
           }
           completer.complete(forceLogin);
-          return;
+          break;
         case LoginStatus.alreadyConnectedDevice:
           completer.complete(true);
-          return;
+          break;
         case LoginStatus.successButNotWallet:
-          localSaveUseCase.saveSocialType(type: socialType);
-          localSaveUseCase.saveSignInStep(step: SignInStep.password);
+          await localSaveUseCase.saveSocialType(type: socialType);
+          await localSaveUseCase.saveSignInStep(step: SignInStep.password);
           Get.offAllNamed(Routes.joinCreationWalletPassword);
           break;
         case LoginStatus.termsNotAgreed:
-          localSaveUseCase.saveSignInStep(step: SignInStep.terms);
+          await localSaveUseCase.saveSignInStep(step: SignInStep.terms);
           Get.offAllNamed(Routes.joinTerms);
           break;
       }
@@ -65,5 +66,11 @@ class LoginController extends BaseGetXController {
     });
 
     return completer.future;
+  }
+
+  void cancelForceLogin() async {
+    if (await GoogleSignIn().isSignedIn()) {
+      GoogleSignIn().signOut();
+    }
   }
 }

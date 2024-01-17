@@ -7,7 +7,7 @@ class AccountActivationRepositoryImpl extends BaseRepository implements AccountA
   BaseUrl baseUrl = BaseUrl.uaa;
 
   @override
-  Future<void> activationAccount(CancelToken cancelToken) {
-    return getAPIClient().activationAccount(cancelToken);
+  Future<void> activationAccount(CancelToken cancelToken, String userId) {
+    return getAPIClient().activationAccount(cancelToken, userId);
   }
 }

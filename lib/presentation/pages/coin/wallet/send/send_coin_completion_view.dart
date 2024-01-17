@@ -164,26 +164,30 @@ class SendCoinCompletionView extends BaseViewWidget<SendCoinCompletionController
             ),
           ),
         ),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
-          width: double.infinity,
-          margin: const EdgeInsets.only(bottom: 20),
-          height: 60,
-          child: ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              foregroundColor: Colors.white,
-              backgroundColor: Colors.black,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
+        Obx(() {
+          return Container(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
+            width: double.infinity,
+            margin: const EdgeInsets.only(bottom: 20),
+            height: 60,
+            child: ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                foregroundColor: Colors.white,
+                backgroundColor: Colors.black,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                elevation: 0,
               ),
-              elevation: 0,
+              onPressed: controller.finishNetwork.isTrue
+                  ? () {
+                      controller.completionButtonClick();
+                    }
+                  : null,
+              child: Text(Lang.current.confirm),
             ),
-            onPressed: () {
-              controller.completionButtonClick();
-            },
-            child: Text(Lang.current.confirm),
-          ),
-        )
+          );
+        })
       ],
     );
   }

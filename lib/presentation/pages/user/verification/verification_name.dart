@@ -71,6 +71,7 @@ class VerificationName extends BaseViewWidget<VerificationNameController> {
                   ),
                   const Divider(
                     height: 12,
+                    color: Colors.transparent,
                   ),
                   Padding(
                     padding: const EdgeInsets.all(8.0),

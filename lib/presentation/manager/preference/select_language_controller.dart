@@ -19,7 +19,7 @@ class SelectLanguageController extends BaseGetXController {
     selectedLanguage.value = locale;
     await Lang.load(locale);
     LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
-    localSaveUseCase.saveLocaleLanguageCode(value: locale.languageCode);
+    await localSaveUseCase.saveLocaleLanguageCode(value: locale.languageCode);
     Get.updateLocale(locale);
   }
 }

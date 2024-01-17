@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/services.dart';
@@ -14,10 +15,11 @@ class WithdrawAccountController extends BaseGetXController {
   final RxList<TokenInfoModel> tokenList = RxList.empty();
   final Rx<List<BoardPostsModel>> withdrawInfoList = Rx([]);
   final RxBool isLoading = RxBool(true);
+  final RxBool isWithdrawable = RxBool(true);
 
-  RxBool get isWithdrawable {
-    return tokenList.every((token) => token.amount == 0).obs;
-  }
+  // RxBool get isWithdrawable {
+  //   return tokenList.every((token) => token.amount == 0).obs;
+  // }
 
   RxBool get checkAll {
     return withdrawInfoList.value.every((term) => term.isChecked == true).obs;
@@ -31,7 +33,7 @@ class WithdrawAccountController extends BaseGetXController {
   @override
   void onInit() async {
     super.onInit();
-    tokenList.addAll(await _withdrawUseCase.getTokenList());
+    // tokenList.addAll(await _withdrawUseCase.getTokenList());
     withdrawInfoList.value = await _withdrawUseCase.getWithdrawInfo();
     isLoading.value = false;
   }
@@ -54,13 +56,26 @@ class WithdrawAccountController extends BaseGetXController {
 
   void withdrawAccount() async {
     _withdrawUseCase.withdrawAccount().then((value) async {
-      final LoginAndOutUseCase useCase = LoginAndOutUseCase();
-      useCase.logout().then((value) {
-        if (value) {
-          AuthService.to.signInStep.value = SignInStep.init;
-          Get.offAllNamed(Routes.init);
+      Get.offAllNamed(Routes.withdrawComplete);
+    }).onError((error, stackTrace) {
+      final errorMap = error as Map;
+      if (errorMap['status'] == 422) {
+        Get.back();
+        sendErrorMessage(errorMap['errorMessage']);
+      }
+    });
+  }
+
+  void logout() {
+    final LoginAndOutUseCase useCase = LoginAndOutUseCase();
+    useCase.logout().then((value) async {
+      if (value) {
+        if (await GoogleSignIn().isSignedIn()) {
+          GoogleSignIn().signOut();
         }
-      });
+        AuthService.to.signInStep.value = SignInStep.init;
+        Get.offAllNamed(Routes.init);
+      }
     });
   }
 }

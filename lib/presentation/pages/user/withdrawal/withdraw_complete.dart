@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/presentation/l10n/l10n.dart';
+import 'package:staika_app/presentation/manager/user/withdraw_account_controller.dart';
 
 class WithdrawComplete extends StatelessWidget {
   const WithdrawComplete({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    WithdrawAccountController controller = Get.put(WithdrawAccountController());
+
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
@@ -63,7 +65,7 @@ class WithdrawComplete extends StatelessWidget {
                       Radius.circular(13),
                     ),
                   ),
-                  onPressed: () => {Get.offAllNamed(Routes.login)},
+                  onPressed: () => controller.logout(),
                   child: Text(
                     Lang.current.confirm,
                     style: const TextStyle(

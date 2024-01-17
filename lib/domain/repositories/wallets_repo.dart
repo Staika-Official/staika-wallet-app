@@ -24,6 +24,10 @@ abstract class SearchMemberRepository {
 abstract class WalletRepository {
   Future<WalletEntity> createWallet(CancelToken token, String userId, WalletKeyPairModel keyPair);
   Future<WalletEntity> getWallet(CancelToken token, String userId);
+  Future<WalletEntity> getAddress(CancelToken token, String userId);
+  Future<void> disableWallet(CancelToken token, String userId);
+  Future<void> createTestWallet(CancelToken token, WalletKeyPairModel keyPair);
+  Future<WalletEntity> getTestWallet(CancelToken token, int id);
 }
 
 abstract class GetTokenRepository {

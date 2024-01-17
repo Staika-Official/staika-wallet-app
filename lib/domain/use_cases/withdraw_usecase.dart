@@ -47,7 +47,12 @@ class WithdrawUseCase extends BaseUseCase {
 
   Future<void> withdrawAccount() async {
     final Completer<void> completer = Completer();
-    getNetWorkHelper().execute((cancelToken) => _accountRepoImpl.withdrawAccount(cancelToken), (result) => completer.complete());
+    final String? userId = await _localSaveUseCase.loadUaaId();
+    getNetWorkHelper().execute((cancelToken) => _accountRepoImpl.withdrawAccount(cancelToken, userId!), (result) {
+      completer.complete();
+    }, errorCallback: (error) {
+      completer.completeError(error);
+    });
     return completer.future;
   }
 }

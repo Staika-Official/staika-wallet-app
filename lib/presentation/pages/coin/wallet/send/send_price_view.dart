@@ -18,7 +18,12 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
   Widget setAppbarTitleChildWidget(SendPriceController? controller) {
     controller!.addStreamSubscription('isTrigger', controller.isTrigger.listen((key) {
       var height = getContext().size!.height * 0.75;
-      showBottom(height: height, contentsWidget: _bottomSheetWidget(height: height));
+      showBottom(
+        height: height,
+        contentsWidget: _bottomSheetWidget(height: height),
+        isDismissible: false,
+        enableDrag: false,
+      );
     }));
     return Obx(() {
       return Column(

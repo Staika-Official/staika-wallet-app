@@ -73,6 +73,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("비밀번호 등록 전에 꼭 확인하세요!"),
         "confirm_password_for_safety": MessageLookupByLibrary.simpleMessage(
             "안전한 지갑 사용을 위해\n이체 비밀번호\n를 한번 확인합니다."),
+        "confirm_recipient":
+            MessageLookupByLibrary.simpleMessage("받는 사람을 확인해주세요"),
         "confirm_transfer_password":
             MessageLookupByLibrary.simpleMessage("이체 비밀번호 확인"),
         "confirmed": MessageLookupByLibrary.simpleMessage("확인했습니다"),
@@ -204,6 +206,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "paste_address": MessageLookupByLibrary.simpleMessage("주소 붙여넣기"),
         "phone_number": MessageLookupByLibrary.simpleMessage("전화번호"),
         "photo_access": MessageLookupByLibrary.simpleMessage("사진 엑세스"),
+        "platform": MessageLookupByLibrary.simpleMessage("서비스"),
         "please_check": MessageLookupByLibrary.simpleMessage("꼭, 확인해주세요!"),
         "please_confirm": MessageLookupByLibrary.simpleMessage("확인해주세요"),
         "please_enter_confirmed": MessageLookupByLibrary.simpleMessage(
@@ -276,6 +279,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "try_again_later":
             MessageLookupByLibrary.simpleMessage("잠시 후 다시 시도해 주세요."),
         "try_later": MessageLookupByLibrary.simpleMessage("나중에 다시하기"),
+        "under_14_not_allowed": MessageLookupByLibrary.simpleMessage(
+            "14세 미만 사용자는 본인인증 서비스를\n이용할 수 없습니다."),
         "update": MessageLookupByLibrary.simpleMessage("업데이트하기"),
         "update_notification": MessageLookupByLibrary.simpleMessage("업데이트 알림"),
         "update_word": MessageLookupByLibrary.simpleMessage("업데이트"),

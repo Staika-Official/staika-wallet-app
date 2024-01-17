@@ -1,25 +1,25 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart' show defaultTargetPlatform, TargetPlatform;
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:staika_app/core/constants/enums.dart';
-import 'package:staika_app/data/repositories/shared_pref.dart';
+import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 
 late AndroidNotificationChannel channel;
 late FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin;
 
 Future<void> initFcm() async {
+  LocalSaveUseCase _localSaveUseCase = LocalSaveUseCase();
   await requestPermission();
 
-  await FirebaseMessaging.instance.getToken().then((value) {
-    if (value != null && value.isNotEmpty) {
-      print('get fcmToken : $value');
-      SharedPref.getInstance().saveData(PrefKey.fcmToken, value);
+  await FirebaseMessaging.instance.getToken().then((fcmToken) async {
+    if (fcmToken != null && fcmToken.isNotEmpty) {
+      print('get fcmToken : $fcmToken');
+      await _localSaveUseCase.saveFcmToken(fcmToken: fcmToken);
     }
   });
 
-  FirebaseMessaging.instance.onTokenRefresh.listen((fcmToken) {
+  FirebaseMessaging.instance.onTokenRefresh.listen((fcmToken) async {
     if (fcmToken.isNotEmpty) {
-      SharedPref.getInstance().saveData(PrefKey.fcmToken, fcmToken);
+      await _localSaveUseCase.saveFcmToken(fcmToken: fcmToken);
     }
     print('refresh fcmToken : $fcmToken');
     // Note: 이 콜백은 매번 앱이 실행되거나 새로운 토큰이 생성되었을 때 실행된다.

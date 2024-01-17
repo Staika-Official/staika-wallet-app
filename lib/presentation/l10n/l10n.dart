@@ -380,6 +380,16 @@ class Lang {
     );
   }
 
+  /// `받는 사람을 확인해주세요`
+  String get confirm_recipient {
+    return Intl.message(
+      '받는 사람을 확인해주세요',
+      name: 'confirm_recipient',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `이체 비밀번호 확인`
   String get confirm_transfer_password {
     return Intl.message(
@@ -1272,6 +1282,16 @@ class Lang {
     );
   }
 
+  /// `서비스`
+  String get platform {
+    return Intl.message(
+      '서비스',
+      name: 'platform',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `꼭, 확인해주세요!`
   String get please_check {
     return Intl.message(
@@ -1777,6 +1797,16 @@ class Lang {
     return Intl.message(
       '나중에 다시하기',
       name: 'try_later',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `14세 미만 사용자는 본인인증 서비스를\n이용할 수 없습니다.`
+  String get under_14_not_allowed {
+    return Intl.message(
+      '14세 미만 사용자는 본인인증 서비스를\n이용할 수 없습니다.',
+      name: 'under_14_not_allowed',
       desc: '',
       args: [],
     );

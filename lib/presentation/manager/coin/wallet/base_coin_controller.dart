@@ -55,7 +55,11 @@ abstract class BaseCoinGetXController extends BaseGetXController {
       case WhereFromSelectMemberType.memberSearch:
         return sendModel.nickname;
       case WhereFromSelectMemberType.recent:
-        return sendModel.favoriteId != null ? sendModel.favoriteName! : sendModel.nickname;
+        return sendModel.favoriteId != null
+            ? sendModel.favoriteName!
+            : sendModel.nickname == ""
+                ? sendModel.publicKey
+                : sendModel.nickname;
       case WhereFromSelectMemberType.favorite:
         return sendModel.favoriteName!;
       case WhereFromSelectMemberType.address:

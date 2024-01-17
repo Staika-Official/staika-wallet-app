@@ -129,7 +129,7 @@ class Preferences extends BaseViewWidget<PreferenceController> {
                     return CircleAvatar(
                       radius: 22.5,
                       backgroundColor: Colors.white,
-                      foregroundImage: controller!.user.value.profileImageUrl.isNotEmpty
+                      foregroundImage: controller!.user.value.profileImageUrl.isNotEmpty && controller!.user.value.profileImageUrl != ''
                           ? CachedNetworkImageProvider(
                               controller.user.value.profileImageUrl,
                             )

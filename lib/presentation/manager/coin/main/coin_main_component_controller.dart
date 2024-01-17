@@ -49,23 +49,6 @@ class CoinComponentController extends BaseCoinGetXController {
     return [_walletsUseCase, _memberUseCase];
   }
 
-  Future<void> getWallets() async {
-    _walletsUseCase.getWalletModels(errorCallback: (error) {
-      if (error['errorMessage'] == Lang.current.no_wallet_error) {
-        _localSaveUseCase.saveSignInStep(step: SignInStep.password);
-        Get.offAllNamed(Routes.joinCreationWalletPassword);
-        return;
-      }
-      print(error);
-      sendErrorMessage(error['errorMessage']);
-    }).then((List<WalletInfoModel>? list) {
-      if (list != null) {
-        walletList.clear();
-        walletList.addAll(list);
-      }
-    });
-  }
-
   @override
   void onInit() async {
     super.onInit();
@@ -80,9 +63,15 @@ class CoinComponentController extends BaseCoinGetXController {
   @override
   void onReady() async {
     super.onReady();
-    getNetworkDataHelper().multiExecute((ct) => [getWallets(), initMemberInfo()], (resultList) {
-      user.value = resultList[1];
-    }, errorCallback: (error) => sendErrorMessage(error['errorMessage']));
+    getNetworkDataHelper().multiExecute(
+        (ct) => [getWallets(), initMemberInfo()],
+        (resultList) {
+          user.value = resultList[1];
+        },
+        isOverLapCheck: false,
+        errorCallback: (error) {
+          sendErrorMessage(error['errorMessage']);
+        });
   }
 
   @override
@@ -92,9 +81,34 @@ class CoinComponentController extends BaseCoinGetXController {
     super.onClose();
   }
 
-  void setSwitchValue(bool value) {
+  Future<void> getWallets() async {
+    _walletsUseCase.getWalletModels(errorCallback: (error) {
+      sendErrorMessage(error['errorMessage']);
+    }).then((List<WalletInfoModel>? list) {
+      if (list != null) {
+        walletList.clear();
+        walletList.addAll(list);
+      }
+    }).catchError((error) async {
+      if (error['errorCode'] == 'NOT_SUPPORT_WALLET') {
+        sendErrorMessage(error['errorMessage']);
+      } else if (error['errorCode'] == 'NOT_FOUND_WALLET') {
+        await _localSaveUseCase.saveSignInStep(step: SignInStep.password);
+        Get.offAllNamed(Routes.joinCreationWalletPassword);
+        return;
+      }
+    });
+  }
+
+  Future<MemberUserModel> initMemberInfo() async {
+    final Completer<MemberUserModel> completer = Completer();
+    _memberUseCase.getMemberUserInfo().then((value) => completer.complete(value), onError: (error) => sendErrorMessage(error));
+    return completer.future;
+  }
+
+  void setSwitchValue(bool value) async {
     appCurrencySetting.value = value ? Currency.krw : Currency.usd;
-    _localSaveUseCase.saveDisplayCurrency(currency: appCurrencySetting.value);
+    await _localSaveUseCase.saveDisplayCurrency(currency: appCurrencySetting.value);
     switchAnimation.value?.reset();
     switchAnimation.value?.forward();
   }
@@ -106,11 +120,5 @@ class CoinComponentController extends BaseCoinGetXController {
     } else {
       Fluttertoast.showToast(msg: Lang.current.locked_up_token_no_detail);
     }
-  }
-
-  Future<MemberUserModel> initMemberInfo() async {
-    final Completer<MemberUserModel> completer = Completer();
-    _memberUseCase.getMemberUserInfo().then((value) => completer.complete(value), onError: (error) => sendErrorMessage(error));
-    return completer.future;
   }
 }

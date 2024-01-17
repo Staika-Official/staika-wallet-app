@@ -18,12 +18,6 @@ class CreationWallet extends BaseViewWidget<CreationWalletController> {
   }
 
   @override
-  showProgressBarUI() {}
-
-  @override
-  void dismissProgressBarUI() {}
-
-  @override
   Widget buildChildWidget(CreationWalletController? controller) {
     return Column(
       children: <Widget>[
@@ -121,7 +115,7 @@ class CreationWallet extends BaseViewWidget<CreationWalletController> {
                               ),
                             ),
                             onPressed: () {
-                              controller!.createWallet();
+                              controller!.safeCreateWallet(1);
                             },
                             child: Text(
                               Lang.current.retry,

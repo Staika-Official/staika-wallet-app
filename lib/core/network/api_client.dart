@@ -90,12 +90,12 @@ class APIClient {
 
         /// 토큰 갱신 API 요청
         final StringBuffer buffer = StringBuffer();
-        refreshDio.post('${BaseUrl.uaa.value}/api/sign-in/token', data: {'clientId': 'WALLET'}).then((value) {
+        refreshDio.post('${BaseUrl.uaa.value}/api/sign-in/token', data: {'clientId': 'WALLET'}).then((value) async {
           final Map<String, dynamic> map = value.data;
           final newAccessToken = map['accessToken'];
           final newRefreshToken = map['refreshToken'];
-          localSaveUseCase.saveAccessToken(accessToken: newAccessToken);
-          localSaveUseCase.saveRefreshToken(refreshToken: newRefreshToken);
+          await localSaveUseCase.saveAccessToken(accessToken: newAccessToken);
+          await localSaveUseCase.saveRefreshToken(refreshToken: newRefreshToken);
 
           /// AccessToken의 만료로 수행하지 못했던 API 요청에 담겼던 AccessToken 갱신
           error.requestOptions.headers['Authorization'] = 'Bearer $newAccessToken';

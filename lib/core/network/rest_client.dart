@@ -5,9 +5,9 @@ import 'package:retrofit/retrofit.dart';
 import 'package:staika_app/data/models/estimated_fee_info_model.dart';
 import 'package:staika_app/data/models/member_update_model.dart';
 import 'package:staika_app/data/models/patch_favorite_model.dart';
+import 'package:staika_app/data/models/platform_users_model.dart';
 import 'package:staika_app/data/models/price_info_model.dart';
 import 'package:staika_app/data/models/send_favorite_model.dart';
-import 'package:staika_app/data/models/send_transfer_model.dart';
 import 'package:staika_app/data/models/sign_in_social_model.dart';
 import 'package:staika_app/data/models/sign_out_social_model.dart';
 import 'package:staika_app/data/models/sign_up_verify_email_model.dart';
@@ -30,8 +30,6 @@ import 'package:staika_app/domain/entity/terms_history_entity.dart';
 import 'package:staika_app/domain/entity/token_entity.dart';
 import 'package:staika_app/domain/entity/uaa_user_entity.dart';
 import 'package:staika_app/domain/entity/wallet_entity.dart';
-import 'package:staika_app/domain/entity/wallet_member_search_entity.dart';
-import 'package:staika_app/domain/entity/wallet_transfer_entity.dart';
 
 part 'rest_client.g.dart';
 
@@ -58,6 +56,25 @@ abstract class RestClient {
   @GET("/api/on-chains/{platform}/wallets/users/{userId}")
   Future<WalletEntity> getWallet(@CancelRequest() CancelToken cancelToken, @Path() String platform, @Path() String userId);
 
+  //지갑주소 검색
+  @GET("/api/on-chains/{platform}/wallets/address")
+  Future<WalletEntity> getAddress(@CancelRequest() CancelToken cancelToken, @Path() String platform, @Query('userId') String userId);
+
+  //지갑 비활성화
+  @PATCH("/api/on-chains/{platform}/wallets/users/{userId}/disable")
+  Future<void> disableWallet(@CancelRequest() CancelToken cancelToken, @Path() String platform, @Path() String userId);
+
+  //테스트 지갑생성
+  @POST("/api/on-chains/test-wallets")
+  @Headers(<String, dynamic>{
+    'Content-Type': 'application/json; charset=utf-8',
+  })
+  Future<WalletEntity> createTestWallet(@CancelRequest() CancelToken cancelToken, @Body() WalletKeyPairModel keyPair);
+
+  //테스트 지갑조회
+  @GET("/api/on-chains/test-wallets/{id}")
+  Future<WalletEntity> getTestWallet(@CancelRequest() CancelToken cancelToken, @Path() int id);
+
   //v2 시세 조회
   @GET("/api/on-chains/quotes/markets/{market}/{platform}")
   Future<List<PriceInfoModel>> getPriceInfoList(@CancelRequest() CancelToken cancelToken, @Path() String market, @Path() String platform);
@@ -71,10 +88,9 @@ abstract class RestClient {
   Future<List<TransactionInfoModel>> getTransactionHistory(
       @CancelRequest() CancelToken cancelToken, @Path() String platform, @Path() String symbol, @Path() String userId, @Query('clientId') String clientId);
 
-  ///회원 검색
-  @Deprecated('do not use')
-  @GET("/api/destination/wallet") //TODO 수정 필요
-  Future<List<WalletMemberEntity>> searchMember(@CancelRequest() CancelToken cancelToken, @Queries() Map<String, dynamic> model);
+  // v2 회원 검색
+  @GET("/api/user-infos/users")
+  Future<List<PlatformUsersModel>> searchNickname(@CancelRequest() CancelToken cancelToken, @Query('nickname') String nickname);
 
   // v2 회원 검색
   @GET("/api/on-chains/{platform}/wallets")
@@ -82,21 +98,12 @@ abstract class RestClient {
       @CancelRequest() CancelToken cancelToken, @Path() String platform, @Query('nickname') String nickname, @Query('page') int page, @Query('size') int size);
 
   ///최근전송 회원 검색
-  @Deprecated('do not use')
-  @GET("/api/destination/recent") //TODO 수정 필요
-  Future<List<WalletMemberEntity>> getRecentMember(@CancelRequest() CancelToken cancelToken);
-
   @GET("/api/on-chains/{platform}/wallets/users/{userId}/recent")
   Future<List<WalletMemberModel>> getRecentUser(@CancelRequest() CancelToken cancelToken, @Path() String platform, @Path() String userId, @Query('page') int page, @Query('size') int size);
 
   ///v2 즐겨찾기 회원 검색
   @GET("/api/favorites/user/{userId}")
   Future<List<WalletMemberModel>> getFavorites(@CancelRequest() CancelToken cancelToken, @Path() String userId);
-
-  ///송금
-  @Deprecated('do not use')
-  @POST("/api/wallet/{wallet}/token/{account}/transfer")
-  Future<WalletTransferEntity> postTransfer(@CancelRequest() CancelToken cancelToken, @Path() String wallet, @Path() String account, @Body() SendTransferModel transferModel);
 
   //v2 송금
   @POST("/api/on-chains/{platform}/tokens/{symbol}/users/{userId}/transfer")
@@ -150,12 +157,12 @@ abstract class RestClient {
   Future<MemberUserEntity> postProfileImage(@CancelRequest() CancelToken cancelToken, @Path() String id, @Part() File profileImage);
 
   /// 1.4 회원 탈퇴
-  @PUT("/api/account/termination")
-  Future<void> withdrawAccount(@CancelRequest() CancelToken cancelToken, @Body() Map<String, dynamic> model);
+  @PUT("/api/account/users/{userId}/termination")
+  Future<void> withdrawAccount(@CancelRequest() CancelToken cancelToken, @Path() String userId, @Body() Map<String, dynamic> model);
 
   /// 1.5 회원 탈퇴 철회
-  @PUT("/api/account/activation")
-  Future<void> activationAccount(@CancelRequest() CancelToken cancelToken);
+  @PUT("/api/account/users/{userId}/activation?clientId=WALLET")
+  Future<void> activationAccount(@CancelRequest() CancelToken cancelToken, @Path() String userId);
 
   ///보드 로드
   @GET("/api/{client}/posts/list")

@@ -73,8 +73,8 @@ class TermsUseCase extends BaseUseCase {
   Future<bool> checkHasWallet(String userId) async {
     Completer<bool> completer = Completer();
     getNetWorkHelper().execute<WalletEntity>((ct) => _walletRepository.getWallet(ct, userId), (WalletEntity model) async {
-      _localSaveUseCase.saveSecretKey(value: model.secretKey);
-      _localSaveUseCase.savePublicKey(value: model.publicKey);
+      await _localSaveUseCase.saveSecretKey(value: model.secretKey);
+      await _localSaveUseCase.savePublicKey(value: model.publicKey);
       completer.complete(true);
     }, errorCallback: (error) {
       completer.complete(false);

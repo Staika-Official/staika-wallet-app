@@ -7,8 +7,8 @@ import 'package:staika_app/data/repositories/shared_pref.dart';
 /// Date: 2022/07/07
 /// Time: 10:10 오전
 class LocalRepository {
-  void sharedPrefSave({required PrefKey key, required value}) {
-    SharedPref.getInstance().saveData(key, value);
+  Future<void> sharedPrefSave({required PrefKey key, required value}) async {
+    await SharedPref.getInstance().saveData(key, value);
   }
 
   Future<String?> sharedPrefLoad({required PrefKey key}) async {
