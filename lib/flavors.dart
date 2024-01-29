@@ -48,6 +48,10 @@ extension FlavorKakaoSdk on Flavor {
 class F {
   static Flavor? appFlavor;
 
+  static bool get isDev {
+    return appFlavor != Flavor.prod;
+  }
+
   static SolanaClient get solanaClient {
     switch (appFlavor) {
       case Flavor.dev:

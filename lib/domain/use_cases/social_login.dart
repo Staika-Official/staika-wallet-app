@@ -4,6 +4,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import 'package:staika_app/core/constants/enums.dart';
+import 'package:staika_app/flavors.dart';
 
 /// app-flutter
 /// Created by Lim JaeHyo
@@ -78,24 +79,36 @@ class TestLoginAndOut implements SocialLoginAndOut {
 class AppleLoginAndOut implements SocialLoginAndOut {
   @override
   Future<String> getToken() async {
-    final appleCredential = await SignInWithApple.getAppleIDCredential(
-      scopes: [
-        AppleIDAuthorizationScopes.email,
-        AppleIDAuthorizationScopes.fullName,
-      ],
-    );
+    try {
+      final appleCredential = await SignInWithApple.getAppleIDCredential(
+        scopes: [
+          AppleIDAuthorizationScopes.email,
+          AppleIDAuthorizationScopes.fullName,
+        ],
+        webAuthenticationOptions: WebAuthenticationOptions(
+          clientId: F.isDev ? 'io.staika.stage' : 'io.staika',
+          redirectUri: Uri.parse(
+            F.isDev ? 'https://api.stage.staika.io/services/uaa/api/callbacks/WALLET/sign-in/apple' : 'https://api.staika.io/services/uaa/api/callbacks/WALLET/sign-in/apple',
+          ),
+        ),
+      );
 
-    final credential = OAuthProvider("apple.com").credential(
-      accessToken: appleCredential.authorizationCode,
-      idToken: appleCredential.identityToken,
-    );
+      final credential = OAuthProvider("apple.com").credential(
+        accessToken: appleCredential.authorizationCode,
+        idToken: appleCredential.identityToken,
+      );
 
-    await FirebaseAuth.instance.signInWithCredential(credential);
-    return appleCredential.authorizationCode;
+      await FirebaseAuth.instance.signInWithCredential(credential);
+      return credential.accessToken!;
+    } catch (e) {
+      print(e);
+      return '';
+    }
   }
 
   @override
   logout() {
+    FirebaseAuth.instance.signOut();
     return Future.value();
   }
 }
