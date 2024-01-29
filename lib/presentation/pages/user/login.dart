@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -68,26 +66,25 @@ class Login extends BaseViewWidget<LoginController> {
                   children: [
                     Padding(
                       padding: const EdgeInsets.only(top: 16),
-                      child: Visibility(
-                        visible: Platform.isIOS,
-                        child: LoginButton(
-                            key: const Key(TestNameKey.appleLogin),
-                            type: SocialType.apple,
-                            onTap: () {
-                              _login(SocialType.apple);
-                              // controller!.login(SocialType.APPLE);
-                            }),
+                      child: LoginButton(
+                        key: const Key(TestNameKey.appleLogin),
+                        type: SocialType.apple,
+                        onTap: () {
+                          _login(SocialType.apple);
+                          // controller!.login(SocialType.APPLE);
+                        },
                       ),
                     ),
                     Padding(
                       padding: const EdgeInsets.only(top: 16, bottom: 20),
                       child: LoginButton(
-                          key: const Key(TestNameKey.googleLogin),
-                          type: SocialType.google,
-                          onTap: () {
-                            _login(SocialType.google);
-                            // controller!.login(SocialType.GOOGLE);
-                          }),
+                        key: const Key(TestNameKey.googleLogin),
+                        type: SocialType.google,
+                        onTap: () {
+                          _login(SocialType.google);
+                          // controller!.login(SocialType.GOOGLE);
+                        },
+                      ),
                     ),
                   ],
                 ),
