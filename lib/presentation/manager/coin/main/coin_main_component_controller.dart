@@ -88,6 +88,8 @@ class CoinComponentController extends BaseCoinGetXController {
       if (list != null) {
         walletList.clear();
         walletList.addAll(list);
+      } else {
+        Get.offAllNamed(Routes.verificationSecretKey);
       }
     }).catchError((error) async {
       if (error['errorCode'] == 'NOT_SUPPORT_WALLET') {

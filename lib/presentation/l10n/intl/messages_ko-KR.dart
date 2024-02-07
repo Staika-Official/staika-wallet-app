@@ -72,7 +72,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "confirm_password_before_create":
             MessageLookupByLibrary.simpleMessage("비밀번호 등록 전에 꼭 확인하세요!"),
         "confirm_password_for_safety": MessageLookupByLibrary.simpleMessage(
-            "안전한 지갑 사용을 위해\n이체 비밀번호\n를 한번 확인합니다."),
+            "안전한 지갑 사용을 위해\n이체 비밀번호\n를 확인합니다."),
         "confirm_recipient":
             MessageLookupByLibrary.simpleMessage("받는 사람을 확인해주세요"),
         "confirm_transfer_password":
@@ -137,11 +137,17 @@ class MessageLookup extends MessageLookupByLibrary {
         "in_use": MessageLookupByLibrary.simpleMessage("사용중"),
         "incorrect_password":
             MessageLookupByLibrary.simpleMessage("비밀번호가 틀렸습니다."),
+        "incorrect_password_reenter":
+            MessageLookupByLibrary.simpleMessage("이체 비밀번호가 틀렸습니다. \n재입력해주세요."),
         "insufficient_char":
             MessageLookupByLibrary.simpleMessage("3자 이상 입력해주세요."),
         "insufficient_fee":
             MessageLookupByLibrary.simpleMessage("수수료 부족으로 진행할 수 없습니다. "),
         "key_copied": MessageLookupByLibrary.simpleMessage("복사했습니다."),
+        "key_malformed": MessageLookupByLibrary.simpleMessage(
+            "지갑 비공개키가 손상되어 계좌 지갑을  재발행해야 합니다. "),
+        "key_verified": MessageLookupByLibrary.simpleMessage(
+            "이체 비밀번호가 정상 인증되었습니다.\n안전하게 지갑을 이용하실 수 있습니다."),
         "later": MessageLookupByLibrary.simpleMessage("나중에"),
         "locked_up_token_no_detail":
             MessageLookupByLibrary.simpleMessage("토큰 락업은 상세 정보를 제공하지 않습니다."),
@@ -164,6 +170,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "코인을 보내기 위해서는\n본인인증이 필요하여\n인증페이지로 이동합니다."),
         "name": MessageLookupByLibrary.simpleMessage("이름"),
         "nationality": MessageLookupByLibrary.simpleMessage("국적"),
+        "need_to_recreate_wallet": MessageLookupByLibrary.simpleMessage(
+            "기존 지갑의 잔액은 안전하게 보관 후\n새 지갑으로 이체될 예정입니다. \n확인을 누르시면 새 지갑 발행을 하실 수 있습니다."),
         "need_update": MessageLookupByLibrary.simpleMessage("업데이트가 필요합니다."),
         "need_update_desc": MessageLookupByLibrary.simpleMessage(
             "앱을 원활하게 사용하기 위해서\n업데이트가 필요합니다."),
@@ -298,6 +306,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("본인인증에 필요한\n정보를 입력해주세요."),
         "verification_expired":
             MessageLookupByLibrary.simpleMessage("인증번호가 만료 되었습니다. 다시 시도해 주세요."),
+        "verification_needed_before_use": MessageLookupByLibrary.simpleMessage(
+            "비밀번호 확인 후 지갑 이용을 하실 수 있으니 사용자 여러분의 이해 부탁드립니다."),
         "verification_terms_title":
             MessageLookupByLibrary.simpleMessage("본인인증에 필요합니다."),
         "version_info": MessageLookupByLibrary.simpleMessage("버전정보"),

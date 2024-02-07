@@ -39,6 +39,7 @@ import 'package:staika_app/presentation/pages/user/verification/verification_com
 import 'package:staika_app/presentation/pages/user/verification/verification_detail.dart';
 import 'package:staika_app/presentation/pages/user/verification/verification_mobile.dart';
 import 'package:staika_app/presentation/pages/user/verification/verification_name.dart';
+import 'package:staika_app/presentation/pages/user/verification/verification_secret_key.dart';
 import 'package:staika_app/presentation/pages/user/verification/verification_terms.dart';
 import 'package:staika_app/presentation/pages/user/withdrawal/withdraw_account.dart';
 import 'package:staika_app/presentation/pages/user/withdrawal/withdraw_complete.dart';
@@ -59,6 +60,7 @@ class Routes {
   static const String verificationMobile = '/verification/mobile';
   static const String verificationCertCode = '/verification/cert-code';
   static const String verificationComplete = '/verification/complete';
+  static const String verificationSecretKey = '/verification/secret-key';
   static const String event = '/event';
   static const String eventDetail = '/event-detail';
   static const String eventInvitation = '/event-invitation';
@@ -111,6 +113,7 @@ class Routes {
     GetPage(name: Routes.verificationMobile, page: () => _flavorBanner(child: VerificationMobile(), show: getShowPage())),
     GetPage(name: Routes.verificationCertCode, page: () => _flavorBanner(child: VerificationCertCode(), show: getShowPage())),
     GetPage(name: Routes.verificationComplete, page: () => _flavorBanner(child: const VerificationComplete(), show: getShowPage())),
+    GetPage(name: Routes.verificationSecretKey, page: () => _flavorBanner(child: VerificationSecretKey(), show: getShowPage())),
     GetPage(name: Routes.eventDetail, page: () => _flavorBanner(child: const EventDetail(), show: getShowPage())),
     GetPage(name: Routes.eventInvitation, page: () => _flavorBanner(child: const EventInvitation(), show: getShowPage())),
     GetPage(name: Routes.preferences, page: () => _flavorBanner(child: Preferences(), show: getShowPage())),

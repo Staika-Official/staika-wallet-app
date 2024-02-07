@@ -131,18 +131,7 @@ class LoginAndOutUseCase extends BaseUseCase {
             if (!agreedToTerms) {
               loginStatus = LoginStatus.termsNotAgreed;
             } else {
-              getNetWorkHelper().execute<WalletEntity>((ct) => _walletRepository.getWallet(ct, userEntity.id.toString()), (WalletEntity model) async {
-                await localSaveUseCase.saveSecretKey(value: model.secretKey);
-                await localSaveUseCase.savePublicKey(value: model.publicKey);
-
-                loginStatus = (LoginStatus.success);
-              }, errorCallback: (error) {
-                if (error['errorCode'] == 'NOT_FOUND_WALLET') {
-                  loginStatus = LoginStatus.successButNotWallet;
-                } else {
-                  loginStatus = LoginStatus.failed;
-                }
-              });
+              loginStatus = await getWalletStatus(localSaveUseCase, userEntity);
             }
           }
         }
@@ -156,7 +145,32 @@ class LoginAndOutUseCase extends BaseUseCase {
         completer.complete(loginStatus);
       });
     }
+    return completer.future;
+  }
 
+  Future<LoginStatus> getWalletStatus(LocalSaveUseCase localSaveUseCase, UserEntity userEntity) {
+    Completer<LoginStatus> completer = Completer();
+    LoginStatus status = LoginStatus.success;
+    getNetWorkHelper().execute<WalletEntity>((ct) async => await _walletRepository.getWallet(ct, userEntity.id.toString()), (WalletEntity model) async {
+      await localSaveUseCase.saveSecretKey(value: model.secretKey);
+      await localSaveUseCase.saveSecretKey(value: model.secretKey);
+
+      if (model.verified) {
+        status = LoginStatus.success;
+      } else {
+        print(LoginStatus.walletNeedToBeVerified.name);
+        status = LoginStatus.walletNeedToBeVerified;
+      }
+      completer.complete(status);
+    }, errorCallback: (error) {
+      if (error['errorCode'] == 'NOT_FOUND_WALLET') {
+        status = LoginStatus.successButNotWallet;
+      } else {
+        status = LoginStatus.failed;
+      }
+
+      completer.complete(status);
+    });
     return completer.future;
   }
 

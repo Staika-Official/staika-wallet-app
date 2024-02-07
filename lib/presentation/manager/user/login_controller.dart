@@ -59,6 +59,11 @@ class LoginController extends BaseGetXController {
           await localSaveUseCase.saveSignInStep(step: SignInStep.terms);
           Get.offAllNamed(Routes.joinTerms);
           break;
+        case LoginStatus.walletNeedToBeVerified:
+          await localSaveUseCase.saveSocialType(type: socialType);
+          await localSaveUseCase.saveSignInStep(step: SignInStep.keyVerification);
+          Get.offAllNamed(Routes.verificationSecretKey);
+          break;
       }
       if (!completer.isCompleted) completer.complete(false);
     }, onError: (error) {

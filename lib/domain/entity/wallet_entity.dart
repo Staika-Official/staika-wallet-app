@@ -14,6 +14,7 @@ class WalletEntity with _$WalletEntity {
     @Default('') String publicKey,
     @Default('') String secretKey,
     @Default('') String explorerUrl,
+    @Default(false) bool verified,
   }) = _WalletEntity;
 
   factory WalletEntity.fromJson(Map<String, Object?> json) => _$WalletEntityFromJson(json);

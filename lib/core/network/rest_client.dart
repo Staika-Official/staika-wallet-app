@@ -64,12 +64,16 @@ abstract class RestClient {
   @PATCH("/api/on-chains/{platform}/wallets/users/{userId}/disable")
   Future<void> disableWallet(@CancelRequest() CancelToken cancelToken, @Path() String platform, @Path() String userId);
 
+  //지갑 인증
+  @PATCH("/api/on-chains/{platform}/wallets/users/{userId}/verify")
+  Future<void> verifyWallet(@CancelRequest() CancelToken cancelToken, @Path() String platform, @Path() String userId);
+
   //테스트 지갑생성
   @POST("/api/on-chains/test-wallets")
   @Headers(<String, dynamic>{
     'Content-Type': 'application/json; charset=utf-8',
   })
-  Future<WalletEntity> createTestWallet(@CancelRequest() CancelToken cancelToken, @Body() WalletKeyPairModel keyPair);
+  Future<void> createTestWallet(@CancelRequest() CancelToken cancelToken, @Body() WalletKeyPairModel keyPair);
 
   //테스트 지갑조회
   @GET("/api/on-chains/test-wallets/{id}")

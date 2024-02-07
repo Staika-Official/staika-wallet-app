@@ -119,7 +119,11 @@ class CreationWalletPasswordUseCase extends BaseUseCase {
     String? userId = await _localSaveUseCase.loadUaaId();
     getNetWorkHelper().execute<WalletEntity>((ct) => _walletRepository.getWallet(ct, userId!), (WalletEntity model) async {
       await _localSaveUseCase.saveSignInStep(step: SignInStep.init);
-      completer.complete(true);
+      if (model.verified) {
+        completer.complete(true);
+      } else {
+        completer.complete(false);
+      }
     }, errorCallback: (error) {
       completer.completeError(error);
     });

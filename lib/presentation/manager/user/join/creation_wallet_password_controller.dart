@@ -37,8 +37,10 @@ class CreationWalletPasswordController extends BaseGetXController {
           errorMsg.value = event;
         }));
 
-    await _useCase.checkWallet().then((_) {
-      Get.offAllNamed(Routes.coinList);
+    await _useCase.checkWallet().then((isVerified) {
+      if (isVerified) {
+        Get.offAllNamed(Routes.coinList);
+      }
     }).onError((error, stackTrace) async {
       Map<String, dynamic> e = error as Map<String, dynamic>;
       if (e['errorCode'] == 'NOT_SUPPORT_WALLET') {

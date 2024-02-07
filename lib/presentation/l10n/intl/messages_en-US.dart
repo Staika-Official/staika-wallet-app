@@ -148,11 +148,17 @@ class MessageLookup extends MessageLookupByLibrary {
         "in_use": MessageLookupByLibrary.simpleMessage("In use"),
         "incorrect_password":
             MessageLookupByLibrary.simpleMessage("Password is incorrect"),
+        "incorrect_password_reenter": MessageLookupByLibrary.simpleMessage(
+            "The transfer password is incorrect.\nPlease re-enter."),
         "insufficient_char": MessageLookupByLibrary.simpleMessage(
             "Please enter at least 3 characters."),
         "insufficient_fee": MessageLookupByLibrary.simpleMessage(
             "Insufficient fees. Cannot proceed."),
         "key_copied": MessageLookupByLibrary.simpleMessage("Copied"),
+        "key_malformed": MessageLookupByLibrary.simpleMessage(
+            "The wallet private key has been damaged and the account wallet needs to be reissued."),
+        "key_verified": MessageLookupByLibrary.simpleMessage(
+            "The transfer password has been successfully verified.\nYou can use your wallet safely."),
         "later": MessageLookupByLibrary.simpleMessage("Later"),
         "locked_up_token_no_detail": MessageLookupByLibrary.simpleMessage(
             "Token lockup does not provide detailed information."),
@@ -178,6 +184,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "Verification is required to send coins. Redirecting to the verification page."),
         "name": MessageLookupByLibrary.simpleMessage("Name"),
         "nationality": MessageLookupByLibrary.simpleMessage("Nationality"),
+        "need_to_recreate_wallet": MessageLookupByLibrary.simpleMessage(
+            "After storing the balance of the existing wallet safely,\nIt will be transferred to your new wallet.\nClick OK to issue a new wallet."),
         "need_update":
             MessageLookupByLibrary.simpleMessage("Update is needed."),
         "need_update_desc": MessageLookupByLibrary.simpleMessage(
@@ -335,6 +343,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "Please Enter Required\nInfomation For Verification"),
         "verification_expired": MessageLookupByLibrary.simpleMessage(
             "The verification code has expired. Please try again."),
+        "verification_needed_before_use": MessageLookupByLibrary.simpleMessage(
+            "You can use your wallet after confirming your password. We ask for your understanding."),
         "verification_terms_title":
             MessageLookupByLibrary.simpleMessage("Need For Verification"),
         "version_info":
