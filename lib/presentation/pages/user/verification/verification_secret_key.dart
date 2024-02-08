@@ -1,14 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/user/verification/verification_secret_key_controller.dart';
 
-import '../../../../domain/use_cases/verificaion_secret_key_usecase.dart';
-
 class VerificationSecretKey extends BaseViewWidget<VerificationSecretKeyController> {
-  VerificationSecretKey({Key? key}) : super(key: key, controller: VerificationSecretKeyController());
+  VerificationSecretKey({Key? key}) : super(key: key, controller: VerificationSecretKeyController(), resizeToAvoidBottomInset: false);
 
   @override
   bool setIsLeadingShow({bool isLeadingShow = true}) {
@@ -20,6 +17,7 @@ class VerificationSecretKey extends BaseViewWidget<VerificationSecretKeyControll
     return GestureDetector(
       onTap: FocusScope.of(getContext()).unfocus,
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
@@ -34,14 +32,14 @@ class VerificationSecretKey extends BaseViewWidget<VerificationSecretKeyControll
                 ),
                 children: [
                   TextSpan(
-                    text: '${Lang.current.confirm_password_for_safety.split('\n')[0]}\n',
+                    text: '${Lang.current.verification_needed_title.split('\n')[0]}\n',
                   ),
                   TextSpan(
-                    text: Lang.current.confirm_password_for_safety.split('\n')[1],
+                    text: Lang.current.verification_needed_title.split('\n')[1],
                     style: const TextStyle(color: Color(0xFFF97330)),
                   ),
                   TextSpan(
-                    text: ' ${Lang.current.confirm_password_for_safety.split('\n')[2]}',
+                    text: ' ${Lang.current.verification_needed_title.split('\n')[2]}',
                   ),
                 ],
               ),
@@ -73,6 +71,7 @@ class VerificationSecretKey extends BaseViewWidget<VerificationSecretKeyControll
                       ),
                     ),
                     onChanged: (password) => controller!.updatePassword(password),
+                    onSubmitted: (value) => controller!.nextStep(),
                   ),
                   // Positioned(
                   //   right: -10,
@@ -112,23 +111,5 @@ class VerificationSecretKey extends BaseViewWidget<VerificationSecretKeyControll
         ],
       ),
     );
-  }
-
-  Widget validatePassword(FormStatus status) {
-    return Visibility(
-      visible: status != FormStatus.empty,
-      child: Padding(
-        padding: const EdgeInsets.only(right: 15),
-        child: status == FormStatus.insufficient ? failedSVG() : confirmedSVG(),
-      ),
-    );
-  }
-
-  Widget confirmedSVG() {
-    return SvgPicture.asset('assets/images/icons/icon_password_text_confirmed.svg');
-  }
-
-  Widget failedSVG() {
-    return SvgPicture.asset('assets/images/icons/icon_password_text_failed.svg');
   }
 }

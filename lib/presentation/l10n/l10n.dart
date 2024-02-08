@@ -1952,6 +1952,16 @@ class Lang {
     );
   }
 
+  /// `이전 계좌의 잔액을 새로운 계좌로 최대한  빨리 이체를 진행하겠습니다. \n이체가 완료되면 앱 푸시 알림으로 알려 드리겠습니다.\n이용에 불편을 드려 죄송합니다.`
+  String get verification_completed_desc {
+    return Intl.message(
+      '이전 계좌의 잔액을 새로운 계좌로 최대한  빨리 이체를 진행하겠습니다. \n이체가 완료되면 앱 푸시 알림으로 알려 드리겠습니다.\n이용에 불편을 드려 죄송합니다.',
+      name: 'verification_completed_desc',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `본인인증에 필요한\n정보를 입력해주세요.`
   String get verification_detail_title {
     return Intl.message(
@@ -1977,6 +1987,16 @@ class Lang {
     return Intl.message(
       '비밀번호 확인 후 지갑 이용을 하실 수 있으니 사용자 여러분의 이해 부탁드립니다.',
       name: 'verification_needed_before_use',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `안전한 지갑 서비스 사용을 위해\n이체 비밀번호\n를 확인합니다.`
+  String get verification_needed_title {
+    return Intl.message(
+      '안전한 지갑 서비스 사용을 위해\n이체 비밀번호\n를 확인합니다.',
+      name: 'verification_needed_title',
       desc: '',
       args: [],
     );
@@ -2017,6 +2037,16 @@ class Lang {
     return Intl.message(
       '지갑 주소',
       name: 'wallet_address',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `지갑 개설이 완료되었습니다.`
+  String get wallet_created {
+    return Intl.message(
+      '지갑 개설이 완료되었습니다.',
+      name: 'wallet_created',
       desc: '',
       args: [],
     );

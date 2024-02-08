@@ -382,6 +382,8 @@
   "@verification_code_sent_again": {},
   "verification_completed": "Verification completed",
   "@verification_completed": {},
+  "verification_completed_desc": "We will transfer the balance from your old wallet to your new wallet as soon as possible.\nOnce the transfer is complete, you will be notified by app push notification.\nWe apologize for the inconvenience.",
+  "@verification_completed_desc": {},
   "verification_detail_title": "Please Enter Required\nInfomation For Verification",
   "@verification_detail_title": {
     "description": "본인인증 이름 입력 페이지 제목"
@@ -390,6 +392,8 @@
   "@verification_expired": {},
   "verification_needed_before_use": "You can use your wallet after confirming your password. We ask for your understanding.",
   "@verification_needed_before_use": {},
+  "verification_needed_title": "For the security of your wallet, \ntransfer password \nneeds to be verified.",
+  "@verification_needed_title": {},
   "verification_terms_title": "Need For Verification",
   "@verification_terms_title": {
     "description": "본인인증 약관창 제목"
@@ -400,6 +404,8 @@
   "@wait_a_moment": {},
   "wallet_address": "Wallet address",
   "@wallet_address": {},
+  "wallet_created": "Wallet has been created.",
+  "@wallet_created": {},
   "wallet_need_to_be_empty": "All coins must be used\nbefore proceeding to withdraw",
   "@wallet_need_to_be_empty": {},
   "wallet_no_save_password": "Staika Wallet does not store your password,\nso password recovery is not possible.\nPlease make sure to keep your\nset password securely.",

@@ -152,7 +152,7 @@ class LoginAndOutUseCase extends BaseUseCase {
     Completer<LoginStatus> completer = Completer();
     LoginStatus status = LoginStatus.success;
     getNetWorkHelper().execute<WalletEntity>((ct) async => await _walletRepository.getWallet(ct, userEntity.id.toString()), (WalletEntity model) async {
-      await localSaveUseCase.saveSecretKey(value: model.secretKey);
+      await localSaveUseCase.savePublicKey(value: model.publicKey);
       await localSaveUseCase.saveSecretKey(value: model.secretKey);
 
       if (model.verified) {

@@ -339,12 +339,16 @@ class MessageLookup extends MessageLookupByLibrary {
             "The verification code has been resent."),
         "verification_completed":
             MessageLookupByLibrary.simpleMessage("Verification completed"),
+        "verification_completed_desc": MessageLookupByLibrary.simpleMessage(
+            "We will transfer the balance from your old wallet to your new wallet as soon as possible.\nOnce the transfer is complete, you will be notified by app push notification.\nWe apologize for the inconvenience."),
         "verification_detail_title": MessageLookupByLibrary.simpleMessage(
             "Please Enter Required\nInfomation For Verification"),
         "verification_expired": MessageLookupByLibrary.simpleMessage(
             "The verification code has expired. Please try again."),
         "verification_needed_before_use": MessageLookupByLibrary.simpleMessage(
             "You can use your wallet after confirming your password. We ask for your understanding."),
+        "verification_needed_title": MessageLookupByLibrary.simpleMessage(
+            "For the security of your wallet, \ntransfer password \nneeds to be verified."),
         "verification_terms_title":
             MessageLookupByLibrary.simpleMessage("Need For Verification"),
         "version_info":
@@ -353,6 +357,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Please wait a moment!"),
         "wallet_address":
             MessageLookupByLibrary.simpleMessage("Wallet address"),
+        "wallet_created":
+            MessageLookupByLibrary.simpleMessage("Wallet has been created."),
         "wallet_need_to_be_empty": MessageLookupByLibrary.simpleMessage(
             "All coins must be used\nbefore proceeding to withdraw"),
         "wallet_no_save_password": MessageLookupByLibrary.simpleMessage(

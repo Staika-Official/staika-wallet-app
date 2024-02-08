@@ -14,10 +14,23 @@ import 'package:staika_app/presentation/manager/common/base_get_controller.dart'
 ///
 class CreationWalletController extends BaseGetXController {
   final CreationWalletUseCase _useCase = CreationWalletUseCase();
+  final RxBool isInVerificationStep = false.obs;
 
   @override
   List<BaseUseCase> creationUseCase() {
     return [_useCase];
+  }
+
+  @override
+  void onInit() {
+    super.onInit();
+    isInVerificationStep.value = Get.arguments['inVerification'] ?? false;
+  }
+
+  @override
+  void onReady() async {
+    super.onReady();
+    await safeCreateWallet(1);
   }
 
   Future<void> createWallet() async {
@@ -52,7 +65,7 @@ class CreationWalletController extends BaseGetXController {
     if (retryAttempt < 3) {
       if (await keyIsValid()) {
         await LocalSaveUseCase().saveSignInStep(step: SignInStep.finish);
-        Get.offAllNamed(Routes.joinFinish);
+        Get.offAllNamed(Routes.joinFinish, arguments: {'inVerification': isInVerificationStep.value});
       } else {
         await disableWallet();
         if (retryAttempt == 1) {
@@ -71,11 +84,5 @@ class CreationWalletController extends BaseGetXController {
     localSaveUseCase.removeAllData();
     AuthService.to.signInStep.value = SignInStep.init;
     Get.offAllNamed(Routes.init);
-  }
-
-  @override
-  void onReady() async {
-    super.onReady();
-    await safeCreateWallet(1);
   }
 }

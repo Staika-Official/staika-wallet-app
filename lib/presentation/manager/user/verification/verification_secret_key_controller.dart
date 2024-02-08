@@ -63,11 +63,9 @@ class VerificationSecretKeyController extends BaseGetXController {
         _showBottom(encryptionState, title: Lang.current.key_verified, callback: () => requestPatchVerification());
         break;
       case EncryptionState.incorrectPassword:
-        print('incorrectPassword');
         _showBottom(encryptionState, title: Lang.current.incorrect_password_reenter, callback: () => Get.back());
         break;
       case EncryptionState.malformed:
-        print('need new wallet');
         _showBottom(encryptionState, title: Lang.current.key_malformed, desc: Lang.current.need_to_recreate_wallet, callback: () async {
           await _localSaveUseCase.saveSignInStep(step: SignInStep.password);
           Get.offAllNamed(Routes.joinCreationWalletPassword);
@@ -78,7 +76,8 @@ class VerificationSecretKeyController extends BaseGetXController {
 
   Future<void> requestPatchVerification() async {
     await _useCase.verifyWallet().then(
-      (_) {
+      (_) async {
+        await _localSaveUseCase.saveSignInStep(step: SignInStep.complete);
         Get.offAllNamed(Routes.coinList);
       },
       onError: (message) => sendErrorMessage(message),

@@ -302,17 +302,23 @@ class MessageLookup extends MessageLookupByLibrary {
         "verification_code_sent_again":
             MessageLookupByLibrary.simpleMessage("인증코드가 재전송 되었습니다."),
         "verification_completed": MessageLookupByLibrary.simpleMessage("인증 완료"),
+        "verification_completed_desc": MessageLookupByLibrary.simpleMessage(
+            "이전 계좌의 잔액을 새로운 계좌로 최대한  빨리 이체를 진행하겠습니다. \n이체가 완료되면 앱 푸시 알림으로 알려 드리겠습니다.\n이용에 불편을 드려 죄송합니다."),
         "verification_detail_title":
             MessageLookupByLibrary.simpleMessage("본인인증에 필요한\n정보를 입력해주세요."),
         "verification_expired":
             MessageLookupByLibrary.simpleMessage("인증번호가 만료 되었습니다. 다시 시도해 주세요."),
         "verification_needed_before_use": MessageLookupByLibrary.simpleMessage(
             "비밀번호 확인 후 지갑 이용을 하실 수 있으니 사용자 여러분의 이해 부탁드립니다."),
+        "verification_needed_title": MessageLookupByLibrary.simpleMessage(
+            "안전한 지갑 서비스 사용을 위해\n이체 비밀번호\n를 확인합니다."),
         "verification_terms_title":
             MessageLookupByLibrary.simpleMessage("본인인증에 필요합니다."),
         "version_info": MessageLookupByLibrary.simpleMessage("버전정보"),
         "wait_a_moment": MessageLookupByLibrary.simpleMessage("잠시만 기다려 주세요!"),
         "wallet_address": MessageLookupByLibrary.simpleMessage("지갑 주소"),
+        "wallet_created":
+            MessageLookupByLibrary.simpleMessage("지갑 개설이 완료되었습니다."),
         "wallet_need_to_be_empty": MessageLookupByLibrary.simpleMessage(
             "가지고 계신 코인을\n모두 소진한 후 탈퇴가 가능합니다."),
         "wallet_no_save_password": MessageLookupByLibrary.simpleMessage(

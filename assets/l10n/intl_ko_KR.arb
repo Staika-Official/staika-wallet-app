@@ -382,6 +382,8 @@
   "@verification_code_sent_again": {},
   "verification_completed": "인증 완료",
   "@verification_completed": {},
+  "verification_completed_desc": "이전 계좌의 잔액을 새로운 계좌로 최대한  빨리 이체를 진행하겠습니다. \n이체가 완료되면 앱 푸시 알림으로 알려 드리겠습니다.\n이용에 불편을 드려 죄송합니다.",
+  "@verification_completed_desc": {},
   "verification_detail_title": "본인인증에 필요한\n정보를 입력해주세요.",
   "@verification_detail_title": {
     "description": "본인인증 이름 입력 페이지 제목"
@@ -390,6 +392,8 @@
   "@verification_expired": {},
   "verification_needed_before_use": "비밀번호 확인 후 지갑 이용을 하실 수 있으니 사용자 여러분의 이해 부탁드립니다.",
   "@verification_needed_before_use": {},
+  "verification_needed_title": "안전한 지갑 서비스 사용을 위해\n이체 비밀번호\n를 확인합니다.",
+  "@verification_needed_title": {},
   "verification_terms_title": "본인인증에 필요합니다.",
   "@verification_terms_title": {
     "description": "본인인증 약관창 제목"
@@ -400,6 +404,8 @@
   "@wait_a_moment": {},
   "wallet_address": "지갑 주소",
   "@wallet_address": {},
+  "wallet_created": "지갑 개설이 완료되었습니다.",
+  "@wallet_created": {},
   "wallet_need_to_be_empty": "가지고 계신 코인을\n모두 소진한 후 탈퇴가 가능합니다.",
   "@wallet_need_to_be_empty": {},
   "wallet_no_save_password": "스타이카 월렛은 회원님의 비밀번호를\n저장하지 않기 때문에 비밀번호 찾기 또한\n불가능 합니다. 설정하신 비밀번호는\n반드시 안전하게 보관해 주시길 바랍니다.",
