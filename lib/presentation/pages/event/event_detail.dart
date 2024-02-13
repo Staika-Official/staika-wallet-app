@@ -40,7 +40,7 @@ class EventDetail extends StatelessWidget {
             child: ElevatedButton(
               key: const Key(TestNameKey.certifiedButton),
               child: const Text('초대 전 본인인증하기'),
-              onPressed: () => Get.toNamed(Routes.verificationTerm),
+              onPressed: null,
             ),
           ),
           Padding(

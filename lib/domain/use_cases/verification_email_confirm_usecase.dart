@@ -93,7 +93,6 @@ class VerificationEmailConfirmUseCase extends BaseUseCase {
                 await localSaveUseCase.saveUaaID(id: user.id.toString());
                 await localSaveUseCase.saveNickname(nickname: member.nickname);
                 await localSaveUseCase.saveProfileImage(profileImageUrl: member.profileImageUrl);
-                await localSaveUseCase.saveIsCertified(authorities: user.authorities);
                 await localSaveUseCase.saveProviders(providers: member.provider);
                 completer.complete(tokenEntity.statusCode);
               },

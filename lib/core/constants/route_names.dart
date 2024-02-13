@@ -34,13 +34,7 @@ import 'package:staika_app/presentation/pages/user/join/term.dart';
 import 'package:staika_app/presentation/pages/user/join/verification_email.dart';
 import 'package:staika_app/presentation/pages/user/join/verification_email_confirm.dart';
 import 'package:staika_app/presentation/pages/user/login.dart';
-import 'package:staika_app/presentation/pages/user/verification/verification_cert_code.dart';
-import 'package:staika_app/presentation/pages/user/verification/verification_complete.dart';
-import 'package:staika_app/presentation/pages/user/verification/verification_detail.dart';
-import 'package:staika_app/presentation/pages/user/verification/verification_mobile.dart';
-import 'package:staika_app/presentation/pages/user/verification/verification_name.dart';
 import 'package:staika_app/presentation/pages/user/verification/verification_secret_key.dart';
-import 'package:staika_app/presentation/pages/user/verification/verification_terms.dart';
 import 'package:staika_app/presentation/pages/user/withdrawal/withdraw_account.dart';
 import 'package:staika_app/presentation/pages/user/withdrawal/withdraw_complete.dart';
 
@@ -54,12 +48,6 @@ class Routes {
   static const String coinCompletion = '/coin/send/price/password/coinCompletionView';
   static const String coinReceive = '/coin/receive';
   static const String coinTransactions = '/coin/transactions';
-  static const String verificationTerm = '/verification/term';
-  static const String verificationName = '/verification/name';
-  static const String verificationDetail = '/verification/detail';
-  static const String verificationMobile = '/verification/mobile';
-  static const String verificationCertCode = '/verification/cert-code';
-  static const String verificationComplete = '/verification/complete';
   static const String verificationSecretKey = '/verification/secret-key';
   static const String event = '/event';
   static const String eventDetail = '/event-detail';
@@ -107,12 +95,6 @@ class Routes {
     GetPage(name: Routes.coinReceive, page: () => _flavorBanner(child: WalletReceive(), show: getShowPage())),
     GetPage(name: Routes.coinPassword, page: () => _flavorBanner(child: SendPassWordConfirmView(), show: getShowPage())),
     GetPage(name: Routes.coinCompletion, page: () => _flavorBanner(child: SendCoinCompletionView(), show: getShowPage())),
-    GetPage(name: Routes.verificationTerm, page: () => _flavorBanner(child: VerificationTerms(), show: getShowPage())),
-    GetPage(name: Routes.verificationName, page: () => _flavorBanner(child: VerificationName(), show: getShowPage())),
-    GetPage(name: Routes.verificationDetail, page: () => _flavorBanner(child: VerificationDetail(), show: getShowPage())),
-    GetPage(name: Routes.verificationMobile, page: () => _flavorBanner(child: VerificationMobile(), show: getShowPage())),
-    GetPage(name: Routes.verificationCertCode, page: () => _flavorBanner(child: VerificationCertCode(), show: getShowPage())),
-    GetPage(name: Routes.verificationComplete, page: () => _flavorBanner(child: const VerificationComplete(), show: getShowPage())),
     GetPage(name: Routes.verificationSecretKey, page: () => _flavorBanner(child: VerificationSecretKey(), show: getShowPage())),
     GetPage(name: Routes.eventDetail, page: () => _flavorBanner(child: const EventDetail(), show: getShowPage())),
     GetPage(name: Routes.eventInvitation, page: () => _flavorBanner(child: const EventInvitation(), show: getShowPage())),

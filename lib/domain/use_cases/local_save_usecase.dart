@@ -43,12 +43,6 @@ class LocalSaveUseCase {
     await _localRepository.sharedPrefSave(key: PrefKey.provider, value: providers);
   }
 
-  Future<void> saveIsCertified({required List<String> authorities}) async {
-    if (authorities.contains('ROLE_CERTIFIED_USER')) {
-      await _localRepository.sharedPrefSave(key: PrefKey.certified, value: 'ROLE_CERTIFIED_USER');
-    }
-  }
-
   Future<void> saveSignInStep({required SignInStep step}) async {
     await _localRepository.sharedPrefSave(key: PrefKey.signInStep, value: step.name);
     AuthService.to.signInStep.value = step;
@@ -122,11 +116,6 @@ class LocalSaveUseCase {
   Future<List<String>?> loadProviders() async {
     String? providers = await _localRepository.sharedPrefLoad(key: PrefKey.provider);
     return providers?.split(',').map((e) => e.trim()).toList();
-  }
-
-  Future<bool> loadIsCertified() async {
-    String? certified = await _localRepository.sharedPrefLoad(key: PrefKey.certified);
-    return ((certified != null) && certified.contains('ROLE_CERTIFIED_USER'));
   }
 
   Future<String?> loadSignInStep() async {

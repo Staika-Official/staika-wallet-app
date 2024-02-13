@@ -121,7 +121,6 @@ class LoginAndOutUseCase extends BaseUseCase {
           await localSaveUseCase.saveNickname(nickname: memberEntity.nickname);
           await localSaveUseCase.saveProfileImage(profileImageUrl: memberEntity.profileImageUrl);
           await localSaveUseCase.saveEmail(email: userEntity.email);
-          await localSaveUseCase.saveIsCertified(authorities: userEntity.authorities);
           await localSaveUseCase.saveProviders(providers: memberEntity.provider);
         }
 

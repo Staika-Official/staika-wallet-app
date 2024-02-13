@@ -115,5 +115,3 @@ class PreferenceSearchMemberTabSelectEvent {
     this.isSelect = true,
   });
 }
-
-class SelfAuthenticationEvent {}

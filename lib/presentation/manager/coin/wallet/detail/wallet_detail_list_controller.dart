@@ -5,7 +5,6 @@ import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/data/models/transaction_info_model.dart';
 import 'package:staika_app/data/models/wallet_info_model.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
-import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/domain/use_cases/wallets_usecase.dart';
 import 'package:staika_app/presentation/common/number_format.dart';
 import 'package:staika_app/presentation/components/mixin/scroll_controller_mixin.dart';
@@ -84,12 +83,6 @@ class WalletDetailController extends BaseCoinGetXController with ScrollControlle
       address = transaction.toPublicKey!;
     }
     return address.length < 10 ? 'UNKNOWN' : address;
-  }
-
-  void isCertifiedCheck(Function(bool isCertified) item) async {
-    final LocalSaveUseCase useCase = LocalSaveUseCase();
-    var isCertified = await useCase.loadIsCertified();
-    item(isCertified);
   }
 
   void topClickButton() {

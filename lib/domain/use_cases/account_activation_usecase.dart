@@ -37,7 +37,6 @@ class AccountActivationUseCase extends BaseUseCase {
         await _localSaveUseCase.saveNickname(nickname: member.nickname);
         await _localSaveUseCase.saveProfileImage(profileImageUrl: member.profileImageUrl);
         await _localSaveUseCase.saveEmail(email: user.email);
-        await _localSaveUseCase.saveIsCertified(authorities: user.authorities);
         await _localSaveUseCase.saveProviders(providers: member.provider);
 
         completer.complete(true);
