@@ -52,10 +52,7 @@ class CreationWalletPasswordController extends BaseGetXController {
         Get.offAllNamed(Routes.coinList);
       }
     });
-  }
 
-  @override
-  void onReady() {
     isOneTime.value = true;
   }
 

@@ -127,7 +127,12 @@ class LocalSaveUseCase {
   }
 
   Future<Currency> loadDisplayCurrency() async {
-    return Currency.values.byName((await _localRepository.sharedPrefLoad(key: PrefKey.currency)) ?? (Get.locale?.languageCode == 'ko' ? Currency.krw.name : Currency.usd.name));
+    String? savedCurrency = await _localRepository.sharedPrefLoad(key: PrefKey.currency);
+    Currency currency = Currency.values.byName(savedCurrency ?? (Get.locale?.languageCode == 'ko' ? Currency.krw.name : Currency.usd.name));
+    if (savedCurrency == null) {
+      saveDisplayCurrency(currency: currency);
+    }
+    return currency;
   }
 
   Future<bool> loadAlreadyAccessedPermissionOfCamera() async {

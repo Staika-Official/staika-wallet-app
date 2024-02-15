@@ -41,7 +41,7 @@ class SendUseCase extends BaseUseCase {
             email: value.email!,
             favoriteId: value.favoriteId,
             nickname: value.nickname!,
-            profileImageUrl: value.profileImageUrl!,
+            profileImageUrl: value.profileImageUrl ?? '',
             whereType: WhereFromSelectMemberType.favorite,
             isFavorite: value.favoriteId != null,
             viewType: value.email!.isEmpty && value.favoriteId != null ? 2 : 3,

@@ -47,7 +47,10 @@ class VerificationSecretKey extends BaseViewWidget<VerificationSecretKeyControll
           ),
           Padding(
             padding: const EdgeInsets.only(left: 20, right: 20, bottom: 50),
-            child: Text(Lang.current.verification_needed_before_use),
+            child: Text(
+              Lang.current.verification_needed_before_use,
+              style: TextStyle(color: Color(0xffA5A5A5)),
+            ),
           ),
           Expanded(
             child: Padding(
