@@ -54,20 +54,22 @@ class FinishJoin extends BaseViewWidget<FinishJoinController> {
                     ),
                   ),
                   const SizedBox(height: 24.0),
-                  Text(
-                    Lang.current.sign_up_completed,
-                    style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w500),
-                  ),
+                  Obx(() {
+                    return Text(
+                      controller!.isInVerificationStep.value ? Lang.current.wallet_created : Lang.current.sign_up_completed,
+                      style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w500),
+                    );
+                  }),
                   const SizedBox(height: 24.0),
                   Text(
-                    Lang.current.asset_management_with_staika,
+                    controller!.isInVerificationStep.value ? Lang.current.verification_completed_desc : Lang.current.asset_management_with_staika,
                     textAlign: TextAlign.center,
                     style: const TextStyle(fontSize: 16, color: Color.fromARGB(255, 165, 165, 165), fontWeight: FontWeight.w500),
                   ),
                   const SizedBox(height: 24.0),
                   Obx(() {
                     return Visibility(
-                      visible: controller!.hasIntegration.value,
+                      visible: controller.hasIntegration.value && !controller.isInVerificationStep.value,
                       child: Container(
                         margin: const EdgeInsets.symmetric(horizontal: 43),
                         padding: const EdgeInsets.all(20),

@@ -370,10 +370,10 @@ class Lang {
     );
   }
 
-  /// `안전한 지갑 사용을 위해\n이체 비밀번호\n를 한번 확인합니다.`
+  /// `안전한 지갑 사용을 위해\n이체 비밀번호\n를 확인합니다.`
   String get confirm_password_for_safety {
     return Intl.message(
-      '안전한 지갑 사용을 위해\n이체 비밀번호\n를 한번 확인합니다.',
+      '안전한 지갑 사용을 위해\n이체 비밀번호\n를 확인합니다.',
       name: 'confirm_password_for_safety',
       desc: '',
       args: [],
@@ -782,6 +782,16 @@ class Lang {
     );
   }
 
+  /// `이체 비밀번호가 틀렸습니다. \n재입력해주세요.`
+  String get incorrect_password_reenter {
+    return Intl.message(
+      '이체 비밀번호가 틀렸습니다. \n재입력해주세요.',
+      name: 'incorrect_password_reenter',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `3자 이상 입력해주세요.`
   String get insufficient_char {
     return Intl.message(
@@ -817,6 +827,26 @@ class Lang {
     return Intl.message(
       '복사했습니다.',
       name: 'key_copied',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `지갑 비공개키가 손상되어 계좌 지갑을  재발행해야 합니다. `
+  String get key_malformed {
+    return Intl.message(
+      '지갑 비공개키가 손상되어 계좌 지갑을  재발행해야 합니다. ',
+      name: 'key_malformed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `이체 비밀번호가 정상 인증되었습니다.\n안전하게 지갑을 이용하실 수 있습니다.`
+  String get key_verified {
+    return Intl.message(
+      '이체 비밀번호가 정상 인증되었습니다.\n안전하게 지갑을 이용하실 수 있습니다.',
+      name: 'key_verified',
       desc: '',
       args: [],
     );
@@ -987,6 +1017,16 @@ class Lang {
     return Intl.message(
       '국적',
       name: 'nationality',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `기존 지갑의 잔액은 안전하게 보관 후\n새 지갑으로 이체될 예정입니다. \n확인을 누르시면 새 지갑 발행을 하실 수 있습니다.`
+  String get need_to_recreate_wallet {
+    return Intl.message(
+      '기존 지갑의 잔액은 안전하게 보관 후\n새 지갑으로 이체될 예정입니다. \n확인을 누르시면 새 지갑 발행을 하실 수 있습니다.',
+      name: 'need_to_recreate_wallet',
       desc: '',
       args: [],
     );
@@ -1912,6 +1952,16 @@ class Lang {
     );
   }
 
+  /// `이전 계좌의 잔액을 새로운 계좌로 최대한  빨리 이체를 진행하겠습니다. \n이체가 완료되면 앱 푸시 알림으로 알려 드리겠습니다.\n이용에 불편을 드려 죄송합니다.`
+  String get verification_completed_desc {
+    return Intl.message(
+      '이전 계좌의 잔액을 새로운 계좌로 최대한  빨리 이체를 진행하겠습니다. \n이체가 완료되면 앱 푸시 알림으로 알려 드리겠습니다.\n이용에 불편을 드려 죄송합니다.',
+      name: 'verification_completed_desc',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `본인인증에 필요한\n정보를 입력해주세요.`
   String get verification_detail_title {
     return Intl.message(
@@ -1927,6 +1977,26 @@ class Lang {
     return Intl.message(
       '인증번호가 만료 되었습니다. 다시 시도해 주세요.',
       name: 'verification_expired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `비밀번호 확인 후 지갑 이용을 하실 수 있으니 사용자 여러분의 이해 부탁드립니다.`
+  String get verification_needed_before_use {
+    return Intl.message(
+      '비밀번호 확인 후 지갑 이용을 하실 수 있으니 사용자 여러분의 이해 부탁드립니다.',
+      name: 'verification_needed_before_use',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `안전한 지갑 서비스 사용을 위해\n이체 비밀번호\n를 확인합니다.`
+  String get verification_needed_title {
+    return Intl.message(
+      '안전한 지갑 서비스 사용을 위해\n이체 비밀번호\n를 확인합니다.',
+      name: 'verification_needed_title',
       desc: '',
       args: [],
     );
@@ -1967,6 +2037,16 @@ class Lang {
     return Intl.message(
       '지갑 주소',
       name: 'wallet_address',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `지갑 개설이 완료되었습니다.`
+  String get wallet_created {
+    return Intl.message(
+      '지갑 개설이 완료되었습니다.',
+      name: 'wallet_created',
       desc: '',
       args: [],
     );

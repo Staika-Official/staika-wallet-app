@@ -41,7 +41,7 @@ extension SocialTypeName on SocialType {
   }
 }
 
-enum SignInStep { init, board, terms, password, finish, complete }
+enum SignInStep { init, board, terms, password, finish, keyVerification, complete }
 
 extension SignInStepName on SignInStep {
   String get name {
@@ -56,6 +56,8 @@ extension SignInStepName on SignInStep {
         return Routes.joinFinish;
       case SignInStep.init:
         return Routes.init;
+      case SignInStep.keyVerification:
+        return Routes.verificationSecretKey;
       case SignInStep.complete:
         return Routes.coinList;
     }
@@ -138,6 +140,7 @@ enum LoginStatus {
   created,
   success,
   successButNotWallet,
+  walletNeedToBeVerified,
   failed,
   terminationRequested,
   terminationCompleted,

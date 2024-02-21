@@ -26,6 +26,7 @@ abstract class WalletRepository {
   Future<WalletEntity> getWallet(CancelToken token, String userId);
   Future<WalletEntity> getAddress(CancelToken token, String userId);
   Future<void> disableWallet(CancelToken token, String userId);
+  Future<void> verifyWallet(CancelToken token, String userId);
   Future<void> createTestWallet(CancelToken token, WalletKeyPairModel keyPair);
   Future<WalletEntity> getTestWallet(CancelToken token, int id);
 }

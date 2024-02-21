@@ -17,6 +17,7 @@ class CreationWalletPasswordController extends BaseGetXController {
   final RxBool isEnableNext = false.obs;
   final Rx<ErrorStatus> errorMsg = Rx(ErrorStatus.basic);
   final RxBool isOneTime = false.obs;
+  final RxBool isInVerificationStep = false.obs;
 
   @override
   List<BaseUseCase> creationUseCase() {
@@ -37,8 +38,13 @@ class CreationWalletPasswordController extends BaseGetXController {
           errorMsg.value = event;
         }));
 
-    await _useCase.checkWallet().then((_) {
-      Get.offAllNamed(Routes.coinList);
+    await _useCase.checkWallet().then((isVerified) {
+      if (isVerified) {
+        _localSaveUseCase.saveSignInStep(step: SignInStep.complete);
+        Get.offAllNamed(Routes.coinList);
+      } else {
+        isInVerificationStep.value = true;
+      }
     }).onError((error, stackTrace) async {
       Map<String, dynamic> e = error as Map<String, dynamic>;
       if (e['errorCode'] == 'NOT_SUPPORT_WALLET') {
@@ -46,10 +52,7 @@ class CreationWalletPasswordController extends BaseGetXController {
         Get.offAllNamed(Routes.coinList);
       }
     });
-  }
 
-  @override
-  void onReady() {
     isOneTime.value = true;
   }
 
@@ -72,6 +75,6 @@ class CreationWalletPasswordController extends BaseGetXController {
 
   void nextStep() {
     _localSaveUseCase.savePassword(value: _useCase.getPassword());
-    Get.offAllNamed(Routes.joinCreationWallet);
+    Get.offAllNamed(Routes.joinCreationWallet, arguments: {'inVerification': isInVerificationStep.value});
   }
 }

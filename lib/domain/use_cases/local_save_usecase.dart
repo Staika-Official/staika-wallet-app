@@ -43,12 +43,6 @@ class LocalSaveUseCase {
     await _localRepository.sharedPrefSave(key: PrefKey.provider, value: providers);
   }
 
-  Future<void> saveIsCertified({required List<String> authorities}) async {
-    if (authorities.contains('ROLE_CERTIFIED_USER')) {
-      await _localRepository.sharedPrefSave(key: PrefKey.certified, value: 'ROLE_CERTIFIED_USER');
-    }
-  }
-
   Future<void> saveSignInStep({required SignInStep step}) async {
     await _localRepository.sharedPrefSave(key: PrefKey.signInStep, value: step.name);
     AuthService.to.signInStep.value = step;
@@ -124,11 +118,6 @@ class LocalSaveUseCase {
     return providers?.split(',').map((e) => e.trim()).toList();
   }
 
-  Future<bool> loadIsCertified() async {
-    String? certified = await _localRepository.sharedPrefLoad(key: PrefKey.certified);
-    return ((certified != null) && certified.contains('ROLE_CERTIFIED_USER'));
-  }
-
   Future<String?> loadSignInStep() async {
     return await _localRepository.sharedPrefLoad(key: PrefKey.signInStep);
   }
@@ -138,7 +127,12 @@ class LocalSaveUseCase {
   }
 
   Future<Currency> loadDisplayCurrency() async {
-    return Currency.values.byName((await _localRepository.sharedPrefLoad(key: PrefKey.currency)) ?? (Get.locale?.languageCode == 'ko' ? Currency.krw.name : Currency.usd.name));
+    String? savedCurrency = await _localRepository.sharedPrefLoad(key: PrefKey.currency);
+    Currency currency = Currency.values.byName(savedCurrency ?? (Get.locale?.languageCode == 'ko' ? Currency.krw.name : Currency.usd.name));
+    if (savedCurrency == null) {
+      saveDisplayCurrency(currency: currency);
+    }
+    return currency;
   }
 
   Future<bool> loadAlreadyAccessedPermissionOfCamera() async {

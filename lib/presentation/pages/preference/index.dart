@@ -204,14 +204,6 @@ class Preferences extends BaseViewWidget<PreferenceController> {
                   title: Lang.current.favourite,
                   onTap: () => Get.toNamed(Routes.preferenceFavourite),
                 ),
-                Obx(() {
-                  return PreferenceItem(
-                    title: Lang.current.identity_verification,
-                    type: controller!.isCertified.value ? ItemType.descriptive : ItemType.functional,
-                    onTap: () => Get.toNamed(Routes.verificationTerm),
-                    description: Lang.current.verification_completed,
-                  );
-                }),
                 // PreferenceItem(
                 //   title: '알림',
                 //   onTap: () => Get.toNamed(Routes.preferenceNotificationAlert),

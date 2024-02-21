@@ -6,7 +6,6 @@ import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/constants/test_name.dart';
 import 'package:staika_app/presentation/common/number_format.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
-import 'package:staika_app/presentation/components/mixin/certificate_mixin.dart';
 import 'package:staika_app/presentation/components/text_with_midellipsis.dart';
 import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/detail/wallet_detail_list_controller.dart';
@@ -15,7 +14,7 @@ import 'package:staika_app/presentation/manager/coin/wallet/detail/wallet_detail
 /// Created by Lim JaeHyo
 /// Date: 2022/06/02
 /// Time: 6:41 오후
-class WalletDetailView extends BaseViewWidget<WalletDetailController> with CertificateMixIn {
+class WalletDetailView extends BaseViewWidget<WalletDetailController> {
   WalletDetailView({Key? key}) : super(key: key, controller: WalletDetailController(), useDefaultContainer: false);
 
   @override
@@ -179,18 +178,7 @@ class WalletDetailView extends BaseViewWidget<WalletDetailController> with Certi
                                         elevation: 0,
                                       ),
                                       onPressed: () {
-                                        controller.isCertifiedCheck(
-                                          (isCertified) {
-                                            if (isCertified) {
-                                              controller.moveToSend();
-                                              return;
-                                            }
-                                            showBottom(
-                                              height: getContext().size!.height * 0.5,
-                                              contentsWidget: certificateBottomWidget(),
-                                            );
-                                          },
-                                        );
+                                        controller.moveToSend();
                                       },
                                       child: Text(
                                         Lang.current.send,

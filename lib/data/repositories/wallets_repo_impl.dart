@@ -54,6 +54,11 @@ class WalletRepositoryImpl extends BaseRepository implements WalletRepository {
   }
 
   @override
+  Future<void> verifyWallet(CancelToken token, String userId) {
+    return getAPIClient().verifyWallet(token, 'solana', userId);
+  }
+
+  @override
   Future<void> createTestWallet(CancelToken token, WalletKeyPairModel keyPair) {
     return getAPIClient().createTestWallet(token, keyPair);
   }

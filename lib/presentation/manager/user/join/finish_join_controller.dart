@@ -8,6 +8,7 @@ import 'package:staika_app/presentation/manager/common/base_get_controller.dart'
 class FinishJoinController extends BaseGetXController {
   final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
   final RxBool hasIntegration = RxBool(false);
+  final RxBool isInVerificationStep = false.obs;
 
   @override
   List<BaseUseCase> creationUseCase() {
@@ -17,6 +18,12 @@ class FinishJoinController extends BaseGetXController {
   void next() {
     localSaveUseCase.saveSignInStep(step: SignInStep.complete);
     Get.offAndToNamed(Routes.coinList);
+  }
+
+  @override
+  void onInit() {
+    super.onInit();
+    isInVerificationStep.value = Get.arguments['inVerification'] ?? false;
   }
 
   @override
