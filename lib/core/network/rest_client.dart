@@ -46,7 +46,7 @@ abstract class RestClient {
   Future<TokenInfoModel> getTokenBalance(@CancelRequest() CancelToken cancelToken, @Path() String platform, @Path() String symbol, @Path() String userId);
 
   //v2 지갑생성
-  @POST("/api/on-chains/{platform}/wallets/users/{userId}")
+  @POST("/api/on-chains/{platform}/wallets/users/{userId}?clientId=WALLET")
   @Headers(<String, dynamic>{
     'Content-Type': 'application/json; charset=utf-8',
   })
