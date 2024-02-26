@@ -139,7 +139,7 @@ enum NetWorkState { idle, loading, completion, error }
 enum LoginStatus {
   created,
   success,
-  successButNotWallet,
+  successButNoWallet,
   walletNeedToBeVerified,
   failed,
   terminationRequested,

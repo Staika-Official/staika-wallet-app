@@ -50,7 +50,7 @@ class LoginController extends BaseGetXController {
         case LoginStatus.alreadyConnectedDevice:
           completer.complete(true);
           break;
-        case LoginStatus.successButNotWallet:
+        case LoginStatus.successButNoWallet:
           await localSaveUseCase.saveSocialType(type: socialType);
           await localSaveUseCase.saveSignInStep(step: SignInStep.password);
           Get.offAllNamed(Routes.joinCreationWalletPassword);

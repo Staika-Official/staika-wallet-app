@@ -157,15 +157,14 @@ class LoginAndOutUseCase extends BaseUseCase {
       if (model.verified) {
         status = LoginStatus.success;
       } else {
-        print(LoginStatus.walletNeedToBeVerified.name);
         status = LoginStatus.walletNeedToBeVerified;
       }
       completer.complete(status);
     }, errorCallback: (error) {
       if (error['errorCode'] == 'NOT_FOUND_WALLET') {
-        status = LoginStatus.successButNotWallet;
+        status = LoginStatus.successButNoWallet;
       } else {
-        status = LoginStatus.failed;
+        status = LoginStatus.success;
       }
 
       completer.complete(status);
