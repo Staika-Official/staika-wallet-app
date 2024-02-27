@@ -179,6 +179,8 @@ mixin BaseViewMixin {
   }
 
   void showErrorMessage(ErrorMessageEvent event, ErrorView view) {
-    showBottom(height: MediaQuery.of(_context.value!).size.height * 0.35, contentsWidget: view.singleErrorBottomWidget(event.message, event.onConfirm ?? () => Get.back(), title: event.title));
+    if (Get.isBottomSheetOpen != null && Get.isBottomSheetOpen == false) {
+      showBottom(height: MediaQuery.of(_context.value!).size.height * 0.35, contentsWidget: view.singleErrorBottomWidget(event.message, event.onConfirm ?? () => Get.back(), title: event.title));
+    }
   }
 }
