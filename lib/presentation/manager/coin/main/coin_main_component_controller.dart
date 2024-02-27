@@ -73,8 +73,13 @@ class CoinComponentController extends BaseCoinGetXController {
           user.value = resultList[1];
         },
         isOverLapCheck: false,
-        errorCallback: (error) {
-          sendErrorMessage(error['errorMessage']);
+        errorCallback: (error) async {
+          if (error['errorCode'] == 'NOT_FOUND_WALLET') {
+            await _localSaveUseCase.saveSignInStep(step: SignInStep.password);
+            Get.offAllNamed(Routes.joinCreationWalletPassword);
+          } else {
+            sendErrorMessage(error['errorMessage']);
+          }
         });
   }
 
