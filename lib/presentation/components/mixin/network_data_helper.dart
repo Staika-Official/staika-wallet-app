@@ -283,6 +283,7 @@ class NetworkDataHelper {
         }
         break;
       default:
+        if (errorCallback != null) errorCallback(error as Map);
         break;
     }
   }
