@@ -54,7 +54,11 @@ class PriceEventUseCase extends BaseUseCase {
       });
 
       ///예상 수수료 조회 api
-      await getEstimatedFee(symbol: _walletItem.value.symbol!, destination: _sendItem.value.publicKey);
+      try {
+        await getEstimatedFee(symbol: _walletItem.value.symbol!, destination: _sendItem.value.publicKey);
+      } catch (errorMessage) {
+        errorFunc(errorMessage as String);
+      }
     }));
   }
 
@@ -68,7 +72,9 @@ class PriceEventUseCase extends BaseUseCase {
     getNetWorkHelper().execute<EstimatedFeeInfoModel>((cancelToken) => _fee.getEstimatedFee(cancelToken, symbol, destination), (value) {
       _estimatedFeeModel.value = value;
       completer.complete(value);
-    }, errorCallback: (error) => completer.completeError(error['errorMessage']));
+    }, errorCallback: (error) {
+      completer.completeError(error['errorMessage'] ?? error['message']);
+    });
     return completer.future;
   }
 
