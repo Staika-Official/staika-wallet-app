@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:developer';
 import 'dart:io';
 
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/response_status.dart';
@@ -67,6 +68,21 @@ class LoginAndOutUseCase extends BaseUseCase {
       String deviceId = await localSaveUseCase.loadUuid() ?? '';
       LoginStatus loginStatus = LoginStatus.failed;
 
+      AndroidDeviceInfo? androidDeviceInfo;
+      IosDeviceInfo? iosDeviceInfo;
+
+      Future<void> getDeviceInfo() async {
+        final DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+
+        if (Platform.isAndroid) {
+          androidDeviceInfo = await deviceInfo.androidInfo;
+        } else {
+          iosDeviceInfo = await deviceInfo.iosInfo;
+        }
+      }
+
+      await getDeviceInfo();
+
       final SignInSocialModel signInSocialModel = SignInSocialModel(
         fcmToken: fcmToken,
         provider: type.name,
@@ -74,6 +90,8 @@ class LoginAndOutUseCase extends BaseUseCase {
         deviceId: deviceId,
         appVersion: info.version,
         platform: Platform.isAndroid ? 'Android' : 'iOS',
+        deviceModel: Platform.isAndroid ? androidDeviceInfo!.model : iosDeviceInfo!.utsname.machine,
+        osVersion: Platform.isAndroid ? androidDeviceInfo!.version.sdkInt.toString() : iosDeviceInfo!.systemVersion,
         forceLogin: forceLogin,
       );
 
