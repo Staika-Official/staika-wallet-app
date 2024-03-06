@@ -18,6 +18,8 @@ import 'package:staika_app/presentation/pages/preference/accordion_board.dart';
 import 'package:staika_app/presentation/pages/preference/favorite.dart';
 import 'package:staika_app/presentation/pages/preference/index.dart';
 import 'package:staika_app/presentation/pages/preference/key_backup.dart';
+import 'package:staika_app/presentation/pages/preference/lab.dart';
+import 'package:staika_app/presentation/pages/preference/lab_decode_secret_key.dart';
 import 'package:staika_app/presentation/pages/preference/my_page.dart';
 import 'package:staika_app/presentation/pages/preference/my_page_edit.dart';
 import 'package:staika_app/presentation/pages/preference/notification_alert.dart';
@@ -77,6 +79,8 @@ class Routes {
   static const String webView = '/webview';
   static const String accountActivation = '/login/account_activation';
   static const String updateApp = '/app_update';
+  static const String lab = '/lab';
+  static const String decodeSecretKey = '/lab/decode_secret_key';
 
   static List<GetPage> getPageItems = [
     GetPage(name: Routes.init, middlewares: [UpdateMiddleware(), AuthMiddleware()], page: () => _flavorBanner(child: Login(), show: getShowPage())),
@@ -113,6 +117,8 @@ class Routes {
     GetPage(name: Routes.webView, page: () => _flavorBanner(child: BasicWebView(), show: getShowPage())),
     GetPage(name: Routes.accountActivation, page: () => _flavorBanner(child: AccountActivation(), show: getShowPage())),
     GetPage(name: Routes.updateApp, page: () => _flavorBanner(child: const AppUpdate(), show: getShowPage())),
+    GetPage(name: Routes.lab, page: () => _flavorBanner(child: const Lab(), show: getShowPage())),
+    GetPage(name: Routes.decodeSecretKey, page: () => _flavorBanner(child: LabDecodeSecretKey(), show: getShowPage())),
   ];
 
   static bool getShowPage() {
