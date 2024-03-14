@@ -3,6 +3,7 @@ import 'dart:collection';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/event/event_model.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
@@ -19,8 +20,12 @@ abstract class BaseGetXController extends GetxController with NetworkState {
   final Rx<ErrorMessageEvent> _errorEvent = Rx(ErrorMessageEvent(''));
   final Map<String, StreamSubscription> _streamSubscriptionMap = HashMap();
   final Queue<NotifyManager> _rxItems = Queue();
+  final RxBool _isConnectedToNetwork = RxBool(true);
+  late final StreamSubscription<InternetConnectionStatus> _connectionListener;
 
   List<BaseUseCase> creationUseCase();
+
+  bool get isConnectedToNetwork => _isConnectedToNetwork.value;
 
   void registerKeyboardSubscription(StreamSubscription subscription) {
     _keyboardSubscription.value = subscription;
@@ -45,6 +50,19 @@ abstract class BaseGetXController extends GetxController with NetworkState {
     _streamSubscriptionMap[registerKey] = subscription;
   }
 
+  void streamInternetConnection() {
+    _connectionListener = InternetConnectionChecker().onStatusChange.listen((status) {
+      switch (status) {
+        case InternetConnectionStatus.connected:
+          _isConnectedToNetwork.value = true;
+          break;
+        case InternetConnectionStatus.disconnected:
+          _isConnectedToNetwork.value = false;
+          break;
+      }
+    });
+  }
+
   sendErrorMessage(String message, {Function()? onConfirm, ErrorViewType type = ErrorViewType.confirm, String title = ''}) {
     final ErrorMessageEvent event = ErrorMessageEvent(message, onConfirm: onConfirm, type: type, title: title);
     _errorEvent.value = event;
@@ -64,12 +82,14 @@ abstract class BaseGetXController extends GetxController with NetworkState {
     addRxItems([
       _errorEvent,
     ]);
+    streamInternetConnection();
   }
 
   @override
   void onClose() {
     super.onClose();
     _keyboardSubscription.value?.cancel();
+    _connectionListener.cancel();
     _listScrollController.value?.dispose();
     getNetworkDataHelper().cancelAll();
     _streamSubscriptionMap.forEach((key, value) {

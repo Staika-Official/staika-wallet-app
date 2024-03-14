@@ -66,6 +66,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "carrier": MessageLookupByLibrary.simpleMessage("통신사"),
         "check_before_withdraw":
             MessageLookupByLibrary.simpleMessage("탈퇴 전 꼭 확인해주세요."),
+        "check_internet":
+            MessageLookupByLibrary.simpleMessage("인터넷 연결을 확인해주세요"),
         "commission": MessageLookupByLibrary.simpleMessage("수수료"),
         "complete": MessageLookupByLibrary.simpleMessage("완료"),
         "confirm": MessageLookupByLibrary.simpleMessage("확인"),

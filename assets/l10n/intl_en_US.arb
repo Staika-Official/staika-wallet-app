@@ -52,6 +52,8 @@
   "@carrier": {},
   "check_before_withdraw": "Please be sure to check before withdrawal.",
   "@check_before_withdraw": {},
+  "check_internet": "Please check internet connection",
+  "@check_internet": {},
   "commission": "Commission",
   "@commission": {},
   "complete": "Completed",

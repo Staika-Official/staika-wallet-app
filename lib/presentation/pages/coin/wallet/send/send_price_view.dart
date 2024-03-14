@@ -465,7 +465,14 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                                 minimumSize: const Size(133, 45),
                                 backgroundColor: Colors.black,
                               ),
-                              onPressed: () => controller!.next(),
+                              onPressed: () {
+                                if (controller!.isConnectedToNetwork) {
+                                  // controller!.next();
+                                  print('connected');
+                                } else {
+                                  showSnackBar(contentText: Lang.current.check_internet);
+                                }
+                              },
                               child: Text(
                                 Lang.current.send,
                                 style: const TextStyle(color: Colors.white),
