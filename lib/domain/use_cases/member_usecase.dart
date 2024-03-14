@@ -71,10 +71,11 @@ class MemberUseCase extends BaseUseCase {
     String? deviceId = await _localSaveUseCase.loadUuid();
     if (deviceId == null || deviceId.isEmpty) {
       completer.completeError(Lang.current.no_device_id);
+    } else {
+      SignOutSocialModel model = SignOutSocialModel(deviceId: deviceId);
+      getNetWorkHelper()
+          .execute<void>((cancelToken) => _accountRepoImpl.signOut(cancelToken, model), (isSuccess) => completer.complete(), errorCallback: (error) => completer.completeError(error['errorMessage']));
+      return completer.future;
     }
-    SignOutSocialModel model = SignOutSocialModel(deviceId: deviceId!);
-    getNetWorkHelper()
-        .execute<void>((cancelToken) => _accountRepoImpl.signOut(cancelToken, model), (isSuccess) => completer.complete(), errorCallback: (error) => completer.completeError(error['errorMessage']));
-    return completer.future;
   }
 }
