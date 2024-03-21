@@ -72,13 +72,13 @@ void main() {
     String testWalletPassword = '!!qhd0328';
 
     // 암호화된 시크릿키
-    String encryptedSecretKey = encrypt(base58.encode(wallet.secretKey), testEmail, testWalletPassword);
+    String encryptedSecretKey = encrypt(base58.encode(wallet.seckey), testEmail, testWalletPassword);
     String? decryptedSecretKey = decrypt(encryptedSecretKey, testEmail, testWalletPassword);
     String? decryptedTestSecretKey =
         decrypt('LTYYb5Fl7tzSW+8td1FUDdd2VVhD6ZuSY8N1YEWQcRL/e/Kq+zL2Fs9uZ4LEAqsF2pa+RyCXB6GJRpoDHnzhoxrwg9IaUS7AQ2MHAz1p4mrUY0dbd67RaRx9kCMyj8KE', testEmail, testWalletPassword);
     _logger.i(
-      'pub key: ${wallet.publicKey.toBase58()}'
-      '\nsecret key: ${base58.encode(wallet.secretKey)}'
+      'pub key: ${wallet.pubkey.toBase58()}'
+      '\nsecret key: ${base58.encode(wallet.seckey)}'
       '\nencryptSecretKey: $encryptedSecretKey'
       '\ndecryptSecretKey: $decryptedSecretKey'
       '\ndecryptTestSecretKey: $decryptedTestSecretKey',

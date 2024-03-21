@@ -12,6 +12,7 @@ import 'package:localizely_sdk/localizely_sdk.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/firebase/core.dart';
 import 'package:staika_app/core/firebase/crashlytics.dart';
+import 'package:staika_app/core/firebase/remote_config.dart';
 import 'package:staika_app/core/localizely.dart';
 import 'package:staika_app/core/services.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';

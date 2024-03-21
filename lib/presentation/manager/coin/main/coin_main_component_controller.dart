@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:firebase_remote_config/firebase_remote_config.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
@@ -8,6 +9,7 @@ import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/core/event/event_model.dart';
 import 'package:staika_app/core/event/on_event/on_event_listener_impl.dart';
+import 'package:staika_app/core/firebase/remote_config.dart';
 import 'package:staika_app/data/models/member_user_model.dart';
 import 'package:staika_app/data/models/wallet_info_model.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
@@ -52,6 +54,8 @@ class CoinComponentController extends BaseCoinGetXController {
   @override
   void onInit() async {
     super.onInit();
+
+
     _eventMemberUserModel = OnEventMemberUserModel(user);
     _onEventSendCompletion = OnEventSendCompletion(_isReloading);
 

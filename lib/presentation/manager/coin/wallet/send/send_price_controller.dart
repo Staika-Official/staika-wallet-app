@@ -162,6 +162,7 @@ class SendPriceController extends BaseCoinGetXController {
 
   void next() {
     final PriceModel priceModel = _priceEventUseCase.getPriceModel().value;
+    print('_priceEventUseCase.getEstimatedFeeModel().value! : ${_priceEventUseCase.getEstimatedFeeModel().value!}');
     final PriceEvent event = PriceEvent(
       walletItem: priceModel.walletInfoModel,
       sendModel: priceModel.sendModel,

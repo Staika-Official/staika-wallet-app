@@ -139,13 +139,13 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                             ),
                           ),
                           Text(controller.balanceTransaction.value),
-                          Text(
-                            '${Lang.current.commission} | 0.000005 SOL',
-                            style: const TextStyle(
-                              fontSize: 12,
-                              color: Color.fromARGB(255, 142, 142, 142),
-                            ),
-                          ),
+                          // Text(
+                          //   '${Lang.current.commission} | 0.000005 SOL',
+                          //   style: const TextStyle(
+                          //     fontSize: 12,
+                          //     color: Color.fromARGB(255, 142, 142, 142),
+                          //   ),
+                          // ),
                         ],
                       ),
                     ),

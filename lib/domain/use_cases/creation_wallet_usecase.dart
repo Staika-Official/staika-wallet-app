@@ -28,9 +28,9 @@ class CreationWalletUseCase extends BaseUseCase {
     final String? password = await _localSaveUseCase.loadPassword();
     final String? userId = await _localSaveUseCase.loadUaaId();
 
-    String publicKey = wallet.publicKey.toBase58();
+    String publicKey = wallet.pubkey.toBase58();
     // 암호화된 시크릿키
-    String encryptSecretKey = _verificationPrivateKeyUseCase.encrypt(base58.encode(wallet.secretKey), email!, password!);
+    String encryptSecretKey = _verificationPrivateKeyUseCase.encrypt(base58.encode(wallet.seckey), email!, password!);
 
     WalletKeyPairModel keyPairModel = WalletKeyPairModel(
       publicKey: publicKey,

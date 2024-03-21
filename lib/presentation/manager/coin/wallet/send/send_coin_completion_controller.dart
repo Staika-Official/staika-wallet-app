@@ -52,7 +52,10 @@ class SendCoinCompletionController extends BaseCoinGetXController implements OnE
         toAddress: priceEvent.value.sendModel.publicKey,
         sendAmount: priceEvent.value.sendAmount,
         sendUiAmountString: priceEvent.value.sendUiAmountString,
-        walletItem: priceEvent.value.walletItem);
+        walletItem: priceEvent.value.walletItem,
+        feeAmount: priceEvent.value.feeEntity!.amount
+    );
+
   }
 
   @override
@@ -60,7 +63,7 @@ class SendCoinCompletionController extends BaseCoinGetXController implements OnE
     return [_walletsUseCase];
   }
 
-  Future<void> transferSolana({required String accountSecretKey, required String toAddress, required int sendAmount, required String sendUiAmountString, required WalletInfoModel walletItem}) async {
+  Future<void> transferSolana({required String accountSecretKey, required String toAddress, required int sendAmount, required String sendUiAmountString, required WalletInfoModel walletItem, required int feeAmount}) async {
     final solana.SolanaClient solanaClient = F.solanaClient;
 
     final sender = await solana.Ed25519HDKeyPair.fromPrivateKeyBytes(
@@ -70,10 +73,10 @@ class SendCoinCompletionController extends BaseCoinGetXController implements OnE
 
     solana.Message message;
     if (walletItem.symbol == 'SOL') {
-      message = getSolTransferMessage(sender.publicKey, receiver, sendAmount);
+      message = getSolTransferMessage(sender.publicKey, receiver, sendAmount );
     } else {
       final mint = solana.Ed25519HDPublicKey.fromBase58(walletItem.tokenAddress!);
-      message = await getSplTransferMessage(solanaClient, sender, receiver, mint, sendAmount);
+      message = await getSplTransferMessage(solanaClient, sender, receiver, mint, sendAmount, feeAmount);
     }
 
     print('sender: ${sender.address}');
