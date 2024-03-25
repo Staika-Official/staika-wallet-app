@@ -73,7 +73,7 @@ class SendCoinCompletionController extends BaseCoinGetXController implements OnE
 
     solana.Message message;
     if (walletItem.symbol == 'SOL') {
-      message = getSolTransferMessage(sender.publicKey, receiver, sendAmount );
+      message = getSolTransferMessage(sender.publicKey, receiver, sendAmount, feeAmount );
     } else {
       final mint = solana.Ed25519HDPublicKey.fromBase58(walletItem.tokenAddress!);
       message = await getSplTransferMessage(solanaClient, sender, receiver, mint, sendAmount, feeAmount);

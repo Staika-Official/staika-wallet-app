@@ -65,6 +65,10 @@ class WalletReceive extends BaseViewWidget<CoinReceiveController> {
             ],
           ),
         ),
+        Padding(
+          padding: EdgeInsets.only(top:72.0),
+          child: SvgPicture.asset('assets/images/ico_staika_logo_hori.svg'),
+        ),
       ],
     );
   }

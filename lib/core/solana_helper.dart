@@ -4,13 +4,28 @@ import 'package:solana_web3/solana_web3.dart' as web3;
 import 'package:staika_app/core/firebase/remote_config.dart';
 import 'package:staika_app/flavors.dart';
 
-Message getSolTransferMessage(Ed25519HDPublicKey fundingAccount, Ed25519HDPublicKey recipientAccount, int amount) {
+Message getSolTransferMessage(Ed25519HDPublicKey fundingAccount, Ed25519HDPublicKey recipientAccount, int amount, int feeAmount) {
   final instruction = SystemInstruction.transfer(
     fundingAccount: fundingAccount,
     recipientAccount: recipientAccount,
     lamports: amount,
   );
-  return Message.only(instruction);
+  // return Message.only(instruction);
+  return Message(
+    instructions: [
+      instruction,
+      ComputeBudgetInstruction.setComputeUnitLimit(
+        units: 100000,
+      ),
+      ComputeBudgetInstruction.setComputeUnitPrice(
+        microLamports: feeAmount,
+      ),
+
+      /*,
+        if (memo != null && memo.isNotEmpty)
+          MemoInstruction(signers: [owner.publicKey], memo: memo),*/
+    ],
+  );
 }
 
 Future<Message> getSplTransferMessage(SolanaClient solanaClient, Ed25519HDKeyPair sender, Ed25519HDPublicKey destination, Ed25519HDPublicKey mint, int amount, int feeAmount) async {
@@ -67,6 +82,7 @@ Future<Message> getSplTransferMessage(SolanaClient solanaClient, Ed25519HDKeyPai
       ComputeBudgetInstruction.setComputeUnitPrice(
         microLamports: feeAmount,
       ),
+
       /*,
         if (memo != null && memo.isNotEmpty)
           MemoInstruction(signers: [owner.publicKey], memo: memo),*/
