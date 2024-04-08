@@ -24,7 +24,7 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
     return Scaffold(
       backgroundColor: const Color(0xfff6f7f7),
       body: RefreshIndicator(
-        onRefresh: controller.getWallets,
+        onRefresh: () => controller.getWallets(isReloading: true),
         child: SizedBox(
           height: double.infinity,
           child: SingleChildScrollView(

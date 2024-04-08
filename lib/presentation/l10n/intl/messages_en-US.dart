@@ -71,6 +71,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "carrier": MessageLookupByLibrary.simpleMessage("Carrier"),
         "check_before_withdraw": MessageLookupByLibrary.simpleMessage(
             "Please be sure to check before withdrawal."),
+        "check_internet": MessageLookupByLibrary.simpleMessage(
+            "Please check internet connection"),
         "commission": MessageLookupByLibrary.simpleMessage("Commission"),
         "complete": MessageLookupByLibrary.simpleMessage("Completed"),
         "confirm": MessageLookupByLibrary.simpleMessage("Confirm"),

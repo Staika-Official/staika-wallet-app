@@ -13,6 +13,8 @@ import 'package:staika_app/data/models/sign_out_social_model.dart';
 import 'package:staika_app/data/models/sign_up_verify_email_model.dart';
 import 'package:staika_app/data/models/terms_history_item_model.dart';
 import 'package:staika_app/data/models/terms_history_model.dart';
+import 'package:staika_app/data/models/test_wallet_create_model.dart';
+import 'package:staika_app/data/models/test_wallet_info_model.dart';
 import 'package:staika_app/data/models/token_info_model.dart';
 import 'package:staika_app/data/models/transaction_info_model.dart';
 import 'package:staika_app/data/models/verification_sms_model.dart';
@@ -46,7 +48,7 @@ abstract class RestClient {
   Future<TokenInfoModel> getTokenBalance(@CancelRequest() CancelToken cancelToken, @Path() String platform, @Path() String symbol, @Path() String userId);
 
   //v2 지갑생성
-  @POST("/api/on-chains/{platform}/wallets/users/{userId}")
+  @POST("/api/on-chains/{platform}/wallets/users/{userId}?clientId=WALLET")
   @Headers(<String, dynamic>{
     'Content-Type': 'application/json; charset=utf-8',
   })
@@ -69,15 +71,19 @@ abstract class RestClient {
   Future<void> verifyWallet(@CancelRequest() CancelToken cancelToken, @Path() String platform, @Path() String userId);
 
   //테스트 지갑생성
-  @POST("/api/on-chains/test-wallets")
+  @POST("/api/decrypt-test")
   @Headers(<String, dynamic>{
     'Content-Type': 'application/json; charset=utf-8',
   })
-  Future<void> createTestWallet(@CancelRequest() CancelToken cancelToken, @Body() WalletKeyPairModel keyPair);
+  Future<void> createTestWallet(@CancelRequest() CancelToken cancelToken, @Body() TestWalletCreateModel testWalletCreateModel);
 
   //테스트 지갑조회
-  @GET("/api/on-chains/test-wallets/{id}")
-  Future<WalletEntity> getTestWallet(@CancelRequest() CancelToken cancelToken, @Path() int id);
+  @GET("/api/decrypt-test")
+  Future<List<TestWalletInfoModel>> getTestWallets(@CancelRequest() CancelToken cancelToken, @Query('email') String email);
+
+  //테스트 지갑 생성한 이메일 조회
+  @GET("/api/decrypt-test/email")
+  Future<dynamic> getTestEmails(@CancelRequest() CancelToken cancelToken);
 
   //v2 시세 조회
   @GET("/api/on-chains/quotes/markets/{market}/{platform}")

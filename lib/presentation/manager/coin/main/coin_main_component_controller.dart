@@ -60,7 +60,7 @@ class CoinComponentController extends BaseCoinGetXController {
     _onEventSendCompletion = OnEventSendCompletion(_isReloading);
 
     addStreamSubscription('_isReloading', _isReloading.listen((value) {
-      getWallets();
+      getWallets(isReloading: true);
     }));
   }
 
@@ -70,11 +70,20 @@ class CoinComponentController extends BaseCoinGetXController {
     getNetworkDataHelper().multiExecute(
         (ct) => [getWallets(), initMemberInfo()],
         (resultList) {
+          if (resultList[0] != null) {
+            walletList.clear();
+            walletList.addAll(resultList[0]);
+          }
           user.value = resultList[1];
         },
         isOverLapCheck: false,
-        errorCallback: (error) {
-          sendErrorMessage(error['errorMessage']);
+        errorCallback: (error) async {
+          if (error['errorCode'] == 'NOT_FOUND_WALLET') {
+            await _localSaveUseCase.saveSignInStep(step: SignInStep.password);
+            Get.offAllNamed(Routes.joinCreationWalletPassword);
+          } else {
+            sendErrorMessage(error['errorMessage']);
+          }
         });
   }
 
@@ -85,23 +94,29 @@ class CoinComponentController extends BaseCoinGetXController {
     super.onClose();
   }
 
-  Future<void> getWallets() async {
-    _walletsUseCase.getWalletModels(errorCallback: (error) {
-      sendErrorMessage(error['errorMessage']);
+  Future<List<WalletInfoModel>?> getWallets({bool? isReloading}) async {
+    final Completer<List<WalletInfoModel>?> completer = Completer();
+    _walletsUseCase.getWalletModels(errorCallback: (error) async {
+      if (isReloading != null && isReloading) {
+        if (error['errorCode'] == 'NOT_SUPPORT_WALLET') {
+          sendErrorMessage(error['errorMessage']);
+        } else if (error['errorCode'] == 'NOT_FOUND_WALLET') {
+          await _localSaveUseCase.saveSignInStep(step: SignInStep.password);
+          Get.offAllNamed(Routes.joinCreationWalletPassword);
+        }
+        completer.complete(null);
+      } else {
+        completer.completeError(error);
+      }
     }).then((List<WalletInfoModel>? list) {
-      if (list != null) {
+      if (list != null && isReloading != null && isReloading) {
         walletList.clear();
         walletList.addAll(list);
       }
-    }).catchError((error) async {
-      if (error['errorCode'] == 'NOT_SUPPORT_WALLET') {
-        sendErrorMessage(error['errorMessage']);
-      } else if (error['errorCode'] == 'NOT_FOUND_WALLET') {
-        await _localSaveUseCase.saveSignInStep(step: SignInStep.password);
-        Get.offAllNamed(Routes.joinCreationWalletPassword);
-        return;
-      }
+      completer.complete(list);
     });
+
+    return completer.future;
   }
 
   Future<MemberUserModel> initMemberInfo() async {

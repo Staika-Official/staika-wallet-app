@@ -73,3 +73,4 @@ web/splash/img/light-3x.png
 web/splash/img/light-4x.png
 ios/Runner.xcodeproj/project.pbxproj
 macos/Flutter/GeneratedPluginRegistrant.swift
+linux/**

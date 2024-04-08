@@ -52,6 +52,8 @@
   "@carrier": {},
   "check_before_withdraw": "탈퇴 전 꼭 확인해주세요.",
   "@check_before_withdraw": {},
+  "check_internet": "인터넷 연결을 확인해주세요",
+  "@check_internet": {},
   "commission": "수수료",
   "@commission": {},
   "complete": "완료",

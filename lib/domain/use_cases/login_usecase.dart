@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:developer';
 import 'dart:io';
 
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/response_status.dart';
@@ -67,6 +68,21 @@ class LoginAndOutUseCase extends BaseUseCase {
       String deviceId = await localSaveUseCase.loadUuid() ?? '';
       LoginStatus loginStatus = LoginStatus.failed;
 
+      AndroidDeviceInfo? androidDeviceInfo;
+      IosDeviceInfo? iosDeviceInfo;
+
+      Future<void> getDeviceInfo() async {
+        final DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+
+        if (Platform.isAndroid) {
+          androidDeviceInfo = await deviceInfo.androidInfo;
+        } else {
+          iosDeviceInfo = await deviceInfo.iosInfo;
+        }
+      }
+
+      await getDeviceInfo();
+
       final SignInSocialModel signInSocialModel = SignInSocialModel(
         fcmToken: fcmToken,
         provider: type.name,
@@ -74,6 +90,8 @@ class LoginAndOutUseCase extends BaseUseCase {
         deviceId: deviceId,
         appVersion: info.version,
         platform: Platform.isAndroid ? 'Android' : 'iOS',
+        deviceModel: Platform.isAndroid ? androidDeviceInfo!.model : iosDeviceInfo!.utsname.machine,
+        osVersion: Platform.isAndroid ? androidDeviceInfo!.version.sdkInt.toString() : iosDeviceInfo!.systemVersion,
         forceLogin: forceLogin,
       );
 
@@ -87,14 +105,14 @@ class LoginAndOutUseCase extends BaseUseCase {
           loginStatus = LoginStatus.success;
           return _uaaAccountRepo.getUaaAccount(ct);
         } else if (status.startsWith('TERMINATION')) {
-          await _uaaAccountRepo.getUaaAccount(ct).then((userEntity) async {
-            await localSaveUseCase.saveUaaID(id: userEntity.id.toString());
-          });
-
-          loginStatus = status.endsWith('REQUESTED')
-                  ? LoginStatus.terminationRequested // 탈퇴 요청 후, 14일 이내
-                  : LoginStatus.terminationCompleted // 탈퇴 요청 후, 15일 이후
-              ;
+          if (status.endsWith('REQUESTED')) {
+            await _uaaAccountRepo.getUaaAccount(ct).then((userEntity) async {
+              await localSaveUseCase.saveUaaID(id: userEntity.id.toString());
+            });
+            loginStatus = LoginStatus.terminationRequested; // 탈퇴 요청 후, 14일 이내'
+          } else {
+            loginStatus = LoginStatus.terminationCompleted; // 탈퇴 요청 후, 15일 이후
+          }
         } else if (status == 'ALREADY_CONNECTED_DEVICE') {
           loginStatus = LoginStatus.alreadyConnectedDevice;
         } else {
@@ -157,15 +175,14 @@ class LoginAndOutUseCase extends BaseUseCase {
       if (model.verified) {
         status = LoginStatus.success;
       } else {
-        print(LoginStatus.walletNeedToBeVerified.name);
         status = LoginStatus.walletNeedToBeVerified;
       }
       completer.complete(status);
     }, errorCallback: (error) {
       if (error['errorCode'] == 'NOT_FOUND_WALLET') {
-        status = LoginStatus.successButNotWallet;
+        status = LoginStatus.successButNoWallet;
       } else {
-        status = LoginStatus.failed;
+        status = LoginStatus.success;
       }
 
       completer.complete(status);

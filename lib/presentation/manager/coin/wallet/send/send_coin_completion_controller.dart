@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:solana/encoder.dart';
 import 'package:solana/solana.dart' as solana;
+import 'package:solana/src/rpc/dto/latest_blockhash.dart';
 import 'package:solana_web3/solana_web3.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
@@ -65,11 +66,15 @@ class SendCoinCompletionController extends BaseCoinGetXController implements OnE
 
   Future<void> transferSolana({required String accountSecretKey, required String toAddress, required int sendAmount, required String sendUiAmountString, required WalletInfoModel walletItem, required int feeAmount}) async {
     final solana.SolanaClient solanaClient = F.solanaClient;
+    late final solana.Ed25519HDKeyPair sender;
+    late final LatestBlockhashResult recentBlockhash;
+    late final SignedTx tx;
 
-    final sender = await solana.Ed25519HDKeyPair.fromPrivateKeyBytes(
-      privateKey: base58.decode(accountSecretKey).sublist(0, 32),
-    );
-    final receiver = solana.Ed25519HDPublicKey.fromBase58(toAddress);
+    try {
+      sender = await solana.Ed25519HDKeyPair.fromPrivateKeyBytes(
+        privateKey: base58.decode(accountSecretKey).sublist(0, 32),
+      );
+      final receiver = solana.Ed25519HDPublicKey.fromBase58(toAddress);
 
     solana.Message message;
     if (walletItem.symbol == 'SOL') {
@@ -78,22 +83,6 @@ class SendCoinCompletionController extends BaseCoinGetXController implements OnE
       final mint = solana.Ed25519HDPublicKey.fromBase58(walletItem.tokenAddress!);
       message = await getSplTransferMessage(solanaClient, sender, receiver, mint, sendAmount, feeAmount);
     }
-
-    print('sender: ${sender.address}');
-
-    final recentBlockhash = await solanaClient.rpcClient.getLatestBlockhash(commitment: solana.Commitment.confirmed);
-    final CompiledMessage compiledMessage = message.compile(
-      recentBlockhash: recentBlockhash.value.blockhash,
-      feePayer: solana.Ed25519HDPublicKey.fromBase58(sender.address),
-    );
-
-    final List<solana.Signature> signatures = [];
-    signatures.add(await sender.sign(compiledMessage.toByteArray()));
-
-    SignedTx tx = SignedTx(
-      compiledMessage: compiledMessage,
-      signatures: signatures,
-    );
 
     // API Call
     _walletsUseCase.transferSolana(symbol: walletItem.symbol!, transferModel: WalletSolanaTransferModel(uiAmount: sendUiAmountString, toPublicKey: toAddress, encodedTransaction: tx.encode())).then(

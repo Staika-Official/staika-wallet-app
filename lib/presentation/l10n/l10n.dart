@@ -310,6 +310,16 @@ class Lang {
     );
   }
 
+  /// `인터넷 연결을 확인해주세요`
+  String get check_internet {
+    return Intl.message(
+      '인터넷 연결을 확인해주세요',
+      name: 'check_internet',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `수수료`
   String get commission {
     return Intl.message(

@@ -3,6 +3,8 @@ import 'package:staika_app/data/models/estimated_fee_info_model.dart';
 import 'package:staika_app/data/models/patch_favorite_model.dart';
 import 'package:staika_app/data/models/price_info_model.dart';
 import 'package:staika_app/data/models/send_favorite_model.dart';
+import 'package:staika_app/data/models/test_wallet_create_model.dart';
+import 'package:staika_app/data/models/test_wallet_info_model.dart';
 import 'package:staika_app/data/models/token_info_model.dart';
 import 'package:staika_app/data/models/transaction_info_model.dart';
 import 'package:staika_app/data/models/wallet_key_pair_model.dart';
@@ -27,8 +29,9 @@ abstract class WalletRepository {
   Future<WalletEntity> getAddress(CancelToken token, String userId);
   Future<void> disableWallet(CancelToken token, String userId);
   Future<void> verifyWallet(CancelToken token, String userId);
-  Future<void> createTestWallet(CancelToken token, WalletKeyPairModel keyPair);
-  Future<WalletEntity> getTestWallet(CancelToken token, int id);
+  Future<void> createTestWallet(CancelToken token, TestWalletCreateModel testWalletCreateModel);
+  Future<List<TestWalletInfoModel>> getTestWallets(CancelToken token, String email);
+  Future<dynamic> getTestEmails(CancelToken token);
 }
 
 abstract class GetTokenRepository {

@@ -1,8 +1,12 @@
+import 'dart:io';
+
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:dio/dio.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/src/foundation/assertions.dart';
 import 'package:get/get.dart' as getx;
 import 'package:logger/logger.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/response_status.dart';
 import 'package:staika_app/core/firebase/crashlytics.dart';
@@ -92,16 +96,39 @@ class APIClient {
       case ResponseStatus.unauthorized:
         final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
         final refreshToken = await localSaveUseCase.loadRefreshToken();
-        // final refreshToken = SocialType.TEST.refreshToken;
+        final deviceId = await localSaveUseCase.loadUuid();
+        final PackageInfo info = await PackageInfo.fromPlatform();
 
         var refreshDio = Dio();
 
         /// 토큰 갱신 API 요청 시 AccessToken(만료), RefreshToken 포함
         refreshDio.options.headers['Authorization'] = 'Bearer $refreshToken';
 
+        AndroidDeviceInfo? androidDeviceInfo;
+        IosDeviceInfo? iosDeviceInfo;
+
+        Future<void> getDeviceInfo() async {
+          final DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+
+          if (Platform.isAndroid) {
+            androidDeviceInfo = await deviceInfo.androidInfo;
+          } else {
+            iosDeviceInfo = await deviceInfo.iosInfo;
+          }
+        }
+
+        await getDeviceInfo();
+
         /// 토큰 갱신 API 요청
         final StringBuffer buffer = StringBuffer();
-        refreshDio.post('${BaseUrl.uaa.value}/api/sign-in/token', data: {'clientId': 'WALLET'}).then((value) async {
+        refreshDio.post('${BaseUrl.uaa.value}/api/sign-in/token', data: {
+          'clientId': 'WALLET',
+          'deviceId': deviceId,
+          'platform': Platform.isAndroid ? 'Android' : 'iOS',
+          "deviceModel": Platform.isAndroid ? androidDeviceInfo!.model : iosDeviceInfo!.utsname.machine,
+          "osVersion": Platform.isAndroid ? androidDeviceInfo!.version.sdkInt.toString() : iosDeviceInfo!.systemVersion,
+          'appVersion': info.version,
+        }).then((value) async {
           final Map<String, dynamic> map = value.data;
           final newAccessToken = map['accessToken'];
           final newRefreshToken = map['refreshToken'];
