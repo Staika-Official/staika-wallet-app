@@ -54,9 +54,7 @@ class SendCoinCompletionController extends BaseCoinGetXController implements OnE
         sendAmount: priceEvent.value.sendAmount,
         sendUiAmountString: priceEvent.value.sendUiAmountString,
         walletItem: priceEvent.value.walletItem,
-        feeAmount: priceEvent.value.feeEntity!.amount
-    );
-
+        feeAmount: priceEvent.value.feeEntity!.amount);
   }
 
   @override
@@ -64,7 +62,8 @@ class SendCoinCompletionController extends BaseCoinGetXController implements OnE
     return [_walletsUseCase];
   }
 
-  Future<void> transferSolana({required String accountSecretKey, required String toAddress, required int sendAmount, required String sendUiAmountString, required WalletInfoModel walletItem, required int feeAmount}) async {
+  Future<void> transferSolana(
+      {required String accountSecretKey, required String toAddress, required int sendAmount, required String sendUiAmountString, required WalletInfoModel walletItem, required int feeAmount}) async {
     final solana.SolanaClient solanaClient = F.solanaClient;
     late final solana.Ed25519HDKeyPair sender;
     late final LatestBlockhashResult recentBlockhash;
@@ -76,12 +75,36 @@ class SendCoinCompletionController extends BaseCoinGetXController implements OnE
       );
       final receiver = solana.Ed25519HDPublicKey.fromBase58(toAddress);
 
-    solana.Message message;
-    if (walletItem.symbol == 'SOL') {
-      message = getSolTransferMessage(sender.publicKey, receiver, sendAmount, feeAmount );
-    } else {
-      final mint = solana.Ed25519HDPublicKey.fromBase58(walletItem.tokenAddress!);
-      message = await getSplTransferMessage(solanaClient, sender, receiver, mint, sendAmount, feeAmount);
+      solana.Message message;
+      if (walletItem.symbol == 'SOL') {
+        message = getSolTransferMessage(sender.publicKey, receiver, sendAmount, feeAmount);
+      } else {
+        final mint = solana.Ed25519HDPublicKey.fromBase58(walletItem.tokenAddress!);
+        message = await getSplTransferMessage(solanaClient, sender, receiver, mint, sendAmount, feeAmount);
+      }
+
+      print('sender: ${sender.address}');
+
+      recentBlockhash = await solanaClient.rpcClient.getLatestBlockhash(commitment: solana.Commitment.confirmed);
+      final CompiledMessage compiledMessage = message.compile(
+        recentBlockhash: recentBlockhash.value.blockhash,
+        feePayer: solana.Ed25519HDPublicKey.fromBase58(sender.address),
+      );
+
+      final List<solana.Signature> signatures = [];
+      signatures.add(await sender.sign(compiledMessage.toByteArray()));
+
+      tx = SignedTx(
+        compiledMessage: compiledMessage,
+        signatures: signatures,
+      );
+    } catch (e) {
+      finishNetwork.value = true;
+      animationSrc.value = 'assets/images/coin_failed.json';
+      resultMessage.value = Lang.current.send_request_fail;
+      resultColor.value = Colors.red;
+      errorMessage.value = 'Solana Network Error';
+      return;
     }
 
     // API Call

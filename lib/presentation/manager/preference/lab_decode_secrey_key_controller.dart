@@ -89,12 +89,12 @@ class LabDecodeSecretKeyController extends BaseGetXController {
 
   Future<TestWalletCreateModel> createBody(Keypair keypair) async {
     String email = await localSaveUseCase.loadEmail() ?? '';
-    String encryptSecretKey = useCase.encrypt(base58.encode(keypair.secretKey), email, password.value);
+    String encryptSecretKey = useCase.encrypt(base58.encode(keypair.seckey), email, password.value);
     return TestWalletCreateModel(
       secretKey: encryptSecretKey,
       email: email,
       password: password.value,
-      address: keypair.publicKey.toBase58(),
+      address: keypair.pubkey.toBase58(),
     );
   }
 
