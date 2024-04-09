@@ -49,12 +49,13 @@ class SendCoinCompletionController extends BaseCoinGetXController implements OnE
     }
 
     transferSolana(
-        accountSecretKey: priceEvent.value.secretKey,
-        toAddress: priceEvent.value.sendModel.publicKey,
-        sendAmount: priceEvent.value.sendAmount,
-        sendUiAmountString: priceEvent.value.sendUiAmountString,
-        walletItem: priceEvent.value.walletItem,
-        feeAmount: priceEvent.value.feeEntity!.amount);
+      accountSecretKey: priceEvent.value.secretKey,
+      toAddress: priceEvent.value.sendModel.publicKey,
+      sendAmount: priceEvent.value.sendAmount,
+      sendUiAmountString: priceEvent.value.sendUiAmountString,
+      walletItem: priceEvent.value.walletItem,
+      feeAmount: priceEvent.value.feeEntity!.amount,
+    );
   }
 
   @override
