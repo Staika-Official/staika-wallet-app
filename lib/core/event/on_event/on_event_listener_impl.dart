@@ -149,6 +149,40 @@ class OnEventSendCompletion implements OnEventListener<SendCoinCompletionEvent> 
   }
 }
 
+class OnEventRefreshWallet implements OnEventListener<RefreshWalletEvent> {
+  final Rx<RefreshWalletEvent> refreshWalletEvent;
+
+  @override
+  void onEvent(RefreshWalletEvent e) {
+    refreshWalletEvent.value = e;
+  }
+
+  OnEventRefreshWallet(this.refreshWalletEvent) {
+    RxEventBus.getInstance().registerListener<RefreshWalletEvent>(this);
+  }
+
+  unRegisterListener() {
+    RxEventBus.getInstance().unRegisterListener(runtimeType);
+  }
+}
+
+class OnEventWalletItemUpdated implements OnEventListener<UpdateWalletEvent> {
+  final Rx<UpdateWalletEvent> updateWalletEvent;
+
+  @override
+  void onEvent(UpdateWalletEvent e) {
+    updateWalletEvent.value = e;
+  }
+
+  OnEventWalletItemUpdated(this.updateWalletEvent) {
+    RxEventBus.getInstance().registerListener<UpdateWalletEvent>(this);
+  }
+
+  unRegisterListener() {
+    RxEventBus.getInstance().unRegisterListener(runtimeType);
+  }
+}
+
 class OnPreferenceSearchMemberSelect implements OnEventListener<PreferenceSearchMemberSelectEvent> {
   final Rx<PreferenceSearchMemberSelectEvent> selectEvent;
 

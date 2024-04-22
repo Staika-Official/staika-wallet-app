@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/event/event_bus.dart';
+import 'package:staika_app/core/event/event_model.dart';
+import 'package:staika_app/core/event/on_event/on_event_listener_impl.dart';
 import 'package:staika_app/data/models/transaction_info_model.dart';
 import 'package:staika_app/data/models/wallet_info_model.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
@@ -24,6 +26,9 @@ class WalletDetailController extends BaseCoinGetXController with ScrollControlle
   final RxBool showTopButton = RxBool(false);
   final RxBool isNextSearch = RxBool(true);
 
+  final Rx<UpdateWalletEvent> _updateWalletEvent = Rx(UpdateWalletEvent(wallet: WalletInfoModel()));
+  late OnEventWalletItemUpdated _onEventWalletItemUpdated;
+
   @override
   List<BaseUseCase> creationUseCase() {
     return [_walletsUseCase];
@@ -33,6 +38,22 @@ class WalletDetailController extends BaseCoinGetXController with ScrollControlle
   void onInit() {
     super.onInit();
     RxEventBus.getInstance().oneEventRegisterListener<WalletInfoModel>(this);
+    _onEventWalletItemUpdated = OnEventWalletItemUpdated(_updateWalletEvent);
+
+    addStreamSubscription('_updateWalletEvent', _updateWalletEvent.listen((value) {
+      walletItem.value = value.wallet;
+    }));
+  }
+
+  @override
+  void onClose() {
+    _onEventWalletItemUpdated.unRegisterListener();
+    super.onClose();
+  }
+
+  Future<void> refreshTransactionList() async {
+    RxEventBus.getInstance().postEvent(RefreshWalletEvent(wallet: walletItem.value!));
+    getTransactionList();
   }
 
   Future<void> getTransactionList() async {

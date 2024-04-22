@@ -92,6 +92,24 @@ class SendCoinCompletionEvent {
   });
 }
 
+class RefreshWalletEvent {
+  final bool reload;
+  final WalletInfoModel wallet;
+
+  RefreshWalletEvent({
+    this.reload = true,
+    required this.wallet,
+  });
+}
+
+class UpdateWalletEvent {
+  final WalletInfoModel wallet;
+
+  UpdateWalletEvent({
+    required this.wallet,
+  });
+}
+
 class PreferenceSearchMemberSelectEvent {
   SendModel model;
 

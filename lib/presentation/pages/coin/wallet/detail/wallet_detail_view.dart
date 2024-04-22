@@ -27,7 +27,7 @@ class WalletDetailView extends BaseViewWidget<WalletDetailController> {
             Container(
               color: Colors.white,
               child: RefreshIndicator(
-                onRefresh: () => controller.getTransactionList(),
+                onRefresh: () => controller.refreshTransactionList(),
                 child: CustomScrollView(
                   physics: const AlwaysScrollableScrollPhysics(),
                   controller: controller.getScrollController(),
