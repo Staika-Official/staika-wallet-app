@@ -209,4 +209,7 @@ abstract class RestClient {
   ///회원의 락업된 지갑 조회
   @GET("/api/on-chains/solana/vesting/{walletAddress}")
   Future<List<LockWalletInfoEntity>> getLockWalletInfo(@CancelRequest() CancelToken cancelToken, @Path() String walletAddress);
+
+  @GET("/api/settings/codes/provider-url?keys=helius,solana_rpc")
+  Future<dynamic> getProviderUrl(@CancelRequest() CancelToken cancelToken);
 }

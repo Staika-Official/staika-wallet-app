@@ -74,23 +74,24 @@ class CoinComponentController extends BaseCoinGetXController {
   void onReady() async {
     super.onReady();
     getNetworkDataHelper().multiExecute(
-        (ct) => [getWallets(), initMemberInfo()],
-        (resultList) {
-          if (resultList[0] != null) {
-            walletList.clear();
-            walletList.addAll(resultList[0]);
-          }
-          user.value = resultList[1];
-        },
-        isOverLapCheck: false,
-        errorCallback: (error) async {
-          if (error['errorCode'] == 'NOT_FOUND_WALLET') {
-            await _localSaveUseCase.saveSignInStep(step: SignInStep.password);
-            Get.offAllNamed(Routes.joinCreationWalletPassword);
-          } else {
-            sendErrorMessage(error['errorMessage']);
-          }
-        });
+      (ct) => [getWallets(), initMemberInfo()],
+      (resultList) {
+        if (resultList[0] != null) {
+          walletList.clear();
+          walletList.addAll(resultList[0]);
+        }
+        user.value = resultList[1];
+      },
+      isOverLapCheck: false,
+      errorCallback: (error) async {
+        if (error['errorCode'] == 'NOT_FOUND_WALLET') {
+          await _localSaveUseCase.saveSignInStep(step: SignInStep.password);
+          Get.offAllNamed(Routes.joinCreationWalletPassword);
+        } else {
+          sendErrorMessage(error['errorMessage']);
+        }
+      },
+    );
   }
 
   @override

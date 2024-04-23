@@ -181,3 +181,13 @@ class LockWalletInfoRepositoryImpl extends BaseRepository implements LockWalletI
     return getAPIClient().getLockWalletInfo(token, walletAddress);
   }
 }
+
+class SolanaClientAddressRepositoryImpl extends BaseRepository implements SolanaClientAddressRepository {
+  @override
+  BaseUrl baseUrl = BaseUrl.walletGo;
+
+  @override
+  Future<dynamic> getProviderUrl(CancelToken token) {
+    return getAPIClient().getProviderUrl(token);
+  }
+}

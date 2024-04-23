@@ -1,4 +1,3 @@
-import 'package:solana/solana.dart';
 import 'package:staika_app/core/constants/server_url.dart';
 
 enum Flavor {
@@ -50,30 +49,5 @@ class F {
 
   static bool get isDev {
     return appFlavor != Flavor.prod;
-  }
-
-  static SolanaClient get solanaClient {
-    switch (appFlavor) {
-      case Flavor.dev:
-        return SolanaClient(
-          rpcUrl: Uri.parse('https://api.devnet.solana.com'),
-          websocketUrl: Uri.parse('wss://api.devnet.solana.com'),
-        );
-      case Flavor.stage:
-        return SolanaClient(
-          rpcUrl: Uri.parse('https://api.devnet.solana.com'),
-          websocketUrl: Uri.parse('wss://api.devnet.solana.com'),
-        );
-      case Flavor.prod:
-        return SolanaClient(
-          rpcUrl: Uri.parse('https://solana-mainnet.g.alchemy.com/v2/7doIm9toFmc5cZGDeN0pPzNmuVx4Od3e'),
-          websocketUrl: Uri.parse('wss://solana-mainnet.g.alchemy.com/v2/7doIm9toFmc5cZGDeN0pPzNmuVx4Od3e'),
-        );
-      default:
-        return SolanaClient(
-          rpcUrl: Uri.parse('https://api.devnet.solana.com'),
-          websocketUrl: Uri.parse('wss://api.devnet.solana.com'),
-        );
-    }
   }
 }
