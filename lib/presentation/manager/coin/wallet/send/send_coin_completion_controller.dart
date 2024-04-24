@@ -70,12 +70,9 @@ class SendCoinCompletionController extends BaseCoinGetXController implements OnE
     late final SignedTx tx;
 
     try {
-      List<dynamic> urls = await _walletsUseCase.getProviderUrl();
-      dynamic address = urls.singleWhere((element) {
-        return element['key'] == 'helius';
-      });
+      String url = await _walletsUseCase.getProviderUrl();
 
-      solanaClient = solana.SolanaClient(rpcUrl: Uri.parse(address['value']), websocketUrl: Uri.parse(address['value']));
+      solanaClient = solana.SolanaClient(rpcUrl: Uri.parse(url), websocketUrl: Uri.parse(url));
     } catch (e) {
       finishNetwork.value = true;
       animationSrc.value = 'assets/images/coin_failed.json';

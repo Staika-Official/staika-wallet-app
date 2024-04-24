@@ -175,8 +175,8 @@ class WalletsUseCase extends BaseUseCase {
     return completer.future;
   }
 
-  Future<dynamic> getProviderUrl() async {
-    final Completer<dynamic> completer = Completer();
+  Future<String> getProviderUrl() async {
+    final Completer<String> completer = Completer();
 
     getNetWorkHelper().execute<dynamic>(
       (ct) => _solanaClientAddressRepository.getProviderUrl(ct),

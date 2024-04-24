@@ -72,5 +72,5 @@ abstract class LockWalletInfoRepository {
 }
 
 abstract class SolanaClientAddressRepository {
-  Future<dynamic> getProviderUrl(CancelToken token);
+  Future<String> getProviderUrl(CancelToken token);
 }

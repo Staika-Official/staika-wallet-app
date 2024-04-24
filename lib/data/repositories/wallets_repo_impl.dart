@@ -187,7 +187,7 @@ class SolanaClientAddressRepositoryImpl extends BaseRepository implements Solana
   BaseUrl baseUrl = BaseUrl.walletGo;
 
   @override
-  Future<dynamic> getProviderUrl(CancelToken token) {
+  Future<String> getProviderUrl(CancelToken token) {
     return getAPIClient().getProviderUrl(token);
   }
 }

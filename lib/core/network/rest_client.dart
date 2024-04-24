@@ -210,6 +210,6 @@ abstract class RestClient {
   @GET("/api/on-chains/solana/vesting/{walletAddress}")
   Future<List<LockWalletInfoEntity>> getLockWalletInfo(@CancelRequest() CancelToken cancelToken, @Path() String walletAddress);
 
-  @GET("/api/settings/codes/provider-url?keys=helius,solana_rpc")
-  Future<dynamic> getProviderUrl(@CancelRequest() CancelToken cancelToken);
+  @GET("/api/settings/codes/provider-url")
+  Future<String> getProviderUrl(@CancelRequest() CancelToken cancelToken);
 }
