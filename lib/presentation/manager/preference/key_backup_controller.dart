@@ -14,7 +14,7 @@ class KeyBackupController extends BaseGetXController {
   final RxString _password = RxString('');
   final RxString privateKey = RxString('');
   RxBool get isValidPassword {
-    RegExp regExp = RegExp(r'^(?=.*[A-Za-z])(?=.*\d)(?=.*[$@$!%*#?&])[A-Za-z\d$@$!%*#?&]{8,16}$');
+    RegExp regExp = RegExp(r'^(?=.*[A-Za-z])(?=.*\d)(?=.*[!@#$%^&*()])[A-Za-z\d!@#$%^&*()]{8,16}$');
     return RxBool(regExp.hasMatch(_password.value));
   }
 

@@ -44,7 +44,7 @@ extension ErrorStatusExtension on ErrorStatus {
 }
 
 class VerificationSecretKeyUseCase extends BaseUseCase {
-  final RegExp _regExp = RegExp(r'^(?=.*[A-Za-z])(?=.*\d)(?=.*[$@$!%*#?&])[A-Za-z\d$@$!%*#?&]{8,16}$');
+  final RegExp _regExp = RegExp(r'^(?=.*[A-Za-z])(?=.*\d)(?=.*[!@#$%^&*()])[A-Za-z\d!@#$%^&*()]{8,16}$');
   final RxString _password = ''.obs;
   final Rx<FormStatus> _passwordFormStatus = Rx(FormStatus.empty);
   final RxBool isEnableNextStep = RxBool(false);
