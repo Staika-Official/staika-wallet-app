@@ -66,13 +66,15 @@ class SendCoinCompletionController extends BaseCoinGetXController implements OnE
       {required String accountSecretKey, required String toAddress, required int sendAmount, required String sendUiAmountString, required WalletInfoModel walletItem, required int feeAmount}) async {
     late final solana.SolanaClient solanaClient;
     late final solana.Ed25519HDKeyPair sender;
+    late final solana.Ed25519HDPublicKey receiver;
+    late final solana.Message message;
     late final LatestBlockhashResult recentBlockhash;
     late final SignedTx tx;
 
     try {
       String url = await _walletsUseCase.getProviderUrl();
 
-      solanaClient = solana.SolanaClient(rpcUrl: Uri.parse(url), websocketUrl: Uri.parse(url));
+      solanaClient = solana.SolanaClient(rpcUrl: Uri.parse(url), websocketUrl: Uri.parse(url.replaceAll('https', 'wss')));
     } catch (e) {
       finishNetwork.value = true;
       animationSrc.value = 'assets/images/coin_failed.json';
@@ -86,9 +88,8 @@ class SendCoinCompletionController extends BaseCoinGetXController implements OnE
       sender = await solana.Ed25519HDKeyPair.fromPrivateKeyBytes(
         privateKey: base58.decode(accountSecretKey).sublist(0, 32),
       );
-      final receiver = solana.Ed25519HDPublicKey.fromBase58(toAddress);
+      receiver = solana.Ed25519HDPublicKey.fromBase58(toAddress);
 
-      solana.Message message;
       if (walletItem.symbol == 'SOL') {
         message = getSolTransferMessage(sender.publicKey, receiver, sendAmount, feeAmount);
       } else {
