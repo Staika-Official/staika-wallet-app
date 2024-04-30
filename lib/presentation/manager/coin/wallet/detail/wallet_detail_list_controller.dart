@@ -73,6 +73,7 @@ class WalletDetailController extends BaseCoinGetXController with ScrollControlle
   @override
   void onEvent(WalletInfoModel walletInfo) {
     walletItem.value = walletInfo;
+    RxEventBus.getInstance().postEvent(RefreshWalletEvent(wallet: walletInfo));
     getTransactionList();
   }
 
