@@ -1,8 +1,5 @@
 import 'package:solana/dto.dart';
 import 'package:solana/solana.dart';
-import 'package:solana_web3/solana_web3.dart' as web3;
-import 'package:staika_app/core/firebase/remote_config.dart';
-import 'package:staika_app/flavors.dart';
 
 Message getSolTransferMessage(Ed25519HDPublicKey fundingAccount, Ed25519HDPublicKey recipientAccount, int amount, int feeAmount) {
   final instruction = SystemInstruction.transfer(
@@ -58,10 +55,6 @@ Future<Message> getSplTransferMessage(SolanaClient solanaClient, Ed25519HDKeyPai
     commitment: commitment,
   );
 
-  print('associatedSenderAccount: ${associatedSenderAccount.pubkey}');
-  print('associatedRecipientAccount: ${associatedRecipientAccount.pubkey}');
-
-
   final instruction = TokenInstruction.transfer(
     source: Ed25519HDPublicKey.fromBase58(associatedSenderAccount.pubkey),
     destination: Ed25519HDPublicKey.fromBase58(associatedRecipientAccount.pubkey),
@@ -88,11 +81,4 @@ Future<Message> getSplTransferMessage(SolanaClient solanaClient, Ed25519HDKeyPai
           MemoInstruction(signers: [owner.publicKey], memo: memo),*/
     ],
   );
-}
-
-Future<String> getSeedPhrases(String secretKey) async {
-  final SolanaClient solanaClient = F.solanaClient;
-
-  web3.Keypair keypair = await web3.Keypair.fromSeckey(web3.base58Decode(secretKey));
-  return '';
 }

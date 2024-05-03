@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:firebase_remote_config/firebase_remote_config.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
@@ -9,7 +8,6 @@ import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/core/event/event_model.dart';
 import 'package:staika_app/core/event/on_event/on_event_listener_impl.dart';
-import 'package:staika_app/core/firebase/remote_config.dart';
 import 'package:staika_app/data/models/member_user_model.dart';
 import 'package:staika_app/data/models/wallet_info_model.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
@@ -32,6 +30,7 @@ class CoinComponentController extends BaseCoinGetXController {
   final RxList<WalletInfoModel> walletList = RxList.empty();
   final RxBool startAnimation = RxBool(false);
   final Rx<SendCoinCompletionEvent> _isReloading = Rx(SendCoinCompletionEvent());
+  final Rx<RefreshWalletEvent> _isRefreshingWallet = Rx(RefreshWalletEvent(wallet: WalletInfoModel()));
   final Rxn<AnimationController> switchAnimation = Rxn();
 
   RxBool get isKRW {
@@ -45,6 +44,7 @@ class CoinComponentController extends BaseCoinGetXController {
 
   late OnEventMemberUserModel _eventMemberUserModel;
   late OnEventSendCompletion _onEventSendCompletion;
+  late OnEventRefreshWallet _onEventRefreshWallet;
 
   @override
   List<BaseUseCase> creationUseCase() {
@@ -55,12 +55,18 @@ class CoinComponentController extends BaseCoinGetXController {
   void onInit() async {
     super.onInit();
 
-
     _eventMemberUserModel = OnEventMemberUserModel(user);
     _onEventSendCompletion = OnEventSendCompletion(_isReloading);
+    _onEventRefreshWallet = OnEventRefreshWallet(_isRefreshingWallet);
 
     addStreamSubscription('_isReloading', _isReloading.listen((value) {
       getWallets(isReloading: true);
+    }));
+
+    addStreamSubscription('_isRefreshingWallet', _isRefreshingWallet.listen((value) async {
+      await getWallets(isReloading: true);
+      final WalletInfoModel updatedWallet = walletList.singleWhere((wallet) => wallet.symbol == value.wallet.symbol);
+      RxEventBus.getInstance().postEvent(UpdateWalletEvent(wallet: updatedWallet));
     }));
   }
 
@@ -68,29 +74,31 @@ class CoinComponentController extends BaseCoinGetXController {
   void onReady() async {
     super.onReady();
     getNetworkDataHelper().multiExecute(
-        (ct) => [getWallets(), initMemberInfo()],
-        (resultList) {
-          if (resultList[0] != null) {
-            walletList.clear();
-            walletList.addAll(resultList[0]);
-          }
-          user.value = resultList[1];
-        },
-        isOverLapCheck: false,
-        errorCallback: (error) async {
-          if (error['errorCode'] == 'NOT_FOUND_WALLET') {
-            await _localSaveUseCase.saveSignInStep(step: SignInStep.password);
-            Get.offAllNamed(Routes.joinCreationWalletPassword);
-          } else {
-            sendErrorMessage(error['errorMessage']);
-          }
-        });
+      (ct) => [getWallets(), initMemberInfo()],
+      (resultList) {
+        if (resultList[0] != null) {
+          walletList.clear();
+          walletList.addAll(resultList[0]);
+        }
+        user.value = resultList[1];
+      },
+      isOverLapCheck: false,
+      errorCallback: (error) async {
+        if (error['errorCode'] == 'NOT_FOUND_WALLET') {
+          await _localSaveUseCase.saveSignInStep(step: SignInStep.password);
+          Get.offAllNamed(Routes.joinCreationWalletPassword);
+        } else {
+          sendErrorMessage(error['errorMessage']);
+        }
+      },
+    );
   }
 
   @override
   void onClose() {
     _eventMemberUserModel.unregisterListener();
     _onEventSendCompletion.unRegisterListener();
+    _onEventRefreshWallet.unRegisterListener();
     super.onClose();
   }
 

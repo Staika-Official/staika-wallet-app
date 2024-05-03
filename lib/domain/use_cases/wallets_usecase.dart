@@ -29,6 +29,7 @@ class WalletsUseCase extends BaseUseCase {
   final LockWalletInfoRepository _lock = LockWalletInfoRepositoryImpl();
   final WalletRepository _walletRepository = WalletRepositoryImpl();
   final LocalSaveUseCase _localSaveUseCase = LocalSaveUseCase();
+  final SolanaClientAddressRepository _solanaClientAddressRepository = SolanaClientAddressRepositoryImpl();
 
   Future<List<TokenInfoModel>> _getTokenList(CancelToken token) async {
     final String? userId = await _localSaveUseCase.loadUaaId();
@@ -171,6 +172,19 @@ class WalletsUseCase extends BaseUseCase {
         (value) => completer.complete(value), errorCallback: (error) {
       completer.completeError(error['errorMessage']);
     });
+    return completer.future;
+  }
+
+  Future<String> getProviderUrl() async {
+    final Completer<String> completer = Completer();
+
+    getNetWorkHelper().execute<dynamic>(
+      (ct) => _solanaClientAddressRepository.getProviderUrl(ct),
+      (value) => completer.complete(value),
+      errorCallback: (error) {
+        completer.completeError(error['errorMessage']);
+      },
+    );
     return completer.future;
   }
 }

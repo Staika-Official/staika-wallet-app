@@ -467,8 +467,7 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                               ),
                               onPressed: () {
                                 if (controller!.isConnectedToNetwork) {
-                                  // controller!.next();
-                                  print('connected');
+                                  controller!.next();
                                 } else {
                                   showSnackBar(contentText: Lang.current.check_internet);
                                 }

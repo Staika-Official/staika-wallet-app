@@ -70,3 +70,7 @@ abstract class FavoriteRepository {
 abstract class LockWalletInfoRepository {
   Future<List<LockWalletInfoEntity>> getLockWalletInfo(CancelToken token, String walletAddress);
 }
+
+abstract class SolanaClientAddressRepository {
+  Future<String> getProviderUrl(CancelToken token);
+}

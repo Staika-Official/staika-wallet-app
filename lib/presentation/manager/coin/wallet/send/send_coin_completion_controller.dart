@@ -14,7 +14,6 @@ import 'package:staika_app/data/models/wallet_info_model.dart';
 import 'package:staika_app/data/models/wallet_solana_transfer_model.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/wallets_usecase.dart';
-import 'package:staika_app/flavors.dart';
 import 'package:staika_app/presentation/common/number_format.dart';
 import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/base_coin_controller.dart';
@@ -65,18 +64,32 @@ class SendCoinCompletionController extends BaseCoinGetXController implements OnE
 
   Future<void> transferSolana(
       {required String accountSecretKey, required String toAddress, required int sendAmount, required String sendUiAmountString, required WalletInfoModel walletItem, required int feeAmount}) async {
-    final solana.SolanaClient solanaClient = F.solanaClient;
+    late final solana.SolanaClient solanaClient;
     late final solana.Ed25519HDKeyPair sender;
+    late final solana.Ed25519HDPublicKey receiver;
+    late final solana.Message message;
     late final LatestBlockhashResult recentBlockhash;
     late final SignedTx tx;
+
+    try {
+      String url = await _walletsUseCase.getProviderUrl();
+
+      solanaClient = solana.SolanaClient(rpcUrl: Uri.parse(url), websocketUrl: Uri.parse(url.replaceAll('https', 'wss')));
+    } catch (e) {
+      finishNetwork.value = true;
+      animationSrc.value = 'assets/images/coin_failed.json';
+      resultMessage.value = Lang.current.send_request_fail;
+      resultColor.value = Colors.red;
+      errorMessage.value = e.toString();
+      return;
+    }
 
     try {
       sender = await solana.Ed25519HDKeyPair.fromPrivateKeyBytes(
         privateKey: base58.decode(accountSecretKey).sublist(0, 32),
       );
-      final receiver = solana.Ed25519HDPublicKey.fromBase58(toAddress);
+      receiver = solana.Ed25519HDPublicKey.fromBase58(toAddress);
 
-      solana.Message message;
       if (walletItem.symbol == 'SOL') {
         message = getSolTransferMessage(sender.publicKey, receiver, sendAmount, feeAmount);
       } else {
