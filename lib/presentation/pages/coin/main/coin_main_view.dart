@@ -15,7 +15,7 @@ import 'package:staika_app/presentation/pages/event/event_main_view.dart';
 /// Time: 6:17 오후
 
 class CoinMainView extends StatelessWidget {
-  const CoinMainView({Key? key}) : super(key: key);
+  const CoinMainView({super.key});
 
   @override
   Widget build(BuildContext context) {

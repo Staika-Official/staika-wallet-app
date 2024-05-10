@@ -12,7 +12,6 @@ import 'package:localizely_sdk/localizely_sdk.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/firebase/core.dart';
 import 'package:staika_app/core/firebase/crashlytics.dart';
-import 'package:staika_app/core/firebase/remote_config.dart';
 import 'package:staika_app/core/localizely.dart';
 import 'package:staika_app/core/services.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
@@ -72,13 +71,59 @@ class MyApp extends StatelessWidget {
       enabled: false,
       child: GetMaterialApp(
         builder: (context, child) {
-          return MediaQuery(data: MediaQuery.of(context).copyWith(textScaleFactor: 1), child: child!);
+          return MediaQuery(data: MediaQuery.of(context).copyWith(textScaler: const TextScaler.linear(1)), child: child!);
         },
         title: F.appFlavor!.projectName,
         theme: ThemeData(
           fontFamily: 'Pretendard',
+          colorScheme: ColorScheme.fromSeed(
+            seedColor: Colors.deepPurple,
+          ).copyWith(
+            background: Colors.white,
+            surfaceTint: Colors.white,
+            primary: const Color(0xffF97330),
+          ),
         ).copyWith(
           primaryColor: const Color(0xffe5e5e5),
+          textButtonTheme: TextButtonThemeData(
+            style: ButtonStyle(
+              overlayColor: MaterialStatePropertyAll(Colors.grey[100]?.withOpacity(0.2)),
+            ),
+          ),
+          elevatedButtonTheme: ElevatedButtonThemeData(
+            style: ButtonStyle(
+              overlayColor: MaterialStatePropertyAll(Colors.grey[100]?.withOpacity(0.2)),
+            ),
+          ),
+          progressIndicatorTheme: const ProgressIndicatorThemeData(
+            // circularTrackColor: Color(0xffF97330),
+            color: Color(0xffF97330),
+          ),
+        ),
+        darkTheme: ThemeData(
+          colorScheme: ColorScheme.fromSeed(
+            seedColor: Colors.deepPurple,
+          ).copyWith(
+            background: Colors.white,
+            surfaceTint: Colors.white,
+            primary: const Color(0xffF97330),
+          ),
+        ).copyWith(
+          primaryColor: const Color(0xffe5e5e5),
+          textButtonTheme: TextButtonThemeData(
+            style: ButtonStyle(
+              overlayColor: MaterialStatePropertyAll(Colors.grey[100]?.withOpacity(0.2)),
+            ),
+          ),
+          elevatedButtonTheme: ElevatedButtonThemeData(
+            style: ButtonStyle(
+              overlayColor: MaterialStatePropertyAll(Colors.grey[100]?.withOpacity(0.2)),
+            ),
+          ),
+          progressIndicatorTheme: const ProgressIndicatorThemeData(
+            // circularTrackColor: Color(0xffF97330),
+            color: Color(0xffF97330),
+          ),
         ),
         debugShowCheckedModeBanner: false,
         // initialBinding: BindingsBuilder(() {

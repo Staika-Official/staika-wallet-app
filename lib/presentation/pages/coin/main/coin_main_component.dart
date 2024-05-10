@@ -22,7 +22,7 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
     baseViewMixinInit(context, controller);
 
     return Scaffold(
-      backgroundColor: const Color(0xfff6f7f7),
+      backgroundColor: const Color(0xffF6F7F7),
       body: RefreshIndicator(
         onRefresh: () => controller.getWallets(isReloading: true),
         child: SizedBox(
@@ -178,7 +178,11 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
           color: Colors.white,
           borderRadius: BorderRadius.circular(12),
           boxShadow: const [
-            BoxShadow(color: Color.fromRGBO(0, 0, 0, 0.1), offset: Offset(0, 4), blurRadius: 12),
+            BoxShadow(
+              color: Color.fromRGBO(0, 0, 0, 0.1),
+              offset: Offset(0, 4),
+              blurRadius: 12,
+            ),
           ],
         ),
         margin: const EdgeInsets.only(left: 20, right: 20, bottom: 12),
