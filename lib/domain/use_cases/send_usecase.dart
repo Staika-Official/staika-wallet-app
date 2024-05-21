@@ -40,7 +40,7 @@ class SendUseCase extends BaseUseCase {
             favoriteName: value.favoriteName,
             email: value.email!,
             favoriteId: value.favoriteId,
-            nickname: value.nickname!,
+            nickname: value.nickname ?? '',
             profileImageUrl: value.profileImageUrl ?? '',
             whereType: WhereFromSelectMemberType.favorite,
             isFavorite: value.favoriteId != null,

@@ -29,10 +29,10 @@ class FavoriteEditView extends BaseViewWidget<FavoriteAddressEditController> {
                   child: Stack(
                     alignment: Alignment.center,
                     children: [
-                      const Text(
-                        '수정 하기',
+                      Text(
+                        Lang.current.edit,
                         textAlign: TextAlign.center,
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontSize: 16,
                           height: 20 / 16,
                           letterSpacing: -0.5,
