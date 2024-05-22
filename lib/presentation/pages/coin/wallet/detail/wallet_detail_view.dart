@@ -230,7 +230,7 @@ class WalletDetailView extends BaseViewWidget<WalletDetailController> {
                                           const SizedBox(
                                             width: 6,
                                           ),
-                                          Text(controller.transactionList[index].type!),
+                                          Text(controller.getTransactionTypeText(controller.transactionList[index].type!)),
                                           Expanded(
                                             flex: 1,
                                             child: Container(
@@ -244,16 +244,27 @@ class WalletDetailView extends BaseViewWidget<WalletDetailController> {
                                         ],
                                       ),
                                       Padding(
-                                        padding: const EdgeInsets.only(top: 5),
+                                        padding: const EdgeInsets.only(top: 5, right: 20),
                                         child: Row(
                                           children: [
                                             const SizedBox(
                                               width: 46,
                                             ),
-                                            Text(
-                                              NumberFormatUtil.formatDate(controller.transactionList[index].createdDate!),
-                                              style: const TextStyle(color: Color.fromARGB(255, 165, 165, 165), fontSize: 12),
+                                            Expanded(
+                                              child: Text(
+                                                NumberFormatUtil.formatDate(controller.transactionList[index].createdDate!),
+                                                style: const TextStyle(color: Color.fromARGB(255, 165, 165, 165), fontSize: 12),
+                                              ),
                                             ),
+                                            controller.transactionList[index].error != null
+                                                ? Text(
+                                                    Lang.current.transaction_type_failure,
+                                                    style: const TextStyle(color: Color(0xFFF10000), fontSize: 12),
+                                                  )
+                                                : Text(
+                                                    Lang.current.complete,
+                                                    style: const TextStyle(color: Color.fromARGB(255, 165, 165, 165), fontSize: 12),
+                                                  )
                                           ],
                                         ),
                                       ),

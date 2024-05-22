@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/core/event/event_model.dart';
@@ -80,13 +81,26 @@ class WalletDetailController extends BaseCoinGetXController with ScrollControlle
   String getTransactionImagePath(String type) {
     switch (type) {
       case 'IN':
-        return 'assets/images/wallet_detail_list_receive.png';
+        return TransactionType.inbound.imagePath;
       case 'OUT':
-        return 'assets/images/wallet_detail_list_send.png';
+        return TransactionType.outbound.imagePath;
       case 'FEE':
-        return 'assets/images/ic_commission.png';
+        return TransactionType.fee.imagePath;
       default:
-        return 'assets/images/wallet_detail_list_receive.png';
+        return TransactionType.inbound.imagePath;
+    }
+  }
+
+  String getTransactionTypeText(String type) {
+    switch (type) {
+      case 'IN':
+        return TransactionType.inbound.text;
+      case 'OUT':
+        return TransactionType.outbound.text;
+      case 'FEE':
+        return TransactionType.fee.text;
+      default:
+        return TransactionType.inbound.text;
     }
   }
 
