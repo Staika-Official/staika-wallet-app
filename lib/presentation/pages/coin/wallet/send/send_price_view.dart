@@ -433,10 +433,14 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                   children: [
                     Expanded(
                       flex: 3,
-                      child: ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                          minimumSize: const Size(133, 45),
-                          backgroundColor: const Color.fromARGB(255, 240, 240, 240),
+                      child: MaterialButton(
+                        height: 60,
+                        elevation: 0,
+                        color: Color.fromARGB(255, 240, 240, 240),
+                        shape: const RoundedRectangleBorder(
+                          borderRadius: BorderRadius.all(
+                            Radius.circular(10),
+                          ),
                         ),
                         onPressed: () {
                           Get.back();
@@ -459,24 +463,29 @@ class SendPriceView extends BaseViewWidget<SendPriceController> {
                       return Visibility(
                         visible: controller!.isNext.value,
                         child: Expanded(
-                            flex: 4,
-                            child: ElevatedButton(
-                              style: ElevatedButton.styleFrom(
-                                minimumSize: const Size(133, 45),
-                                backgroundColor: Colors.black,
+                          flex: 4,
+                          child: MaterialButton(
+                            height: 60,
+                            elevation: 0,
+                            color: Colors.black,
+                            shape: const RoundedRectangleBorder(
+                              borderRadius: BorderRadius.all(
+                                Radius.circular(10),
                               ),
-                              onPressed: () {
-                                if (controller!.isConnectedToNetwork) {
-                                  controller!.next();
-                                } else {
-                                  showSnackBar(contentText: Lang.current.check_internet);
-                                }
-                              },
-                              child: Text(
-                                Lang.current.send,
-                                style: const TextStyle(color: Colors.white),
-                              ),
-                            )),
+                            ),
+                            onPressed: () {
+                              if (controller!.isConnectedToNetwork) {
+                                controller!.next();
+                              } else {
+                                showSnackBar(contentText: Lang.current.check_internet);
+                              }
+                            },
+                            child: Text(
+                              Lang.current.send,
+                              style: const TextStyle(color: Colors.white),
+                            ),
+                          ),
+                        ),
                       );
                     })
                   ],

@@ -240,7 +240,7 @@ class NetworkDataHelper {
       }
       _setState(NetWorkState.completion);
     } catch (error, stacktrace) {
-      _logger.log(Level.error, error.toString(), error, stacktrace);
+      _logger.log(Level.error, error.toString(), error: error, stackTrace: stacktrace);
       if (isShowProgress) {
         _setState(NetWorkState.error);
       }

@@ -24,6 +24,9 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m1(testVar) => "테스트 문자 ${testVar}";
 
+  static String m2(count) =>
+      "${Intl.plural(count, zero: '총 ${count}개', other: '총 ${count}개')}";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "accept_marketing_info":
@@ -60,6 +63,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("코인 별 잔여 잔고는 아래와 같습니다."),
         "blockchain_network_error": MessageLookupByLibrary.simpleMessage(
             "블록체인 네트워크의 불안정 혹은 일시적인\n오류로 지갑 생성을 완료할 수 없었습니다. \n죄송하지만 잠시 후 다시 시도해 주세요."),
+        "burn": MessageLookupByLibrary.simpleMessage("소각"),
         "camera_access": MessageLookupByLibrary.simpleMessage("카메라 액세스"),
         "cancel": MessageLookupByLibrary.simpleMessage("취소"),
         "cannot_send": MessageLookupByLibrary.simpleMessage("송금할수 없습니다"),
@@ -68,6 +72,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("탈퇴 전 꼭 확인해주세요."),
         "check_internet":
             MessageLookupByLibrary.simpleMessage("인터넷 연결을 확인해주세요"),
+        "collection": MessageLookupByLibrary.simpleMessage("콜렉션"),
         "commission": MessageLookupByLibrary.simpleMessage("수수료"),
         "complete": MessageLookupByLibrary.simpleMessage("완료"),
         "confirm": MessageLookupByLibrary.simpleMessage("확인"),
@@ -145,6 +150,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("3자 이상 입력해주세요."),
         "insufficient_fee":
             MessageLookupByLibrary.simpleMessage("수수료 부족으로 진행할 수 없습니다. "),
+        "insufficient_sol_balance":
+            MessageLookupByLibrary.simpleMessage("수수료로 지급할 SOL 잔액이 부족합니다."),
         "key_copied": MessageLookupByLibrary.simpleMessage("복사했습니다."),
         "key_malformed": MessageLookupByLibrary.simpleMessage(
             "지갑 비공개키가 손상되어 계좌 지갑을  재발행해야 합니다. "),
@@ -167,6 +174,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "member": MessageLookupByLibrary.simpleMessage("회원"),
         "minimum_update": MessageLookupByLibrary.simpleMessage(
             "최신 버전이 출시되었습니다.\n업데이트 후 이용해 주시기 바랍니다."),
+        "mint": MessageLookupByLibrary.simpleMessage("발행"),
         "more_char": MessageLookupByLibrary.simpleMessage("3자 이상 입력해주세요."),
         "move_to_verification_desc": MessageLookupByLibrary.simpleMessage(
             "코인을 보내기 위해서는\n본인인증이 필요하여\n인증페이지로 이동합니다."),
@@ -186,6 +194,11 @@ class MessageLookup extends MessageLookupByLibrary {
         "news_event_notification":
             MessageLookupByLibrary.simpleMessage("신규 앱 & 이벤트 알림"),
         "next": MessageLookupByLibrary.simpleMessage("다음"),
+        "nft_collectable": MessageLookupByLibrary.simpleMessage("NFT 콜랙터블"),
+        "nft_description": MessageLookupByLibrary.simpleMessage("NFT 설명"),
+        "nft_transactions": MessageLookupByLibrary.simpleMessage("NFT 거래내역"),
+        "nft_transfer_confirm_title":
+            MessageLookupByLibrary.simpleMessage("NFT를 전송하시겠습니까?"),
         "nickname_more_char":
             MessageLookupByLibrary.simpleMessage("닉네임은 3글자 이상 입력해 주세요."),
         "no": MessageLookupByLibrary.simpleMessage("아니요"),
@@ -193,6 +206,9 @@ class MessageLookup extends MessageLookupByLibrary {
             "받는 분께서 토큰 계정을 가지고 있지 않아 계정 생성 비용이 발생하며, 이를 이해하고 진행을 원합니다."),
         "no_change": MessageLookupByLibrary.simpleMessage("변경점 없음"),
         "no_device_id": MessageLookupByLibrary.simpleMessage("DeviceId가 없습니다"),
+        "no_nft_transaction":
+            MessageLookupByLibrary.simpleMessage("NFT 거래내역이 없습니다."),
+        "no_nfts": MessageLookupByLibrary.simpleMessage("NFT가 없습니다."),
         "no_photo_picked":
             MessageLookupByLibrary.simpleMessage("선택 된 사진이 없습니다."),
         "no_recent_list": MessageLookupByLibrary.simpleMessage("최근목록이 없습니다."),
@@ -267,12 +283,15 @@ class MessageLookup extends MessageLookupByLibrary {
                 "스타이카 월렛은 탈중앙화 지갑이에요. \n이체 비밀번호는 \"개인키\"이므로 저희 서비스에서는 일체 저장하지 않고 있어요.\n이체 비밀번호를 분실할 시, 계정을 복구할 수 없어요.\n이체 비밀번호를 꼭 안전한 곳에 기록하여 보관해주세요!"),
         "start": MessageLookupByLibrary.simpleMessage("시작하기"),
         "start_staika": MessageLookupByLibrary.simpleMessage("스타이카 시작하기"),
+        "subscription": MessageLookupByLibrary.simpleMessage("구독하기"),
         "terms_of_service": MessageLookupByLibrary.simpleMessage("이용약관"),
         "testString": m1,
         "thank_you_for_using":
             MessageLookupByLibrary.simpleMessage("그동안 이용해주셔서 감사합니다.\n다시 만나요!"),
         "token_address_invalid_desc":
             MessageLookupByLibrary.simpleMessage("받는 분 주소에 오류가 있어 진행할 수 없습니다."),
+        "total_nft_count": m2,
+        "transaction_history": MessageLookupByLibrary.simpleMessage("거래내역"),
         "transaction_in_progress": MessageLookupByLibrary.simpleMessage("전송중"),
         "transaction_same_address_error":
             MessageLookupByLibrary.simpleMessage("같은 주소로 보내기 또는 받기를 할 수 없습니다."),
@@ -281,7 +300,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "transaction_type_in_progress":
             MessageLookupByLibrary.simpleMessage("진행중"),
         "transfer_irreversible": MessageLookupByLibrary.simpleMessage(
-            "· 송금이 완료되면 취소할 수 없습니다. \n· 위 자산을 지원하지 않는 서비스로 보내거나 솔라나 외 다른 블록체인\n주소로 보낼 시 자산을 복구할 수 없습니다."),
+            "· 보내기가 완료되면 취소할 수 없습니다. \n· 위 자산을 지원하지 않는 서비스로 보내거나 솔라나 외 다른 블록체인\n주소로 보낼 시 자산을 복구할 수 없습니다."),
         "transfer_notification": MessageLookupByLibrary.simpleMessage("입출금 알림"),
         "transfer_password": MessageLookupByLibrary.simpleMessage("이체 비밀번호"),
         "transferable_balance":

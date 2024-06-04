@@ -1,20 +1,19 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:dio/dio.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
-import 'package:flutter/src/foundation/assertions.dart';
 import 'package:get/get.dart' as getx;
 import 'package:logger/logger.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/constants/response_status.dart';
-import 'package:staika_app/core/firebase/crashlytics.dart';
 import 'package:staika_app/core/network/rest_client.dart';
 import 'package:staika_app/data/repositories/base_repository_impl.dart';
 import 'package:staika_app/data/repositories/shared_pref.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
-import 'package:get/get.dart' as getx;
+
 /*
 RestClient 객체 생성 클래스
 * */
@@ -89,7 +88,6 @@ class APIClient {
       error,
       error.stackTrace,
       reason: 'api error : ${error.response?.statusCode}, ${errorMessage}, ${error.requestOptions.path}, ${getx.Get.currentRoute}',
-
     );
     switch (error.response?.statusCode) {
       // AccessToken 만료

@@ -155,7 +155,7 @@ enum TokenType { sol, stik }
 enum Currency { usd, krw }
 
 //TODO. 삭제
-enum TransactionType { inbound, outbound, fee }
+enum TransactionType { inbound, outbound, fee, mint, burn }
 
 enum WhereFromSelectMemberType { none, memberSearch, recent, favorite, address }
 
@@ -174,6 +174,10 @@ extension TransactionName on TransactionType {
         return Lang.current.send;
       case TransactionType.fee:
         return Lang.current.transaction_type_fee;
+      case TransactionType.mint:
+        return Lang.current.mint;
+      case TransactionType.burn:
+        return Lang.current.burn;
     }
   }
 
@@ -185,6 +189,10 @@ extension TransactionName on TransactionType {
         return "assets/images/wallet_detail_list_send.png";
       case TransactionType.fee:
         return "assets/images/ic_commission.png";
+      case TransactionType.mint:
+        return "assets/images/wallet_detail_list_mint.png";
+      case TransactionType.burn:
+        return "assets/images/wallet_detail_list_burn.png";
     }
   }
 }

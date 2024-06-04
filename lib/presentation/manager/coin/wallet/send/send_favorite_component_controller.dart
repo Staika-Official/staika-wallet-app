@@ -22,6 +22,7 @@ class SendFavoriteComponentController extends BaseGetXController with SamePublic
   late OnEventSendMainViewTabIndex _onEventSendMainViewTabIndex;
   final RxBool isShowConfirmSelection = RxBool(false);
   final Rxn<SendModel> selectedSendModel = Rxn();
+  final RxBool _isNftTransaction = RxBool(false);
 
   @override
   List<BaseUseCase> creationUseCase() {
@@ -34,10 +35,15 @@ class SendFavoriteComponentController extends BaseGetXController with SamePublic
 
     _onEventSendMainViewTabIndex = OnEventSendMainViewTabIndex(_event, WhereFromSelectMemberType.favorite);
     addStreamSubscription(
-        'favorite_index',
-        _event.stream.skip(1).listen((index) {
+      'favorite_index',
+      _event.stream.skip(1).listen(
+        (index) {
           _getFavoriteList();
-        }));
+        },
+      ),
+    );
+
+    _isNftTransaction.value = Get.arguments['isNft'] ?? false;
   }
 
   @override
@@ -66,8 +72,12 @@ class SendFavoriteComponentController extends BaseGetXController with SamePublic
   @override
   selectMember(SendModel model) async {
     isSamePublicKey(model).then((value) {
-      selectedSendModel.value = model;
-      isShowConfirmSelection.value = true;
+      if (_isNftTransaction.value) {
+        Get.back(result: model);
+      } else {
+        selectedSendModel.value = model;
+        isShowConfirmSelection.value = true;
+      }
     }, onError: (error) => sendErrorMessage(error));
   }
 

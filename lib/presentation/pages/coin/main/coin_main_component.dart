@@ -2,10 +2,12 @@ import 'package:animate_do/animate_do.dart';
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/data/models/wallet_info_model.dart';
 import 'package:staika_app/presentation/common/number_format.dart';
 import 'package:staika_app/presentation/components/mixin/base_view_mixin.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/coin/main/coin_main_component_controller.dart';
 
 /// app-flutter
@@ -107,7 +109,85 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
                   );
                 }),
                 const SizedBox(
-                  height: 21,
+                  height: 29,
+                ),
+                GestureDetector(
+                  onTap: () => controller.toMoveToNft(),
+                  child: Container(
+                    width: 250,
+                    height: 65,
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(35),
+                      boxShadow: const [
+                        BoxShadow(
+                          color: Color(0x19000000),
+                          blurRadius: 12,
+                          offset: Offset(2, 4),
+                          spreadRadius: 0,
+                        )
+                      ],
+                    ),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 40,
+                          height: 40,
+                          margin: const EdgeInsets.only(right: 10),
+                          clipBehavior: Clip.antiAlias,
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFF0F0F0),
+                            borderRadius: BorderRadius.circular(100),
+                          ),
+                          child: Center(
+                            child: SvgPicture.asset(
+                              fit: BoxFit.contain,
+                              'assets/images/icons/icon_nft_hexagon.svg',
+                              width: 25,
+                              height: 28,
+                            ),
+                          ),
+                        ),
+                        Expanded(
+                          child: Text(
+                            Lang.current.nft_collectable,
+                            style: const TextStyle(
+                              color: Colors.black,
+                              fontSize: 16,
+                              fontFamily: 'Pretendard',
+                              fontWeight: FontWeight.w500,
+                              height: 0.06,
+                              letterSpacing: -0.50,
+                            ),
+                          ),
+                        ),
+                        Container(
+                          width: 28,
+                          height: 28,
+                          padding: const EdgeInsets.all(4),
+                          clipBehavior: Clip.antiAlias,
+                          decoration: BoxDecoration(
+                            color: Colors.black,
+                            borderRadius: BorderRadius.circular(23),
+                          ),
+                          child: Center(
+                            child: Center(
+                              child: SvgPicture.asset(
+                                fit: BoxFit.contain,
+                                'assets/images/icons/icon_nft_out.svg',
+                                width: 18,
+                                height: 18,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(
+                  height: 23,
                 ),
                 Container(
                   width: double.infinity,
@@ -187,6 +267,12 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
         ),
         margin: const EdgeInsets.only(left: 20, right: 20, bottom: 12),
         child: ListTile(
+          onTap: () {
+            controller.next(wallet);
+          },
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
           title: SizedBox(
             height: 90,
             child: Row(
@@ -289,9 +375,6 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
               ],
             ),
           ),
-          onTap: () {
-            controller.next(wallet);
-          },
         ),
       ),
     );

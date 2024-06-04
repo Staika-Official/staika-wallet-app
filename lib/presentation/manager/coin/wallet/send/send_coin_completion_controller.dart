@@ -97,8 +97,6 @@ class SendCoinCompletionController extends BaseCoinGetXController implements OnE
         message = await getSplTransferMessage(solanaClient, sender, receiver, mint, sendAmount, feeAmount);
       }
 
-      print('sender: ${sender.address}');
-
       recentBlockhash = await solanaClient.rpcClient.getLatestBlockhash(commitment: solana.Commitment.confirmed);
       final CompiledMessage compiledMessage = message.compile(
         recentBlockhash: recentBlockhash.value.blockhash,
@@ -162,8 +160,7 @@ class SendCoinCompletionController extends BaseCoinGetXController implements OnE
   }
 
   completionButtonClick() {
-    final SendCoinCompletionEvent event = SendCoinCompletionEvent();
-    RxEventBus.getInstance().postEvent(event);
+    RxEventBus.getInstance().postEvent(SendCompletionEvent());
     Get.until((route) => Get.currentRoute == Routes.coinList);
   }
 }

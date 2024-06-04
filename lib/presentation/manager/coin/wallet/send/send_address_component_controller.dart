@@ -15,18 +15,21 @@ import 'package:staika_app/presentation/manager/common/base_get_controller.dart'
 /// Created by Lim JaeHyo
 /// Date: 2022/06/10
 /// Time: 5:50 오후
-class SendAddressComponentController extends BaseGetXController with SamePublicKeyMixin{
+class SendAddressComponentController extends BaseGetXController with SamePublicKeyMixin {
   final RxString address = RxString('');
   final Rx<QrEvent> qrEvent = Rx(QrEvent(''));
   final TextEditingController textEditingController = TextEditingController();
   late final OnEventQrScan _eventQrScan;
   late final Worker _rxWorker;
+  final RxBool _isNftTransaction = RxBool(false);
 
   @override
   void onInit() {
     _rxWorker = streamEvent();
     _eventQrScan = OnEventQrScan(qrEvent);
     super.onInit();
+
+    _isNftTransaction.value = Get.arguments['isNft'] ?? false;
   }
 
   @override
@@ -43,13 +46,17 @@ class SendAddressComponentController extends BaseGetXController with SamePublicK
     });
   }
 
-  next() async{
+  next() async {
     final SendModel model = SendModel(publicKey: address.value);
     isSamePublicKey(model).then((value) {
       model.whereType = WhereFromSelectMemberType.address;
-      RxEventBus.getInstance().postOneEvent(model);
-      Get.toNamed(Routes.coinPrice);
-    },onError: (error) => sendErrorMessage(error));
+      if (_isNftTransaction.value) {
+        Get.back(result: model);
+      } else {
+        RxEventBus.getInstance().postOneEvent(model);
+        Get.toNamed(Routes.coinPrice);
+      }
+    }, onError: (error) => sendErrorMessage(error));
   }
 
   getClipboardData() async {

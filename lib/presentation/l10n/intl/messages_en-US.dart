@@ -25,6 +25,9 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m1(testVar) => "${testVar} test strin";
 
+  static String m2(count) =>
+      "${Intl.plural(count, zero: 'Total ${count} NFT', one: 'Total ${count} NFT', other: 'Total ${count} NFTs')}";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "accept_marketing_info": MessageLookupByLibrary.simpleMessage(
@@ -65,6 +68,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "The remaining balance for each coin is as follows."),
         "blockchain_network_error": MessageLookupByLibrary.simpleMessage(
             "The wallet creation could not be completed due to \nthe instability or temporary error of the blockchain network. \nWe apologize, but please try again later."),
+        "burn": MessageLookupByLibrary.simpleMessage("Burn"),
         "camera_access": MessageLookupByLibrary.simpleMessage("Camera access"),
         "cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
         "cannot_send": MessageLookupByLibrary.simpleMessage("Cannot send."),
@@ -73,6 +77,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "Please be sure to check before withdrawal."),
         "check_internet": MessageLookupByLibrary.simpleMessage(
             "Please check internet connection"),
+        "collection": MessageLookupByLibrary.simpleMessage("Collection"),
         "commission": MessageLookupByLibrary.simpleMessage("Commission"),
         "complete": MessageLookupByLibrary.simpleMessage("Completed"),
         "confirm": MessageLookupByLibrary.simpleMessage("Confirm"),
@@ -156,6 +161,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "Please enter at least 3 characters."),
         "insufficient_fee": MessageLookupByLibrary.simpleMessage(
             "Insufficient fees. Cannot proceed."),
+        "insufficient_sol_balance": MessageLookupByLibrary.simpleMessage(
+            "Insufficient SOL balance for the transfer"),
         "key_copied": MessageLookupByLibrary.simpleMessage("Copied"),
         "key_malformed": MessageLookupByLibrary.simpleMessage(
             "The wallet private key has been damaged and the account wallet needs to be reissued."),
@@ -180,6 +187,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "member": MessageLookupByLibrary.simpleMessage("Member"),
         "minimum_update": MessageLookupByLibrary.simpleMessage(
             "The latest version has been released.\nPlease update and use it."),
+        "mint": MessageLookupByLibrary.simpleMessage("Mint"),
         "more_char": MessageLookupByLibrary.simpleMessage(
             "Please enter at least 3 characters."),
         "move_to_verification_desc": MessageLookupByLibrary.simpleMessage(
@@ -201,6 +209,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "news_event_notification": MessageLookupByLibrary.simpleMessage(
             "New app & event notification"),
         "next": MessageLookupByLibrary.simpleMessage("Next"),
+        "nft_collectable":
+            MessageLookupByLibrary.simpleMessage("NFT Collectable"),
+        "nft_description":
+            MessageLookupByLibrary.simpleMessage("NFT Description"),
+        "nft_transactions":
+            MessageLookupByLibrary.simpleMessage("Transactions"),
+        "nft_transfer_confirm_title":
+            MessageLookupByLibrary.simpleMessage("Confirm NFT Transfer"),
         "nickname_more_char": MessageLookupByLibrary.simpleMessage(
             "Please enter a nickname with at least 3 characters."),
         "no": MessageLookupByLibrary.simpleMessage("No"),
@@ -209,6 +225,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "no_change": MessageLookupByLibrary.simpleMessage("No changes"),
         "no_device_id":
             MessageLookupByLibrary.simpleMessage("DeviceId cannot be found"),
+        "no_nft_transaction":
+            MessageLookupByLibrary.simpleMessage("No NFT Transaction Hitstory"),
+        "no_nfts":
+            MessageLookupByLibrary.simpleMessage("No NFTs in possession"),
         "no_photo_picked":
             MessageLookupByLibrary.simpleMessage("No selected photo."),
         "no_recent_list":
@@ -295,6 +315,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "start": MessageLookupByLibrary.simpleMessage("Start"),
         "start_staika":
             MessageLookupByLibrary.simpleMessage("Start with Staika"),
+        "subscription": MessageLookupByLibrary.simpleMessage("Subscription"),
         "terms_of_service":
             MessageLookupByLibrary.simpleMessage("Terms of Service"),
         "testString": m1,
@@ -302,6 +323,9 @@ class MessageLookup extends MessageLookupByLibrary {
             "Thank you for using our service. See you again!"),
         "token_address_invalid_desc": MessageLookupByLibrary.simpleMessage(
             "There is an error in the recipient\'s address. Unable to proceed."),
+        "total_nft_count": m2,
+        "transaction_history":
+            MessageLookupByLibrary.simpleMessage("Transactions"),
         "transaction_in_progress":
             MessageLookupByLibrary.simpleMessage("Sending"),
         "transaction_same_address_error": MessageLookupByLibrary.simpleMessage(

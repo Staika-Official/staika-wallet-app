@@ -62,10 +62,6 @@ Future<Message> getSplTransferMessage(SolanaClient solanaClient, Ed25519HDKeyPai
     amount: amount,
   );
 
-  // final sendFeeLamport = await getConfig(dataType: ConfigType.int, configKey: 'send_fee_lamport');
-
-  // int sendFeeLamport = (feeAmount - 50000);
-  // print();
   return Message(
     instructions: [
       instruction,
@@ -75,10 +71,56 @@ Future<Message> getSplTransferMessage(SolanaClient solanaClient, Ed25519HDKeyPai
       ComputeBudgetInstruction.setComputeUnitPrice(
         microLamports: feeAmount,
       ),
+    ],
+  );
+}
 
-      /*,
-        if (memo != null && memo.isNotEmpty)
-          MemoInstruction(signers: [owner.publicKey], memo: memo),*/
+Future<Message> getNftTransferMessage(SolanaClient solanaClient, Ed25519HDKeyPair sender, Ed25519HDPublicKey destination, Ed25519HDPublicKey mint, int feeAmount) async {
+  const commitment = Commitment.confirmed;
+
+  ProgramAccount? associatedRecipientAccount = await solanaClient.getAssociatedTokenAccount(
+    owner: destination,
+    mint: mint,
+    commitment: commitment,
+  );
+  ProgramAccount? associatedSenderAccount = await solanaClient.getAssociatedTokenAccount(
+    owner: sender.publicKey,
+    mint: mint,
+    commitment: commitment,
+  );
+
+  // Throw an appropriate exception if the sender has no associated
+  associatedSenderAccount ??= await solanaClient.createAssociatedTokenAccount(
+    mint: mint,
+    funder: sender,
+    owner: sender.publicKey,
+    commitment: commitment,
+  );
+
+  // Also throw an adequate exception if the recipient has no associated
+  associatedRecipientAccount ??= await solanaClient.createAssociatedTokenAccount(
+    mint: mint,
+    funder: sender,
+    owner: destination,
+    commitment: commitment,
+  );
+
+  final instruction = TokenInstruction.transfer(
+    source: Ed25519HDPublicKey.fromBase58(associatedSenderAccount.pubkey),
+    destination: Ed25519HDPublicKey.fromBase58(associatedRecipientAccount.pubkey),
+    owner: sender.publicKey,
+    amount: 1,
+  );
+
+  return Message(
+    instructions: [
+      instruction,
+      ComputeBudgetInstruction.setComputeUnitLimit(
+        units: 100000,
+      ),
+      ComputeBudgetInstruction.setComputeUnitPrice(
+        microLamports: feeAmount,
+      ),
     ],
   );
 }

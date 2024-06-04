@@ -1,5 +1,6 @@
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/data/models/estimated_fee_info_model.dart';
+import 'package:staika_app/data/models/nft_detail_model.dart';
 import 'package:staika_app/data/models/send_model.dart';
 import 'package:staika_app/data/models/wallet_info_model.dart';
 import 'package:staika_app/data/models/wallet_model.dart';
@@ -48,6 +49,22 @@ class PriceEvent {
   });
 }
 
+class SendNftEvent {
+  String secretKey;
+  SendModel sendModel;
+  NftDetailModel nftItem;
+  WalletInfoModel walletItem;
+  EstimatedFeeInfoModel? feeEntity;
+
+  SendNftEvent({
+    this.secretKey = '',
+    required this.sendModel,
+    required this.nftItem,
+    required this.walletItem,
+    this.feeEntity,
+  });
+}
+
 class VerificationEmailEvent {
   final String email;
   final int waitTime;
@@ -84,10 +101,10 @@ class SendMainViewIndexEvent {
   });
 }
 
-class SendCoinCompletionEvent {
+class SendCompletionEvent {
   final bool reload;
 
-  SendCoinCompletionEvent({
+  SendCompletionEvent({
     this.reload = true,
   });
 }

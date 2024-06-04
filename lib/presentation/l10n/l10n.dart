@@ -260,6 +260,16 @@ class Lang {
     );
   }
 
+  /// `소각`
+  String get burn {
+    return Intl.message(
+      '소각',
+      name: 'burn',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `카메라 액세스`
   String get camera_access {
     return Intl.message(
@@ -315,6 +325,16 @@ class Lang {
     return Intl.message(
       '인터넷 연결을 확인해주세요',
       name: 'check_internet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `콜렉션`
+  String get collection {
+    return Intl.message(
+      '콜렉션',
+      name: 'collection',
       desc: '',
       args: [],
     );
@@ -822,6 +842,16 @@ class Lang {
     );
   }
 
+  /// `수수료로 지급할 SOL 잔액이 부족합니다.`
+  String get insufficient_sol_balance {
+    return Intl.message(
+      '수수료로 지급할 SOL 잔액이 부족합니다.',
+      name: 'insufficient_sol_balance',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `사용중`
   String get in_use {
     return Intl.message(
@@ -992,6 +1022,16 @@ class Lang {
     );
   }
 
+  /// `발행`
+  String get mint {
+    return Intl.message(
+      '발행',
+      name: 'mint',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `3자 이상 입력해주세요.`
   String get more_char {
     return Intl.message(
@@ -1112,6 +1152,46 @@ class Lang {
     );
   }
 
+  /// `NFT 콜랙터블`
+  String get nft_collectable {
+    return Intl.message(
+      'NFT 콜랙터블',
+      name: 'nft_collectable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `NFT 설명`
+  String get nft_description {
+    return Intl.message(
+      'NFT 설명',
+      name: 'nft_description',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `NFT 거래내역`
+  String get nft_transactions {
+    return Intl.message(
+      'NFT 거래내역',
+      name: 'nft_transactions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `NFT를 전송하시겠습니까?`
+  String get nft_transfer_confirm_title {
+    return Intl.message(
+      'NFT를 전송하시겠습니까?',
+      name: 'nft_transfer_confirm_title',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `닉네임은 3글자 이상 입력해 주세요.`
   String get nickname_more_char {
     return Intl.message(
@@ -1157,6 +1237,26 @@ class Lang {
     return Intl.message(
       'DeviceId가 없습니다',
       name: 'no_device_id',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `NFT가 없습니다.`
+  String get no_nfts {
+    return Intl.message(
+      'NFT가 없습니다.',
+      name: 'no_nfts',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `NFT 거래내역이 없습니다.`
+  String get no_nft_transaction {
+    return Intl.message(
+      'NFT 거래내역이 없습니다.',
+      name: 'no_nft_transaction',
       desc: '',
       args: [],
     );
@@ -1702,6 +1802,16 @@ class Lang {
     );
   }
 
+  /// `구독하기`
+  String get subscription {
+    return Intl.message(
+      '구독하기',
+      name: 'subscription',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `이용약관`
   String get terms_of_service {
     return Intl.message(
@@ -1737,6 +1847,28 @@ class Lang {
     return Intl.message(
       '받는 분 주소에 오류가 있어 진행할 수 없습니다.',
       name: 'token_address_invalid_desc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{count, plural, zero{총 {count}개} other{총 {count}개}}`
+  String total_nft_count(num count) {
+    return Intl.plural(
+      count,
+      zero: '총 $count개',
+      other: '총 $count개',
+      name: 'total_nft_count',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `거래내역`
+  String get transaction_history {
+    return Intl.message(
+      '거래내역',
+      name: 'transaction_history',
       desc: '',
       args: [],
     );
@@ -1802,10 +1934,10 @@ class Lang {
     );
   }
 
-  /// `· 송금이 완료되면 취소할 수 없습니다. \n· 위 자산을 지원하지 않는 서비스로 보내거나 솔라나 외 다른 블록체인\n주소로 보낼 시 자산을 복구할 수 없습니다.`
+  /// `· 보내기가 완료되면 취소할 수 없습니다. \n· 위 자산을 지원하지 않는 서비스로 보내거나 솔라나 외 다른 블록체인\n주소로 보낼 시 자산을 복구할 수 없습니다.`
   String get transfer_irreversible {
     return Intl.message(
-      '· 송금이 완료되면 취소할 수 없습니다. \n· 위 자산을 지원하지 않는 서비스로 보내거나 솔라나 외 다른 블록체인\n주소로 보낼 시 자산을 복구할 수 없습니다.',
+      '· 보내기가 완료되면 취소할 수 없습니다. \n· 위 자산을 지원하지 않는 서비스로 보내거나 솔라나 외 다른 블록체인\n주소로 보낼 시 자산을 복구할 수 없습니다.',
       name: 'transfer_irreversible',
       desc: '',
       args: [],

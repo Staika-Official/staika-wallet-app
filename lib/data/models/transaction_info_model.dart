@@ -5,31 +5,37 @@ part 'transaction_info_model.g.dart';
 @JsonSerializable(explicitToJson: true)
 class TransactionInfoModel {
   String? signature;
-  String? explorerUrl;
-  String? createdDate;
   String? fromPublicKey;
+  String? fromOwnerPublicKey;
+  int? fee;
+  String? feeSymbol;
   String? toPublicKey;
+  String? toOwnerPublicKey;
   String? type;
   String? symbol;
   int? amount;
-  String? feeSymbol;
-  int? fee;
-  String? uiFeeString;
   String? uiAmountString;
+  String? uiFeeString;
+  String? error;
+  String? explorerUrl;
+  String? createdDate;
 
   TransactionInfoModel({
     this.signature,
-    this.explorerUrl,
-    this.createdDate,
     this.fromPublicKey,
+    this.fromOwnerPublicKey,
+    this.fee,
+    this.feeSymbol,
     this.toPublicKey,
+    this.toOwnerPublicKey,
     this.type,
     this.symbol,
     this.amount,
-    this.feeSymbol,
-    this.fee,
-    this.uiFeeString,
     this.uiAmountString,
+    this.uiFeeString,
+    this.error,
+    this.explorerUrl,
+    this.createdDate,
   });
 
   factory TransactionInfoModel.fromJson(Map<String, dynamic> json) => _$TransactionInfoModelFromJson(json);

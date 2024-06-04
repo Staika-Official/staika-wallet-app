@@ -20,7 +20,7 @@ import 'package:staika_app/presentation/manager/common/base_get_controller.dart'
 /// Date: 2022/06/10
 /// Time: 11:16 오전
 ///
-class SendMemberComponentController extends BaseGetXController with ScrollControllerMixIn, SamePublicKeyMixin implements SelectFavoriteImp<SendModel> {
+class SendMemberComponentController extends BaseGetXController with ScrollControllerMixin, SamePublicKeyMixin implements SelectFavoriteImp<SendModel> {
   final RxList<SendModel> friends = List<SendModel>.empty().obs;
   final RxList<PlatformUsersModel> platformUsers = RxList.empty();
   final RxString searchKeyword = RxString('');
@@ -31,6 +31,7 @@ class SendMemberComponentController extends BaseGetXController with ScrollContro
   final RxBool isNextSearch = RxBool(true);
   final RxBool isShowConfirmSelection = RxBool(false);
   final Rxn<SendModel> selectedSendModel = Rxn();
+  final RxBool _isNftTransaction = RxBool(false);
 
   @override
   List<BaseUseCase> creationUseCase() {
@@ -53,6 +54,7 @@ class SendMemberComponentController extends BaseGetXController with ScrollContro
     //   friends.clear();
     //   clearText();
     // }));
+    _isNftTransaction.value = Get.arguments['isNft'] ?? false;
   }
 
   @override
@@ -102,12 +104,7 @@ class SendMemberComponentController extends BaseGetXController with ScrollContro
   }
 
   @override
-  selectMember(SendModel model) async {
-    isSamePublicKey(model).then((value) {
-      RxEventBus.getInstance().postOneEvent(model);
-      Get.toNamed(Routes.coinPrice);
-    }, onError: (error) => sendErrorMessage(error));
-  }
+  selectMember(SendModel model) async {}
 
   void selectMemberFromSearch(String platform, UserModel model) async {
     SendModel sendModel = SendModel.fromJson(model.toJson());
@@ -116,8 +113,12 @@ class SendMemberComponentController extends BaseGetXController with ScrollContro
     await _sendUseCase.getAddress(model.userId.toString()).then((wallet) {
       sendModel.publicKey = wallet.publicKey;
       isSamePublicKey(sendModel).then((value) {
-        selectedSendModel.value = sendModel;
-        isShowConfirmSelection.value = true;
+        if (_isNftTransaction.value) {
+          Get.back(result: sendModel);
+        } else {
+          selectedSendModel.value = sendModel;
+          isShowConfirmSelection.value = true;
+        }
       }, onError: (error) => sendErrorMessage(error));
     }).catchError((errorMessage) => sendErrorMessage(errorMessage));
   }

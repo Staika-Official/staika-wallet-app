@@ -12,7 +12,7 @@ import 'package:staika_app/presentation/manager/common/base_get_controller.dart'
 import 'package:staika_app/presentation/pages/preference/favorite_edit_view.dart';
 import 'package:staika_app/presentation/pages/preference/favorite_tab_view.dart';
 
-class FavoriteController extends BaseGetXController with ScrollControllerMixIn, GetSingleTickerProviderStateMixin implements SelectFavoriteImp<SendModel> {
+class FavoriteController extends BaseGetXController with ScrollControllerMixin, GetSingleTickerProviderStateMixin implements SelectFavoriteImp<SendModel> {
   final SendUseCase _sendUseCase = SendUseCase();
   final RxList<SendModel> friends = List<SendModel>.empty().obs;
   final Rx<AddToFavouriteCompletionEvent> isReloading = Rx(AddToFavouriteCompletionEvent(item: SendModel()));

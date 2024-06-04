@@ -17,7 +17,7 @@ import 'package:staika_app/presentation/manager/coin/wallet/base_coin_controller
 /// Created by Lim JaeHyo
 /// Date: 2022/06/16
 /// Time: 11:19 오전
-class WalletDetailController extends BaseCoinGetXController with ScrollControllerMixIn implements OnEventListener<WalletInfoModel> {
+class WalletDetailController extends BaseCoinGetXController with ScrollControllerMixin implements OnEventListener<WalletInfoModel> {
   final WalletsUseCase _walletsUseCase = WalletsUseCase();
   final RxList<TransactionInfoModel> transactionList = RxList<TransactionInfoModel>();
   final RxString solScanUrl = RxString('');
@@ -127,6 +127,6 @@ class WalletDetailController extends BaseCoinGetXController with ScrollControlle
 
   void moveToSend() async {
     RxEventBus.getInstance().postEvent(walletItem.value);
-    Get.toNamed(Routes.coinSend);
+    Get.toNamed(Routes.coinSend, arguments: {'isNft': false});
   }
 }

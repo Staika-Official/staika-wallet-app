@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 /// app-flutter
-/// Created by Lim JaeHyo 
+/// Created by Lim JaeHyo
 /// Date: 2022/07/29
 /// Time: 1:53 오후
-mixin ScrollControllerMixIn {
+mixin ScrollControllerMixin {
   double _offset = 0.8;
   bool _isTriggered = false;
 
-  setListScrollController<T>(ScrollController? controller,Function() func ,{RxBool? animated ,int animatedOffSet = 0}) {
+  setListScrollController<T>(ScrollController? controller, Function() func, {RxBool? animated, int animatedOffSet = 0}) {
     if (controller == null) {
       return;
     }

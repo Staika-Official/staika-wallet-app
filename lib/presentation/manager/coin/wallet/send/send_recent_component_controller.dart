@@ -22,6 +22,7 @@ class SendRecentComponentController extends BaseGetXController with SamePublicKe
   late OnEventSendMainViewTabIndex _onEventSendMainViewTabIndex;
   final RxBool isShowConfirmSelection = RxBool(false);
   final Rxn<SendModel> selectedSendModel = Rxn();
+  final RxBool _isNftTransaction = RxBool(false);
 
   @override
   List<BaseUseCase> creationUseCase() {
@@ -33,10 +34,15 @@ class SendRecentComponentController extends BaseGetXController with SamePublicKe
     super.onInit();
     _onEventSendMainViewTabIndex = OnEventSendMainViewTabIndex(_event, WhereFromSelectMemberType.recent);
     addStreamSubscription(
-        'recent_index',
-        _event.stream.skip(1).listen((index) {
+      'recent_index',
+      _event.stream.skip(1).listen(
+        (index) {
           _getRecentList();
-        }));
+        },
+      ),
+    );
+
+    _isNftTransaction.value = Get.arguments['isNft'] ?? false;
   }
 
   @override
@@ -65,8 +71,12 @@ class SendRecentComponentController extends BaseGetXController with SamePublicKe
   @override
   selectMember(SendModel member) {
     isSamePublicKey(member).then((value) {
-      selectedSendModel.value = member;
-      isShowConfirmSelection.value = true;
+      if (_isNftTransaction.value) {
+        Get.back(result: member);
+      } else {
+        selectedSendModel.value = member;
+        isShowConfirmSelection.value = true;
+      }
     }, onError: (error) => sendErrorMessage(error));
   }
 

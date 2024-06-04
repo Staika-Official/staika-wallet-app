@@ -2,10 +2,15 @@ import 'dart:async';
 
 import 'package:dio/dio.dart';
 import 'package:staika_app/data/models/lock_wallet_model.dart';
+import 'package:staika_app/data/models/nft_detail_model.dart';
+import 'package:staika_app/data/models/nft_model.dart';
 import 'package:staika_app/data/models/price_info_model.dart';
 import 'package:staika_app/data/models/token_info_model.dart';
 import 'package:staika_app/data/models/transaction_info_model.dart';
 import 'package:staika_app/data/models/wallet_info_model.dart';
+import 'package:staika_app/data/models/wallet_nft_transactions_list_model.dart';
+import 'package:staika_app/data/models/wallet_nft_transfer_model.dart';
+import 'package:staika_app/data/models/wallet_nft_transfer_response_model.dart';
 import 'package:staika_app/data/models/wallet_solana_transfer_model.dart';
 import 'package:staika_app/data/models/wallet_solana_transfer_response_model.dart';
 import 'package:staika_app/data/repositories/wallets_repo_impl.dart';
@@ -30,6 +35,7 @@ class WalletsUseCase extends BaseUseCase {
   final WalletRepository _walletRepository = WalletRepositoryImpl();
   final LocalSaveUseCase _localSaveUseCase = LocalSaveUseCase();
   final SolanaClientAddressRepository _solanaClientAddressRepository = SolanaClientAddressRepositoryImpl();
+  final NftRepository _nftRepository = NftRepositoryImpl();
 
   Future<List<TokenInfoModel>> _getTokenList(CancelToken token) async {
     final String? userId = await _localSaveUseCase.loadUaaId();
@@ -185,6 +191,75 @@ class WalletsUseCase extends BaseUseCase {
         completer.completeError(error['errorMessage']);
       },
     );
+    return completer.future;
+  }
+
+  Future<List<NftModel>> getNftList() async {
+    final Completer<List<NftModel>> completer = Completer();
+    final String? userId = await _localSaveUseCase.loadUaaId();
+
+    getNetWorkHelper().execute<List<NftModel>>(
+      (ct) => _nftRepository.getNftList(ct, userId!),
+      (value) {
+        for (NftModel model in value) {
+          print(model.toJson());
+        }
+        completer.complete(value);
+      },
+      errorCallback: (error) {
+        completer.completeError(error['errorMessage'] ?? error['error']);
+      },
+    );
+
+    return completer.future;
+  }
+
+  Future<NftDetailModel> getNftDetail(String mintAddress) async {
+    final Completer<NftDetailModel> completer = Completer();
+
+    getNetWorkHelper().execute<NftDetailModel>(
+      (ct) => _nftRepository.getNftDetail(ct, mintAddress),
+      (value) {
+        completer.complete(value);
+      },
+      errorCallback: (error) {
+        completer.completeError(error['errorMessage']);
+      },
+    );
+
+    return completer.future;
+  }
+
+  Future<WalletNftTransferResponseModel> transferNft(WalletNftTransferModel transferModel) async {
+    final Completer<WalletNftTransferResponseModel> completer = Completer();
+    final String? userId = await _localSaveUseCase.loadUaaId();
+
+    getNetWorkHelper().execute<WalletNftTransferResponseModel>(
+      (ct) => _nftRepository.requestNftTransfer(ct, userId!, transferModel),
+      (value) {
+        completer.complete(value);
+      },
+      errorCallback: (error) {
+        completer.completeError(error['errorMessage'] ?? error['message']);
+      },
+    );
+    return completer.future;
+  }
+
+  Future<WalletNftTransactionsListModel> getNftTransactionsList(String? cursor) async {
+    final Completer<WalletNftTransactionsListModel> completer = Completer();
+    final String? userId = await _localSaveUseCase.loadUaaId();
+
+    getNetWorkHelper().execute<WalletNftTransactionsListModel>(
+      (ct) => _nftRepository.getNftTransactionsList(ct, userId!, 10, cursor),
+      (value) {
+        completer.complete(value);
+      },
+      errorCallback: (error) {
+        completer.completeError(error['errorMessage'] ?? error['message']);
+      },
+    );
+
     return completer.future;
   }
 }

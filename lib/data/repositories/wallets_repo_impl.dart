@@ -1,5 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:staika_app/data/models/estimated_fee_info_model.dart';
+import 'package:staika_app/data/models/nft_detail_model.dart';
+import 'package:staika_app/data/models/nft_model.dart';
 import 'package:staika_app/data/models/patch_favorite_model.dart';
 import 'package:staika_app/data/models/price_info_model.dart';
 import 'package:staika_app/data/models/send_favorite_model.dart';
@@ -9,6 +11,9 @@ import 'package:staika_app/data/models/token_info_model.dart';
 import 'package:staika_app/data/models/transaction_info_model.dart';
 import 'package:staika_app/data/models/wallet_key_pair_model.dart';
 import 'package:staika_app/data/models/wallet_member_model.dart';
+import 'package:staika_app/data/models/wallet_nft_transactions_list_model.dart';
+import 'package:staika_app/data/models/wallet_nft_transfer_model.dart';
+import 'package:staika_app/data/models/wallet_nft_transfer_response_model.dart';
 import 'package:staika_app/data/models/wallet_solana_transfer_model.dart';
 import 'package:staika_app/data/models/wallet_solana_transfer_response_model.dart';
 import 'package:staika_app/data/repositories/base_repository_impl.dart';
@@ -189,5 +194,30 @@ class SolanaClientAddressRepositoryImpl extends BaseRepository implements Solana
   @override
   Future<String> getProviderUrl(CancelToken token) {
     return getAPIClient().getProviderUrl(token);
+  }
+}
+
+class NftRepositoryImpl extends BaseRepository implements NftRepository {
+  @override
+  BaseUrl baseUrl = BaseUrl.walletGo;
+
+  @override
+  Future<List<NftModel>> getNftList(CancelToken token, String userId) {
+    return getAPIClient().getNftList(token, 'solana', userId);
+  }
+
+  @override
+  Future<NftDetailModel> getNftDetail(CancelToken token, String mintAddress) {
+    return getAPIClient().getNftDetail(token, 'solana', mintAddress);
+  }
+
+  @override
+  Future<WalletNftTransferResponseModel> requestNftTransfer(CancelToken token, String userId, WalletNftTransferModel walletNftTransferModel) {
+    return getAPIClient().requestNftTransfer(token, 'solana', userId, walletNftTransferModel);
+  }
+
+  @override
+  Future<WalletNftTransactionsListModel> getNftTransactionsList(CancelToken token, String userId, int size, String? cursor) {
+    return getAPIClient().getNftTransactionsList(token, 'solana', userId, 'WALLET', size, cursor);
   }
 }

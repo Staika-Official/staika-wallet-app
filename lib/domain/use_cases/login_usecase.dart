@@ -103,7 +103,8 @@ class LoginAndOutUseCase extends BaseUseCase {
 
         if (status == 'NORMAL') {
           loginStatus = LoginStatus.success;
-          return _uaaAccountRepo.getUaaAccount(ct);
+          UserEntity? user = await _uaaAccountRepo.getUaaAccount(ct);
+          return user;
         } else if (status.startsWith('TERMINATION')) {
           if (status.endsWith('REQUESTED')) {
             await _uaaAccountRepo.getUaaAccount(ct).then((userEntity) async {
@@ -128,7 +129,7 @@ class LoginAndOutUseCase extends BaseUseCase {
         }
       }, (ct, tokenEntity, userEntity, agreedToTerms) async {
         if (userEntity != null) {
-          return await _memberRepository.getMemberInfo(ct, userEntity!.id.toString());
+          return await _memberRepository.getMemberInfo(ct, userEntity.id.toString());
         } else {
           return null;
         }

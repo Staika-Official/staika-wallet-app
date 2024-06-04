@@ -66,7 +66,7 @@ class WalletReceive extends BaseViewWidget<CoinReceiveController> {
           ),
         ),
         Padding(
-          padding: EdgeInsets.only(top:72.0),
+          padding: EdgeInsets.only(top: 72.0),
           child: SvgPicture.asset('assets/images/ico_staika_logo_hori.svg'),
         ),
       ],
@@ -126,7 +126,12 @@ class WalletReceive extends BaseViewWidget<CoinReceiveController> {
   Widget setAppbarTitleChildWidget(CoinReceiveController? controller) {
     return Text(
       Lang.current.receive,
-      style: const TextStyle(color: Colors.black),
+      style: const TextStyle(
+        color: Colors.black,
+        fontSize: 16,
+        height: 18 / 16,
+        fontWeight: FontWeight.w500,
+      ),
     );
   }
 }

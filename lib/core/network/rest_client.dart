@@ -4,6 +4,8 @@ import 'package:dio/dio.dart' hide Headers;
 import 'package:retrofit/retrofit.dart';
 import 'package:staika_app/data/models/estimated_fee_info_model.dart';
 import 'package:staika_app/data/models/member_update_model.dart';
+import 'package:staika_app/data/models/nft_detail_model.dart';
+import 'package:staika_app/data/models/nft_model.dart';
 import 'package:staika_app/data/models/patch_favorite_model.dart';
 import 'package:staika_app/data/models/platform_users_model.dart';
 import 'package:staika_app/data/models/price_info_model.dart';
@@ -21,6 +23,9 @@ import 'package:staika_app/data/models/verification_sms_model.dart';
 import 'package:staika_app/data/models/verification_user_model.dart';
 import 'package:staika_app/data/models/wallet_key_pair_model.dart';
 import 'package:staika_app/data/models/wallet_member_model.dart';
+import 'package:staika_app/data/models/wallet_nft_transactions_list_model.dart';
+import 'package:staika_app/data/models/wallet_nft_transfer_model.dart';
+import 'package:staika_app/data/models/wallet_nft_transfer_response_model.dart';
 import 'package:staika_app/data/models/wallet_solana_transfer_model.dart';
 import 'package:staika_app/data/models/wallet_solana_transfer_response_model.dart';
 import 'package:staika_app/domain/entity/board_posts_entity.dart';
@@ -210,6 +215,24 @@ abstract class RestClient {
   @GET("/api/on-chains/solana/vesting/{walletAddress}")
   Future<List<LockWalletInfoEntity>> getLockWalletInfo(@CancelRequest() CancelToken cancelToken, @Path() String walletAddress);
 
+  /// 솔라나 클라이언트 주소 조회
   @GET("/api/settings/codes/provider-url")
   Future<String> getProviderUrl(@CancelRequest() CancelToken cancelToken);
+
+  /// 유저 NFT 목록 조회
+  @GET("/api/on-chains/{platform}/users/{userId}/nfts")
+  Future<List<NftModel>> getNftList(@CancelRequest() CancelToken cancelToken, @Path() String platform, @Path() String userId);
+
+  /// 유저 NFT 단건 상세 조회
+  @GET("/api/on-chains/{platform}/nfts/{mintAddress}")
+  Future<NftDetailModel> getNftDetail(@CancelRequest() CancelToken cancelToken, @Path() String platform, @Path() String mintAddress);
+
+  //NFT 전송
+  @POST("/api/on-chains/{platform}/users/{userId}/nfts/transfer")
+  Future<WalletNftTransferResponseModel> requestNftTransfer(@CancelRequest() CancelToken cancelToken, @Path() String platform, @Path() String userId, @Body() WalletNftTransferModel transferModel);
+
+  /// 유저 NFT 거래내역 조회
+  @GET("/api/on-chains/{platform}/users/{userId}/nfts/transactions")
+  Future<WalletNftTransactionsListModel> getNftTransactionsList(
+      @CancelRequest() CancelToken cancelToken, @Path() String platform, @Path() String userId, @Query('clientId') String clientId, @Query('size') int size, @Query('cursor') String? cursor);
 }

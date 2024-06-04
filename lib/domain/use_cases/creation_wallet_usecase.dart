@@ -46,7 +46,6 @@ class CreationWalletUseCase extends BaseUseCase {
       (itemA, itemB) => completer.complete(true),
       isOverLapCheck: false,
       errorCallback: (error) {
-        print(error);
         completer.completeError(error['errorMessage']);
       },
     );

@@ -6,9 +6,13 @@ import 'package:staika_app/presentation/components/basic_webview.dart';
 import 'package:staika_app/presentation/components/update_middleware.dart';
 import 'package:staika_app/presentation/pages/coin/main/coin_main_view.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/detail/wallet_detail_view.dart';
+import 'package:staika_app/presentation/pages/coin/wallet/nft/nft_item_detail_view.dart';
+import 'package:staika_app/presentation/pages/coin/wallet/nft/nft_list_view.dart';
+import 'package:staika_app/presentation/pages/coin/wallet/nft/nft_transaction_list_view.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/receive/wallet_receive_view.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/send/send_coin_completion_view.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/send/send_main_view.dart';
+import 'package:staika_app/presentation/pages/coin/wallet/send/send_nft_completion_view.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/send/send_password_confirm_view.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/send/send_price_view.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/send/send_qr_scan_view.dart';
@@ -43,11 +47,15 @@ import 'package:staika_app/presentation/pages/user/withdrawal/withdraw_complete.
 class Routes {
   static const String coinList = '/coin-list';
   static const String coinDetail = '/coin';
+  static const String nftList = '/nft/list';
+  static const String nftItemDetail = '/nft/detail';
+  static const String nftTransactionsList = '/nft/transactions/list';
   static const String coinSend = '/coin/send';
   static const String coinQRScan = '/coin/send/qrScan';
   static const String coinPrice = '/coin/send/price';
   static const String coinPassword = '/coin/send/price/password';
   static const String coinCompletion = '/coin/send/price/password/coinCompletionView';
+  static const String nftCompletion = '/coin/send/price/password/nftCompletionView';
   static const String coinReceive = '/coin/receive';
   static const String coinTransactions = '/coin/transactions';
   static const String verificationSecretKey = '/verification/secret-key';
@@ -92,6 +100,9 @@ class Routes {
     GetPage(name: Routes.joinCreationWalletPassword, page: () => _flavorBanner(child: CreationWalletPassword(), show: getShowPage())),
     GetPage(name: Routes.joinFinish, page: () => _flavorBanner(child: FinishJoin(), show: getShowPage())),
     GetPage(name: Routes.coinList, page: () => _flavorBanner(child: const CoinMainView(), show: getShowPage())),
+    GetPage(name: Routes.nftList, page: () => _flavorBanner(child: NftListView(), show: getShowPage())),
+    GetPage(name: Routes.nftItemDetail, page: () => _flavorBanner(child: NftItemDetailView(), show: getShowPage())),
+    GetPage(name: Routes.nftTransactionsList, page: () => _flavorBanner(child: NftTransactionListView(), show: getShowPage())),
     GetPage(name: Routes.coinDetail, page: () => _flavorBanner(child: WalletDetailView(), show: getShowPage())),
     GetPage(name: Routes.coinSend, page: () => _flavorBanner(child: SendMainView(), show: getShowPage())),
     GetPage(name: Routes.coinQRScan, page: () => _flavorBanner(child: SendQRScanView(), show: getShowPage())),
@@ -99,6 +110,7 @@ class Routes {
     GetPage(name: Routes.coinReceive, page: () => _flavorBanner(child: WalletReceive(), show: getShowPage())),
     GetPage(name: Routes.coinPassword, page: () => _flavorBanner(child: SendPassWordConfirmView(), show: getShowPage())),
     GetPage(name: Routes.coinCompletion, page: () => _flavorBanner(child: SendCoinCompletionView(), show: getShowPage())),
+    GetPage(name: Routes.nftCompletion, page: () => _flavorBanner(child: SendNftCompletionView(), show: getShowPage())),
     GetPage(name: Routes.verificationSecretKey, page: () => _flavorBanner(child: VerificationSecretKey(), show: getShowPage())),
     GetPage(name: Routes.eventDetail, page: () => _flavorBanner(child: const EventDetail(), show: getShowPage())),
     GetPage(name: Routes.eventInvitation, page: () => _flavorBanner(child: const EventInvitation(), show: getShowPage())),

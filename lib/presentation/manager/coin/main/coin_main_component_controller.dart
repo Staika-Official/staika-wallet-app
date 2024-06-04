@@ -29,7 +29,7 @@ class CoinComponentController extends BaseCoinGetXController {
   final Rx<MemberUserModel> user = Rx(MemberUserModel(id: 0));
   final RxList<WalletInfoModel> walletList = RxList.empty();
   final RxBool startAnimation = RxBool(false);
-  final Rx<SendCoinCompletionEvent> _isReloading = Rx(SendCoinCompletionEvent());
+  final Rx<SendCompletionEvent> _isReloading = Rx(SendCompletionEvent());
   final Rx<RefreshWalletEvent> _isRefreshingWallet = Rx(RefreshWalletEvent(wallet: WalletInfoModel()));
   final Rxn<AnimationController> switchAnimation = Rxn();
 
@@ -88,7 +88,7 @@ class CoinComponentController extends BaseCoinGetXController {
           await _localSaveUseCase.saveSignInStep(step: SignInStep.password);
           Get.offAllNamed(Routes.joinCreationWalletPassword);
         } else {
-          sendErrorMessage(error['errorMessage']);
+          sendErrorMessage(error['errorMessage'] ?? error['error']);
         }
       },
     );
@@ -147,5 +147,11 @@ class CoinComponentController extends BaseCoinGetXController {
     } else {
       Fluttertoast.showToast(msg: Lang.current.locked_up_token_no_detail);
     }
+  }
+
+  void toMoveToNft() {
+    WalletInfoModel solana = walletList.value.singleWhere((wallet) => wallet.symbol == 'SOL');
+    RxEventBus.getInstance().postOneEvent(solana);
+    Get.toNamed(Routes.nftList);
   }
 }
