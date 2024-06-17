@@ -54,7 +54,7 @@ class SendMemberComponentController extends BaseGetXController with ScrollContro
     //   friends.clear();
     //   clearText();
     // }));
-    _isNftTransaction.value = Get.arguments['isNft'] ?? false;
+    _isNftTransaction.value = Get.arguments == null ? false : Get.arguments['isNft'];
   }
 
   @override

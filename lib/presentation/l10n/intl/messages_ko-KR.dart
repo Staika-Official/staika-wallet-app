@@ -72,7 +72,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("탈퇴 전 꼭 확인해주세요."),
         "check_internet":
             MessageLookupByLibrary.simpleMessage("인터넷 연결을 확인해주세요"),
-        "collection": MessageLookupByLibrary.simpleMessage("콜렉션"),
+        "collection": MessageLookupByLibrary.simpleMessage("컬렉션"),
         "commission": MessageLookupByLibrary.simpleMessage("수수료"),
         "complete": MessageLookupByLibrary.simpleMessage("완료"),
         "confirm": MessageLookupByLibrary.simpleMessage("확인"),
@@ -120,7 +120,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "enter_without_hyphenes":
             MessageLookupByLibrary.simpleMessage("-없이 입력"),
         "estimated_transaction_fee":
-            MessageLookupByLibrary.simpleMessage("예상 송금 수수료"),
+            MessageLookupByLibrary.simpleMessage("예상 전송 수수료"),
         "event_in_preparation":
             MessageLookupByLibrary.simpleMessage("이벤트를 준비중입니다. \n조금만 기다려주세요!"),
         "exceeded_file_size":
@@ -310,6 +310,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "try_later": MessageLookupByLibrary.simpleMessage("나중에 다시하기"),
         "under_14_not_allowed": MessageLookupByLibrary.simpleMessage(
             "14세 미만 사용자는 본인인증 서비스를\n이용할 수 없습니다."),
+        "unknown": MessageLookupByLibrary.simpleMessage("알수없음"),
         "update": MessageLookupByLibrary.simpleMessage("업데이트하기"),
         "update_notification": MessageLookupByLibrary.simpleMessage("업데이트 알림"),
         "update_word": MessageLookupByLibrary.simpleMessage("업데이트"),

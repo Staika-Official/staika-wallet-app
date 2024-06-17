@@ -77,12 +77,18 @@ class SendCoinCompletionView extends BaseViewWidget<SendCoinCompletionController
                   }),
                   Container(
                     margin: const EdgeInsets.symmetric(vertical: 20),
-                    padding: const EdgeInsets.all(15),
-                    decoration: BoxDecoration(color: const Color.fromARGB(255, 239, 239, 239), borderRadius: BorderRadius.circular(15.0)),
+                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                    decoration: BoxDecoration(
+                      color: const Color(0xfff7f8fa),
+                      borderRadius: BorderRadius.circular(15.0),
+                    ),
                     child: Obx(() {
                       return Text(
                         controller.address.value,
-                        style: const TextStyle(fontSize: 16),
+                        style: const TextStyle(
+                          fontSize: 16,
+                          color: Color(0xFF010101),
+                        ),
                       );
                     }),
                   ),

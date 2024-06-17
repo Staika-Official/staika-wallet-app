@@ -57,6 +57,8 @@ class NftItemDetailController extends BaseCoinGetXController with ScrollControll
     switch (attribute) {
       case 'Name':
         return 'Name';
+      case 'Series':
+        return 'Series';
       case 'Set':
         return 'Set';
       case 'Category':

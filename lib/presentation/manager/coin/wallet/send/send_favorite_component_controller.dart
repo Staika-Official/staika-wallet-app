@@ -43,7 +43,7 @@ class SendFavoriteComponentController extends BaseGetXController with SamePublic
       ),
     );
 
-    _isNftTransaction.value = Get.arguments['isNft'] ?? false;
+    _isNftTransaction.value = Get.arguments == null ? false : Get.arguments['isNft'];
   }
 
   @override

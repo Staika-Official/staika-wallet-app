@@ -330,10 +330,10 @@ class Lang {
     );
   }
 
-  /// `콜렉션`
+  /// `컬렉션`
   String get collection {
     return Intl.message(
-      '콜렉션',
+      '컬렉션',
       name: 'collection',
       desc: '',
       args: [],
@@ -652,10 +652,10 @@ class Lang {
     );
   }
 
-  /// `예상 송금 수수료`
+  /// `예상 전송 수수료`
   String get estimated_transaction_fee {
     return Intl.message(
-      '예상 송금 수수료',
+      '예상 전송 수수료',
       name: 'estimated_transaction_fee',
       desc: '',
       args: [],
@@ -1989,6 +1989,16 @@ class Lang {
     return Intl.message(
       '14세 미만 사용자는 본인인증 서비스를\n이용할 수 없습니다.',
       name: 'under_14_not_allowed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `알수없음`
+  String get unknown {
+    return Intl.message(
+      '알수없음',
+      name: 'unknown',
       desc: '',
       args: [],
     );

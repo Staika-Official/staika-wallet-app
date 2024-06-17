@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:staika_app/core/helpers.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/components/confirm_selection_nft_dialog.dart';
 import 'package:staika_app/presentation/l10n/l10n.dart';
@@ -24,7 +25,7 @@ class NftItemDetailView extends BaseViewWidget<NftItemDetailController> {
   Widget setAppbarTitleChildWidget(NftItemDetailController? controller) {
     return Obx(() {
       return Text(
-        controller?.nftItem.value != null ? controller!.nftItem.value!.json!.name! : '',
+        controller?.nftItem.value != null ? removeSerialNumberString(controller!.nftItem.value!.json!.name!) : '',
         style: const TextStyle(
           color: Colors.black,
           fontSize: 16,
@@ -69,52 +70,58 @@ class NftItemDetailView extends BaseViewWidget<NftItemDetailController> {
           child: SingleChildScrollView(
             physics: const ClampingScrollPhysics(),
             child: Padding(
-              padding: const EdgeInsets.only(top: 16),
+              padding: const EdgeInsets.only(top: 4),
               child: Obx(() {
                 return controller.nftItem.value != null
                     ? Column(
                         children: [
                           Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: CachedNetworkImage(imageUrl: controller.nftItem.value!.json!.image!),
-                          ),
-                          if (controller.nftItem.value!.json!.name != null)
-                            Container(
-                              width: double.infinity,
-                              margin: const EdgeInsets.only(left: 16, top: 16, right: 16),
-                              padding: NftDescriptionPadding,
-                              decoration: NftBoxDecoration,
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Padding(
-                                    padding: const EdgeInsets.symmetric(vertical: 8.0),
-                                    child: Text(
-                                      Lang.current.nft_description,
-                                      style: const TextStyle(
-                                        color: Color(0xFF161616),
-                                        fontSize: 16,
-                                        fontFamily: 'Pretendard',
-                                        fontWeight: FontWeight.w500,
-                                      ),
-                                    ),
-                                  ),
-                                  Text(
-                                    controller.nftItem.value!.json!.name!,
-                                    style: const TextStyle(
-                                      color: Color(0xFF8A8A8A),
-                                      fontSize: 16,
-                                      fontFamily: 'Pretendard',
-                                      fontWeight: FontWeight.w500,
-                                    ),
-                                  ),
-                                ],
+                            padding: const EdgeInsets.only(bottom: 16, left: 16, right: 16),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(12),
+                              child: CachedNetworkImage(
+                                imageUrl: controller.nftItem.value!.json!.image!,
+                                fit: BoxFit.cover,
                               ),
                             ),
+                          ),
+                          // if (controller.nftItem.value!.json!.name != null)
+                          //   Container(
+                          //     width: double.infinity,
+                          //     margin: const EdgeInsets.only(left: 16, top: 16, right: 16),
+                          //     padding: NftDescriptionPadding,
+                          //     decoration: NftBoxDecoration,
+                          //     child: Column(
+                          //       crossAxisAlignment: CrossAxisAlignment.start,
+                          //       children: [
+                          //         Padding(
+                          //           padding: const EdgeInsets.symmetric(vertical: 8.0),
+                          //           child: Text(
+                          //             Lang.current.nft_description,
+                          //             style: const TextStyle(
+                          //               color: Color(0xFF161616),
+                          //               fontSize: 16,
+                          //               fontFamily: 'Pretendard',
+                          //               fontWeight: FontWeight.w500,
+                          //             ),
+                          //           ),
+                          //         ),
+                          //         Text(
+                          //           controller.nftItem.value!.json!.name!,
+                          //           style: const TextStyle(
+                          //             color: Color(0xFF8A8A8A),
+                          //             fontSize: 16,
+                          //             fontFamily: 'Pretendard',
+                          //             fontWeight: FontWeight.w500,
+                          //           ),
+                          //         ),
+                          //       ],
+                          //     ),
+                          //   ),
                           if (controller.nftItem.value!.json?.attributes != null && controller.nftItem.value!.json!.attributes!.length > 0)
                             Container(
                               width: double.infinity,
-                              margin: const EdgeInsets.only(left: 16, top: 12, right: 16),
+                              margin: const EdgeInsets.only(left: 16, right: 16),
                               padding: NftDescriptionPadding,
                               decoration: NftBoxDecoration,
                               child: Column(
@@ -125,9 +132,11 @@ class NftItemDetailView extends BaseViewWidget<NftItemDetailController> {
                                       padding: const EdgeInsets.symmetric(vertical: 8.0),
                                       child: Row(
                                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
                                           Text(
-                                            controller.getAttributeName(attribute.traitType ?? ''),
+                                            // controller.getAttributeName(attribute.traitType ?? ''),
+                                            attribute.traitType ?? '',
                                             style: const TextStyle(
                                               color: Color(0xFF161616),
                                               fontSize: 16,
@@ -135,13 +144,18 @@ class NftItemDetailView extends BaseViewWidget<NftItemDetailController> {
                                               fontWeight: FontWeight.w500,
                                             ),
                                           ),
-                                          Text(
-                                            attribute.value!,
-                                            style: const TextStyle(
-                                              color: Color(0xFF8A8A8A),
-                                              fontSize: 16,
-                                              fontFamily: 'Pretendard',
-                                              fontWeight: FontWeight.w500,
+                                          ConstrainedBox(
+                                            constraints: BoxConstraints(maxWidth: getContext().width * 0.55),
+                                            child: Text(
+                                              '${attribute.value}',
+                                              style: const TextStyle(
+                                                color: Color(0xFF8A8A8A),
+                                                fontSize: 16,
+                                                height: 1.4,
+                                                fontFamily: 'Pretendard',
+                                                fontWeight: FontWeight.w500,
+                                              ),
+                                              textAlign: TextAlign.right,
                                             ),
                                           ),
                                         ],
@@ -154,7 +168,7 @@ class NftItemDetailView extends BaseViewWidget<NftItemDetailController> {
                           if (controller.nftItem.value!.json!.collection != null)
                             Container(
                               width: double.infinity,
-                              margin: const EdgeInsets.only(left: 16, top: 12, right: 16, bottom: 90),
+                              margin: EdgeInsets.only(left: 16, right: 16, bottom: 90, top: controller.nftItem.value!.json?.attributes != null ? 12 : 0),
                               padding: NftDescriptionPadding,
                               decoration: NftBoxDecoration,
                               child: Column(

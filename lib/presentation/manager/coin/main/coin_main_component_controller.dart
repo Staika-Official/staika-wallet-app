@@ -32,6 +32,7 @@ class CoinComponentController extends BaseCoinGetXController {
   final Rx<SendCompletionEvent> _isReloading = Rx(SendCompletionEvent());
   final Rx<RefreshWalletEvent> _isRefreshingWallet = Rx(RefreshWalletEvent(wallet: WalletInfoModel()));
   final Rxn<AnimationController> switchAnimation = Rxn();
+  final RxDouble scale = RxDouble(1);
 
   RxBool get isKRW {
     return RxBool(appCurrencySetting.value.name == 'krw');

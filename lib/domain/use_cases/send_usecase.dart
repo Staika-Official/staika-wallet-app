@@ -38,13 +38,13 @@ class SendUseCase extends BaseUseCase {
           final SendModel model = SendModel(
             publicKey: value.address!,
             favoriteName: value.favoriteName,
-            email: value.email!,
+            email: value.email ?? '',
             favoriteId: value.favoriteId,
             nickname: value.nickname ?? '',
             profileImageUrl: value.profileImageUrl ?? '',
             whereType: WhereFromSelectMemberType.favorite,
             isFavorite: value.favoriteId != null,
-            viewType: value.email!.isEmpty && value.favoriteId != null ? 2 : 3,
+            viewType: value.email != null && value.email!.isEmpty && value.favoriteId != null ? 2 : 3,
             idx: index,
           );
           tempList.add(model);

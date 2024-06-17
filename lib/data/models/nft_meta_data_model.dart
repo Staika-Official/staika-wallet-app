@@ -27,10 +27,10 @@ class NftMetaData {
 @JsonSerializable(explicitToJson: true)
 class Attribute {
   @JsonKey(name: 'trait_type')
-  String? traitType;
-  String? value;
+  String traitType;
+  dynamic value;
 
-  Attribute({this.traitType, this.value});
+  Attribute({required this.traitType, this.value});
 
   factory Attribute.fromJson(Map<String, dynamic> json) => _$AttributeFromJson(json);
 

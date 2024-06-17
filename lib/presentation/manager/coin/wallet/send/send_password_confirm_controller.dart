@@ -21,7 +21,7 @@ class SendPasswordConfirmController extends GetxController implements OnEventLis
   @override
   onInit() {
     RxEventBus.getInstance().oneEventRegisterListener(this);
-    isNftTransaction.value = Get.arguments['isNft'] ?? false;
+    isNftTransaction.value = Get.arguments == null ? false : Get.arguments['isNft'];
     super.onInit();
   }
 

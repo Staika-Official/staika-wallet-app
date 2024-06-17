@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
+import 'package:staika_app/core/helpers.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
 import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/send_nft_completion_controller.dart';
@@ -51,7 +52,7 @@ class SendNftCompletionView extends BaseViewWidget<SendNftCompletionController> 
                   ),
                   Obx(() {
                     return Text(
-                      controller.nftEvent.value.nftItem.name!,
+                      removeSerialNumberString(controller.nftEvent.value.nftItem.name!),
                       style: const TextStyle(
                         color: Colors.black,
                         fontSize: 23,
@@ -60,16 +61,23 @@ class SendNftCompletionView extends BaseViewWidget<SendNftCompletionController> 
                     );
                   }),
                   Container(
-                    margin: const EdgeInsets.only(top: 50),
-                    padding: const EdgeInsets.all(15),
+                    margin: const EdgeInsets.only(
+                      top: 50,
+                      left: 20,
+                      right: 20,
+                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                     decoration: BoxDecoration(
-                      color: const Color.fromARGB(255, 239, 239, 239),
+                      color: const Color(0xfff7f8fa),
                       borderRadius: BorderRadius.circular(15.0),
                     ),
                     child: Obx(() {
                       return Text(
                         controller.address.value,
-                        style: const TextStyle(fontSize: 16),
+                        style: const TextStyle(
+                          fontSize: 16,
+                          color: Color(0xFF010101),
+                        ),
                       );
                     }),
                   ),
@@ -101,21 +109,31 @@ class SendNftCompletionView extends BaseViewWidget<SendNftCompletionController> 
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: <Widget>[
-                        Text(
-                          Lang.current.balance_after_transaction,
-                          style: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w500,
+                        Padding(
+                          padding: const EdgeInsets.only(right: 8),
+                          child: Text(
+                            Lang.current.balance_after_transaction,
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w500,
+                            ),
                           ),
                         ),
-                        Obx(() {
-                          return Text(
-                            controller.remainBalance.value,
-                            style: const TextStyle(
-                              fontSize: 20,
-                            ),
-                          );
-                        }),
+                        Expanded(
+                          child: Obx(() {
+                            return SizedBox(
+                              height: 30,
+                              child: FittedBox(
+                                child: Text(
+                                  controller.remainBalance.value,
+                                  style: const TextStyle(
+                                    fontSize: 20,
+                                  ),
+                                ),
+                              ),
+                            );
+                          }),
+                        ),
                       ],
                     ),
                   ),

@@ -388,6 +388,8 @@
   "@try_later": {},
   "under_14_not_allowed": "Users under the age of 14 are unable to \nuse the authentication service.",
   "@under_14_not_allowed": {},
+  "unknown": "Unknown",
+  "@unknown": {},
   "update": "Update",
   "@update": {},
   "update_notification": "Update notification",

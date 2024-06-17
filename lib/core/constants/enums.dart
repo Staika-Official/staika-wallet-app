@@ -154,8 +154,7 @@ enum TokenType { sol, stik }
 
 enum Currency { usd, krw }
 
-//TODO. 삭제
-enum TransactionType { inbound, outbound, fee, mint, burn }
+enum TransactionType { inbound, outbound, fee, mint, burn, unknown }
 
 enum WhereFromSelectMemberType { none, memberSearch, recent, favorite, address }
 
@@ -178,21 +177,25 @@ extension TransactionName on TransactionType {
         return Lang.current.mint;
       case TransactionType.burn:
         return Lang.current.burn;
+      case TransactionType.unknown:
+        return Lang.current.unknown;
     }
   }
 
   String get imagePath {
     switch (this) {
       case TransactionType.inbound:
-        return "assets/images/wallet_detail_list_receive.png";
+        return "assets/images/wallet_detail_list_receive.svg";
       case TransactionType.outbound:
-        return "assets/images/wallet_detail_list_send.png";
+        return "assets/images/wallet_detail_list_send.svg";
       case TransactionType.fee:
         return "assets/images/ic_commission.png";
       case TransactionType.mint:
-        return "assets/images/wallet_detail_list_mint.png";
+        return "assets/images/wallet_detail_list_mint.svg";
       case TransactionType.burn:
-        return "assets/images/wallet_detail_list_burn.png";
+        return "assets/images/wallet_detail_list_burn.svg";
+      case TransactionType.unknown:
+        return "assets/images/wallet_detail_list_burn.svg";
     }
   }
 }

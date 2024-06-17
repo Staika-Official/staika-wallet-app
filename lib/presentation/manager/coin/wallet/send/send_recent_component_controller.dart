@@ -42,7 +42,7 @@ class SendRecentComponentController extends BaseGetXController with SamePublicKe
       ),
     );
 
-    _isNftTransaction.value = Get.arguments['isNft'] ?? false;
+    _isNftTransaction.value = Get.arguments == null ? false : Get.arguments['isNft'];
   }
 
   @override

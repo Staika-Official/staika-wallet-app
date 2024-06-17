@@ -201,9 +201,6 @@ class WalletsUseCase extends BaseUseCase {
     getNetWorkHelper().execute<List<NftModel>>(
       (ct) => _nftRepository.getNftList(ct, userId!),
       (value) {
-        for (NftModel model in value) {
-          print(model.toJson());
-        }
         completer.complete(value);
       },
       errorCallback: (error) {
@@ -246,19 +243,34 @@ class WalletsUseCase extends BaseUseCase {
     return completer.future;
   }
 
-  Future<WalletNftTransactionsListModel> getNftTransactionsList(String? cursor) async {
-    final Completer<WalletNftTransactionsListModel> completer = Completer();
+  Future<List<NftTransaction>> getNftTransactionsList(String? cursor) async {
+    final Completer<List<NftTransaction>> completer = Completer();
     final String? userId = await _localSaveUseCase.loadUaaId();
+    final List<NftTransaction> nftTransactions = List.empty(growable: true);
 
-    getNetWorkHelper().execute<WalletNftTransactionsListModel>(
-      (ct) => _nftRepository.getNftTransactionsList(ct, userId!, 10, cursor),
-      (value) {
-        completer.complete(value);
-      },
-      errorCallback: (error) {
-        completer.completeError(error['errorMessage'] ?? error['message']);
-      },
-    );
+    try {
+      getNetWorkHelper().execute<List<NftTransaction>>(
+        (ct) async {
+          WalletNftTransactionsListModel listModel = await _nftRepository.getNftTransactionsList(ct, userId!, 10, cursor);
+          nftTransactions.addAll(listModel.transactions);
+
+          while (listModel.hasNext) {
+            listModel = await _nftRepository.getNftTransactionsList(ct, userId, 30, listModel.cursor);
+            nftTransactions.addAll(listModel.transactions);
+          }
+
+          return nftTransactions;
+        },
+        (value) {
+          completer.complete(value);
+        },
+        errorCallback: (error) {
+          completer.completeError(error['errorMessage'] ?? error['message']);
+        },
+      );
+    } catch (e) {
+      print(e);
+    }
 
     return completer.future;
   }

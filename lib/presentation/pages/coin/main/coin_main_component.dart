@@ -111,81 +111,96 @@ class CoinComponent extends StatelessWidget with BaseViewMixin {
                 const SizedBox(
                   height: 29,
                 ),
-                GestureDetector(
-                  onTap: () => controller.toMoveToNft(),
-                  child: Container(
-                    width: 250,
-                    height: 65,
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(35),
-                      boxShadow: const [
-                        BoxShadow(
-                          color: Color(0x19000000),
-                          blurRadius: 12,
-                          offset: Offset(2, 4),
-                          spreadRadius: 0,
-                        )
-                      ],
-                    ),
-                    child: Row(
-                      children: [
-                        Container(
-                          width: 40,
-                          height: 40,
-                          margin: const EdgeInsets.only(right: 10),
-                          clipBehavior: Clip.antiAlias,
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFF0F0F0),
-                            borderRadius: BorderRadius.circular(100),
-                          ),
-                          child: Center(
-                            child: SvgPicture.asset(
-                              fit: BoxFit.contain,
-                              'assets/images/icons/icon_nft_hexagon.svg',
-                              width: 25,
-                              height: 28,
-                            ),
-                          ),
+                Obx(() {
+                  return GestureDetector(
+                    onTapDown: (detail) {
+                      controller.scale.value = 0.97;
+                    },
+                    onTapUp: (detail) {
+                      controller.scale.value = 1;
+                    },
+                    onTapCancel: () {
+                      controller.scale.value = 1;
+                    },
+                    onTap: () => controller.toMoveToNft(),
+                    child: AnimatedScale(
+                      scale: controller.scale.value,
+                      duration: Duration(milliseconds: 100),
+                      child: Container(
+                        width: 250,
+                        height: 65,
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(35),
+                          boxShadow: const [
+                            BoxShadow(
+                              color: Color(0x19000000),
+                              blurRadius: 12,
+                              offset: Offset(2, 4),
+                              spreadRadius: 0,
+                            )
+                          ],
                         ),
-                        Expanded(
-                          child: Text(
-                            Lang.current.nft_collectable,
-                            style: const TextStyle(
-                              color: Colors.black,
-                              fontSize: 16,
-                              fontFamily: 'Pretendard',
-                              fontWeight: FontWeight.w500,
-                              height: 0.06,
-                              letterSpacing: -0.50,
-                            ),
-                          ),
-                        ),
-                        Container(
-                          width: 28,
-                          height: 28,
-                          padding: const EdgeInsets.all(4),
-                          clipBehavior: Clip.antiAlias,
-                          decoration: BoxDecoration(
-                            color: Colors.black,
-                            borderRadius: BorderRadius.circular(23),
-                          ),
-                          child: Center(
-                            child: Center(
-                              child: SvgPicture.asset(
-                                fit: BoxFit.contain,
-                                'assets/images/icons/icon_nft_out.svg',
-                                width: 18,
-                                height: 18,
+                        child: Row(
+                          children: [
+                            Container(
+                              width: 40,
+                              height: 40,
+                              margin: const EdgeInsets.only(right: 10),
+                              clipBehavior: Clip.antiAlias,
+                              decoration: BoxDecoration(
+                                color: const Color(0xFFF0F0F0),
+                                borderRadius: BorderRadius.circular(100),
+                              ),
+                              child: Center(
+                                child: SvgPicture.asset(
+                                  fit: BoxFit.contain,
+                                  'assets/images/icons/icon_nft_hexagon.svg',
+                                  width: 25,
+                                  height: 28,
+                                ),
                               ),
                             ),
-                          ),
+                            Expanded(
+                              child: Text(
+                                Lang.current.nft_collectable,
+                                style: const TextStyle(
+                                  color: Colors.black,
+                                  fontSize: 16,
+                                  fontFamily: 'Pretendard',
+                                  fontWeight: FontWeight.w500,
+                                  height: 0.06,
+                                  letterSpacing: -0.50,
+                                ),
+                              ),
+                            ),
+                            Container(
+                              width: 28,
+                              height: 28,
+                              margin: EdgeInsets.all(6),
+                              clipBehavior: Clip.antiAlias,
+                              decoration: BoxDecoration(
+                                color: Colors.black,
+                                borderRadius: BorderRadius.circular(23),
+                              ),
+                              child: Center(
+                                child: Center(
+                                  child: SvgPicture.asset(
+                                    fit: BoxFit.contain,
+                                    'assets/images/icons/icon_nft_out.svg',
+                                    width: 18,
+                                    height: 18,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
-                      ],
+                      ),
                     ),
-                  ),
-                ),
+                  );
+                }),
                 const SizedBox(
                   height: 23,
                 ),

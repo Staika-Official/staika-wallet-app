@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/core/constants/test_name.dart';
@@ -222,7 +223,7 @@ class WalletDetailView extends BaseViewWidget<WalletDetailController> {
                                           const SizedBox(
                                             width: 20,
                                           ),
-                                          Image.asset(
+                                          SvgPicture.asset(
                                             controller.getTransactionImagePath(controller.transactionList[index].type!),
                                             width: 18,
                                             height: 18,
@@ -359,14 +360,15 @@ class WalletDetailView extends BaseViewWidget<WalletDetailController> {
               ),
             ),
             Container(
-                height: double.infinity,
-                alignment: Alignment.bottomRight,
-                margin: const EdgeInsets.only(right: 20, bottom: 20),
-                child: AnimatedOpacity(
-                  opacity: controller.showTopButton.value ? 1.0 : 0.0,
-                  duration: const Duration(milliseconds: 500),
-                  child: IconButton(onPressed: () => controller.topClickButton(), icon: Image.asset('assets/images/ic_top.png')),
-                )),
+              height: double.infinity,
+              alignment: Alignment.bottomRight,
+              margin: const EdgeInsets.only(right: 20, bottom: 20),
+              child: AnimatedOpacity(
+                opacity: controller.showTopButton.value ? 1.0 : 0.0,
+                duration: const Duration(milliseconds: 500),
+                child: IconButton(onPressed: () => controller.topClickButton(), icon: Image.asset('assets/images/ic_top.png')),
+              ),
+            ),
           ],
         );
       }),
