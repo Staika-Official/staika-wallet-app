@@ -102,7 +102,7 @@ class NftListView extends BaseViewWidget<NftListController> {
                                 ...controller.nftList.map((nft) {
                                   return ClipRRect(
                                     borderRadius: BorderRadius.circular(12),
-                                    child: Ink(
+                                    child: Container(
                                       decoration: BoxDecoration(
                                         color: Color(0xffebecee),
                                         borderRadius: BorderRadius.circular(12),
