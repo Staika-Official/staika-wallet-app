@@ -300,7 +300,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "transaction_type_in_progress":
             MessageLookupByLibrary.simpleMessage("진행중"),
         "transfer_irreversible": MessageLookupByLibrary.simpleMessage(
-            "· 보내기가 완료되면 취소할 수 없습니다. \n· 위 자산을 지원하지 않는 서비스로 보내거나 솔라나 외 다른 블록체인\n주소로 보낼 시 자산을 복구할 수 없습니다."),
+            "· 보내기가 완료되면 취소할 수 없습니다. \n· 위 자산을 지원하지 않는 서비스로 보내거나 솔라나 외 다른 블록체인 주소로 보낼 시 자산을 복구할 수 없습니다."),
         "transfer_notification": MessageLookupByLibrary.simpleMessage("입출금 알림"),
         "transfer_password": MessageLookupByLibrary.simpleMessage("이체 비밀번호"),
         "transferable_balance":

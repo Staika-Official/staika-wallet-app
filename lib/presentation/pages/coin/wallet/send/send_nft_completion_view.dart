@@ -124,11 +124,13 @@ class SendNftCompletionView extends BaseViewWidget<SendNftCompletionController> 
                             return SizedBox(
                               height: 30,
                               child: FittedBox(
+                                alignment: Alignment.centerRight,
                                 child: Text(
                                   controller.remainBalance.value,
                                   style: const TextStyle(
                                     fontSize: 20,
                                   ),
+                                  textAlign: TextAlign.right,
                                 ),
                               ),
                             );

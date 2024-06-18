@@ -63,7 +63,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Private Key Backup"),
         "balance": MessageLookupByLibrary.simpleMessage("Balance"),
         "balance_after_transaction":
-            MessageLookupByLibrary.simpleMessage("Balance after transaction"),
+            MessageLookupByLibrary.simpleMessage("Remaining Balance"),
         "balance_by_coin": MessageLookupByLibrary.simpleMessage(
             "The remaining balance for each coin is as follows."),
         "blockchain_network_error": MessageLookupByLibrary.simpleMessage(
@@ -337,7 +337,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "transaction_type_in_progress":
             MessageLookupByLibrary.simpleMessage("In Progress"),
         "transfer_irreversible": MessageLookupByLibrary.simpleMessage(
-            "· Once the transfer is complete, it cannot be canceled. \n· If you send it to a service that does not support the above assets or to another blockchain address\noutside Solana, you cannot recover the assets."),
+            "· Once the transfer is complete, it cannot be canceled. \n· If you send it to a service that does not support the above assets or to another blockchain address outside Solana, you cannot recover the assets."),
         "transfer_notification": MessageLookupByLibrary.simpleMessage(
             "Deposit/Withdrawal notification"),
         "transfer_password":

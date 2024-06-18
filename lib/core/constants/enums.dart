@@ -185,17 +185,17 @@ extension TransactionName on TransactionType {
   String get imagePath {
     switch (this) {
       case TransactionType.inbound:
-        return "assets/images/wallet_detail_list_receive.svg";
+        return "assets/images/icons/wallet_detail_list_receive.svg";
       case TransactionType.outbound:
-        return "assets/images/wallet_detail_list_send.svg";
+        return "assets/images/icons/wallet_detail_list_send.svg";
       case TransactionType.fee:
         return "assets/images/ic_commission.png";
       case TransactionType.mint:
-        return "assets/images/wallet_detail_list_mint.svg";
+        return "assets/images/icons/wallet_detail_list_mint.svg";
       case TransactionType.burn:
-        return "assets/images/wallet_detail_list_burn.svg";
+        return "assets/images/icons/wallet_detail_list_burn.svg";
       case TransactionType.unknown:
-        return "assets/images/wallet_detail_list_burn.svg";
+        return "assets/images/icons/wallet_detail_list_burn.svg";
     }
   }
 }

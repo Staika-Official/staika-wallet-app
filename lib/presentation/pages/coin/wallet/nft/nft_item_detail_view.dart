@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/helpers.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
@@ -42,11 +43,12 @@ class NftItemDetailView extends BaseViewWidget<NftItemDetailController> {
 
     controller.addStreamSubscription('isTrigger', controller.triggerSendDialog.listen((isTriggered) {
       if (isTriggered) {
-        double height = getContext().size!.height * 0.8;
+        // double height = getContext().size!.height * 0.8;
         showBottom(
           isDismissible: false,
           enableDrag: false,
-          height: height,
+          // height: height,
+          isScrollControlled: true,
           contentsWidget: showConfirmSelectionNftDialog(
               controller: controller,
               onCancel: () {
@@ -79,10 +81,16 @@ class NftItemDetailView extends BaseViewWidget<NftItemDetailController> {
                             padding: const EdgeInsets.only(bottom: 16, left: 16, right: 16),
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(12),
-                              child: CachedNetworkImage(
-                                imageUrl: controller.nftItem.value!.json!.image!,
-                                fit: BoxFit.cover,
-                              ),
+                              child: (controller.nftItem.value!.json!.properties!.files![0].type.runtimeType != bool && controller.nftItem.value!.json!.properties!.files![0].type.contains('svg'))
+                                  ? SvgPicture.network(
+                                      fit: BoxFit.cover,
+                                      controller.nftItem.value!.json!.image!,
+                                      placeholderBuilder: (BuildContext context) => const Center(child: SizedBox.square(dimension: 40, child: CircularProgressIndicator())),
+                                    )
+                                  : CachedNetworkImage(
+                                      imageUrl: controller.nftItem.value!.json!.image!,
+                                      fit: BoxFit.cover,
+                                    ),
                             ),
                           ),
                           // if (controller.nftItem.value!.json!.name != null)

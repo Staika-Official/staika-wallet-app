@@ -37,9 +37,13 @@ class NftListController extends BaseGetXController with ScrollControllerMixin {
   }
 
   Future<void> getNftList() async {
-    List<NftModel> list = await _walletsUseCase.getNftList();
-    if (nftList.isNotEmpty) nftList.clear();
-    nftList.addAll(list);
+    try {
+      List<NftModel> list = await _walletsUseCase.getNftList();
+      if (nftList.isNotEmpty) nftList.clear();
+      nftList.addAll(list);
+    } catch (e) {
+      print(e);
+    }
   }
 
   void topClickButton() {

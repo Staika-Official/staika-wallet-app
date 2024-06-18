@@ -50,7 +50,12 @@ class NftItemDetailController extends BaseCoinGetXController with ScrollControll
   }
 
   Future<void> getNftDetail(String mintAddress) async {
-    nftItem.value = await _walletsUseCase.getNftDetail(mintAddress);
+    try {
+      nftItem.value = await _walletsUseCase.getNftDetail(mintAddress);
+
+    } catch(e){
+      print(e);
+    }
   }
 
   String getAttributeName(String attribute) {

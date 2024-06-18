@@ -45,7 +45,8 @@ class NftListView extends BaseViewWidget<NftListController> {
   @override
   Widget buildChildWidget(NftListController? controller) {
     controller!;
-    return Padding(
+    return Container(
+      color: Colors.white,
       padding: const EdgeInsets.only(top: 16),
       child: Obx(() {
         return Column(
@@ -112,10 +113,16 @@ class NftListView extends BaseViewWidget<NftListController> {
                                           return Stack(
                                             children: [
                                               Positioned.fill(
-                                                child: CachedNetworkImage(
-                                                  imageUrl: nft.metadata!.image!,
-                                                  fit: BoxFit.cover,
-                                                ),
+                                                child: (nft.metadata!.properties!.files![0].type.runtimeType != bool && nft.metadata!.properties!.files![0].type.contains('svg'))
+                                                    ? SvgPicture.network(
+                                                        fit: BoxFit.cover,
+                                                        nft.metadata!.image!,
+                                                        placeholderBuilder: (BuildContext context) => const Center(child: SizedBox.square(dimension: 40, child: CircularProgressIndicator())),
+                                                      )
+                                                    : CachedNetworkImage(
+                                                        imageUrl: nft.metadata!.image!,
+                                                        fit: BoxFit.cover,
+                                                      ),
                                               ),
                                               Positioned(
                                                 top: 12,
