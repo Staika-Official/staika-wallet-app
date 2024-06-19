@@ -79,18 +79,26 @@ class NftItemDetailView extends BaseViewWidget<NftItemDetailController> {
                         children: [
                           Padding(
                             padding: const EdgeInsets.only(bottom: 16, left: 16, right: 16),
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(12),
-                              child: (controller.nftItem.value!.json!.properties!.files![0].type.runtimeType != bool && controller.nftItem.value!.json!.properties!.files![0].type.contains('svg'))
-                                  ? SvgPicture.network(
-                                      fit: BoxFit.cover,
-                                      controller.nftItem.value!.json!.image!,
-                                      placeholderBuilder: (BuildContext context) => const Center(child: SizedBox.square(dimension: 40, child: CircularProgressIndicator())),
-                                    )
-                                  : CachedNetworkImage(
-                                      imageUrl: controller.nftItem.value!.json!.image!,
-                                      fit: BoxFit.cover,
-                                    ),
+                            child: LayoutBuilder(
+                              builder: (context, constraints) {
+                                return SizedBox(
+                                  width: constraints.maxWidth,
+                                  height: constraints.maxWidth,
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(12),
+                                    child: (controller.nftItem.value!.json!.properties!.files![0].type.runtimeType != bool && controller.nftItem.value!.json!.properties!.files![0].type.contains('svg'))
+                                        ? SvgPicture.network(
+                                            fit: BoxFit.cover,
+                                            controller.nftItem.value!.json!.image!,
+                                            placeholderBuilder: (BuildContext context) => const Center(child: SizedBox.square(dimension: 40, child: CircularProgressIndicator())),
+                                          )
+                                        : CachedNetworkImage(
+                                            imageUrl: controller.nftItem.value!.json!.image!,
+                                            fit: BoxFit.cover,
+                                          ),
+                                  ),
+                                );
+                              }
                             ),
                           ),
                           // if (controller.nftItem.value!.json!.name != null)
