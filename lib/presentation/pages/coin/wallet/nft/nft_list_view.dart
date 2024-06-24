@@ -82,15 +82,15 @@ class NftListView extends BaseViewWidget<NftListController> {
                 ],
               ),
             ),
-            controller.nftList.isNotEmpty
-                ? Expanded(
-                    child: RefreshIndicator(
-                      onRefresh: () async {
-                        controller.getNftList();
-                      },
-                      child: Stack(
-                        children: [
-                          Positioned.fill(
+            Expanded(
+              child: controller.nftList.isNotEmpty
+                  ? Stack(
+                      children: [
+                        Positioned.fill(
+                          child: RefreshIndicator(
+                            onRefresh: () async {
+                              controller.getNftList();
+                            },
                             child: GridView.count(
                               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                               crossAxisCount: 2,
@@ -98,13 +98,14 @@ class NftListView extends BaseViewWidget<NftListController> {
                               mainAxisSpacing: 8,
                               childAspectRatio: 1,
                               controller: controller.getScrollController(),
+                              physics: const AlwaysScrollableScrollPhysics(),
                               children: [
                                 ...controller.nftList.map((nft) {
                                   return ClipRRect(
                                     borderRadius: BorderRadius.circular(12),
                                     child: Container(
                                       decoration: BoxDecoration(
-                                        color: Color(0xffebecee),
+                                        color: const Color(0xffebecee),
                                         borderRadius: BorderRadius.circular(12),
                                       ),
                                       child: InkWell(
@@ -182,62 +183,75 @@ class NftListView extends BaseViewWidget<NftListController> {
                               ],
                             ),
                           ),
-                          Positioned(
-                            bottom: 10,
-                            right: 6,
-                            child: AnimatedOpacity(
-                              opacity: controller.isShowToTopButton.value ? 1 : 0,
-                              duration: const Duration(milliseconds: 500),
-                              child: IconButton(
-                                onPressed: () => controller.topClickButton(),
-                                icon: Image.asset(
-                                  'assets/images/ic_top.png',
-                                  fit: BoxFit.fill,
-                                  width: 45,
-                                  height: 45,
+                        ),
+                        Positioned(
+                          bottom: 10,
+                          right: 6,
+                          child: AnimatedOpacity(
+                            opacity: controller.isShowToTopButton.value ? 1 : 0,
+                            duration: const Duration(milliseconds: 500),
+                            child: IconButton(
+                              onPressed: () => controller.topClickButton(),
+                              icon: Image.asset(
+                                'assets/images/ic_top.png',
+                                fit: BoxFit.fill,
+                                width: 45,
+                                height: 45,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    )
+                  : LayoutBuilder(builder: (context, constraints) {
+                      return RefreshIndicator(
+                        onRefresh: () async {
+                          controller.getNftList();
+                        },
+                        child: SingleChildScrollView(
+                          physics: const AlwaysScrollableScrollPhysics(),
+                          child: SizedBox(
+                            height: constraints.maxHeight,
+                            child: Center(
+                              child: Padding(
+                                padding: const EdgeInsets.only(bottom: 200),
+                                child: Center(
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Container(
+                                        width: 91,
+                                        height: 91,
+                                        decoration: BoxDecoration(
+                                          color: const Color(0xfff5f5f5),
+                                          borderRadius: BorderRadius.circular(46),
+                                        ),
+                                        child: Center(
+                                          child: SvgPicture.asset('assets/images/ic_no_history.svg'),
+                                        ),
+                                      ),
+                                      Padding(
+                                        padding: const EdgeInsets.only(top: 16),
+                                        child: Text(
+                                          Lang.current.no_nfts,
+                                          textAlign: TextAlign.center,
+                                          style: const TextStyle(
+                                            color: Color(0xFF7B7B7B),
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
                           ),
-                        ],
-                      ),
-                    ),
-                  )
-                : Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.only(bottom: 200),
-                      child: Center(
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Container(
-                              width: 91,
-                              height: 91,
-                              decoration: BoxDecoration(
-                                color: const Color(0xfff5f5f5),
-                                borderRadius: BorderRadius.circular(46),
-                              ),
-                              child: Center(
-                                child: SvgPicture.asset('assets/images/ic_no_history.svg'),
-                              ),
-                            ),
-                            Padding(
-                              padding: const EdgeInsets.only(top: 16),
-                              child: Text(
-                                Lang.current.no_nfts,
-                                textAlign: TextAlign.center,
-                                style: const TextStyle(
-                                  color: Color(0xFF7B7B7B),
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                              ),
-                            ),
-                          ],
                         ),
-                      ),
-                    ),
-                  ),
+                      );
+                    }),
+            ),
           ],
         );
       }),

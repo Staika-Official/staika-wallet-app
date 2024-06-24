@@ -33,11 +33,11 @@ class NftTransactionListView extends BaseViewWidget<NftTransactionListController
   @override
   Widget buildChildWidget(NftTransactionListController? controller) {
     controller!;
-    return LayoutBuilder(builder: (context, contstraints) {
+    return LayoutBuilder(builder: (context, constraints) {
       return RefreshIndicator(
         onRefresh: () async => controller.getNftTransactionsList(),
         child: SingleChildScrollView(
-          physics: const ClampingScrollPhysics(),
+          physics: const AlwaysScrollableScrollPhysics(),
           controller: controller.getScrollController(),
           child: Obx(() {
             return Padding(
@@ -148,10 +148,8 @@ class NftTransactionListView extends BaseViewWidget<NftTransactionListController
                         ),
                       ],
                     )
-                  : ConstrainedBox(
-                      constraints: BoxConstraints(
-                        maxHeight: contstraints.maxHeight,
-                      ),
+                  : SizedBox(
+                      height: constraints.maxHeight,
                       child: Column(
                         children: [
                           Expanded(
