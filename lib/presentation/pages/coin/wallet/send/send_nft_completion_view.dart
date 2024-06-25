@@ -63,8 +63,8 @@ class SendNftCompletionView extends BaseViewWidget<SendNftCompletionController> 
                   Container(
                     margin: const EdgeInsets.only(
                       top: 50,
-                      left: 20,
-                      right: 20,
+                      left: 50,
+                      right: 50,
                     ),
                     padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                     decoration: BoxDecoration(
@@ -78,6 +78,7 @@ class SendNftCompletionView extends BaseViewWidget<SendNftCompletionController> 
                           fontSize: 16,
                           color: Color(0xFF010101),
                         ),
+                        textAlign: TextAlign.center,
                       );
                     }),
                   ),
@@ -140,7 +141,7 @@ class SendNftCompletionView extends BaseViewWidget<SendNftCompletionController> 
                     ),
                   ),
                   Container(
-                    margin: const EdgeInsets.only(left: 20, right: 20, top: 10, bottom: 20),
+                    margin: const EdgeInsets.only(left: 20, right: 20, top: 4, bottom: 20),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: <Widget>[
@@ -148,7 +149,10 @@ class SendNftCompletionView extends BaseViewWidget<SendNftCompletionController> 
                         Obx(() {
                           return Text(
                             controller.remainBalanceCurrency.value,
-                            style: const TextStyle(fontSize: 14, color: Color.fromARGB(255, 123, 123, 123)),
+                            style: const TextStyle(
+                              fontSize: 14,
+                              color: Color.fromARGB(255, 123, 123, 123),
+                            ),
                           );
                         }),
                       ],

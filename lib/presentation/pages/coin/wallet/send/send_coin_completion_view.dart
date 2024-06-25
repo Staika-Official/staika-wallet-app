@@ -76,7 +76,7 @@ class SendCoinCompletionView extends BaseViewWidget<SendCoinCompletionController
                     );
                   }),
                   Container(
-                    margin: const EdgeInsets.symmetric(vertical: 20),
+                    margin: const EdgeInsets.symmetric(vertical: 20, horizontal: 50),
                     padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                     decoration: BoxDecoration(
                       color: const Color(0xfff7f8fa),
@@ -89,6 +89,7 @@ class SendCoinCompletionView extends BaseViewWidget<SendCoinCompletionController
                           fontSize: 16,
                           color: Color(0xFF010101),
                         ),
+                        textAlign: TextAlign.center,
                       );
                     }),
                   ),

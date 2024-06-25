@@ -483,7 +483,7 @@ class CreationWalletPassword extends BaseViewWidget<CreationWalletPasswordContro
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.only(top: 20, bottom: 70),
+                    padding: const EdgeInsets.only(top: 20, bottom: 70, left: 20, right: 20),
                     child: Text(
                       Lang.current.password_not_stored,
                       textAlign: TextAlign.center,
