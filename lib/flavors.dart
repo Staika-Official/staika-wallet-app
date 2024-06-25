@@ -50,4 +50,18 @@ class F {
   static bool get isDev {
     return appFlavor != Flavor.prod;
   }
+
+  static String get webWalletUrl {
+    switch (appFlavor) {
+      case Flavor.dev:
+        return 'https://wallet.stage.staika.io';
+      case Flavor.stage:
+        // return 'http://192.168.88.241:3000';
+        return 'https://wallet.stage.staika.io';
+      case Flavor.prod:
+        return 'https://wallet.staika.io';
+      default:
+        return 'https://wallet.stage.staika.io';
+    }
+  }
 }

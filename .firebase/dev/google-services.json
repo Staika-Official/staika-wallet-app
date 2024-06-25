@@ -1,6 +1,7 @@
 {
   "project_info": {
     "project_number": "725823838069",
+    "firebase_url": "https://staika-dev-default-rtdb.asia-southeast1.firebasedatabase.app",
     "project_id": "staika-dev",
     "storage_bucket": "staika-dev.appspot.com"
   },
@@ -67,6 +68,14 @@
           "android_info": {
             "package_name": "kr.co.eztechfin.staika_app.dev",
             "certificate_hash": "cf4ad01d0bd221692f6fd8a88a85f3c72b06f21d"
+          }
+        },
+        {
+          "client_id": "725823838069-st2kn2ht6mtlrhvqvaec411rr0n8l94l.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "kr.co.eztechfin.staika_app.dev",
+            "certificate_hash": "c512e2b32e474e51ea6b8680d4413860cf52f91e"
           }
         },
         {

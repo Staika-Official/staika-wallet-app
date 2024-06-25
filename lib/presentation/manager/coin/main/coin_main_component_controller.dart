@@ -87,7 +87,8 @@ class CoinComponentController extends BaseCoinGetXController {
       errorCallback: (error) async {
         if (error['errorCode'] == 'NOT_FOUND_WALLET') {
           await _localSaveUseCase.saveSignInStep(step: SignInStep.password);
-          Get.offAllNamed(Routes.joinCreationWalletPassword);
+          // Get.offAllNamed(Routes.joinCreationWalletPassword);
+          Get.offAllNamed(Routes.webWallet);
         } else {
           sendErrorMessage(error['errorMessage'] ?? error['error']);
         }
@@ -111,7 +112,8 @@ class CoinComponentController extends BaseCoinGetXController {
           sendErrorMessage(error['errorMessage']);
         } else if (error['errorCode'] == 'NOT_FOUND_WALLET') {
           await _localSaveUseCase.saveSignInStep(step: SignInStep.password);
-          Get.offAllNamed(Routes.joinCreationWalletPassword);
+          // Get.offAllNamed(Routes.joinCreationWalletPassword);
+          Get.offAllNamed(Routes.webWallet);
         }
         completer.complete(null);
       } else {

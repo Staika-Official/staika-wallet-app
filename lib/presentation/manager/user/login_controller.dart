@@ -53,11 +53,13 @@ class LoginController extends BaseGetXController {
         case LoginStatus.successButNoWallet:
           await localSaveUseCase.saveSocialType(type: socialType);
           await localSaveUseCase.saveSignInStep(step: SignInStep.password);
-          Get.offAllNamed(Routes.joinCreationWalletPassword);
+          // Get.offAllNamed(Routes.joinCreationWalletPassword);
+          Get.offAllNamed(Routes.webWallet);
           break;
         case LoginStatus.termsNotAgreed:
           await localSaveUseCase.saveSignInStep(step: SignInStep.terms);
-          Get.offAllNamed(Routes.joinTerms);
+          // Get.offAllNamed(Routes.joinTerms);
+          Get.offAllNamed(Routes.webWallet);
           break;
         case LoginStatus.walletNeedToBeVerified:
           await localSaveUseCase.saveSocialType(type: socialType);

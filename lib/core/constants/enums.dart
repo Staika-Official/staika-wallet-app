@@ -49,9 +49,9 @@ extension SignInStepName on SignInStep {
       case SignInStep.board:
         return Routes.joinOnboard;
       case SignInStep.terms:
-        return Routes.joinTerms;
+        return Routes.webWallet;
       case SignInStep.password:
-        return Routes.joinCreationWalletPassword;
+        return Routes.webWallet;
       case SignInStep.finish:
         return Routes.joinFinish;
       case SignInStep.init:

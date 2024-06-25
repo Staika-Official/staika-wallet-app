@@ -69,6 +69,6 @@ class OnBoardingController extends GetxController {
 
   void nextStep() {
     localSaveUseCase.saveSignInStep(step: SignInStep.terms);
-    Get.toNamed(Routes.joinTerms);
+    Get.toNamed(Routes.webWallet);
   }
 }

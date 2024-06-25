@@ -16,6 +16,7 @@ import 'package:staika_app/presentation/pages/coin/wallet/send/send_nft_completi
 import 'package:staika_app/presentation/pages/coin/wallet/send/send_password_confirm_view.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/send/send_price_view.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/send/send_qr_scan_view.dart';
+import 'package:staika_app/presentation/pages/create_wallet_webview.dart';
 import 'package:staika_app/presentation/pages/event/event_detail.dart';
 import 'package:staika_app/presentation/pages/event/event_invitation.dart';
 import 'package:staika_app/presentation/pages/preference/accordion_board.dart';
@@ -77,6 +78,7 @@ class Routes {
   static const String terms = '/terms/:termType';
   static const String login = '/login';
   static const String init = '/';
+  static const String webWallet = '/web_wallet';
   static const String joinOnboard = '/join/onboard';
   static const String joinTerms = '/join/terms';
   static const String joinVerificationEmail = '/join/verification_email';
@@ -92,6 +94,7 @@ class Routes {
 
   static List<GetPage> getPageItems = [
     GetPage(name: Routes.init, middlewares: [UpdateMiddleware(), AuthMiddleware()], page: () => _flavorBanner(child: Login(), show: getShowPage())),
+    GetPage(name: Routes.webWallet, page: () => _flavorBanner(child: CreateWalletWebview(), show: getShowPage())),
     GetPage(name: Routes.joinCreationWallet, page: () => _flavorBanner(child: CreationWallet(), show: getShowPage())),
     GetPage(name: Routes.joinOnboard, page: () => _flavorBanner(child: OnBoarding(), show: getShowPage())),
     GetPage(name: Routes.joinTerms, page: () => _flavorBanner(child: JoinTerm(), show: getShowPage())),

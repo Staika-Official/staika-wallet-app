@@ -61,7 +61,7 @@ class JoinTermController extends BaseGetXController {
         String? email = await _localSaveUseCase.loadEmail();
         if (email != null) {
           step = SignInStep.password;
-          routeName = hasWallet ? Routes.coinList : Routes.joinCreationWalletPassword;
+          routeName = hasWallet ? Routes.coinList : Routes.webWallet;
         } else {
           sendErrorMessage(
             'Email must be not null!',
@@ -72,7 +72,7 @@ class JoinTermController extends BaseGetXController {
       case SocialType.empty:
       case SocialType.google:
         step = SignInStep.password;
-        routeName = hasWallet ? Routes.coinList : Routes.joinCreationWalletPassword;
+        routeName = hasWallet ? Routes.coinList : Routes.webWallet;
         break;
     }
     await _localSaveUseCase.saveSignInStep(step: step);
