@@ -87,12 +87,12 @@ class MyApp extends StatelessWidget {
           primaryColor: const Color(0xffe5e5e5),
           textButtonTheme: TextButtonThemeData(
             style: ButtonStyle(
-              overlayColor: MaterialStatePropertyAll(Colors.grey[100]?.withOpacity(0.2)),
+              overlayColor: WidgetStatePropertyAll(Colors.grey[100]?.withOpacity(0.2)),
             ),
           ),
           elevatedButtonTheme: ElevatedButtonThemeData(
             style: ButtonStyle(
-              overlayColor: MaterialStatePropertyAll(Colors.grey[100]?.withOpacity(0.2)),
+              overlayColor: WidgetStatePropertyAll(Colors.grey[100]?.withOpacity(0.2)),
             ),
           ),
           progressIndicatorTheme: const ProgressIndicatorThemeData(
@@ -112,12 +112,12 @@ class MyApp extends StatelessWidget {
           primaryColor: const Color(0xffe5e5e5),
           textButtonTheme: TextButtonThemeData(
             style: ButtonStyle(
-              overlayColor: MaterialStatePropertyAll(Colors.grey[100]?.withOpacity(0.2)),
+              overlayColor: WidgetStatePropertyAll(Colors.grey[100]?.withOpacity(0.2)),
             ),
           ),
           elevatedButtonTheme: ElevatedButtonThemeData(
             style: ButtonStyle(
-              overlayColor: MaterialStatePropertyAll(Colors.grey[100]?.withOpacity(0.2)),
+              overlayColor: WidgetStatePropertyAll(Colors.grey[100]?.withOpacity(0.2)),
             ),
           ),
           progressIndicatorTheme: const ProgressIndicatorThemeData(

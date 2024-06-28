@@ -94,10 +94,12 @@ class OnBoarding extends StatelessWidget {
                 },
                 style: ButtonStyle(
                   alignment: Alignment.centerRight,
-                  foregroundColor: MaterialStateProperty.all(const Color.fromARGB(255, 165, 165, 165)),
-                  padding: MaterialStateProperty.all(const EdgeInsets.symmetric(horizontal: 20)),
+                  foregroundColor: WidgetStateProperty.all(const Color.fromARGB(255, 165, 165, 165)),
+                  padding: WidgetStateProperty.all(const EdgeInsets.symmetric(horizontal: 20)),
                 ),
-                child: Text(Lang.current.start),
+                child: Obx(() {
+                  return Text(_controller.current == 2 ? Lang.current.start : Lang.current.skip);
+                }),
               ),
             ),
             Expanded(

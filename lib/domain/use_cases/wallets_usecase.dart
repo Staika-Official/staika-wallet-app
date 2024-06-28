@@ -95,9 +95,13 @@ class WalletsUseCase extends BaseUseCase {
     if (publicKey.isEmpty) {
       final String? userId = await _localSaveUseCase.loadUaaId();
       getNetWorkHelper().execute<WalletEntity>((ct) => _walletRepository.getWallet(ct, userId!), (wallet) async {
-        if (!wallet.verified) {
-          completer.complete(null);
-        }
+        await _localSaveUseCase.savePublicKey(value: wallet.publicKey);
+        await _localSaveUseCase.saveSecretKey(value: wallet.secretKey);
+        await _localSaveUseCase.removeRPCRequestTime();
+        // if (!wallet.verified) {
+        //   completer.complete(null);
+        // }
+        completer.complete(null);
       }, errorCallback: (error) {
         Map<String, dynamic> e = error as Map<String, dynamic>;
         completer.completeError(error);

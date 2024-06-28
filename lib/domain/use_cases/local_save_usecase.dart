@@ -173,5 +173,11 @@ class LocalSaveUseCase {
     _localRepository.removeEntry(PrefKey.certified);
     _localRepository.removeEntry(PrefKey.accessToken);
     _localRepository.removeEntry(PrefKey.refreshToken);
+    _localRepository.removeHiveEntry(HiveKey.publicKey);
+    _localRepository.removeHiveEntry(HiveKey.secretKey);
+  }
+
+  Future<void> removeRPCRequestTime() async {
+    await _localRepository.removeHiveEntry(HiveKey.rpcRequestTime);
   }
 }

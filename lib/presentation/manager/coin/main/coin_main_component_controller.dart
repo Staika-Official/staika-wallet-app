@@ -80,6 +80,11 @@ class CoinComponentController extends BaseCoinGetXController {
         if (resultList[0] != null) {
           walletList.clear();
           walletList.addAll(resultList[0]);
+        } else {
+          getNetworkDataHelper().execute((ct) => getWallets(), (dynamic list) {
+            walletList.clear();
+            walletList.addAll(list);
+          });
         }
         user.value = resultList[1];
       },
@@ -120,11 +125,18 @@ class CoinComponentController extends BaseCoinGetXController {
         completer.completeError(error);
       }
     }).then((List<WalletInfoModel>? list) {
-      if (list != null && isReloading != null && isReloading) {
+      if (list == null) {
+        completer.complete(null);
+        return;
+      }
+
+      if (isReloading != null && isReloading) {
         walletList.clear();
         walletList.addAll(list);
       }
       completer.complete(list);
+    }).catchError((error) {
+      print(error);
     });
 
     return completer.future;
@@ -132,7 +144,10 @@ class CoinComponentController extends BaseCoinGetXController {
 
   Future<MemberUserModel> initMemberInfo() async {
     final Completer<MemberUserModel> completer = Completer();
-    _memberUseCase.getMemberUserInfo().then((value) => completer.complete(value), onError: (error) => sendErrorMessage(error));
+    _memberUseCase.getMemberUserInfo().then(
+          (value) => completer.complete(value),
+          onError: (error) => sendErrorMessage(error),
+        );
     return completer.future;
   }
 

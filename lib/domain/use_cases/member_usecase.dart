@@ -38,7 +38,7 @@ class MemberUseCase extends BaseUseCase {
       await _localSaveUseCase.saveNickname(nickname: user.nickname);
       await _localSaveUseCase.saveProfileImage(profileImageUrl: user.profileImageUrl);
       return completer.complete(MemberUserModel.fromJson(user.toJson()));
-    }, errorCallback: (error) => completer.completeError(error['errorMessage']));
+    }, errorCallback: (error) => completer.completeError(error['errorMessage'] ?? error['error']));
     return completer.future;
   }
 

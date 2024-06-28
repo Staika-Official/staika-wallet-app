@@ -37,4 +37,9 @@ class LocalRepository {
   void removeEntry(PrefKey key) {
     SharedPref.getInstance().removeEntry(key.name);
   }
+
+  Future<void> removeHiveEntry(HiveKey key) async {
+    final Box box = await Hive.openBox('user');
+    await box.delete(key.name);
+  }
 }

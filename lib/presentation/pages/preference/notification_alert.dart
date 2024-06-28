@@ -49,8 +49,8 @@ class NotificationAlert extends BaseViewWidget<NotificationController> {
                   activeColor: const Color(0xffF97330),
                   activeTrackColor: const Color(0xffF97330),
                   inactiveTrackColor: const Color.fromRGBO(120, 120, 128, 0.16),
-                  thumbColor: MaterialStateProperty.all(Colors.white),
-                  overlayColor: MaterialStateProperty.all(Colors.transparent),
+                  thumbColor: WidgetStateProperty.all(Colors.white),
+                  overlayColor: WidgetStateProperty.all(Colors.transparent),
                   value: controller!.transactionNotification.value,
                   onChanged: (val) => controller.toggleSwitch(val, 'TRANS'),
                 );
@@ -83,8 +83,8 @@ class NotificationAlert extends BaseViewWidget<NotificationController> {
                   activeColor: const Color(0xffF97330),
                   activeTrackColor: const Color(0xffF97330),
                   inactiveTrackColor: const Color.fromRGBO(120, 120, 128, 0.16),
-                  thumbColor: MaterialStateProperty.all(Colors.white),
-                  overlayColor: MaterialStateProperty.all(Colors.transparent),
+                  thumbColor: WidgetStateProperty.all(Colors.white),
+                  overlayColor: WidgetStateProperty.all(Colors.transparent),
                   value: controller!.eventNotification.value,
                   onChanged: (val) => controller.toggleSwitch(val, 'EVENT'),
                 );
