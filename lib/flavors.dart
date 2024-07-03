@@ -57,6 +57,7 @@ class F {
         return 'https://wallet.stage.staika.io';
       case Flavor.stage:
         // return 'http://192.168.88.241:3000';
+        // return 'http://192.168.45.174:3000';
         return 'https://wallet.stage.staika.io';
       case Flavor.prod:
         return 'https://wallet.staika.io';
