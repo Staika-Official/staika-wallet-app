@@ -42,7 +42,7 @@ class NftListController extends BaseGetXController with ScrollControllerMixin {
       if (nftList.isNotEmpty) nftList.clear();
       nftList.addAll(list);
     } catch (e) {
-      print(e);
+      sendErrorMessage(e.toString());
     }
   }
 

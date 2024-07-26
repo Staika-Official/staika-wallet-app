@@ -104,7 +104,7 @@ class WalletsUseCase extends BaseUseCase {
         completer.complete(null);
       }, errorCallback: (error) {
         Map<String, dynamic> e = error as Map<String, dynamic>;
-        completer.completeError(error);
+        if (errorCallback != null) errorCallback(error);
       });
     } else {
       getNetWorkHelper().syncExecute3<List<TokenInfoModel>, List<TokenInfoModel>, List<PriceInfoModel>>(
@@ -208,7 +208,7 @@ class WalletsUseCase extends BaseUseCase {
         completer.complete(value);
       },
       errorCallback: (error) {
-        completer.completeError(error['errorMessage'] ?? error['error']);
+        completer.completeError(error['errorMessage'] ?? error['message']);
       },
     );
 
