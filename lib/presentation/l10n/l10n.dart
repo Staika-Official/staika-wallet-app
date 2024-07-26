@@ -290,6 +290,26 @@ class Lang {
     );
   }
 
+  /// `이메일을 확인할 수 없습니다`
+  String get cannot_find_email {
+    return Intl.message(
+      '이메일을 확인할 수 없습니다',
+      name: 'cannot_find_email',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `설정 > [사용자 이름] > iCloud > 나의 이메일 가리기에서 스타이카 앱을 검색하여 전달 받을 이메일 주소를 활성화한 후 다시 시도해 주세요.`
+  String get cannot_find_email_desc {
+    return Intl.message(
+      '설정 > [사용자 이름] > iCloud > 나의 이메일 가리기에서 스타이카 앱을 검색하여 전달 받을 이메일 주소를 활성화한 후 다시 시도해 주세요.',
+      name: 'cannot_find_email_desc',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `송금할수 없습니다`
   String get cannot_send {
     return Intl.message(

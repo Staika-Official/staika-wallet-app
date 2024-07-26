@@ -71,6 +71,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "burn": MessageLookupByLibrary.simpleMessage("Burn"),
         "camera_access": MessageLookupByLibrary.simpleMessage("Camera access"),
         "cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
+        "cannot_find_email":
+            MessageLookupByLibrary.simpleMessage("Unable to verify email"),
+        "cannot_find_email_desc": MessageLookupByLibrary.simpleMessage(
+            "In Settings > [your ID] > iCloud > Hide My Email, search for Staika then disable the function then try again."),
         "cannot_send": MessageLookupByLibrary.simpleMessage("Cannot send."),
         "carrier": MessageLookupByLibrary.simpleMessage("Carrier"),
         "check_before_withdraw": MessageLookupByLibrary.simpleMessage(

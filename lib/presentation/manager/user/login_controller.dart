@@ -39,6 +39,9 @@ class LoginController extends BaseGetXController {
         case LoginStatus.failed:
           sendErrorMessage(Lang.current.login_failed);
           break;
+        case LoginStatus.missingEmailParameter:
+          showCannotFindEmailAlert();
+          break;
         case LoginStatus.success:
           await localSaveUseCase.saveSocialType(type: socialType);
           await localSaveUseCase.saveSignInStep(step: SignInStep.complete);

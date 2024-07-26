@@ -66,6 +66,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "burn": MessageLookupByLibrary.simpleMessage("소각"),
         "camera_access": MessageLookupByLibrary.simpleMessage("카메라 액세스"),
         "cancel": MessageLookupByLibrary.simpleMessage("취소"),
+        "cannot_find_email":
+            MessageLookupByLibrary.simpleMessage("이메일을 확인할 수 없습니다"),
+        "cannot_find_email_desc": MessageLookupByLibrary.simpleMessage(
+            "설정 > [사용자 이름] > iCloud > 나의 이메일 가리기에서 스타이카 앱을 검색하여 전달 받을 이메일 주소를 활성화한 후 다시 시도해 주세요."),
         "cannot_send": MessageLookupByLibrary.simpleMessage("송금할수 없습니다"),
         "carrier": MessageLookupByLibrary.simpleMessage("통신사"),
         "check_before_withdraw":
