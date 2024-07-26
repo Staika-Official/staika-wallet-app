@@ -145,7 +145,8 @@ enum LoginStatus {
   terminationRequested,
   terminationCompleted,
   alreadyConnectedDevice,
-  termsNotAgreed,
+  joinInProgress,
+  missingEmailParameter,
 }
 
 enum ErrorViewType { normal, confirm }

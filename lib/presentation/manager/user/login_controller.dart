@@ -7,6 +7,7 @@ import 'package:staika_app/core/constants/route_names.dart';
 import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/domain/use_cases/login_usecase.dart';
+import 'package:staika_app/presentation/components/alerts.dart';
 import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
@@ -53,15 +54,14 @@ class LoginController extends BaseGetXController {
         case LoginStatus.alreadyConnectedDevice:
           completer.complete(true);
           break;
+        case LoginStatus.joinInProgress:
+          await localSaveUseCase.saveSignInStep(step: SignInStep.terms);
+          Get.offAllNamed(Routes.webWallet);
+          break;
         case LoginStatus.successButNoWallet:
           await localSaveUseCase.saveSocialType(type: socialType);
           await localSaveUseCase.saveSignInStep(step: SignInStep.password);
           // Get.offAllNamed(Routes.joinCreationWalletPassword);
-          Get.offAllNamed(Routes.webWallet);
-          break;
-        case LoginStatus.termsNotAgreed:
-          await localSaveUseCase.saveSignInStep(step: SignInStep.terms);
-          // Get.offAllNamed(Routes.joinTerms);
           Get.offAllNamed(Routes.webWallet);
           break;
         case LoginStatus.walletNeedToBeVerified:
