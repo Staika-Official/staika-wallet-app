@@ -12,6 +12,7 @@ import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/send_usecase.dart';
 import 'package:staika_app/presentation/components/mixin/same_public_key_mixin.dart';
 import 'package:staika_app/presentation/components/mixin/scroll_controller_mixin.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/coin/wallet/send/select_favorite_imp.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
@@ -73,10 +74,10 @@ class SendMemberComponentController extends BaseGetXController with ScrollContro
   }
 
   searchMember({isDone = false, Function(String errorMsg)? error}) async {
-    if (searchKeyword.value.isEmpty) {
-      // if (error != null) {
-      //   error(Lang.current.more_char);
-      // }
+    if (searchKeyword.value.isEmpty || searchKeyword.value.length < 3) {
+      if (error != null) {
+        error(Lang.current.nickname_more_char);
+      }
       return;
     }
     if (isDone) {

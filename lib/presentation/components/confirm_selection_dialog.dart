@@ -81,7 +81,9 @@ Widget showConfirmSelectionDialog({required SendModel? selectedSendModel, String
                             crossAxisAlignment: CrossAxisAlignment.end,
                             children: [
                               TextButton.icon(
-                                onPressed: () => Clipboard.setData(ClipboardData(text: selectedSendModel!.publicKey)),
+                                onPressed: () {
+                                  Clipboard.setData(ClipboardData(text: selectedSendModel.publicKey));
+                                },
                                 icon: SvgPicture.asset('assets/images/icons/icon_copy.svg'),
                                 label: Text(
                                   Lang.current.copy_address,
