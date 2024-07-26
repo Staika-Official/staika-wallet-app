@@ -96,9 +96,10 @@ class OnBoarding extends StatelessWidget {
                   alignment: Alignment.centerRight,
                   foregroundColor: WidgetStateProperty.all(const Color.fromARGB(255, 165, 165, 165)),
                   padding: WidgetStateProperty.all(const EdgeInsets.symmetric(horizontal: 20)),
+                  splashFactory: NoSplash.splashFactory,
                 ),
                 child: Obx(() {
-                  return Text(_controller.current == 2 ? Lang.current.start : Lang.current.skip);
+                  return Text(_controller.current == 2 ? '' : Lang.current.skip);
                 }),
               ),
             ),
