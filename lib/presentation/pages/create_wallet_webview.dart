@@ -74,6 +74,13 @@ class CreateWalletWebview extends StatelessWidget {
                   _localSaveUseCase.saveSignInStep(step: SignInStep.complete);
                   Get.offAndToNamed(Routes.coinList);
                   break;
+
+                case 'RETRY_LATER':
+                  final LocalSaveUseCase localSaveUseCase = LocalSaveUseCase();
+                  localSaveUseCase.removeAllData();
+                  AuthService.to.signInStep.value = SignInStep.init;
+                  Get.offAllNamed(Routes.init);
+                  break;
               }
 
               return result;
