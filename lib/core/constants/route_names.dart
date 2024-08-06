@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:staika_app/flavors.dart';
 import 'package:staika_app/presentation/components/auth_middleware.dart';
 import 'package:staika_app/presentation/components/basic_webview.dart';
+import 'package:staika_app/presentation/components/maintenance_middleware.dart';
 import 'package:staika_app/presentation/components/update_middleware.dart';
 import 'package:staika_app/presentation/pages/coin/main/coin_main_view.dart';
 import 'package:staika_app/presentation/pages/coin/wallet/detail/wallet_detail_view.dart';
@@ -31,6 +32,7 @@ import 'package:staika_app/presentation/pages/preference/notification_alert.dart
 import 'package:staika_app/presentation/pages/preference/select_currency.dart';
 import 'package:staika_app/presentation/pages/preference/select_language.dart';
 import 'package:staika_app/presentation/pages/terms/index.dart';
+import 'package:staika_app/presentation/pages/user/app_maintenance.dart';
 import 'package:staika_app/presentation/pages/user/app_update.dart';
 import 'package:staika_app/presentation/pages/user/join/account_activation.dart';
 import 'package:staika_app/presentation/pages/user/join/creation_wallet.dart';
@@ -89,11 +91,12 @@ class Routes {
   static const String webView = '/webview';
   static const String accountActivation = '/login/account_activation';
   static const String updateApp = '/app_update';
+  static const String underMaintenance = '/app_maintenance';
   static const String lab = '/lab';
   static const String decodeSecretKey = '/lab/decode_secret_key';
 
   static List<GetPage> getPageItems = [
-    GetPage(name: Routes.init, middlewares: [UpdateMiddleware(), AuthMiddleware()], page: () => _flavorBanner(child: Login(), show: getShowPage())),
+    GetPage(name: Routes.init, middlewares: [UpdateMiddleware(), MaintenanceMiddleware(), AuthMiddleware()], page: () => _flavorBanner(child: Login(), show: getShowPage())),
     GetPage(name: Routes.webWallet, page: () => _flavorBanner(child: CreateWalletWebview(), show: getShowPage())),
     GetPage(name: Routes.joinCreationWallet, page: () => _flavorBanner(child: CreationWallet(), show: getShowPage())),
     GetPage(name: Routes.joinOnboard, page: () => _flavorBanner(child: OnBoarding(), show: getShowPage())),
@@ -132,6 +135,7 @@ class Routes {
     GetPage(name: Routes.webView, page: () => _flavorBanner(child: BasicWebView(), show: getShowPage())),
     GetPage(name: Routes.accountActivation, page: () => _flavorBanner(child: AccountActivation(), show: getShowPage())),
     GetPage(name: Routes.updateApp, page: () => _flavorBanner(child: const AppUpdate(), show: getShowPage())),
+    GetPage(name: Routes.underMaintenance, page: () => _flavorBanner(child: const AppMaintenance(), show: getShowPage())),
     GetPage(name: Routes.lab, page: () => _flavorBanner(child: const Lab(), show: getShowPage())),
     GetPage(name: Routes.decodeSecretKey, page: () => _flavorBanner(child: LabDecodeSecretKey(), show: getShowPage())),
   ];

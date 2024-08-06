@@ -19,6 +19,8 @@ class AuthService extends GetxService {
   get isForceUpdate => _isForceUpdate;
   bool _hasUpdate = false;
   get hasUpdate => _hasUpdate;
+  bool _underMaintenance = false;
+  get underMaintenance => _underMaintenance;
 
   AuthService() {
     _checkHasToken().then((value) => hasToken.value = value);
@@ -26,6 +28,8 @@ class AuthService extends GetxService {
     _signInStep().then((value) => signInStep.value = value);
     _updateCheck('latest_app_version').then((value) => _hasUpdate = value);
     _updateCheck('minimum_app_version').then((value) => _isForceUpdate = value);
+    _underMaintenance = _checkMaintenance();
+    print('_checkMaintenance() ${underMaintenance}');
   }
 
   postponeUpdate() {
@@ -76,5 +80,10 @@ class AuthService extends GetxService {
       return Future.value(SocialType.empty);
     }
     return SocialType.values.where((element) => element.name == socialType).first;
+  }
+
+  bool _checkMaintenance() {
+    bool underMaintenance = getConfig(dataType: ConfigType.bool, configKey: 'isUnderSystemMaintenance');
+    return underMaintenance;
   }
 }

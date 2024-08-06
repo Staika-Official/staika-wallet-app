@@ -185,6 +185,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "logout": MessageLookupByLibrary.simpleMessage("Log out"),
         "main_tab_menu_coin": MessageLookupByLibrary.simpleMessage("Coin"),
         "main_tab_menu_event": MessageLookupByLibrary.simpleMessage("Event"),
+        "maintenance_desc": MessageLookupByLibrary.simpleMessage(
+            "We apologize for the inconvenience."),
+        "maintenance_title": MessageLookupByLibrary.simpleMessage(
+            "Service is under maintenance."),
         "male": MessageLookupByLibrary.simpleMessage("Male"),
         "marketing_consent":
             MessageLookupByLibrary.simpleMessage("Marketing consent"),
@@ -222,7 +226,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "nft_transfer_confirm_title":
             MessageLookupByLibrary.simpleMessage("Confirm NFT Transfer"),
         "nickname_more_char": MessageLookupByLibrary.simpleMessage(
-            "Please enter a nickname with at least 3 characters."),
+            "Please enter at least 2 characters to search."),
         "no": MessageLookupByLibrary.simpleMessage("No"),
         "no_account_fee_desc": MessageLookupByLibrary.simpleMessage(
             "The recipient does not have a token account. The fees for creating a new account will be incurred. Would you like to proceed?"),

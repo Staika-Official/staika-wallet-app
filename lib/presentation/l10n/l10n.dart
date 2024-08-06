@@ -1002,6 +1002,26 @@ class Lang {
     );
   }
 
+  /// `이용에 불편을 드려 죄송합니다.`
+  String get maintenance_desc {
+    return Intl.message(
+      '이용에 불편을 드려 죄송합니다.',
+      name: 'maintenance_desc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `서비스 점검중 입니다.`
+  String get maintenance_title {
+    return Intl.message(
+      '서비스 점검중 입니다.',
+      name: 'maintenance_title',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `남성`
   String get male {
     return Intl.message(
@@ -1212,10 +1232,10 @@ class Lang {
     );
   }
 
-  /// `닉네임은 3글자 이상 입력해 주세요.`
+  /// `회원명은 최소 2자 이상 입력해주세요.`
   String get nickname_more_char {
     return Intl.message(
-      '닉네임은 3글자 이상 입력해 주세요.',
+      '회원명은 최소 2자 이상 입력해주세요.',
       name: 'nickname_more_char',
       desc: '',
       args: [],

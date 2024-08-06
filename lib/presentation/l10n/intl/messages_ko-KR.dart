@@ -173,6 +173,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "logout": MessageLookupByLibrary.simpleMessage("로그아웃"),
         "main_tab_menu_coin": MessageLookupByLibrary.simpleMessage("코인"),
         "main_tab_menu_event": MessageLookupByLibrary.simpleMessage("이벤트"),
+        "maintenance_desc":
+            MessageLookupByLibrary.simpleMessage("이용에 불편을 드려 죄송합니다."),
+        "maintenance_title":
+            MessageLookupByLibrary.simpleMessage("서비스 점검중 입니다."),
         "male": MessageLookupByLibrary.simpleMessage("남성"),
         "marketing_consent": MessageLookupByLibrary.simpleMessage("마케팅 동의"),
         "member": MessageLookupByLibrary.simpleMessage("회원"),
@@ -204,7 +208,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "nft_transfer_confirm_title":
             MessageLookupByLibrary.simpleMessage("NFT를 전송하시겠습니까?"),
         "nickname_more_char":
-            MessageLookupByLibrary.simpleMessage("닉네임은 3글자 이상 입력해 주세요."),
+            MessageLookupByLibrary.simpleMessage("회원명은 최소 2자 이상 입력해주세요."),
         "no": MessageLookupByLibrary.simpleMessage("아니요"),
         "no_account_fee_desc": MessageLookupByLibrary.simpleMessage(
             "받는 분께서 토큰 계정을 가지고 있지 않아 계정 생성 비용이 발생하며, 이를 이해하고 진행을 원합니다."),

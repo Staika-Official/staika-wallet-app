@@ -23,8 +23,8 @@ class _AppUpdateState extends State<AppUpdate> {
         context: context,
         barrierDismissible: false,
         builder: (BuildContext context) {
-          return WillPopScope(
-            onWillPop: () async => false,
+          return PopScope(
+            canPop: false,
             child: AlertDialog(
               title: Text(Lang.current.update_notification),
               content: SingleChildScrollView(
