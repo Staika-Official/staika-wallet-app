@@ -116,8 +116,8 @@ class WalletTransactionHistoryRepositoryImpl extends BaseRepository implements G
   BaseUrl baseUrl = BaseUrl.walletGo;
 
   @override
-  Future<List<TransactionInfoModel>> getTransactionHistory(CancelToken token, String symbol, String userId) {
-    return getAPIClient().getTransactionHistory(token, 'solana', symbol, userId, 'WALLET');
+  Future<List<TransactionInfoModel>> getTransactionHistory(CancelToken token, String symbol, String userId, int page, int size) {
+    return getAPIClient().getTransactionHistory(token, 'solana', symbol, userId, 'WALLET', page, size);
   }
 }
 
@@ -217,7 +217,7 @@ class NftRepositoryImpl extends BaseRepository implements NftRepository {
   }
 
   @override
-  Future<WalletNftTransactionsListModel> getNftTransactionsList(CancelToken token, String userId, int size, String? cursor) {
-    return getAPIClient().getNftTransactionsList(token, 'solana', userId, 'WALLET', size, cursor);
+  Future<List<NftTransaction>> getNftTransactionsList(CancelToken token, String userId, int page, int size) {
+    return getAPIClient().getNftTransactionsList(token, 'solana', userId, 'WALLET', page, size);
   }
 }

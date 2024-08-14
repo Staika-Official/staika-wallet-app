@@ -148,7 +148,7 @@ class WalletsUseCase extends BaseUseCase {
     return completer.future;
   }
 
-  Future<List<TransactionInfoModel>> getTransactionHistoryList(String symbol, Function(Map err)? errorCallback) async {
+  Future<List<TransactionInfoModel>> getTransactionHistoryList(String symbol, int page, int size, Function(Map err)? errorCallback) async {
     final String? userId = await _localSaveUseCase.loadUaaId();
     final String? wallet = await _localSaveUseCase.loadPublicKey();
     final Completer<List<TransactionInfoModel>> completer = Completer();
@@ -156,7 +156,7 @@ class WalletsUseCase extends BaseUseCase {
       completer.completeError(Lang.current.no_wallet);
     }
 
-    getNetWorkHelper().execute<List<TransactionInfoModel>>((cancelToken) => _transactionHistoryRepository.getTransactionHistory(cancelToken, symbol, userId!), (transactionList) {
+    getNetWorkHelper().execute<List<TransactionInfoModel>>((cancelToken) => _transactionHistoryRepository.getTransactionHistory(cancelToken, symbol, userId!, page, size), (transactionList) {
       final List<TransactionInfoModel> transactionHistoryList = [];
       transactionHistoryList.addAll(transactionList);
 
@@ -247,7 +247,7 @@ class WalletsUseCase extends BaseUseCase {
     return completer.future;
   }
 
-  Future<List<NftTransaction>> getNftTransactionsList(String? cursor) async {
+  Future<List<NftTransaction>> getNftTransactionsList(int page) async {
     final Completer<List<NftTransaction>> completer = Completer();
     final String? userId = await _localSaveUseCase.loadUaaId();
     final List<NftTransaction> nftTransactions = List.empty(growable: true);
@@ -255,13 +255,13 @@ class WalletsUseCase extends BaseUseCase {
     try {
       getNetWorkHelper().execute<List<NftTransaction>>(
         (ct) async {
-          WalletNftTransactionsListModel listModel = await _nftRepository.getNftTransactionsList(ct, userId!, 10, cursor);
-          nftTransactions.addAll(listModel.transactions);
+          List<NftTransaction> listModel = await _nftRepository.getNftTransactionsList(ct, userId!, page, 30);
+          nftTransactions.addAll(listModel);
 
-          while (listModel.hasNext) {
-            listModel = await _nftRepository.getNftTransactionsList(ct, userId, 30, listModel.cursor);
-            nftTransactions.addAll(listModel.transactions);
-          }
+          // while (listModel.hasNext) {
+          //   listModel = await _nftRepository.getNftTransactionsList(ct, userId, 0, 30);
+          //   nftTransactions.addAll(listModel.transactions);
+          // }
 
           return nftTransactions;
         },

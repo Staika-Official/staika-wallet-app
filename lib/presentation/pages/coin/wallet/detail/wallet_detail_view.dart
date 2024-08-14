@@ -31,7 +31,7 @@ class WalletDetailView extends BaseViewWidget<WalletDetailController> {
                 onRefresh: () => controller.refreshTransactionList(),
                 child: CustomScrollView(
                   physics: const AlwaysScrollableScrollPhysics(),
-                  controller: controller.getScrollController(),
+                  controller: controller.scrollController,
                   slivers: <Widget>[
                     SliverAppBar(
                       expandedHeight: 260,

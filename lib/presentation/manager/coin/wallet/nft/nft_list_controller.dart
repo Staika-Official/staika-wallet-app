@@ -10,8 +10,8 @@ class NftListController extends BaseGetXController with ScrollControllerMixin {
   final WalletsUseCase _walletsUseCase = WalletsUseCase();
   final RxList<NftModel> nftList = RxList<NftModel>.empty();
   final RxBool showTopButton = RxBool(false);
-
   final RxBool isShowToTopButton = RxBool(false);
+  final ScrollController scrollController = ScrollController();
 
   @override
   List<BaseUseCase> creationUseCase() {
@@ -21,11 +21,8 @@ class NftListController extends BaseGetXController with ScrollControllerMixin {
   @override
   void onInit() {
     super.onInit();
-
-    registerListScrollController(ScrollController());
-    setListScrollController(getScrollController(), () {
-      ScrollPosition scrollPosition = getScrollController()!.position;
-
+    scrollController.addListener(() async {
+      ScrollPosition scrollPosition = scrollController.position;
       if (scrollPosition.pixels >= 300) {
         isShowToTopButton.value = true;
       } else if (scrollPosition.pixels < 300) {
@@ -34,6 +31,12 @@ class NftListController extends BaseGetXController with ScrollControllerMixin {
     });
 
     getNftList();
+  }
+
+  @override
+  void onClose() {
+    scrollController.dispose();
+    super.onClose();
   }
 
   Future<void> getNftList() async {

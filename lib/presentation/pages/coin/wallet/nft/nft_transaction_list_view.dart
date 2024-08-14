@@ -35,10 +35,13 @@ class NftTransactionListView extends BaseViewWidget<NftTransactionListController
     controller!;
     return LayoutBuilder(builder: (context, constraints) {
       return RefreshIndicator(
-        onRefresh: () async => controller.getNftTransactionsList(),
+        onRefresh: () async {
+          controller.page.value = 0;
+          controller.getNftTransactionsList(controller.page.value);
+        },
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
-          controller: controller.getScrollController(),
+          controller: controller.scrollController,
           child: Obx(() {
             return Padding(
               padding: const EdgeInsets.only(top: 16),

@@ -50,7 +50,7 @@ abstract class GetTokenPriceInfoRepository {
 }
 
 abstract class GetTransactionHistoryRepository {
-  Future<List<TransactionInfoModel>> getTransactionHistory(CancelToken token, String symbol, String userId);
+  Future<List<TransactionInfoModel>> getTransactionHistory(CancelToken token, String symbol, String userId, int page, int size);
 }
 
 abstract class GetEstimatedFeeInfoRepository {
@@ -84,5 +84,5 @@ abstract class NftRepository {
   Future<List<NftModel>> getNftList(CancelToken token, String userId);
   Future<NftDetailModel> getNftDetail(CancelToken token, String mintAddress);
   Future<WalletNftTransferResponseModel> requestNftTransfer(CancelToken token, String userId, WalletNftTransferModel transferModel);
-  Future<WalletNftTransactionsListModel> getNftTransactionsList(CancelToken token, String userId, int size, String? cursor);
+  Future<List<NftTransaction>> getNftTransactionsList(CancelToken token, String userId, int page, int size);
 }

@@ -29,7 +29,6 @@ class AuthService extends GetxService {
     _updateCheck('latest_app_version').then((value) => _hasUpdate = value);
     _updateCheck('minimum_app_version').then((value) => _isForceUpdate = value);
     _underMaintenance = _checkMaintenance();
-    print('_checkMaintenance() ${underMaintenance}');
   }
 
   postponeUpdate() {

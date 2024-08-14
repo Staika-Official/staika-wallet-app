@@ -99,9 +99,9 @@ abstract class RestClient {
   Future<PriceInfoModel> getPriceInfoBySymbol(@CancelRequest() CancelToken cancelToken, @Path() String market, @Path() String platform, @Path() String symbol);
 
   // v2 거래내역 조회
-  @GET("/api/on-chains/{platform}/tokens/{symbol}/users/{userId}/transactions")
-  Future<List<TransactionInfoModel>> getTransactionHistory(
-      @CancelRequest() CancelToken cancelToken, @Path() String platform, @Path() String symbol, @Path() String userId, @Query('clientId') String clientId);
+  @GET("/api/on-chains/v2/{platform}/tokens/{symbol}/users/{userId}/transactions")
+  Future<List<TransactionInfoModel>> getTransactionHistory(@CancelRequest() CancelToken cancelToken, @Path() String platform, @Path() String symbol, @Path() String userId,
+      @Query('clientId') String clientId, @Query('page') int page, @Query('size') int size);
 
   // v2 회원 검색
   @GET("/api/user-infos/users")
@@ -232,7 +232,11 @@ abstract class RestClient {
   Future<WalletNftTransferResponseModel> requestNftTransfer(@CancelRequest() CancelToken cancelToken, @Path() String platform, @Path() String userId, @Body() WalletNftTransferModel transferModel);
 
   /// 유저 NFT 거래내역 조회
-  @GET("/api/on-chains/{platform}/users/{userId}/nfts/transactions")
-  Future<WalletNftTransactionsListModel> getNftTransactionsList(
-      @CancelRequest() CancelToken cancelToken, @Path() String platform, @Path() String userId, @Query('clientId') String clientId, @Query('size') int size, @Query('cursor') String? cursor);
+  @GET("/api/on-chains/v2/{platform}/users/{userId}/nfts/transactions")
+  Future<List<NftTransaction>> getNftTransactionsList(
+      @CancelRequest() CancelToken cancelToken, @Path() String platform, @Path() String userId, @Query('clientId') String clientId, @Query('page') int page, @Query('size') int size);
+
+  /// 유저 NFT 거래내역 조회
+  @GET("/api/settings/timeout")
+  Future<void> getTimeout(@CancelRequest() CancelToken cancelToken);
 }

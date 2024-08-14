@@ -97,7 +97,7 @@ class NftListView extends BaseViewWidget<NftListController> {
                               crossAxisSpacing: 9,
                               mainAxisSpacing: 8,
                               childAspectRatio: 1,
-                              controller: controller.getScrollController(),
+                              controller: controller.scrollController,
                               physics: const AlwaysScrollableScrollPhysics(),
                               children: [
                                 ...controller.nftList.map((nft) {

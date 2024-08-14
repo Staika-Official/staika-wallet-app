@@ -25,7 +25,8 @@ class WalletDetailController extends BaseCoinGetXController with ScrollControlle
   final RxString nickName = RxString('');
   final RxString publicKey = RxString('');
   final RxBool showTopButton = RxBool(false);
-  final RxBool isNextSearch = RxBool(true);
+  final RxInt page = RxInt(0);
+  final ScrollController scrollController = ScrollController();
 
   final Rx<UpdateWalletEvent> _updateWalletEvent = Rx(UpdateWalletEvent(wallet: WalletInfoModel()));
   late OnEventWalletItemUpdated _onEventWalletItemUpdated;
@@ -44,29 +45,48 @@ class WalletDetailController extends BaseCoinGetXController with ScrollControlle
     addStreamSubscription('_updateWalletEvent', _updateWalletEvent.listen((value) {
       walletItem.value = value.wallet;
     }));
+
+    scrollController.addListener(() async {
+      ScrollPosition scrollPosition = scrollController.position;
+      // if (scrollPosition.pixels >= 300) {
+      //   showTopButton.value = true;
+      // } else if (scrollPosition.pixels < 300) {
+      //   showTopButton.value = false;
+      // }
+
+      if (scrollPosition.pixels != 0 && scrollPosition.atEdge) {
+        if (transactionList.length % 10 == 0) {
+          page.value += 1;
+          await getTransactionList(page.value);
+        }
+      }
+    });
   }
 
   @override
   void onClose() {
     _onEventWalletItemUpdated.unRegisterListener();
+    scrollController.dispose();
     super.onClose();
   }
 
   Future<void> refreshTransactionList() async {
     RxEventBus.getInstance().postEvent(RefreshWalletEvent(wallet: walletItem.value!));
-    getTransactionList();
+    page.value = 0;
+    getTransactionList(0);
   }
 
-  Future<void> getTransactionList() async {
-    await _walletsUseCase.getTransactionHistoryList(walletItem.value!.symbol!, (error) {
-      print(error);
+  Future<void> getTransactionList(int page) async {
+    await _walletsUseCase.getTransactionHistoryList(walletItem.value!.symbol!, page, 50, (error) {
       if (error['status'] == 520) {
         sendErrorMessage(error['errorCode']);
         return;
       }
       sendErrorMessage(error['errorMessage']);
     }).then((List<TransactionInfoModel> transactionHistory) {
-      transactionList.clear();
+      if (page == 0) {
+        transactionList.clear();
+      }
       transactionList.addAll(transactionHistory);
     });
   }
@@ -75,7 +95,8 @@ class WalletDetailController extends BaseCoinGetXController with ScrollControlle
   void onEvent(WalletInfoModel walletInfo) {
     walletItem.value = walletInfo;
     RxEventBus.getInstance().postEvent(RefreshWalletEvent(wallet: walletInfo));
-    getTransactionList();
+    page.value = 0;
+    getTransactionList(page.value);
   }
 
   String getTransactionImagePath(String type) {
@@ -106,7 +127,7 @@ class WalletDetailController extends BaseCoinGetXController with ScrollControlle
 
   String geTransactionAmountString(TransactionInfoModel transaction) {
     if (transaction.type == 'FEE') {
-      return '${transaction.uiFeeString} ${transaction.symbol}';
+      return '${transaction.uiFeeString} ${transaction.feeSymbol}';
     }
     return '${NumberFormatUtil.removeTrailingZero(transaction.uiAmountString ?? '0')} ${transaction.symbol}';
   }

@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/data/models/wallet_nft_transactions_list_model.dart';
@@ -10,8 +11,9 @@ class NftTransactionListController extends BaseGetXController with ScrollControl
   final WalletsUseCase _walletsUseCase = WalletsUseCase();
   final RxList<NftTransaction> nftTransactions = RxList.empty();
   final RxBool showTopButton = RxBool(false);
-
+  final RxInt page = RxInt(0);
   final RxBool isNextSearch = RxBool(true);
+  final ScrollController scrollController = ScrollController();
 
   @override
   List<BaseUseCase> creationUseCase() {
@@ -21,21 +23,33 @@ class NftTransactionListController extends BaseGetXController with ScrollControl
   @override
   void onInit() async {
     super.onInit();
-    await getNftTransactionsList();
+    await getNftTransactionsList(page.value);
+    scrollController.addListener(() async {
+      ScrollPosition scrollPosition = scrollController.position;
+      if (scrollPosition.pixels != 0 && scrollPosition.atEdge) {
+        if (nftTransactions.length % 10 == 0) {
+          page.value += 1;
+          await getNftTransactionsList(page.value);
+        }
+      }
+    });
     // registerListScrollController(ScrollController());
     // setListScrollController(getScrollController(), () {
-    //   ScrollPosition scrollPosition = getScrollController()!.position;
     //
-    //   if (scrollPosition.userScrollDirection == ScrollDirection.reverse && scrollPosition.extentAfter < 10 && nftTransactionsList.value!.hasNext) {
-    //     updateNftTransactionsList(nftTransactionsList.value!.cursor);
-    //   }
+    //   print(scrollPosition);
     // });
   }
 
-  Future<void> getNftTransactionsList() async {
+  @override
+  void onClose() {
+    scrollController.dispose();
+    super.onClose();
+  }
+
+  Future<void> getNftTransactionsList(int page) async {
     try {
-      List<NftTransaction> transactions = await _walletsUseCase.getNftTransactionsList(null);
-      if (nftTransactions.isNotEmpty) nftTransactions.clear();
+      List<NftTransaction> transactions = await _walletsUseCase.getNftTransactionsList(page);
+      if (nftTransactions.isNotEmpty && page == 0) nftTransactions.clear();
       nftTransactions.addAll(transactions);
       nftTransactions.refresh();
     } catch (e) {
