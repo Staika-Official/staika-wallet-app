@@ -1,4 +1,5 @@
 import 'package:flutter/services.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:staika_app/core/constants/route_names.dart';
@@ -9,6 +10,7 @@ import 'package:staika_app/domain/use_cases/base_usecase.dart';
 import 'package:staika_app/domain/use_cases/local_save_usecase.dart';
 import 'package:staika_app/domain/use_cases/member_usecase.dart';
 import 'package:staika_app/presentation/components/mixin/keyboard_visibility_mixin.dart';
+import 'package:staika_app/presentation/l10n/l10n.dart';
 import 'package:staika_app/presentation/manager/common/base_get_controller.dart';
 
 class MyPageController extends BaseGetXController with KeyboardVisibilityMixin {
@@ -55,6 +57,7 @@ class MyPageController extends BaseGetXController with KeyboardVisibilityMixin {
 
   void copyWalletAddress() {
     Clipboard.setData(ClipboardData(text: address.value));
+    if (GetPlatform.isIOS) Fluttertoast.showToast(msg: Lang.current.address_copied);
   }
 
   String getSocialIcon(String provider) {

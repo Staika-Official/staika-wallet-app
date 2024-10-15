@@ -1,5 +1,5 @@
 import 'package:auto_size_text/auto_size_text.dart';
-import 'package:carousel_slider/carousel_slider.dart';
+import 'package:carousel_slider_plus/carousel_slider_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:staika_app/core/constants/test_name.dart';
@@ -9,7 +9,7 @@ import 'package:staika_app/presentation/manager/user/join/onboarding_controller.
 class OnBoarding extends StatelessWidget {
   OnBoarding({Key? key}) : super(key: key);
 
-  final CarouselController _ccontroller = CarouselController();
+  final CarouselSliderController _ccontroller = CarouselSliderController();
   final OnBoardingController _controller = Get.put(OnBoardingController());
 
   List<Widget> _getImageSliders() {
@@ -107,7 +107,7 @@ class OnBoarding extends StatelessWidget {
               child: CarouselSlider(
                 key: const Key(TestNameKey.sliderName),
                 items: _getImageSliders(),
-                carouselController: _ccontroller,
+                controller: _ccontroller,
                 options: CarouselOptions(
                   viewportFraction: 3,
                   autoPlay: false,
