@@ -15,6 +15,8 @@ Future<void> initFcm() async {
       print('get fcmToken : $fcmToken');
       await _localSaveUseCase.saveFcmToken(fcmToken: fcmToken);
     }
+  }).catchError((error) {
+    print(error);
   });
 
   FirebaseMessaging.instance.onTokenRefresh.listen((fcmToken) async {

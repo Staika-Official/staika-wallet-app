@@ -95,7 +95,7 @@ class CoinComponentController extends BaseCoinGetXController {
           // Get.offAllNamed(Routes.joinCreationWalletPassword);
           Get.offAllNamed(Routes.webWallet);
         } else {
-          sendErrorMessage(error['errorMessage'] ?? error['error']);
+          sendErrorMessage(error['errorMessage'] ?? error['message']);
         }
       },
     );
