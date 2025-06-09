@@ -3,6 +3,11 @@ allprojects {
         google()
         mavenCentral()
     }
+    configurations.all {
+        resolutionStrategy {
+            force("androidx.appcompat:appcompat:1.6.1")
+        }
+    }
 }
 
 rootProject.buildDir = '../build'

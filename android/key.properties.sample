@@ -1,0 +1,4 @@
+storePassword=staika
+keyPassword=staika
+keyAlias=staika
+storeFile=../app-staika.keystore
