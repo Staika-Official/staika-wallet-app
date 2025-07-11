@@ -2,8 +2,8 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:qr_code_scanner/qr_code_scanner.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/event/event_bus.dart';
 import 'package:staika_app/core/event/event_model.dart';
@@ -18,11 +18,8 @@ class SendQrCodeController extends BaseGetXController with GetSingleTickerProvid
   late final AnimationController animationController;
   final LocalSaveUseCase _useCase = LocalSaveUseCase();
 
-  QRViewController? _qrViewController;
-
-  final GlobalKey key = GlobalKey(debugLabel: 'QR');
-
   final RxBool hasCameraPermission = false.obs;
+  bool _isProcessing = false;
 
   @override
   void onInit() {
@@ -58,25 +55,26 @@ class SendQrCodeController extends BaseGetXController with GetSingleTickerProvid
     animationController = AnimationController(vsync: this, duration: const Duration(milliseconds: 1200))..repeat(reverse: true);
   }
 
-  setQRViewController(QRViewController controller) {
-    _qrViewController = controller;
-    if (Platform.isAndroid) {
-      _qrViewController?.pauseCamera();
+  void onDetect(BarcodeCapture capture) {
+    if (_isProcessing) return;
+
+    final List<Barcode> barcodes = capture.barcodes;
+    if (barcodes.isNotEmpty) {
+      _isProcessing = true;
+      final String? code = barcodes.first.rawValue;
+      _postAddress(code);
     }
-    _qrViewController?.resumeCamera();
-    _qrViewController?.scannedDataStream.first.then((value) => _postAddress(value.code));
   }
 
   @override
   void onClose() {
     animationController.dispose();
-    _qrViewController?.dispose();
     super.onClose();
   }
 
   void _postAddress(String? address) {
     if (address == null) {
-      _qrViewController?.scannedDataStream.first.then((value) => _postAddress(value.code));
+      _isProcessing = false;
       return;
     }
     QrEvent qrEvent = QrEvent(address);

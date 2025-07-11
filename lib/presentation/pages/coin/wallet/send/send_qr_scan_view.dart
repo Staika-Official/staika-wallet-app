@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:qr_code_scanner/qr_code_scanner.dart';
 import 'package:staika_app/core/constants/enums.dart';
 import 'package:staika_app/core/event/event_model.dart';
 import 'package:staika_app/presentation/components/base_view.dart';
@@ -56,14 +56,9 @@ class SendQRScanView extends BaseViewWidget<SendQrCodeController> {
             ? const SizedBox(width: double.infinity, height: double.infinity)
             : Stack(
                 children: [
-                  QRView(
-                    key: controller.key,
-                    overlay: QrScannerOverlayShape(
-                      cutOutSize: 270,
-                      borderRadius: 12,
-                    ),
-                    onQRViewCreated: (con) {
-                      controller.setQRViewController(con);
+                  MobileScanner(
+                    onDetect: (capture) {
+                      controller.onDetect(capture);
                     },
                   ),
                   Center(
